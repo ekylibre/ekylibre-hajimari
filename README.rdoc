@@ -1,0 +1,3 @@
+= Hajimari (始まり)
+
+Extension pour proposer une interface graphique.
