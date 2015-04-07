@@ -1,0 +1,11 @@
+eng:
+  access:
+    resources:
+      first_run: "Initial import assistant"
+  actions:
+    backend/hajimari:
+      show: "Initial import assistant"
+    backend/hajimari/global_settings:
+      edit: "Global settings"
+      show: "Global settings"
+      

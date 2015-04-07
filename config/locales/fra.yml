@@ -1,0 +1,10 @@
+fra:
+  access:
+    resources:
+      first_run: "Assitant d'import initial"
+  actions:
+    backend/hajimari:
+      show: "Assistant import initial"
+    backend/hajimari/global_settings:
+      show: "Paramètres généraux"
+      

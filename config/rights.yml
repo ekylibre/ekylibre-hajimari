@@ -1,0 +1,17 @@
+# Access rights specific to Hajimari
+first_run:
+  read:
+    actions:
+    - "backend/hajimari#show"
+  write:
+    dependencies:
+    - read-first_run
+    actions:
+    - "backend/hajimari/activities#show"
+    - "backend/hajimari/company_settings#show"
+    - "backend/hajimari/global_settings#show"
+  execute:
+    dependencies:
+    - write-first_run
+    actions:
+    - "backend/hajimari#run"
