@@ -1,0 +1,8 @@
+= form_tag({action: :update}, {method: :put}) do
+  .activities
+    - Nomen::ActivityFamilies.roots.each do |root|
+      = render "activity", family: root, depth: 0
+
+  = form_actions do
+    = submit_tag :next.tl, class: 'primary'
+    = link_to :cancel.tl, :back, class: 'btn'

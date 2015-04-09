@@ -21,22 +21,34 @@ class Backend::Hajimari::GlobalSettingsController < Backend::Hajimari::StepContr
 
 
   def show
-    render action: :edit
+    redirect_to action: :edit
   end
 
   def edit
+    manifest = load_settings
   end
 
   def update
+    manifest = load_settings
+    manifest.merge!(params[:manifest])
+    File.write(Hajimari.manifest_file, manifest.to_yaml)
+    redirect_to_next_step
+  end
+
+  protected
+
+  def load_settings
     manifest = {}
     if Hajimari.manifest_file.exist?
       manifest = YAML.load_file(Hajimari.manifest_file)
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    manifest.merge!(params[:manifest])
-    File.write(Hajimari.manifest_file, manifest.to_yaml)
-    redirect_to_next_step
+    @settings = {}
+    [:country, :language].each do |preference_name|
+      @settings[preference_name] = manifest[preference_name.to_s] || Preference.get(preference_name).value
+    end
+    return manifest
   end
 
 end

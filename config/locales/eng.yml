@@ -5,6 +5,8 @@ eng:
   actions:
     backend/hajimari:
       show: "Initial import assistant"
+    backend/hajimari/activities:
+      edit: "Farm activities"
     backend/hajimari/global_settings:
       edit: "Global settings"
       show: "Global settings"

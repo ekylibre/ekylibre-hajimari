@@ -1,6 +1,6 @@
 = form_tag({action: :update}, {method: :put}) do
-  - for preference in Preference.global.where(name: [:country, :language]).order(:name)
-    = field "preferences.#{preference.name}".t, {datatype: preference.nature.to_sym, value: preference.value, name: "manifest[#{preference.name}]"}
+  - for setting, value in @settings
+    = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "manifest[#{setting}]"}
 
   = form_actions do
     = submit_tag :next.tl, class: 'primary'

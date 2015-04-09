@@ -1,0 +1,47 @@
+@import "compass/css3/columns";
+
+@mixin activity-color($color) {
+    color: $color;
+    border-color: $color;
+    background: mix(white, $color, 80%);
+}
+
+.activities {
+  padding: $default-gap;
+  @include columns(5);
+  .activity-branch {
+    $selected-color: $success-color;
+    .activity {
+      display: block;
+      @include activity-color($neutral-color);
+      padding: 0.5 * $default-gap $default-gap;
+      margin: 0.6 * $default-gap 0;
+      @include border-radius($default-border-radius);
+      @include ellipsis;
+      border: round(0.2*$default-gap) solid transparent;
+      &:hover {
+        $hover-color: mix($selected-color, $neutral-color, 40%);
+        @include activity-color($hover-color);
+        $border-color: $hover-color;
+      }
+      &.selected {
+        @include activity-color($selected-color);
+        $border-color: $selected-color;
+      }
+    }
+    .activity-children {
+      padding: 0 0 0.6 * $default-gap;
+      @include padding-left($lh-normal);
+    }
+    &.activity-depth-0.with-children > .activity {
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    &.activity-depth-1.with-children > .activity {
+      font-weight: bold;
+    }
+    &.activity-depth-2.with-children > .activity {
+      font-style: italic;
+    }
+  }
+}

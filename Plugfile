@@ -4,10 +4,15 @@ name "hajimari"
 version "0.0.0"
 app '>= 1.1.0', '< 2.0'
 
+add_theme_stylesheet "*", "activities"
+
+require_javascript "activities"
+
 add_routes do
   namespace :backend do
     namespace :hajimari, path: "first-run" do
       # Steps
+      resource :activities
       resource :global_settings
     end
     resource :hajimari, path: "first-run", controller: :hajimari, only: [:show]
@@ -20,6 +25,9 @@ extend_navigation do
     group :exchange do
       item :hajimari do
         page "backend/hajimari#show"
+        page "backend/hajimari/activities#show"
+        page "backend/hajimari/activities#edit"
+        page "backend/hajimari/activities#update"
         page "backend/hajimari/global_settings#show"
         page "backend/hajimari/global_settings#edit"
         page "backend/hajimari/global_settings#update"

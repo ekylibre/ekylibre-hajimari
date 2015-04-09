@@ -5,6 +5,8 @@ fra:
   actions:
     backend/hajimari:
       show: "Assistant import initial"
+    backend/hajimari/activities:
+      edit: "Activités de l'exploitation"
     backend/hajimari/global_settings:
+      edit: "Paramètres généraux"
       show: "Paramètres généraux"
-      
