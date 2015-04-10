@@ -3,22 +3,55 @@
 @mixin activity-color($color) {
     color: $color;
     border-color: $color;
-    background: mix(white, $color, 80%);
+    background: rgba($color, 0.22);
 }
+
+$border-width: round(0.3*$default-gap);
 
 .activities {
   padding: $default-gap;
-  @include columns(5);
+  @include columns(4);
+  @include respond-to-smaller-than(normal) {
+    @include columns(3);
+  }
+  @include respond-to-smaller-than(medium) {
+    @include columns(2);
+  }
+  @include respond-to-smaller-than(small) {
+    @include columns(1);
+  }
   .activity-branch {
     $selected-color: $success-color;
+    margin-top: 0.6 * $default-gap;
+    $hover-color: rgba($neutral-color, 0.6);
+    &:hover {
+      & > .activity {
+        border-color: $hover-color;
+      }
+      & > .activity-children {
+        @include border-left($border-width solid $hover-color);
+      }
+      &.selected .activity-children {
+        @include border-left($border-width solid $success-color);
+      }
+    }
+    &.selected {
+      .activity {
+        background: rgba($selected-color, 0.11);
+      }
+      .activity-children {
+        display: none;
+        @include border-left($border-width solid rgba($success-color, 0.22));
+      }
+    }
     .activity {
       display: block;
       @include activity-color($neutral-color);
-      padding: 0.5 * $default-gap $default-gap;
-      margin: 0.6 * $default-gap 0;
+      padding: 0.4 * $default-gap $default-gap;
+      // margin: 0.6 * $default-gap 0;
       @include border-radius($default-border-radius);
       @include ellipsis;
-      border: round(0.2*$default-gap) solid transparent;
+      border: $border-width solid transparent;
       &:hover {
         $hover-color: mix($selected-color, $neutral-color, 40%);
         @include activity-color($hover-color);
@@ -30,18 +63,19 @@
       }
     }
     .activity-children {
-      padding: 0 0 0.6 * $default-gap;
-      @include padding-left($lh-normal);
+      padding: (0.6 * $default-gap) 0;
+      @include margin-left($fs-normal);
+      @include border-left($border-width solid rgba($neutral-color, 0.22));
+      @include padding-left($fs-normal);
+      .activity-branch:first-child {
+        margin-top: 0;
+      }
     }
     &.activity-depth-0.with-children > .activity {
-      font-weight: bold;
       text-transform: uppercase;
     }
-    &.activity-depth-1.with-children > .activity {
+    &.with-children > .activity {
       font-weight: bold;
-    }
-    &.activity-depth-2.with-children > .activity {
-      font-style: italic;
     }
   }
 }

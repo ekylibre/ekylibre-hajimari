@@ -29,6 +29,7 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
   end
 
   def update
+    raise params.inspect
     manifest = load_settings
     manifest.merge!(params[:manifest])
     File.write(Hajimari.manifest_file, manifest.to_yaml)
@@ -44,10 +45,7 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @settings = {}
-    [:country, :language].each do |preference_name|
-      @settings[preference_name] = manifest[preference_name.to_s] || Preference.get(preference_name).value
-    end
+    @activities = (manifest["activities"] || {}).deep_symbolize_keys
     return manifest
   end
 

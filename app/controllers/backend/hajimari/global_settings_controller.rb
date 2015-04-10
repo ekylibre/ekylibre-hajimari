@@ -46,8 +46,11 @@ class Backend::Hajimari::GlobalSettingsController < Backend::Hajimari::StepContr
     end
     @settings = {}
     [:country, :language].each do |preference_name|
-      @settings[preference_name] = manifest[preference_name.to_s] || Preference.get(preference_name).value
+      @settings[preference_name] = manifest[preference_name.to_s]
     end
+    # Enhance with browser detection
+    @settings[:country]  ||= "fr"
+    @settings[:language] ||= "fra"
     return manifest
   end
 

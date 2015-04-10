@@ -8,12 +8,14 @@
     if input?
       if input.val() == "1"
         activity.removeClass("selected")
+        branch.removeClass("selected")
         input.val("0")
       else
         activity.addClass("selected")
+        branch.addClass("selected")
         input.val("1")
     return false
 
   return false
-  
+
 ) ekylibre, jQuery
