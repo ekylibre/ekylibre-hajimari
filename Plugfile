@@ -2,7 +2,7 @@ author "Brice Texier <brice@ekylibre.com>"
 
 name "hajimari"
 version "0.0.0"
-app '>= 1.1.0', '< 2.0'
+app '>= 1.1.0', '< 2.0.0'
 
 add_theme_stylesheet "*", "activities"
 
@@ -14,6 +14,11 @@ add_routes do
       # Steps
       resource :activities
       resource :global_settings
+      resource :validation do
+        collection do
+          post :run
+        end
+      end
     end
     resource :hajimari, path: "first-run", controller: :hajimari, only: [:show]
   end
@@ -31,6 +36,8 @@ extend_navigation do
         page "backend/hajimari/global_settings#show"
         page "backend/hajimari/global_settings#edit"
         page "backend/hajimari/global_settings#update"
+        page "backend/hajimari/validations#show"
+        page "backend/hajimari/validations#run"
       end
     end
   end

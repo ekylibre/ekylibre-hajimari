@@ -10,4 +10,6 @@ eng:
     backend/hajimari/global_settings:
       edit: "Global settings"
       show: "Global settings"
+    backend/hajimari/validations:
+      show: "Finalization"
       

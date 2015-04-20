@@ -10,3 +10,5 @@ fra:
     backend/hajimari/global_settings:
       edit: "Paramètres généraux"
       show: "Paramètres généraux"
+    backend/hajimari/validations:
+      show: "Finalisation"

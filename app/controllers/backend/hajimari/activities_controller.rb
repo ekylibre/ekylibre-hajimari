@@ -29,9 +29,12 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
   end
 
   def update
-    raise params.inspect
+    families = params[:activities].select{|k,v| v[:selected].to_i > 0}.keys
     manifest = load_settings
-    manifest.merge!(params[:manifest])
+    manifest[:activities] = families.inject({}) do |h, a|
+      h[a] = {}
+      h
+    end
     File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
   end

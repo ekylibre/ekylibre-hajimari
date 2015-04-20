@@ -19,15 +19,16 @@
 
 class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
 
+  STEPS = [:global_settings, :activities, :validations]
+
   protected
 
   def redirect_to_next_step
-    step =  controller_name.to_sym
-    if step == :global_settings
-      following = :activities
-    else
-      following = :validation
+    step = controller_name.to_sym
+    unless index = STEPS.find_index(step)
+      raise "Unable to determine next step from #{step}"
     end
+    following = STEPS[index + 1]
     redirect_to controller: following, action: :show
   end
 
