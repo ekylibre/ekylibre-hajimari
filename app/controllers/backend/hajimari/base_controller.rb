@@ -1,4 +1,3 @@
-# encoding: utf-8
 # == License
 # Ekylibre - Simple agricultural ERP
 # Copyright (C) 2015 Brice Texier
@@ -18,6 +17,5 @@
 #
 
 class Backend::Hajimari::BaseController < Backend::BaseController
-
-
+  layout "zen"
 end
