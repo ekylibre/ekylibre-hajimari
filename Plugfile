@@ -7,6 +7,8 @@ app '>= 1.1.0', '< 2.0.0'
 add_theme_stylesheet "*", "activities"
 
 require_javascript "activities"
+require_javascript "pac_imports"
+require_javascript "cap_land_parcel_clusters"
 
 add_routes do
   namespace :backend do
@@ -14,6 +16,12 @@ add_routes do
       # Steps
       resource :activities
       resource :global_settings
+      resource :pac_imports do
+        collection do
+          post :upload
+        end
+      end
+      resource :cap_land_parcel_clusters
       resource :validation do
         collection do
           post :run
@@ -36,6 +44,9 @@ extend_navigation do
         page "backend/hajimari/global_settings#show"
         page "backend/hajimari/global_settings#edit"
         page "backend/hajimari/global_settings#update"
+        page "backend/hajimari/pac_imports#show"
+        page "backend/hajimari/pac_imports#edit"
+        page "backend/hajimari/pac_imports#update"
         page "backend/hajimari/validations#show"
         page "backend/hajimari/validations#run"
       end
