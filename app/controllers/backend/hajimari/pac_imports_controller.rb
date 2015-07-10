@@ -40,16 +40,27 @@ class Backend::Hajimari::PacImportsController < Backend::Hajimari::StepControlle
   end
 
   def upload
+    pac_filename = 'pac_file'
+    file_parsed = false
+
     if remotipart_submitted?
       pac_file = params[:pac_file]
       unless pac_file.blank?
-        File.open(Hajimari.root.join('cap_file'), 'wb') do |file|
-          file.write(pac_file.read)
+        file = File.open(Hajimari.root.join(pac_filename), 'w')
+        file.write(pac_file.read)
+
+        if File.exist?(file)
+
+          file = File.read(Hajimari.root.join(pac_filename))
+
+          pac_data = parse_pac_file(file)
+
+          file_parsed = true
         end
       end
     end
     respond_to do |format|
-      if remotipart_submitted?
+      if remotipart_submitted? and file_parsed
         format.js
       else
         format.html
@@ -58,6 +69,11 @@ class Backend::Hajimari::PacImportsController < Backend::Hajimari::StepControlle
   end
 
   protected
+
+  def parse_pac_file(file)
+    doc = Hash.from_xml(file)
+    doc.deep_symbolize_keys!
+  end
 
   def load_settings
     manifest = {}
