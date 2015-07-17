@@ -39,6 +39,25 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     redirect_to_next_step
   end
 
+  def compute
+    land_parcels_clusters_filename = 'land_parcels_clusters.json'
+
+    file_saved = false
+
+    unless params['shape'].blank?
+      File.write(Hajimari.root.join(land_parcels_clusters_filename),params['shape'].to_s)
+      file_saved = true
+    end
+
+    respond_to do |format|
+      if file_saved
+        format.json  { head :no_content }
+      else
+        format.json { render json: {error: 'Failed to save'}, status: 500 }
+      end
+    end
+  end
+
   protected
 
   def load_settings
@@ -49,6 +68,16 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
     @cap_land_parcel_clusters = (manifest["cap_land_parcel_clusters"] || {}).deep_symbolize_keys
+
+    land_parcels_clusters_filename = 'land_parcels_clusters.json'
+    @saved_geojson = {}
+    if Hajimari.root.join(land_parcels_clusters_filename).exist?
+      file = File.read(Hajimari.root.join(land_parcels_clusters_filename))
+      unless file.blank?
+        @saved_geojson = JSON.parse(file)
+      end
+    end
+
     return manifest
   end
 

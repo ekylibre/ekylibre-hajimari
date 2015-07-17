@@ -1,7 +1,6 @@
 = form_tag({action: :update}, {method: :put}) do
-  = shape_field_tag(nil, nil, {box: {width: '70%', height: '800px'}})
+  = shape_field_tag(nil, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'saved-geojson': @saved_geojson}})
   %div{style:'float:right; width: 30%;height: 100%'}
   = form_actions do
     = submit_tag :next.tl, class: 'primary'
     = link_to :cancel.tl, :back, class: 'btn'
-

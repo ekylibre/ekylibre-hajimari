@@ -10,7 +10,7 @@ first_run:
     - "backend/hajimari/activities#show"
     - "backend/hajimari/company_settings#show"
     - "backend/hajimari/global_settings#show"
-    - "backend/hajimari/pac_imports#show"
+    - "backend/hajimari/cap_imports#show"
   execute:
     dependencies:
     - write-first_run

@@ -19,7 +19,7 @@
 
 class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
 
-  STEPS = [:global_settings, :activities, :pac_imports, :cap_land_parcel_clusters, :validations]
+  STEPS = [:global_settings, :activities, :cap_imports, :cap_land_parcel_clusters, :validations]
 
   protected
 

@@ -17,7 +17,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Backend::Hajimari::PacImportsController < Backend::Hajimari::StepController
+class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepController
 
 
   def show
@@ -29,9 +29,9 @@ class Backend::Hajimari::PacImportsController < Backend::Hajimari::StepControlle
   end
 
   def update
-    # families = params[:pac_imports].select{|k,v| v[:selected].to_i > 0}.keys
+    # families = params[:cap_imports].select{|k,v| v[:selected].to_i > 0}.keys
     # manifest = load_settings
-    # manifest[:pac_imports] = families.inject({}) do |h, a|
+    # manifest[:cap_imports] = families.inject({}) do |h, a|
     #   h[a] = {}
     #   h
     # end
@@ -40,20 +40,20 @@ class Backend::Hajimari::PacImportsController < Backend::Hajimari::StepControlle
   end
 
   def upload
-    pac_filename = 'pac_file'
+    cap_filename = 'cap_file'
     file_parsed = false
 
     if remotipart_submitted?
-      pac_file = params[:pac_file]
-      unless pac_file.blank?
-        file = File.open(Hajimari.root.join(pac_filename), 'w')
-        file.write(pac_file.read)
+      cap_file = params[:cap_file]
+      unless cap_file.blank?
+        file = File.open(Hajimari.root.join(cap_filename), 'w')
+        file.write(cap_file.read)
 
         if File.exist?(file)
 
-          file = File.read(Hajimari.root.join(pac_filename))
+          file = File.read(Hajimari.root.join(cap_filename))
 
-          pac_data = parse_pac_file(file)
+          cap_data = parse_cap_file(file)
 
           file_parsed = true
         end
@@ -70,7 +70,7 @@ class Backend::Hajimari::PacImportsController < Backend::Hajimari::StepControlle
 
   protected
 
-  def parse_pac_file(file)
+  def parse_cap_file(file)
     doc = Hash.from_xml(file)
     doc.deep_symbolize_keys!
   end
@@ -82,7 +82,7 @@ class Backend::Hajimari::PacImportsController < Backend::Hajimari::StepControlle
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @pac_imports = (manifest["pac_imports"] || {}).deep_symbolize_keys
+    @cap_imports = (manifest["cap_imports"] || {}).deep_symbolize_keys
     return manifest
   end
 
