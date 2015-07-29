@@ -40,23 +40,20 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
   end
 
   def upload
-    cap_filename = 'cap_file'
     file_parsed = false
+    @cap_headers = {}
 
     if remotipart_submitted?
-      cap_file = params[:cap_file]
-      unless cap_file.blank?
-        file = File.open(Hajimari.root.join(cap_filename), 'w')
-        file.write(cap_file.read)
+      uploaded = params[:cap_file]
+      unless uploaded.blank?
+        cap_import = CapImport.new({file: Hajimari.cap_import_file})
+        if cap_import.save uploaded.read
 
-        if File.exist?(file)
+          @cap_headers = cap_import.headers.to_json
 
-          file = File.read(Hajimari.root.join(cap_filename))
-
-          cap_data = parse_cap_file(file)
-
-          file_parsed = true
         end
+
+        file_parsed = true
       end
     end
     respond_to do |format|
@@ -69,11 +66,6 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
   end
 
   protected
-
-  def parse_cap_file(file)
-    doc = Hash.from_xml(file)
-    doc.deep_symbolize_keys!
-  end
 
   def load_settings
     manifest = {}

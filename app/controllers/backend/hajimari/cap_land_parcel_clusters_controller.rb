@@ -40,12 +40,10 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
   end
 
   def compute
-    land_parcels_clusters_filename = 'land_parcels_clusters.json'
-
     file_saved = false
 
     unless params['shape'].blank?
-      File.write(Hajimari.root.join(land_parcels_clusters_filename),params['shape'].to_s)
+      File.write(Hajimari.land_parcel_clusters_file,params['shape'].to_s)
       file_saved = true
     end
 
@@ -67,15 +65,30 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @cap_land_parcel_clusters = (manifest["cap_land_parcel_clusters"] || {}).deep_symbolize_keys
+    # @cap_land_parcel_clusters = (manifest["cap_land_parcel_clusters"] || {}).deep_symbolize_keys
 
-    land_parcels_clusters_filename = 'land_parcels_clusters.json'
-    @saved_geojson = {}
-    if Hajimari.root.join(land_parcels_clusters_filename).exist?
-      file = File.read(Hajimari.root.join(land_parcels_clusters_filename))
+    #load cap shapes
+    cap_import = CapImport.new({file: Hajimari.cap_import_file})
+
+    cap_import.shapes({of: [:land_parcel_clusters], only: [:geometries]})
+    # cap_import.shapes({of: [:land_parcels], only: [:geometries]})
+    geometries = cap_import.as_wrapped_gml
+    @cap_geojson = ::Charta::Geometry.new(geometries).transform(:WGS84).to_geojson.to_json
+
+
+    #load user-defined shapes
+    @firstrun_geojson = {}
+    if Hajimari.land_parcel_clusters_file.exist?
+      file = File.read(Hajimari.land_parcel_clusters_file)
       unless file.blank?
-        @saved_geojson = JSON.parse(file)
+        @firstrun_geojson = JSON.parse(file)
+
       end
+    end
+
+    #if user hasn't his own shapes.
+    if @firstrun_geojson.empty?
+      @firstrun_geojson = @cap_geojson
     end
 
     return manifest

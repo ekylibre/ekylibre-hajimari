@@ -1,6 +1,18 @@
 = form_tag({action: :update}, {method: :put}) do
-  = shape_field_tag(nil, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'saved-geojson': @saved_geojson}})
+  = shape_field_tag(nil, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { showStyle: {fillOpacity: 0.7}, controls:{ importers: {gml: true, title: :import.tl, okText: :import.tl}}}}})
   %div{style:'float:right; width: 30%;height: 100%'}
   = form_actions do
     = submit_tag :next.tl, class: 'primary'
     = link_to :cancel.tl, :back, class: 'btn'
+
+= modal(:import_gml, data: {bind: 'modal: showNewContainerModal(), with: containerModalOptions', backdrop: 'static', keyboard: false}, close_html: {data: {bind: 'click: $root.cancelContainerAdding'}}) do
+  .modal-body
+    = label_tag(:containers_list, :new_container.tl, class: 'control-label')
+    = select_tag(:containers_list, nil,  data: { bind: "options: $root.containers_list,
+      optionsText: 'name',
+      value: $root.newContainer,
+      optionsCaption: '#{:choices.tl}'" })
+  .modal-footer
+    %button.btn.btn-default{type: 'button', data: {bind: 'click: $root.addContainer'}}
+      %i.icon.icon-plus
+      = :add.tl

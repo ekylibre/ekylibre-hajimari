@@ -1,6 +1,7 @@
 = form_tag({action: :upload}, {remote: true}) do
-  = file_field_tag 'pac_file'
+  = file_field_tag 'cap_file'
   = submit_tag 'Envoyer', class: 'btn'
+%div.render
 = form_tag({action: :update}, {method: :put}) do
   = form_actions do
     = submit_tag :next.tl, class: 'primary'
