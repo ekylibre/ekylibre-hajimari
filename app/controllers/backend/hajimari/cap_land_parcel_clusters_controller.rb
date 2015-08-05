@@ -39,6 +39,64 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     redirect_to_next_step
   end
 
+  def upload
+    file_parsed = false
+    @import_geojson = {}
+    geometries = nil
+
+    if remotipart_submitted?
+      uploaded = params[:import_file]
+      unless uploaded.blank?
+        format = params[:importer_format]
+        #TODO: refactor import models and use an import dispatcher
+        case format
+          when "gml"
+            # TODO: check if valid, delete file
+            import = GmlImport.new({file: Hajimari.gml_import_file})
+            import.save uploaded.read
+
+            if import.valid?
+              import.shapes
+              geometries = import.as_wrapped_gml
+            end
+          when "kml"
+            import = KmlImport.new({file: Hajimari.kml_import_file})
+            import.save uploaded.read
+
+            if import.valid?
+              import.shapes
+              geometries = import.as_wrapped_kml
+            end
+          when "geojson"
+            # TODO: delete file
+            import = GeojsonImport.new({file: Hajimari.geojson_import_file})
+            import.save uploaded.read
+
+            if import.valid?
+              geometries = import.shapes({to: :json})
+            end
+        end
+
+        unless geometries.nil?
+          @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
+        end
+
+        unless @import_geojson.blank?
+          file_parsed = true
+        end
+
+
+      end
+    end
+    respond_to do |format|
+      if remotipart_submitted? and file_parsed
+        format.js
+      else
+        format.html
+      end
+    end
+  end
+
   def compute
     file_saved = false
 
@@ -73,7 +131,7 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     cap_import.shapes({of: [:land_parcel_clusters], only: [:geometries]})
     # cap_import.shapes({of: [:land_parcels], only: [:geometries]})
     geometries = cap_import.as_wrapped_gml
-    @cap_geojson = ::Charta::Geometry.new(geometries).transform(:WGS84).to_geojson.to_json
+    @cap_geojson = ::Charta::Geometry.new(geometries, nil, 'gml').transform(:WGS84).to_geojson.to_json
 
 
     #load user-defined shapes

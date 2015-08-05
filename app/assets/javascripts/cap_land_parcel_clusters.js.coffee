@@ -23,8 +23,6 @@
             success: (data) ->
               true
 
-
-
     $(document).on 'mapeditor:loaded', '*[data-map-editor]', ->
       cap_geojson = $el.data('cap-geojson')
       geojson = $el.data('firstrun-geojson')

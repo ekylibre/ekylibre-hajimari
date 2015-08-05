@@ -24,6 +24,7 @@ add_routes do
       resource :cap_land_parcel_clusters do
         collection do
           post :compute
+          post :upload
         end
       end
       resource :validation do

@@ -2,14 +2,6 @@
 var cap = <%= @cap_headers %>;
 var html = '';
 html = "<div>Votre fichier a été importé:</div>";
-html += "<div>Exploitation: " + cap.producteurs.producteur.demandeur.identification_societe.exploitation + "</div>";
-html += "<div>" + cap.producteurs.producteur.rpg.ilot.length + " ilôts importés";
-//cap.producteurs.producteur.rpg.ilot.forEach(function(ilot){
-//    parcels = ilot.map(function(i){return i.parcelles.parcelle.length || 1});
-//
-//    html += "<div>Ilôt: " + ilot.numero_ilot + ":" + parcels.length + "parcelles";
-//    html +="</div>";
-//});
-html += "</div>";
+html += "<div>Exploitation: " + cap.demandeur.identification_societe.exploitation + "</div>";
 $('.render').append(html);
 <% end %>
