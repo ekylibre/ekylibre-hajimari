@@ -23,6 +23,9 @@ class GeojsonImport
     ::Charta::GeoJSON.valid?(shapes)
   end
 
+  def exist?
+    File.exist?(self.geojson_import_file)
+  end
 
   def shapes(options = {})
 

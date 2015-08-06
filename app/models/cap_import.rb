@@ -18,6 +18,18 @@ class CapImport
     File.write self.cap_import_file, xml
   end
 
+  def exist?
+    File.exist? self.cap_import_file
+  end
+
+  def valid?
+    self.shapes({of: [:land_parcel_clusters], only: [:geometries]})
+    geometries = self.as_wrapped_gml
+
+    ::Charta::GML.valid?(geometries)
+
+  end
+
   def headers
     f = File.open(self.cap_import_file)
     doc = Nokogiri::XML(f)
