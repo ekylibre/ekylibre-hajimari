@@ -24,13 +24,9 @@ class Backend::Hajimari::CapImportsControllerTest < ActionController::TestCase
 
     cap_import.shapes(of: [:land_parcel_clusters], only: [:geometries])
 
-    geometries = cap_import.as_wrapped_gml
+    geometries = cap_import.as_geojson
 
     assert_not_empty geometries
-
-    cap_geojson = ::Charta::Geometry.new(geometries, nil, 'gml').transform(:WGS84).to_geojson
-
-    assert_not_empty cap_geojson
 
 
   end

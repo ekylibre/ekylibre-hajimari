@@ -23,10 +23,9 @@ class GmlImport
 
   def valid?
     self.shapes
-    geometries = self.as_wrapped_gml
+    geometries = self.as_geojson || {}
 
-    ::Charta::GML.valid?(geometries)
-
+    !geometries.empty?
   end
 
   def sanitize(xml)
@@ -61,23 +60,60 @@ class GmlImport
   end
 
 
-  def as_wrapped_gml
+  def as_geojson
 
-    #work on a copy to keep original
-    dup = Nokogiri::XML::Document.new
-    node_set = Nokogiri::XML::NodeSet.new(dup)
-    multi_surface = Nokogiri::XML::Node.new 'gml:MultiSurface', dup
-    multi_surface['srsName'] = 'EPSG:2154'
+    geojson_features_collection = {}
+    geojson_features = []
 
-    if @shapes.is_a?(Nokogiri::XML::Element)
-      surface_member = Nokogiri::XML::Node.new 'gml:surfaceMember', dup
-      surface_member << @shapes
-      multi_surface << surface_member
+    if @shapes.is_a? Nokogiri::XML::Node
+
+      geojson_features << featurize(@shapes)
+
+    elsif @shapes.is_a? Nokogiri::XML::NodeSet
+
+      @shapes.each do |node|
+
+        geojson_features << featurize(node)
+
+      end
+
     end
 
-    node_set << multi_surface
-    dup << node_set
-    dup.root.to_xml
+    geojson_features_collection = {
+        type: 'FeatureCollection',
+        features: geojson_features
+    }
+
+    geojson_features_collection
+
+  end
+
+  private
+  def featurize(node)
+    if node.element? and node.xpath('.//gml:Polygon')
+      geojson_feature = {}
+
+      geometry = node.xpath('.//gml:Polygon')
+      geometry.first['srsName'] = 'EPSG:2154'
+
+      if ::Charta::GML.valid?(geometry)
+
+        #properties
+        id = Digest::MD5.hexdigest(Time.now.to_i.to_s+Time.now.usec.to_s)
+
+        geojson_feature = {
+            type: 'Feature',
+            properties: {
+                internal_id: id
+            }.reject{ |_, v| v.nil? },
+            geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
+        }.reject{ |_, v| v.nil? }
+
+        return geojson_feature
+      else
+        return false
+      end
+    end
   end
 
 end

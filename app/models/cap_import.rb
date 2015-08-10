@@ -24,10 +24,9 @@ class CapImport
 
   def valid?
     self.shapes({of: [:land_parcel_clusters], only: [:geometries]})
-    geometries = self.as_wrapped_gml
+    geometries = self.as_geojson
 
-    ::Charta::GML.valid?(geometries)
-
+    geometries
   end
 
   def headers
@@ -76,7 +75,7 @@ class CapImport
 
       end
 
-      if (options[:only].is_a? Array and options[:only].include? :geometries) or (options[:only].is_a? String and options[:only] ==  :geometries)
+      if (options[:only].is_a? Array and options[:only].include? :geometries) or (options[:only].is_a? String and options[:only] == :geometries)
         land = land.css('geometrie').children
       end
 
@@ -100,23 +99,51 @@ class CapImport
     doc.deep_symbolize_keys!
   end
 
-  def as_wrapped_gml
+  def as_geojson
 
-    #work on a copy to keep original
-    dup = Nokogiri::XML::Document.new
-    node_set = Nokogiri::XML::NodeSet.new(dup)
-    multi_surface = Nokogiri::XML::Node.new 'gml:MultiSurface', dup
-    multi_surface['srsName'] = 'EPSG:2154'
+    geojson_features_collection = {}
+    geojson_features = []
 
     @shapes.each do |node|
-      surface_member = Nokogiri::XML::Node.new 'gml:surfaceMember', dup
-      surface_member << node
-      multi_surface << surface_member
-    end
 
-    node_set << multi_surface
-    dup << node_set
-    dup.to_xml
+      if node.element? and node.name == 'ilot'
+        geojson_feature = {}
+
+        geometry = node.xpath('.//gml:Polygon')
+        geometry.first['srsName'] = 'EPSG:2154'
+
+        if ::Charta::GML.valid?(geometry)
+
+          #properties
+          internal_id = Digest::MD5.hexdigest(Time.now.to_i.to_s+Time.now.usec.to_s)
+          id = node.attribute('numero-ilot').value || nil
+          type = :cap_land_parcel_cluster
+          zipcode = node.css('commune').text || nil
+
+          geojson_feature = {
+              type: 'Feature',
+              properties: {
+                  internal_id: internal_id,
+                  id: id,
+                  type: type,
+                  zipcode: zipcode,
+              }.reject{ |_, v| v.nil? },
+              geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
+          }.reject{ |_, v| v.nil? }
+
+          geojson_features << geojson_feature
+        else
+          return false
+        end
+      end
+
+    end
+    geojson_features_collection = {
+        type: 'FeatureCollection',
+        features: geojson_features
+    }
+
+    geojson_features_collection
   end
 
 end

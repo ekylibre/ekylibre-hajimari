@@ -5,10 +5,12 @@ version "0.0.0"
 app '>= 1.1.0', '< 2.0.0'
 
 add_theme_stylesheet "*", "activities"
+add_theme_stylesheet "*", "actionmenu"
 
 require_javascript "activities"
 require_javascript "cap_imports"
 require_javascript "cap_land_parcel_clusters"
+require_javascript "map_editor_action_menu"
 
 add_routes do
   namespace :backend do

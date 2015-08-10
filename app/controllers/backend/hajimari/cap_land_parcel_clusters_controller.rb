@@ -57,7 +57,7 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
 
             if import.valid?
               import.shapes
-              geometries = import.as_wrapped_gml
+              geometries = import.as_geojson
             end
           when "kml"
             import = KmlImport.new({file: Hajimari.kml_import_file})
@@ -78,7 +78,8 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
         end
 
         unless geometries.nil?
-          @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
+          # @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
+          @import_geojson = geometries.to_json
         end
 
         unless @import_geojson.blank?
@@ -128,11 +129,8 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     #load cap shapes
     cap_import = CapImport.new({file: Hajimari.cap_import_file})
 
-    cap_import.shapes({of: [:land_parcel_clusters], only: [:geometries]})
-    # cap_import.shapes({of: [:land_parcels], only: [:geometries]})
-    geometries = cap_import.as_wrapped_gml
-    @cap_geojson = ::Charta::Geometry.new(geometries, nil, 'gml').transform(:WGS84).to_geojson.to_json
-
+    cap_import.shapes({of: [:land_parcel_clusters]})
+    @cap_geojson = cap_import.as_geojson
 
     #load user-defined shapes
     @firstrun_geojson = {}
