@@ -9,47 +9,56 @@
 
     _create: ->
 
-      $.extend(true, this.options, this.element.data("actionmenu"))
+      $.extend(true, @options, @element.data("actionmenu"))
 
-      this.$menuElement = $("<div>", class: "panel panel-default action-menu")
-      .insertAfter(this.element)
+      @$menuElement = $("<div>", class: "panel panel-default action-menu")
+      .insertAfter(@element)
 
-#      $panelBody = $('<div>', class: "panel-body")
-#      $(this.$menuElement).append $panelBody
+      @$menu = $('<ul>', class: "list-group")
 
-      this.$menu = $('<ul>', class: "list-group")
-
-      this.$menuElement.append this.$menu
+      @$menuElement.append @$menu
 
       widget = this
 
-      this._resize()
-
+      @_resize()
 
       widget.element.trigger "mapeditoractionmenu:loaded"
 
+    template: (properties) ->
+      $("<li class='list-group-item' data-internal-id='#{properties.internal_id}'>#{properties.name || properties.id}</li>")
 
     insert: (geojson) ->
       if geojson.properties?
-        $element = $("<li class='list-group-item' data-internal-id='#{geojson.properties.internal_id}'>#{geojson.properties.name || geojson.properties.id}</li>")
-        this.$menu.append $element
+        $render = @template(geojson.properties)
+        @$menu.append $render
 
-        $element.on 'click', () ->
+        $render.on 'click', () ->
           $(document).trigger('mapeditoractionmenu:feature_select',this)
 
+    update: (geojson) ->
+      if geojson.properties?
+          $element = @$menu.find("li[data-internal-id='#{geojson.properties.internal_id}']")
+          if $element
+            $render = @template(geojson.properties)
+            $element.html($render.html())
+
+            $element.addClass 'updated'
+            setTimeout(() ->
+              $element.removeClass 'updated'
+            ,1000)
 
 
     _destroy: ->
-      this.menuElement.remove()
+      @menuElement.remove()
 
 
     _resize: ->
-      if this.options.box?
-        if this.options.box.height?
-          this.$menuElement.height this.options.box.height
-        if this.options.box.width?
-          this.$menuElement.width this.options.box.width
-        this._trigger "resize"
+      if @options.box?
+        if @options.box.height?
+          @$menuElement.height @options.box.height
+        if @options.box.width?
+          @$menuElement.width @options.box.width
+        @_trigger "resize"
 
 
 

@@ -40,8 +40,11 @@
     $(document).on 'mapchange', '*[data-map-editor]', ->
       updateMap $(this)
 
-    $(document).on 'mapeditor:feature_add', (e, shape)->
+    $(document).on 'mapeditor:feature_add', (e, shape) ->
       $el.mapeditoractionmenu 'insert', shape
+
+    $(document).on 'mapeditor:feature_update', (e, shape) ->
+      $el.mapeditoractionmenu 'update', shape
 
     $(document).on 'mapeditoractionmenu:feature_select', (e, shape) ->
       layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
