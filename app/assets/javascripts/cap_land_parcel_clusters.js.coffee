@@ -23,7 +23,7 @@
             success: (data) ->
               true
 
-    $(document).on 'mapeditor:loaded', '*[data-map-editor]', ->
+    $el.on 'mapeditor:loaded', ->
 
       #tmp
       $('.map').css 'float', 'left'
@@ -37,18 +37,32 @@
       $el.mapeditor 'view', 'edit'
 #      $el.mapeditor 'view', 'show'
 
-    $(document).on 'mapchange', '*[data-map-editor]', ->
+    $el.on 'mapchange', '*[data-map-editor]', ->
       updateMap $(this)
 
-    $(document).on 'mapeditor:feature_add', (e, shape) ->
+    $el.on 'mapeditor:feature_add', (e, shape) ->
       $el.mapeditoractionmenu 'insert', shape
 
-    $(document).on 'mapeditor:feature_update', (e, shape) ->
+    $el.on 'mapeditor:feature_update', (e, shape) ->
       $el.mapeditoractionmenu 'update', shape
 
-    $(document).on 'mapeditoractionmenu:feature_select', (e, shape) ->
+    $el.on 'mapeditoractionmenu:feature_select', (e, shape) ->
       layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
       $el.mapeditor 'navigateToLayer', layer unless layer is undefined
+
+    $el.on 'mapeditoractionmenu:feature_remove', (e, shape) ->
+
+      $('#delete-shape').on 'show.bs.modal', (e) ->
+        $(e.currentTarget).on 'click', "*[data-action='delete']", () ->
+          layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
+          $el.mapeditor 'removeLayer', layer unless layer is undefined
+          $el.mapeditoractionmenu 'remove', shape
+
+          $('#delete-shape').modal('hide')
+
+
+      $('#delete-shape').modal('show')
+
 
   return false
 

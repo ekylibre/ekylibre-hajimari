@@ -4,16 +4,44 @@
 .action-menu {
   float: left;
   overflow-y: scroll;
-}
+  .item {
+    position: relative;
+    display: block;
+    padding: 10px 15px;
+    margin-bottom: -1px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    color: black;
+    cursor: pointer;
+    &:hover {
+      background-color: #eee;
+    }
+    &.updated {
+      color: white;
+      background-color: $success-color;
+      @include transition(all 0.6s ease);
+    }
+    &.removed {
+      color: white;
+      background-color: $invalid-color;
+      @include transition(all 0.6s ease);
+    }
 
-.action-menu li {
-  color: black;
-  &:hover {
-    background-color: #eee;
-  }
-  &.updated{
-    color: white;
-    background-color: $success-color;
-    @include transition(all 0.6s ease);
+    div.label {
+      display: inline-block;
+    }
+
+    div.actions {
+      display: inline-block;
+      @include float(right);
+      button.close {
+        background: transparent;
+        border: 1px solid;
+        width: 20px;
+        text-align: center;
+      }
+    }
+
+
   }
 }

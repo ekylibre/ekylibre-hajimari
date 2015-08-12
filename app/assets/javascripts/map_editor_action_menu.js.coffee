@@ -11,12 +11,7 @@
 
       $.extend(true, @options, @element.data("actionmenu"))
 
-      @$menuElement = $("<div>", class: "panel panel-default action-menu")
-      .insertAfter(@element)
-
-      @$menu = $('<ul>', class: "list-group")
-
-      @$menuElement.append @$menu
+      @$menu = $('<div>', class: "action-menu").insertAfter(@element)
 
       widget = this
 
@@ -25,45 +20,66 @@
       widget.element.trigger "mapeditoractionmenu:loaded"
 
     template: (properties) ->
-      $("<li class='list-group-item' data-internal-id='#{properties.internal_id}'>#{properties.name || properties.id}</li>")
+      html = "<div class='item' data-internal-id='#{properties.internal_id}'>"
+      html += "<div class='label'>#{properties.name || properties.id}</div>"
+      html += "<div class='actions'><button class='close' data-action='delete'>&times;</button></div>"
+      html += "</div>"
+      $(html)
 
     insert: (geojson) ->
       if geojson.properties?
         $render = @template(geojson.properties)
         @$menu.append $render
 
-        $render.on 'click', () ->
-          $(document).trigger('mapeditoractionmenu:feature_select',this)
+        $render.on 'click', (e) =>
+
+          $(@element).trigger('mapeditoractionmenu:feature_select',e.currentTarget)
+
+        $render.on 'click', '*[data-action="delete"]', (e) =>
+          e.preventDefault()
+          feature = $(e.currentTarget).closest('*[data-internal-id]')
+          $(@element).trigger('mapeditoractionmenu:feature_remove',feature)
+          false
 
     update: (geojson) ->
       if geojson.properties?
-          $element = @$menu.find("li[data-internal-id='#{geojson.properties.internal_id}']")
-          if $element
-            $render = @template(geojson.properties)
-            $element.html($render.html())
+        $element = @$menu.find("div[data-internal-id='#{geojson.properties.internal_id}']")
+        if $element
+          $render = @template(geojson.properties)
+          $element.html($render.html())
 
-            $element.addClass 'updated'
-            setTimeout(() ->
-              $element.removeClass 'updated'
-            ,1000)
+          $element.addClass 'updated'
+          setTimeout(() ->
+            $element.removeClass 'updated'
+          ,1000)
+
+    remove: (element) ->
+      $el = $(element)
+      if $el
+        $el.addClass 'removed'
+        setTimeout(() ->
+          $el.removeClass 'removed'
+          $el.fadeIn()
+          $el.remove()
+        ,1000)
 
 
     _destroy: ->
-      @menuElement.remove()
+      @$menu.remove()
 
 
     _resize: ->
       if @options.box?
         if @options.box.height?
-          @$menuElement.height @options.box.height
+          @$menu.height @options.box.height
         if @options.box.width?
-          @$menuElement.width @options.box.width
+          @$menu.width @options.box.width
         @_trigger "resize"
 
 
 
   $(document).ready ->
-    $("input[data-map-editor]").each ->
+    $("input[data-actionmenu]").each ->
       $(this).mapeditoractionmenu()
 
 ) jQuery

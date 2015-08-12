@@ -1,7 +1,16 @@
 = form_tag({action: :update}, {method: :put}) do
-  = shape_field_tag(nil, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { showStyle: {fillOpacity: 0.7}, controls:{ importers: {gml: true, geojson: true, kml: true, title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%', height: '800px'}}}}) do
+  = shape_field_tag(nil, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {gml: true, geojson: true, kml: true, title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%', height: '800px'}}}}) do
     = render 'layouts/importers_form'
   %div{style:'float:right; width: 30%;height: 100%'}
   = form_actions do
     = submit_tag :next.tl, class: 'primary'
     = link_to :cancel.tl, :back, class: 'btn'
+
+= modal(:delete_shape) do
+  .modal-body
+    .row
+      .col-md-12
+        %p Êtes-vous sûr?
+  .modal-footer
+    = link_to("#", data: {action: 'delete'}, class: "btn btn-default") do
+      = :delete.tl
