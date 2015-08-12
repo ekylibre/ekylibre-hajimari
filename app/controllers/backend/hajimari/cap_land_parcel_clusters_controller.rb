@@ -102,13 +102,18 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     file_saved = false
 
     unless params['shape'].blank?
-      File.write(Hajimari.land_parcel_clusters_file,params['shape'].to_s)
-      file_saved = true
+      begin
+        File.write(Hajimari.land_parcel_clusters_file, params['shape'].to_s)
+        file_saved = true
+      rescue
+        file_saved = false
+        #TODO: send parsing error
+      end
     end
 
     respond_to do |format|
       if file_saved
-        format.json  { head :no_content }
+        format.json { head :no_content }
       else
         format.json { render json: {error: 'Failed to save'}, status: 500 }
       end
@@ -138,7 +143,6 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
       file = File.read(Hajimari.land_parcel_clusters_file)
       unless file.blank?
         @firstrun_geojson = JSON.parse(file)
-
       end
     end
 

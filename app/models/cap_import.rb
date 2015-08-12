@@ -115,7 +115,7 @@ class CapImport
         if ::Charta::GML.valid?(geometry)
 
           #properties
-          internal_id = Digest::MD5.hexdigest(Time.now.to_i.to_s+Time.now.usec.to_s)
+          internal_id = (Time.now.to_i.to_s+Time.now.usec.to_s)
           id = node.attribute('numero-ilot').value || nil
           type = :cap_land_parcel_cluster
           zipcode = node.css('commune').text || nil

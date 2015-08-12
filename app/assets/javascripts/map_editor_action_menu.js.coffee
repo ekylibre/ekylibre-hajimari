@@ -6,6 +6,7 @@
       box:
         height: 400
         width: null
+      defaultLabel: 'Sans nom'
 
     _create: ->
 
@@ -21,7 +22,7 @@
 
     template: (properties) ->
       html = "<div class='item' data-internal-id='#{properties.internal_id}'>"
-      html += "<div class='label'>#{properties.name || properties.id}</div>"
+      html += "<div class='label'>#{properties.name || properties.id || @options.defaultLabel }</div>"
       html += "<div class='actions'><button class='close' data-action='delete'>&times;</button></div>"
       html += "</div>"
       $(html)
@@ -32,7 +33,6 @@
         @$menu.append $render
 
         $render.on 'click', (e) =>
-
           $(@element).trigger('mapeditoractionmenu:feature_select',e.currentTarget)
 
         $render.on 'click', '*[data-action="delete"]', (e) =>

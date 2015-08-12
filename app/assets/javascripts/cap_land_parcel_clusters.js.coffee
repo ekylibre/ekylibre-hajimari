@@ -5,18 +5,18 @@
 
     $el = $('input[data-map-editor]')
 
-    updateMap = ($handler) ->
-      if $handler.is(':ui-mapeditor')
-        newShape = $handler.val()
+    updateMap = () ->
+      if $el.is(':ui-mapeditor')
+        newShapes = $el.val()
 
-        newShape = JSON.parse newShape
+        newShapes = JSON.parse newShapes
 
-        if newShape and newShape['geometry']
+        if newShapes
 
           $.ajax
-            url: $handler.data('compute-url')
+            url: $el.data('compute-url')
             method: 'POST'
-            data: { shape: JSON.stringify newShape['geometry'] }
+            data: { shape: JSON.stringify newShapes }
             error: (request, status, error) ->
               alert error
               false
@@ -31,14 +31,12 @@
       cap_geojson = $el.data('cap-geojson')
       geojson = $el.data('firstrun-geojson')
 
-#      $el.mapeditor 'show', cap_geojson
-#      $el.mapeditor 'edit', geojson
-      $el.mapeditor 'edit', cap_geojson
+      $el.mapeditor 'show', cap_geojson
+      $el.mapeditor 'edit', geojson
       $el.mapeditor 'view', 'edit'
-#      $el.mapeditor 'view', 'show'
 
-    $el.on 'mapchange', '*[data-map-editor]', ->
-      updateMap $(this)
+    $el.on 'mapchange', =>
+      updateMap()
 
     $el.on 'mapeditor:feature_add', (e, shape) ->
       $el.mapeditoractionmenu 'insert', shape
@@ -53,10 +51,14 @@
     $el.on 'mapeditoractionmenu:feature_remove', (e, shape) ->
 
       $('#delete-shape').on 'show.bs.modal', (e) ->
+        layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
+        $el.mapeditor 'navigateToLayer', layer
+
         $(e.currentTarget).on 'click', "*[data-action='delete']", () ->
-          layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
           $el.mapeditor 'removeLayer', layer unless layer is undefined
           $el.mapeditoractionmenu 'remove', shape
+
+          $el.mapeditor 'update'
 
           $('#delete-shape').modal('hide')
 
