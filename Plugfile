@@ -9,7 +9,8 @@ add_theme_stylesheet "*", "actionmenu"
 
 require_javascript "activities"
 require_javascript "cap_imports"
-require_javascript "cap_land_parcel_clusters"
+require_javascript "hajimari_draw"
+require_javascript "zones"
 require_javascript "map_editor_action_menu"
 
 add_routes do
@@ -24,6 +25,36 @@ add_routes do
         end
       end
       resource :cap_land_parcel_clusters do
+        collection do
+          post :compute
+          post :upload
+        end
+      end
+      resource :cap_land_parcels do
+        collection do
+          post :compute
+          post :upload
+        end
+      end
+      resource :land_parcels do
+        collection do
+          post :compute
+          post :upload
+        end
+      end
+      resource :zones do
+        collection do
+          post :compute
+          post :upload
+        end
+      end
+      resource :building_divisions do
+        collection do
+          post :compute
+          post :upload
+        end
+      end
+      resource :storages do
         collection do
           post :compute
           post :upload

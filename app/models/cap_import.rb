@@ -70,7 +70,7 @@ class CapImport
       else
 
         if options[:of].include? :land_parcels
-          land = doc.css('parcelles')
+          land = doc.css('parcelle')
         end
 
       end
@@ -106,6 +106,7 @@ class CapImport
 
     @shapes.each do |node|
 
+      #TODO: refactor 'ilôt' and 'parcelles' tags
       if node.element? and node.name == 'ilot'
         geojson_feature = {}
 
@@ -127,6 +128,39 @@ class CapImport
                   id: id,
                   type: type,
                   zipcode: zipcode,
+                  removable: false
+              }.reject{ |_, v| v.nil? },
+              geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
+          }.reject{ |_, v| v.nil? }
+
+          geojson_features << geojson_feature
+        else
+          return false
+        end
+      end
+
+      if node.element? and node.name == 'parcelle'
+        geojson_feature = {}
+
+        geometry = node.xpath('.//gml:Polygon')
+        geometry.first['srsName'] = 'EPSG:2154'
+
+        if ::Charta::GML.valid?(geometry)
+
+          #properties
+          internal_id = (Time.now.to_i.to_s+Time.now.usec.to_s)
+          id = node.css('descriptif-parcelle').attribute('numero-parcelle').value rescue nil
+          type = :cap_land_parcel
+          code = node.css('code-culture').text rescue nil
+
+          geojson_feature = {
+              type: 'Feature',
+              properties: {
+                  internal_id: internal_id,
+                  id: id,
+                  type: type,
+                  code: code,
+                  removable: true
               }.reject{ |_, v| v.nil? },
               geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
           }.reject{ |_, v| v.nil? }

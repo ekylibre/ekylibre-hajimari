@@ -23,7 +23,25 @@
     template: (properties) ->
       html = "<div class='item' data-internal-id='#{properties.internal_id}'>"
       html += "<div class='label'>#{properties.name || properties.id || @options.defaultLabel }</div>"
-      html += "<div class='actions'><button class='close' data-action='delete'>&times;</button></div>"
+      html += "<div class='actions'>"
+
+      if this.options.multiLevels?
+        html += "<select data-action='change_level'>"
+
+        for level in [parseInt(this.options.multiLevels.minLevel)..parseInt(this.options.multiLevels.maxLevel)]
+          selected = ""
+
+          if level == parseInt(properties.level)
+            selected = "selected"
+
+          html += "<option value='#{level}' #{selected}>#{level}</option>"
+
+        html += "</select>"
+
+
+      if properties.removable? and properties.removable == true
+        html += "<button class='close' data-action='delete'>&times;</button>"
+      html += "</div>"
       html += "</div>"
       $(html)
 
@@ -39,6 +57,13 @@
           e.preventDefault()
           feature = $(e.currentTarget).closest('*[data-internal-id]')
           $(@element).trigger('mapeditoractionmenu:feature_remove',feature)
+          false
+
+        $render.on 'change', '*[data-action="change_level"]', (e) =>
+          e.preventDefault()
+          feature = $(e.currentTarget).closest('*[data-internal-id]')
+          level = $(e.currentTarget).val()
+          $(@element).trigger('mapeditoractionmenu:feature_update',[feature,level])
           false
 
     update: (geojson) ->
@@ -62,6 +87,11 @@
           $el.fadeIn()
           $el.remove()
         ,1000)
+
+    removeFromGeoJSON: (geojson) ->
+      if geojson.properties?
+        $element = @$menu.find("div[data-internal-id='#{geojson.properties.internal_id}']")
+        this.remove($element)
 
 
     _destroy: ->

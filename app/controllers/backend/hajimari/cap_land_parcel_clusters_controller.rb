@@ -18,7 +18,7 @@
 #
 
 class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::StepController
-
+  # include Backend::Hajimari::LeafletShapeImporter
 
   def show
     redirect_to action: :edit
@@ -42,53 +42,22 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
   def upload
     file_parsed = false
     @import_geojson = {}
-    geometries = nil
 
     if remotipart_submitted?
       uploaded = params[:import_file]
       unless uploaded.blank?
         format = params[:importer_format]
-        #TODO: refactor import models and use an import dispatcher
-        case format
-          when "gml"
-            # TODO: check if valid, delete file
-            import = GmlImport.new({file: Hajimari.gml_import_file})
-            import.save uploaded.read
-
-            if import.valid?
-              import.shapes
-              geometries = import.as_geojson
-            end
-          when "kml"
-            import = KmlImport.new({file: Hajimari.kml_import_file})
-            import.save uploaded.read
-
-            if import.valid?
-              import.shapes
-              geometries = import.as_wrapped_kml
-            end
-          when "geojson"
-            # TODO: delete file
-            import = GeojsonImport.new({file: Hajimari.geojson_import_file})
-            import.save uploaded.read
-
-            if import.valid?
-              geometries = import.shapes({to: :json})
-            end
-        end
+        geometries = import_shapes(uploaded, format)
 
         unless geometries.nil?
           # @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
           @import_geojson = geometries.to_json
         end
 
-        unless @import_geojson.blank?
-          file_parsed = true
-        end
-
-
+        file_parsed = true unless @import_geojson.blank?
       end
     end
+
     respond_to do |format|
       if remotipart_submitted? and file_parsed
         format.js

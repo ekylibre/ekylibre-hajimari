@@ -30,6 +30,26 @@ module Hajimari
       root.join('land_parcel_clusters.json')
     end
 
+    def cap_land_parcels_file
+      root.join('cap_land_parcels.json')
+    end
+
+    def land_parcels_file
+      root.join('land_parcels.json')
+    end
+
+    def zones_file
+      root.join('zones.json')
+    end
+
+    def building_divisions_file(zone)
+      root.join("building_divisions.#{zone}.json")
+    end
+
+    def storages_file
+      root.join('storages.json')
+    end
+
   end
 
 end

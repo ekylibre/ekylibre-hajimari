@@ -7,16 +7,18 @@
 
     updateMap = () ->
       if $el.is(':ui-mapeditor')
-        newShapes = $el.val()
+        newShapes = JSON.parse $el.val()
 
-        newShapes = JSON.parse newShapes
+        data =
+          shape: JSON.stringify newShapes
+          attributes: $el.data('attributes')
 
         if newShapes
 
           $.ajax
             url: $el.data('compute-url')
             method: 'POST'
-            data: { shape: JSON.stringify newShapes }
+            data: data
             error: (request, status, error) ->
               alert error
               false
@@ -33,7 +35,8 @@
 
       $el.mapeditor 'show', cap_geojson
       $el.mapeditor 'edit', geojson
-      $el.mapeditor 'view', 'edit'
+      $el.mapeditor 'view', 'show'
+      $el.mapeditor 'view', 'edit' if geojson?
 
     $el.on 'mapchange', =>
       updateMap()
@@ -47,6 +50,14 @@
     $el.on 'mapeditoractionmenu:feature_select', (e, shape) ->
       layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
       $el.mapeditor 'navigateToLayer', layer unless layer is undefined
+
+    $el.on 'mapeditor:feature_delete', (e, shape) ->
+      $el.mapeditoractionmenu 'removeFromGeoJSON', shape
+
+    $el.on 'mapeditoractionmenu:feature_update', (e, shape, level) ->
+      $el.mapeditor 'updateFeature', $(shape).data('internal-id'), 'level', level
+      $el.mapeditor 'update'
+
 
     $el.on 'mapeditoractionmenu:feature_remove', (e, shape) ->
 
