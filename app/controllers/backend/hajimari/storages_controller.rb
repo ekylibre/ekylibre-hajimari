@@ -20,45 +20,20 @@
 class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
   # include Backend::Hajimari::LeafletShapeImporter
 
-  def zones_steps
-    if Hajimari.zones_file.exist?
-      file = File.read(Hajimari.zones_file)
-      unless file.blank?
-        zones_geojson = JSON.parse(file)
-        return zones_geojson['features'].collect{ |k| k['properties']['name'] }
-      end
-    end
-  end
-
-  def redirect_to_next_zone(zone)
-    index = zones_steps.find_index(zone)
-    if index + 1 > (zones_steps.length - 1)
-      redirect_to_next_step
-    else
-      zone = zones_steps.at(index + 1)
-      redirect_to action: :edit, current_zone: zone
-     end
-  end
-
   def show
     redirect_to action: :edit
   end
 
   def edit
-    manifest = load_settings params['current_zone']
+    manifest = load_settings
   end
 
   def update
-    # manifest = load_settings
-    # manifest[:zones] = {
-    #     min_level: params[:min_level],
-    #     max_level: params[:max_level]
-    # }
-    #
-    # File.write(Hajimari.manifest_file, manifest.to_yaml)
-    # redirect_to_next_step
-    redirect_to_next_zone params[:current_zone]
+    manifest = load_settings
+    # manifest[:storages] = {}
 
+    # File.write(Hajimari.manifest_file, manifest.to_yaml)
+    redirect_to_next_step
   end
 
   def upload
@@ -92,9 +67,9 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
   def compute
     file_saved = false
 
-    unless params[:shape].blank? or params[:attributes][:current_zone].blank? or not zones_steps.find_index(params[:attributes][:current_zone])
+    unless params['shape'].blank?
       begin
-        File.write(Hajimari.building_divisions_file(params[:attributes][:current_zone]), params[:shape].to_s)
+        File.write(Hajimari.storages_file, params['shape'].to_s)
         file_saved = true
       rescue
         file_saved = false
@@ -113,47 +88,43 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
 
   protected
 
-  def load_settings(zone = nil)
+  def load_settings
     manifest = {}
     if Hajimari.manifest_file.exist?
       manifest = YAML.load_file(Hajimari.manifest_file)
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @zones = (manifest[:zones] || {}).deep_symbolize_keys
+    @storages = (manifest[:storages] || {}).deep_symbolize_keys
 
+
+    # load defined zones
     if Hajimari.zones_file.exist?
       file = File.read(Hajimari.zones_file)
       unless file.blank?
         zones_geojson = JSON.parse(file)
 
-        if zone.nil?
-          zone = zones_steps[0] unless zones_steps.empty?
-        end
-
       end
 
-      if zone and zones_steps.find_index(zone)
-        zones_geojson['features'].reject! { |k| k['properties']['name'] != zone }
+      if zones_geojson
+        #to reference layer
+        @cap_geojson = zones_geojson
+        #to dropdown
+        @zones = zones_geojson['features'].collect { |k| {name: k['properties']['name']} }
       end
 
-      @cap_geojson = zones_geojson
+    end
 
-      @zones[:current_zone] = zone
-
-      building_divisions_file =  Hajimari.building_divisions_file zone
-
-      #load user-defined shapes
-      @firstrun_geojson = nil
-      if building_divisions_file.exist?
-        file = File.read(building_divisions_file)
-        unless file.blank?
-          @firstrun_geojson = JSON.parse(file)
-        end
+    #load user-defined shapes
+    @firstrun_geojson = nil
+    if Hajimari.storages_file.exist?
+      file = File.read(Hajimari.storages_file)
+      unless file.blank?
+        @firstrun_geojson = JSON.parse(file)
       end
     end
 
-      #if user hasn't his own shapes.
+    #if user hasn't his own shapes.
     # if @firstrun_geojson.empty?
     #   @firstrun_geojson = @cap_geojson
     # end
