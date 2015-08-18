@@ -18,7 +18,7 @@
 #
 
 class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepController
-  # include Backend::Hajimari::LeafletShapeImporter
+  include ::LeafletShapeImporter
 
   def zones_steps
     if Hajimari.zones_file.exist?
@@ -59,6 +59,10 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
     # redirect_to_next_step
     redirect_to_next_zone params[:current_zone]
 
+  end
+
+  def go_back
+    redirect_to_previous_step
   end
 
   def upload

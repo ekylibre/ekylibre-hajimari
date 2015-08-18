@@ -3,7 +3,7 @@
 
 .action-menu {
   float: left;
-  overflow-y: scroll;
+  overflow-y: auto;
   .item {
     position: relative;
     display: block;

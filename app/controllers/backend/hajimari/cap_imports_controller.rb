@@ -18,6 +18,7 @@
 #
 
 class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepController
+  include ::LeafletShapeImporter
 
 
   def show
@@ -37,6 +38,10 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
     # end
     # File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
+  end
+
+  def go_back
+    redirect_to_previous_step
   end
 
   def upload

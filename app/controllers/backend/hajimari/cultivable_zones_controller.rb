@@ -17,8 +17,8 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Backend::Hajimari::LandParcelsController < Backend::Hajimari::StepController
-  # include Backend::Hajimari::LeafletShapeImporter
+class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepController
+  include ::LeafletShapeImporter
 
   def show
     redirect_to action: :edit
@@ -37,6 +37,10 @@ class Backend::Hajimari::LandParcelsController < Backend::Hajimari::StepControll
     # end
     # File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
+  end
+
+  def go_back
+    redirect_to_previous_step
   end
 
   def upload
@@ -72,7 +76,7 @@ class Backend::Hajimari::LandParcelsController < Backend::Hajimari::StepControll
 
     unless params['shape'].blank?
       begin
-        File.write(Hajimari.land_parcels_file, params['shape'].to_s)
+        File.write(Hajimari.cultivable_zones_file, params['shape'].to_s)
         file_saved = true
       rescue
         file_saved = false
@@ -108,8 +112,8 @@ class Backend::Hajimari::LandParcelsController < Backend::Hajimari::StepControll
 
     #load user-defined shapes
     @firstrun_geojson = {}
-    if Hajimari.land_parcels_file.exist?
-      file = File.read(Hajimari.land_parcels_file)
+    if Hajimari.cultivable_zones_file.exist?
+      file = File.read(Hajimari.cultivable_zones_file)
       unless file.blank?
         @firstrun_geojson = JSON.parse(file)
       end

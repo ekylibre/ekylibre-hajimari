@@ -5,5 +5,5 @@
 = form_tag({action: :update}, {method: :put}) do
   = form_actions do
     = submit_tag :next.tl, class: 'primary'
-    = link_to :cancel.tl, :back, class: 'btn'
+    = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
 

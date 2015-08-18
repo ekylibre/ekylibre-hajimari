@@ -34,16 +34,16 @@ module Hajimari
       root.join('cap_land_parcels.json')
     end
 
-    def land_parcels_file
-      root.join('land_parcels.json')
+    def cultivable_zones_file
+      root.join('cultivable_zones.json')
     end
 
     def zones_file
       root.join('zones.json')
     end
 
-    def building_divisions_file(zone)
-      root.join("building_divisions.#{zone}.json")
+    def building_divisions_file(zone = nil)
+      root.join("building_divisions.#{zone || '*'}.json")
     end
 
     def storages_file

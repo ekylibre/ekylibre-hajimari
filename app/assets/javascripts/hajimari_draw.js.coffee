@@ -54,8 +54,13 @@
     $el.on 'mapeditor:feature_delete', (e, shape) ->
       $el.mapeditoractionmenu 'removeFromGeoJSON', shape
 
-    $el.on 'mapeditoractionmenu:feature_update', (e, shape, level) ->
-      $el.mapeditor 'updateFeature', $(shape).data('internal-id'), 'level', level
+    $el.on 'mapeditoractionmenu:feature_update', (e, shape, attribute, type) ->
+      if type == 'level'
+        $el.mapeditor 'updateFeature', $(shape).data('internal-id'), 'level', attribute
+
+      if type == 'storage zone container'
+        $el.mapeditor 'updateFeature', $(shape).data('internal-id'), 'storage_zone_container', attribute
+
       $el.mapeditor 'update'
 
 

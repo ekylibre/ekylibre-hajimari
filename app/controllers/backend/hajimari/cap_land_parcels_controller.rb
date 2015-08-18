@@ -18,7 +18,7 @@
 #
 
 class Backend::Hajimari::CapLandParcelsController < Backend::Hajimari::StepController
-  # include Backend::Hajimari::LeafletShapeImporter
+  include ::LeafletShapeImporter
 
   def show
     redirect_to action: :edit
@@ -37,6 +37,10 @@ class Backend::Hajimari::CapLandParcelsController < Backend::Hajimari::StepContr
     # end
     # File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
+  end
+
+  def go_back
+    redirect_to_previous_step
   end
 
   def upload

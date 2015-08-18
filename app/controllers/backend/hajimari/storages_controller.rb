@@ -18,7 +18,7 @@
 #
 
 class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
-  # include Backend::Hajimari::LeafletShapeImporter
+  include ::LeafletShapeImporter
 
   def show
     redirect_to action: :edit
@@ -34,6 +34,10 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
 
     # File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
+  end
+
+  def go_back
+    redirect_to_previous_step
   end
 
   def upload
@@ -97,22 +101,29 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
     end
     @storages = (manifest[:storages] || {}).deep_symbolize_keys
 
+    reference_geojson = []
+
+    Dir.glob(Hajimari.building_divisions_file) do |file|
+      file = File.read(file)
+      unless file.blank?
+        reference_geojson << JSON.parse(file)
+      end
+    end
 
     # load defined zones
-    if Hajimari.zones_file.exist?
-      file = File.read(Hajimari.zones_file)
+    if Hajimari.land_parcel_clusters_file.exist?
+      file = File.read(Hajimari.land_parcel_clusters_file)
       unless file.blank?
-        zones_geojson = JSON.parse(file)
-
+        reference_geojson << JSON.parse(file)
       end
 
-      if zones_geojson
-        #to reference layer
-        @cap_geojson = zones_geojson
-        #to dropdown
-        @zones = zones_geojson['features'].collect { |k| {name: k['properties']['name']} }
-      end
+    end
 
+    if reference_geojson
+      #to reference layer
+      @cap_geojson = reference_geojson.collect{|k| k['features']}.flatten
+      #to dropdown
+      @zones = reference_geojson.collect{ |b| b['features'].collect { |k| { internal_id: k['properties']['internal_id'], name: k['properties']['name'] || k['properties']['id'], level: k['properties']['level'] }.reject{ |_,v| v.blank? } } }.flatten
     end
 
     #load user-defined shapes

@@ -18,7 +18,7 @@
 #
 
 class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
-  # include Backend::Hajimari::LeafletShapeImporter
+  include ::LeafletShapeImporter
 
   def show
     redirect_to action: :edit
@@ -37,6 +37,10 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
 
     File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
+  end
+
+  def go_back
+    redirect_to_previous_step
   end
 
   def upload
@@ -100,8 +104,8 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
     end
     @zones = (manifest[:zones] || {}).deep_symbolize_keys
 
-    if Hajimari.land_parcels_file.exist?
-      file = File.read(Hajimari.land_parcels_file)
+    if Hajimari.cultivable_zones_file.exist?
+      file = File.read(Hajimari.cultivable_zones_file)
       unless file.blank?
         @cap_geojson = JSON.parse(file)
       end

@@ -22,47 +22,61 @@ add_routes do
       resource :cap_imports do
         collection do
           post :upload
+          post :go_back
         end
       end
       resource :cap_land_parcel_clusters do
         collection do
           post :compute
           post :upload
+          post :go_back
         end
       end
       resource :cap_land_parcels do
         collection do
           post :compute
           post :upload
+          post :go_back
         end
       end
-      resource :land_parcels do
+      resource :cultivable_zones do
         collection do
           post :compute
           post :upload
+          post :go_back
         end
       end
       resource :zones do
         collection do
           post :compute
           post :upload
+          post :go_back
         end
       end
       resource :building_divisions do
         collection do
           post :compute
           post :upload
+          post :go_back
         end
       end
       resource :storages do
         collection do
           post :compute
           post :upload
+          post :go_back
+        end
+      end
+      resource :equipments do
+        collection do
+          post :upload
+          post :go_back
         end
       end
       resource :validation do
         collection do
           post :run
+          post :go_back
         end
       end
     end

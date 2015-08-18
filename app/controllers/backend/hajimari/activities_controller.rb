@@ -39,6 +39,10 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
     redirect_to_next_step
   end
 
+  def go_back
+    redirect_to_previous_step
+  end
+
   protected
 
   def load_settings

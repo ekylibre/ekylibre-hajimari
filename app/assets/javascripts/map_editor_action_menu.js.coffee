@@ -25,8 +25,29 @@
       html += "<div class='label'>#{properties.name || properties.id || @options.defaultLabel }</div>"
       html += "<div class='actions'>"
 
+      if this.options.storageZones?
+        html += "<select data-action='change_storage_zone_container'>"
+        html += '<option></option>'
+
+
+        for zone in this.options.storageZones
+          selected = ""
+
+          if zone.internal_id == parseInt(properties.storage_zone_container)
+            selected = "selected"
+
+          level = ''
+
+          unless isNaN(zone.level)
+            level = " (#{zone.level})"
+
+          html += "<option value='#{zone.internal_id}' #{selected}>#{zone.name}#{level}</option>"
+
+        html += "</select>"
+
       if this.options.multiLevels?
         html += "<select data-action='change_level'>"
+        html += '<option></option>'
 
         for level in [parseInt(this.options.multiLevels.minLevel)..parseInt(this.options.multiLevels.maxLevel)]
           selected = ""
@@ -41,6 +62,7 @@
 
       if properties.removable? and properties.removable == true
         html += "<button class='close' data-action='delete'>&times;</button>"
+
       html += "</div>"
       html += "</div>"
       $(html)
@@ -63,7 +85,16 @@
           e.preventDefault()
           feature = $(e.currentTarget).closest('*[data-internal-id]')
           level = $(e.currentTarget).val()
-          $(@element).trigger('mapeditoractionmenu:feature_update',[feature,level])
+          type = 'level'
+          $(@element).trigger('mapeditoractionmenu:feature_update',[feature,level,type])
+          false
+
+        $render.on 'change', '*[data-action="change_storage_zone_container"]', (e) =>
+          e.preventDefault()
+          feature = $(e.currentTarget).closest('*[data-internal-id]')
+          storage_zone_container = $(e.currentTarget).val()
+          type = 'storage zone container'
+          $(@element).trigger('mapeditoractionmenu:feature_update',[feature,storage_zone_container,type])
           false
 
     update: (geojson) ->
