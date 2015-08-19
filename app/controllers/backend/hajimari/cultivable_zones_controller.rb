@@ -104,12 +104,13 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
     end
     # @land_parcels = (manifest["land_parcels"] || {}).deep_symbolize_keys
 
-    #load cap shapes
-    cap_import = CapImport.new({file: Hajimari.cap_import_file})
-
-    cap_import.shapes({of: [:land_parcels]})
-    @cap_geojson = cap_import.as_geojson
-
+    @cap_geojson = {}
+    if Hajimari.cap_land_parcels_file.exist?
+      file = File.read(Hajimari.cap_land_parcels_file)
+      unless file.blank?
+        @cap_geojson = JSON.parse(file)
+      end
+    end
     #load user-defined shapes
     @firstrun_geojson = {}
     if Hajimari.cultivable_zones_file.exist?

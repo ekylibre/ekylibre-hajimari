@@ -43,9 +43,11 @@
 
     $el.on 'mapeditor:feature_add', (e, shape) ->
       $el.mapeditoractionmenu 'insert', shape
+#      $el.mapeditor 'update'
 
     $el.on 'mapeditor:feature_update', (e, shape) ->
       $el.mapeditoractionmenu 'update', shape
+      $el.mapeditor 'update'
 
     $el.on 'mapeditoractionmenu:feature_select', (e, shape) ->
       layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
@@ -66,9 +68,12 @@
 
     $el.on 'mapeditoractionmenu:feature_remove', (e, shape) ->
 
+      $('#delete-shape').data('shape', shape)
+
       $('#delete-shape').on 'show.bs.modal', (e) ->
+        shape = $(this).data('shape')
         layer = $el.mapeditor 'findLayer', $(shape).data('internal-id')
-        $el.mapeditor 'navigateToLayer', layer
+        $el.mapeditor 'navigateToLayer', layer if layer?
 
         $(e.currentTarget).on 'click', "*[data-action='delete']", () ->
           $el.mapeditor 'removeLayer', layer unless layer is undefined
@@ -77,7 +82,6 @@
           $el.mapeditor 'update'
 
           $('#delete-shape').modal('hide')
-
 
       $('#delete-shape').modal('show')
 

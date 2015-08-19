@@ -1,7 +1,7 @@
 = form_tag({action: :update}, {method: :put}) do
   = hidden_field_tag :min_level
   = hidden_field_tag :max_level
-  = shape_field_tag(controller_name, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {gml: true, geojson: true, kml: true, title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%', height: '800px'}}}}) do
+  = shape_field_tag(controller_name, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { defaultLevelLabel: 'Niveau', defaultLabel: 'Sans nom', showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {gml: true, geojson: true, kml: true, title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%', height: '800px'}}}}) do
     = render 'layouts/importers_form'
   %div{style:'float:right; width: 30%;height: 100%'}
   = form_actions do

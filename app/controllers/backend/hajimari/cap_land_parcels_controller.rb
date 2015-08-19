@@ -104,6 +104,15 @@ class Backend::Hajimari::CapLandParcelsController < Backend::Hajimari::StepContr
     end
     # @cap_land_parcels = (manifest["cap_land_parcels"] || {}).deep_symbolize_keys
 
+    #load user-defined shapes
+    @clusters_geojson = {}
+    if Hajimari.land_parcel_clusters_file.exist?
+      file = File.read(Hajimari.land_parcel_clusters_file)
+      unless file.blank?
+        @clusters_geojson = JSON.parse(file)
+      end
+    end
+
     #load cap shapes
     cap_import = CapImport.new({file: Hajimari.cap_import_file})
 

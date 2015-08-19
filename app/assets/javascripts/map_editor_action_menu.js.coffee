@@ -6,7 +6,6 @@
       box:
         height: 400
         width: null
-      defaultLabel: 'Sans nom'
 
     _create: ->
 
@@ -22,15 +21,15 @@
 
     template: (properties) ->
       html = "<div class='item' data-internal-id='#{properties.internal_id}'>"
-      html += "<div class='label'>#{properties.name || properties.id || @options.defaultLabel }</div>"
+      html += "<div class='label'>#{properties.name || properties.id}</div>"
       html += "<div class='actions'>"
 
-      if this.options.storageZones?
+      if @options.storageZones?
         html += "<select data-action='change_storage_zone_container'>"
         html += '<option></option>'
 
 
-        for zone in this.options.storageZones
+        for zone in @options.storageZones
           selected = ""
 
           if zone.internal_id == parseInt(properties.storage_zone_container)
@@ -45,11 +44,11 @@
 
         html += "</select>"
 
-      if this.options.multiLevels?
+      if @options.multiLevels?
         html += "<select data-action='change_level'>"
         html += '<option></option>'
 
-        for level in [parseInt(this.options.multiLevels.minLevel)..parseInt(this.options.multiLevels.maxLevel)]
+        for level in [parseInt(@options.multiLevels.minLevel)..parseInt(@options.multiLevels.maxLevel)]
           selected = ""
 
           if level == parseInt(properties.level)
@@ -122,7 +121,7 @@
     removeFromGeoJSON: (geojson) ->
       if geojson.properties?
         $element = @$menu.find("div[data-internal-id='#{geojson.properties.internal_id}']")
-        this.remove($element)
+        @remove($element)
 
 
     _destroy: ->
