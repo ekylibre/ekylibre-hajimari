@@ -104,26 +104,32 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
     end
     # @land_parcels = (manifest["land_parcels"] || {}).deep_symbolize_keys
 
-    @cap_geojson = {}
+    @parcels_geojson = {}
     if Hajimari.cap_land_parcels_file.exist?
       file = File.read(Hajimari.cap_land_parcels_file)
+      unless file.blank?
+        @parcels_geojson = JSON.parse(file)
+      end
+    end
+
+    @cap_geojson = {}
+    @firstrun_geojson = {}
+
+    if Hajimari.cultivable_zones_file.exist?
+      file = File.read(Hajimari.cultivable_zones_file)
       unless file.blank?
         @cap_geojson = JSON.parse(file)
       end
     end
-    #load user-defined shapes
-    @firstrun_geojson = {}
-    if Hajimari.cultivable_zones_file.exist?
-      file = File.read(Hajimari.cultivable_zones_file)
-      unless file.blank?
-        @firstrun_geojson = JSON.parse(file)
-      end
+
+    #if empty, load geometries from parcels
+    if @cap_geojson.empty?
+      @cap_geojson = @parcels_geojson
+      @cap_geojson['features'].each { |k| k['properties']['name'] = nil }
     end
 
-    #if user hasn't his own shapes.
-    if @firstrun_geojson.empty?
-      @firstrun_geojson = @cap_geojson
-    end
+    @firstrun_geojson = @cap_geojson
+
 
     return manifest
   end

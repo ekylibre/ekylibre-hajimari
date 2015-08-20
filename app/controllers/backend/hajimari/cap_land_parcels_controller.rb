@@ -106,8 +106,8 @@ class Backend::Hajimari::CapLandParcelsController < Backend::Hajimari::StepContr
 
     #load user-defined shapes
     @clusters_geojson = {}
-    if Hajimari.land_parcel_clusters_file.exist?
-      file = File.read(Hajimari.land_parcel_clusters_file)
+    if Hajimari.cap_land_parcel_clusters_file.exist?
+      file = File.read(Hajimari.cap_land_parcel_clusters_file)
       unless file.blank?
         @clusters_geojson = JSON.parse(file)
       end

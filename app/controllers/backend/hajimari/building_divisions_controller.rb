@@ -141,7 +141,7 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
         zones_geojson['features'].reject! { |k| k['properties']['name'] != zone }
       end
 
-      @cap_geojson = zones_geojson
+      @zones_geojson = zones_geojson
 
       @zones[:current_zone] = zone
 
@@ -155,6 +155,8 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
           @firstrun_geojson = JSON.parse(file)
         end
       end
+
+      @cap_geojson = @firstrun_geojson
     end
 
       #if user hasn't his own shapes.

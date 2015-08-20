@@ -110,20 +110,24 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
       end
     end
 
-    # load defined zones
-    if Hajimari.land_parcel_clusters_file.exist?
-      file = File.read(Hajimari.land_parcel_clusters_file)
+    if Hajimari.cap_land_parcels_file.exist?
+      file = File.read(Hajimari.cap_land_parcels_file)
       unless file.blank?
         reference_geojson << JSON.parse(file)
       end
-
     end
 
     if reference_geojson
       #to reference layer
-      @cap_geojson = reference_geojson.collect{|k| k['features']}.flatten
+      @zones_geojson = reference_geojson.collect{|k| k['features']}.flatten
+
       #to dropdown
       @zones = reference_geojson.collect{ |b| b['features'].collect { |k| { internal_id: k['properties']['internal_id'], name: k['properties']['name'] || k['properties']['id'], level: k['properties']['level'] }.reject{ |_,v| v.blank? } } }.flatten
+    end
+
+    if Hajimari.zones_file.exist?
+      file = File.read(Hajimari.zones_file)
+      @cap_geojson = JSON.parse(file) unless file.blank?
     end
 
     #load user-defined shapes

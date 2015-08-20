@@ -26,8 +26,8 @@ module Hajimari
       root.join('geojson_import_file.json')
     end
 
-    def land_parcel_clusters_file
-      root.join('land_parcel_clusters.json')
+    def cap_land_parcel_clusters_file
+      root.join('cap_land_parcel_clusters.json')
     end
 
     def cap_land_parcels_file

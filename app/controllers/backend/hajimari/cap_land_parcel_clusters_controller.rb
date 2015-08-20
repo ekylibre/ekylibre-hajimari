@@ -76,7 +76,7 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
 
     unless params['shape'].blank?
       begin
-        File.write(Hajimari.land_parcel_clusters_file, params['shape'].to_s)
+        File.write(Hajimari.cap_land_parcel_clusters_file, params['shape'].to_s)
         file_saved = true
       rescue
         file_saved = false
@@ -112,8 +112,8 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
 
     #load user-defined shapes
     @firstrun_geojson = {}
-    if Hajimari.land_parcel_clusters_file.exist?
-      file = File.read(Hajimari.land_parcel_clusters_file)
+    if Hajimari.cap_land_parcel_clusters_file.exist?
+      file = File.read(Hajimari.cap_land_parcel_clusters_file)
       unless file.blank?
         @firstrun_geojson = JSON.parse(file)
       end
