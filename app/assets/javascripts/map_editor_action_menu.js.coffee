@@ -4,14 +4,15 @@
   $.widget "ui.mapeditoractionmenu",
     options:
       box:
-        height: 400
+        height: null
         width: null
+      customClass: ''
 
     _create: ->
 
       $.extend(true, @options, @element.data("actionmenu"))
 
-      @$menu = $('<div>', class: "action-menu").insertAfter(@element)
+      @$menu = $('<div>', class: "action-menu #{this.options.customClass}").insertAfter(@element)
 
       widget = this
 
