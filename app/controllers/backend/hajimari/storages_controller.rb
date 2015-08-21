@@ -127,15 +127,17 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
 
     if Hajimari.zones_file.exist?
       file = File.read(Hajimari.zones_file)
-      @cap_geojson = JSON.parse(file) unless file.blank?
+      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+        @cap_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
+      end
     end
 
     #load user-defined shapes
     @firstrun_geojson = nil
     if Hajimari.storages_file.exist?
       file = File.read(Hajimari.storages_file)
-      unless file.blank?
-        @firstrun_geojson = JSON.parse(file)
+      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+        @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
 

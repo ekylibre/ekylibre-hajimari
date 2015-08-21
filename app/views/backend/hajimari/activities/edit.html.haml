@@ -1,6 +1,6 @@
 = form_tag({action: :update}, {method: :put}) do
   .activities
-    - Nomen::ActivityFamilies.roots.each do |root|
+    - Nomen::ActivityFamily.roots.each do |root|
       = render "activity", family: root, depth: 0
 
   = form_actions do

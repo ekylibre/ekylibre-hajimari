@@ -6,6 +6,7 @@ app '>= 1.1.0', '< 2.0.0'
 
 add_theme_stylesheet "*", "activities"
 add_theme_stylesheet "*", "actionmenu"
+add_theme_stylesheet "*", "hajimari"
 
 require_javascript "activities"
 require_javascript "cap_imports"

@@ -108,8 +108,8 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
     @firstrun_geojson = nil
     if Hajimari.zones_file.exist?
       file = File.read(Hajimari.zones_file)
-      unless file.blank?
-        @firstrun_geojson = JSON.parse(file)
+      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+        @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
 
@@ -117,8 +117,8 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
     @cultivable_zones_geojson = {}
     if Hajimari.cultivable_zones_file.exist?
       file = File.read(Hajimari.cultivable_zones_file)
-      unless file.blank?
-        @cultivable_zones_geojson = JSON.parse(file)
+      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+        @cultivable_zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
 
@@ -127,8 +127,8 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
 
     if Hajimari.zones_file.exist?
       file = File.read(Hajimari.zones_file)
-      unless file.blank?
-        @cap_geojson = JSON.parse(file)
+      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+        @cap_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
 

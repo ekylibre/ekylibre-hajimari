@@ -4,5 +4,5 @@
   = link_to(family.human_name, "#", class: "activity#{' selected' if selected}", data: {select_activity: "activities[#{family.name}][selected]"})
   - if family.children.any?
     .activity-children
-      - family.children(false).sort{|a,b| a.human_name <=> b.human_name}.each do |child|
+      - family.children().sort{|a,b| a.human_name <=> b.human_name}.each do |child|
         = render "activity", family: child, depth: depth + 1

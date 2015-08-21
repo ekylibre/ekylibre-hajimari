@@ -21,6 +21,10 @@ class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
 
   STEPS = [:global_settings, :activities, :cap_imports, :cap_land_parcel_clusters, :cap_land_parcels, :cultivable_zones, :zones, :building_divisions, :storages, :equipments, :validations]
 
+  def get_steps
+    STEPS
+  end
+
   protected
 
   def redirect_to_next_step
