@@ -1,30 +1,23 @@
 = form_tag({action: :update}, {method: :put}) do
   = hidden_field_tag :min_level
   = hidden_field_tag :max_level
-  = shape_field_tag(controller_name, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { back: ['Esri.WorldImagery','OpenStreetMap.HOT','OpenStreetMap.Mapnik','Thunderforest.Landscape'], overlaySelector: { ghostLayer: 'Zones cultivables' ,referenceLayer: 'Zones de référence', editionLayer: 'Zones modifiés'}, ghost: @cultivable_zones_geojson, defaultLevelLabel: 'Niveau', defaultLabel: 'Sans nom', showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {gml: true, geojson: true, kml: true, title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%', height: '800px'}}}}) do
+  = shape_field_tag(controller_name, nil, {box: {width: '70%', height: '800px'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { back: ['Esri.WorldImagery','OpenStreetMap.HOT','OpenStreetMap.Mapnik','Thunderforest.Landscape'], overlaySelector: { ghostLayer: :cultivable_zones.tl ,referenceLayer: :reference_zones.tl, editionLayer: :edited_zones.tl}, ghost: @cultivable_zones_geojson, defaultLevelLabel: :level.tl, defaultLabel: :unamed.tl, showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {gml: true, geojson: true, kml: true, title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%', height: '800px'}}}}) do
     = render 'layouts/importers_form'
   %div{style:'float:right; width: 30%;height: 100%'}
   = form_actions do
     = submit_tag :next.tl, class: 'primary', data: {action:'request_zone_levels'}
     = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
 
-= modal(:delete_shape) do
-  .modal-body
-    .row
-      .col-md-12
-        %p Êtes-vous sûr?
-  .modal-footer
-    = link_to("#", data: {action: 'delete'}, class: "btn btn-default") do
-      = :delete.tl
+= render 'layouts/delete_shape_modal'
 
 = modal(:request_zone_levels) do
   .modal-body
     .row
       .col-md-6
-        = label_tag :min_level, 'Niveau min'
+        = label_tag :min_level, :min_level.tl
         = select_tag :min_level, options_for_select((-3..3).to_a, @zones[:min_level] || 0)
       .col-md-6
-        = label_tag :max_level, 'Niveau max'
+        = label_tag :max_level, :max_level.tl
         = select_tag :max_level, options_for_select((-3..3).to_a, @zones[:max_level] || 0)
   .modal-footer
     = link_to("#", data: {action: 'submit'}, class: "btn btn-default") do

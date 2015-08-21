@@ -1,7 +1,7 @@
 fra:
   access:
     resources:
-      first_run: "Assitant d'import initial"
+      first_run: "Assistant d'import initial"
   actions:
     backend/hajimari:
       show: "Assistant import initial"
@@ -10,5 +10,59 @@ fra:
     backend/hajimari/global_settings:
       edit: "Paramètres généraux"
       show: "Paramètres généraux"
+    backend/hajimari/cap_imports:
+      edit: "Import Déclaration TéléPAC"
+    backend/hajimari/cap_land_parcel_clusters:
+      edit: "Ilôts PAC"
+    backend/hajimari/cap_land_parcels:
+      edit: "Parcelles PAC"
+    backend/hajimari/cultivable_zones:
+      edit: "Zones cultivables"
+    backend/hajimari/zones:
+      edit: "Bâtiments"
+    backend/hajimari/building_divisions:
+      edit: "Zones de bâtiment"
+    backend/hajimari/storages:
+      edit: "Zones de stockage"
+    backend/hajimari/equipments:
+      edit: "Equipements"
     backend/hajimari/validations:
       show: "Finalisation"
+  labels:
+    activities: "Activités"
+    global_settings: "Paramètres généraux"
+    cap_imports: "Import TéléPAC"
+    cap_land_parcel_clusters: "Ilôts PAC"
+    cap_land_parcels: "Parcelles PAC"
+    cultivable_zones: "Zones cultivables"
+    zones: "Bâtiments"
+    building_divisions: "Zones de bâtiment"
+    storages: "Zones de stockage"
+    equipments: "Equipements"
+    validations: "Finalisation"
+    confirm: "Êtes-vous sûr?"
+    building: "Bâtiment"
+    reference_levels: "Niveaux de référence"
+    edited_levels: "Niveaux modifiés"
+    level: "Niveau"
+    unamed: "Sans nom"
+    delete_shape: "Supprimer la forme"
+    reference_cap_clusters: "Ilôts PAC de référence"
+    cap_clusters: "Ilôts PAC"
+    edited_cap_clusters: 'Ilôts PAC modifiés'
+    cap_cluster_prefix: 'Ilôt PAC n° '
+    reference_cap_parcels: 'Parcelles PAC de référence'
+    edited_cap_parcels: 'Parcelles PAC modifiées'
+    parcels: 'Parcelles'
+    reference_cultivable_zones: 'Zones cultivables de référence'
+    cultivable_zones: 'Zones cultivables'
+    cap_parcel_prefix: 'Parcelle PAC n° '
+    cultivable_zone_prefix: 'Zone cultivable n° '
+    add_equipment: "Ajouter un équipement"
+    equipment: 'Equipement'
+    building_divisions_and_parcels: 'Zones de batiment et parcelles'
+    request_zone_levels: 'Niveaux des batiments'
+    min_level: 'Niveau min'
+    max_level: 'Niveau max'
+    edited_zones: 'Zones modifiés'
+    reference_zones: 'Zones de référence'

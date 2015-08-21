@@ -14,7 +14,7 @@
   .modal-body
     .row
       .col-md-6
-        = label_tag :equipment, 'Equipement'
+        = label_tag :equipment, :equipment.tl
         = select_tag :equipment, options_for_select(@zones)
       .col-md-6
         = label_tag :zone, 'Zone'

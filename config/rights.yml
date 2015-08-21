@@ -11,6 +11,13 @@ first_run:
     - "backend/hajimari/company_settings#show"
     - "backend/hajimari/global_settings#show"
     - "backend/hajimari/cap_imports#show"
+    - "backend/hajimari/cap_land_parcel_clusters#show"
+    - "backend/hajimari/cap_land_parcels#show"
+    - "backend/hajimari/cultivable_zones#show"
+    - "backend/hajimari/zones#show"
+    - "backend/hajimari/building_divisions#show"
+    - "backend/hajimari/storages#show"
+    - "backend/hajimari/equipments#show"
   execute:
     dependencies:
     - write-first_run
