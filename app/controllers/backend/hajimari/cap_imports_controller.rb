@@ -30,13 +30,6 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
   end
 
   def update
-    # families = params[:cap_imports].select{|k,v| v[:selected].to_i > 0}.keys
-    # manifest = load_settings
-    # manifest[:cap_imports] = families.inject({}) do |h, a|
-    #   h[a] = {}
-    #   h
-    # end
-    # File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
   end
 

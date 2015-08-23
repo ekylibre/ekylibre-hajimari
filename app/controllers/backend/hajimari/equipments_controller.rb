@@ -37,9 +37,6 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     manifest = load_settings
     manifest.merge!(hash)
 
-
-    # manifest[:equipments] = {}
-
     File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
   end

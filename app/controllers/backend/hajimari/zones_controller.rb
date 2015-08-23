@@ -54,7 +54,6 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
         geometries = import_shapes(uploaded, format)
 
         unless geometries.nil?
-          # @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
           @import_geojson = geometries.to_json
         end
 
@@ -122,9 +121,6 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
       end
     end
 
-    # @cap_geojson = {}
-    # @firstrun_geojson = {}
-
     if Hajimari.zones_file.exist?
       file = File.read(Hajimari.zones_file)
       if not file.blank? and ::Charta::GeoJSON.valid?(file)
@@ -132,16 +128,7 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
       end
     end
 
-    #if empty, load geometries from cultivable_zones
-=begin
-    if @cap_geojson.empty?
-      @cap_geojson = @cultivable_zones_geojson
-      @cap_geojson['features'].each { |k| k['properties']['name'] = nil }
-    end
-=end
-
     @firstrun_geojson = @cap_geojson
-
 
     return manifest
   end

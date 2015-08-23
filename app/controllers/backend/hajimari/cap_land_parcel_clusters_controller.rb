@@ -29,13 +29,6 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
   end
 
   def update
-    # families = params[:cap_land_parcel_clusters].select{|k,v| v[:selected].to_i > 0}.keys
-    # manifest = load_settings
-    # manifest[:cap_land_parcel_clusters] = families.inject({}) do |h, a|
-    #   h[a] = {}
-    #   h
-    # end
-    # File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
   end
 
@@ -54,7 +47,6 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
         geometries = import_shapes(uploaded, format)
 
         unless geometries.nil?
-          # @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
           @import_geojson = geometries.to_json
         end
 
@@ -102,7 +94,6 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    # @cap_land_parcel_clusters = (manifest["cap_land_parcel_clusters"] || {}).deep_symbolize_keys
 
     #load cap shapes
     cap_import = CapImport.new({file: Hajimari.cap_import_file})

@@ -30,9 +30,6 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
 
   def update
     manifest = load_settings
-    # manifest[:storages] = {}
-
-    # File.write(Hajimari.manifest_file, manifest.to_yaml)
     redirect_to_next_step
   end
 
@@ -51,7 +48,6 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
         geometries = import_shapes(uploaded, format)
 
         unless geometries.nil?
-          # @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
           @import_geojson = geometries.to_json
         end
 
@@ -140,11 +136,6 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
         @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
-
-    #if user hasn't his own shapes.
-    # if @firstrun_geojson.empty?
-    #   @firstrun_geojson = @cap_geojson
-    # end
 
     return manifest
   end

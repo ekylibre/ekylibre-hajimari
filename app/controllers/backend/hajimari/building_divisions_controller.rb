@@ -49,14 +49,6 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
   end
 
   def update
-    # manifest = load_settings
-    # manifest[:zones] = {
-    #     min_level: params[:min_level],
-    #     max_level: params[:max_level]
-    # }
-    #
-    # File.write(Hajimari.manifest_file, manifest.to_yaml)
-    # redirect_to_next_step
     redirect_to_next_zone params[:current_zone]
 
   end
@@ -76,7 +68,6 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
         geometries = import_shapes(uploaded, format)
 
         unless geometries.nil?
-          # @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
           @import_geojson = geometries.to_json
         end
 
@@ -159,11 +150,6 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
 
       @cap_geojson = @firstrun_geojson
     end
-
-      #if user hasn't his own shapes.
-    # if @firstrun_geojson.empty?
-    #   @firstrun_geojson = @cap_geojson
-    # end
 
     return manifest
   end
