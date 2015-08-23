@@ -70,8 +70,11 @@ add_routes do
       end
       resource :equipments do
         collection do
-          post :upload
+          post :compute
           post :go_back
+        end
+        member do
+          delete :delete
         end
       end
       resource :validation do

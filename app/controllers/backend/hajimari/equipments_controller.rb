@@ -29,7 +29,14 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
   end
 
   def update
+
+
+    hash = {}
+    hash[:equipments] = load_equipments.as_json.collect{ |k| k.except(:id)} || {}
+
     manifest = load_settings
+    manifest.merge!(hash)
+
 
     # manifest[:equipments] = {}
 
@@ -41,55 +48,42 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     redirect_to_previous_step
   end
 
-  def upload
-    file_parsed = false
-    @import_geojson = {}
+  def load_equipments
+    equipments = []
+    session[:equipments].each do |equipment|
+      equipments << ::HajimariEquipment.new(equipment)
+    end
+    equipments
+  end
 
-    if remotipart_submitted?
-      uploaded = params[:import_file]
-      unless uploaded.blank?
-        format = params[:importer_format]
-        geometries = import_shapes(uploaded, format)
+  def compute
+    @equipments = load_equipments
 
-        unless geometries.nil?
-          # @import_geojson = ::Charta::Geometry.new(geometries,nil,format).transform(:WGS84).to_geojson.to_json
-          @import_geojson = geometries.to_json
-        end
-
-        file_parsed = true unless @import_geojson.blank?
+    unless params[:equipment].blank?
+      equipment = ::HajimariEquipment.new(params[:equipment])
+      if equipment.valid?
+        @equipments << equipment
+        session[:equipments] = @equipments.as_json
       end
     end
 
     respond_to do |format|
-      if remotipart_submitted? and file_parsed
-        format.js
-      else
-        format.html
-      end
+      format.js
     end
   end
 
-  # def compute
-  #   file_saved = false
-  #
-  #   unless params['shape'].blank?
-  #     begin
-  #       File.write(Hajimari.zones_file, params['shape'].to_s)
-  #       file_saved = true
-  #     rescue
-  #       file_saved = false
-  #       #TODO: send parsing error
-  #     end
-  #   end
-  #
-  #   respond_to do |format|
-  #     if file_saved
-  #       format.json { head :no_content }
-  #     else
-  #       format.json { render json: {error: 'Failed to save'}, status: 500 }
-  #     end
-  #   end
-  # end
+  def delete
+    @equipments = load_equipments
+
+    unless params[:id].blank?
+      @equipments = @equipments.reject{|k| k.id == params[:id]}
+      session[:equipments] = @equipments.as_json
+    end
+
+    respond_to do |format|
+      format.js { render 'compute' }
+    end
+  end
 
   protected
 
@@ -100,32 +94,18 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @equipments = (manifest[:equipments] || {}).deep_symbolize_keys
 
-    reference_geojson = []
+    @equipments = []
 
-    Dir.glob(Hajimari.building_divisions_file) do |file|
-      file = File.read(file)
-      unless file.blank?
-        reference_geojson << JSON.parse(file)
-      end
+    (manifest[:equipments] || []).each do |equipment|
+      @equipments << ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type])
     end
 
-    # load defined zones
-    if Hajimari.cap_land_parcel_clusters_file.exist?
-      file = File.read(Hajimari.cap_land_parcel_clusters_file)
-      unless file.blank?
-        reference_geojson << JSON.parse(file)
-      end
+    session.delete(:equipments)
+    session[:equipments] = @equipments.as_json
 
-    end
-
-    if reference_geojson
-      #to reference layer
-      # @cap_geojson = reference_geojson.collect{|k| k['features']}.flatten
-      #to dropdown
-      @zones = reference_geojson.collect{ |b| b['features'].collect { |k| { internal_id: k['properties']['internal_id'], name: k['properties']['name'] || k['properties']['id'], level: k['properties']['level'] }.reject{ |_,v| v.blank? } } }.flatten
-    end
+    #TMP
+    @types = [:baler, :tractor, :trailer, :truck, :wine_press].map{ |k| [Nomen::ProductNatureVariant[k].human_name, k] }
 
     return manifest
   end

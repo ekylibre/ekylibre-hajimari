@@ -1,24 +1,13 @@
+= form_tag({action: :compute}, {remote: true}) do
+
+  = field "Nom de l'équipement", {datatype: :string, name: 'equipment[name]'}
+  = field "Type d'équipement", {datatype: :choice, choices: @types, name: 'equipment[type]'}
+  = submit_tag :add.tl
+
+%table#equipments_table
+  = render partial: 'equipment'
+
 = form_tag({action: :update}, {method: :put}) do
-  = hidden_field_tag :zones, @zones
-  - for equipment in @equipments
-    %tr
-      %td=equipment.name
-      %td=equipment.zone
-  = button_tag :add.tl
   = form_actions do
     = submit_tag :next.tl, class: 'primary'
     = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
-
-
-= modal(:add_equipment) do
-  .modal-body
-    .row
-      .col-md-6
-        = label_tag :equipment, :equipment.tl
-        = select_tag :equipment, options_for_select(@zones)
-      .col-md-6
-        = label_tag :zone, 'Zone'
-        = select_tag :zone, options_for_select(@zones)
-  .modal-footer
-    = link_to("#", data: {action: 'submit'}, class: "btn btn-default") do
-      = :submit.tl
