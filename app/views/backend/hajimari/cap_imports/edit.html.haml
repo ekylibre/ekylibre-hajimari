@@ -1,5 +1,6 @@
 = form_tag({action: :upload}, {remote: true}) do
-  = file_field_tag 'cap_file'
+  = label_tag :cap_file, 'Import de la déclaration téléPAC', class: 'control-label'
+  = file_field_tag 'cap_file', class: 'controls'
   = submit_tag I18n.t 'access.interactions.execute', class: 'btn'
 %div.render
 = form_tag({action: :update}, {method: :put}) do

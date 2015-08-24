@@ -9,7 +9,6 @@ add_theme_stylesheet "*", "actionmenu"
 add_theme_stylesheet "*", "hajimari"
 
 require_javascript "activities"
-require_javascript "cap_imports"
 require_javascript "hajimari_draw"
 require_javascript "zones"
 require_javascript "map_editor_action_menu"
@@ -29,7 +28,6 @@ add_routes do
       resource :cap_land_parcel_clusters do
         collection do
           post :compute
-          post :upload
           post :go_back
         end
       end

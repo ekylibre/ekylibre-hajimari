@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::StepController
-  include ::LeafletShapeImporter
 
   def show
     redirect_to action: :edit
@@ -34,33 +33,6 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
 
   def go_back
     redirect_to_previous_step
-  end
-
-  def upload
-    file_parsed = false
-    @import_geojson = {}
-
-    if remotipart_submitted?
-      uploaded = params[:import_file]
-      unless uploaded.blank?
-        format = params[:importer_format]
-        geometries = import_shapes(uploaded, format)
-
-        unless geometries.nil?
-          @import_geojson = geometries.to_json
-        end
-
-        file_parsed = true unless @import_geojson.blank?
-      end
-    end
-
-    respond_to do |format|
-      if remotipart_submitted? and file_parsed
-        format.js
-      else
-        format.html
-      end
-    end
   end
 
   def compute

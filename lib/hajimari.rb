@@ -14,18 +14,6 @@ module Hajimari
       root.join('cap_import_file.xml')
     end
 
-    def gml_import_file
-      root.join('gml_import_file.xml')
-    end
-
-    def kml_import_file
-      root.join('gml_import_file.kml')
-    end
-
-    def geojson_import_file
-      root.join('geojson_import_file.json')
-    end
-
     def cap_land_parcel_clusters_file
       root.join('cap_land_parcel_clusters.json')
     end
