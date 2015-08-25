@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepController
-  include ::LeafletShapeImporter
 
   def zones_steps
     if Hajimari.zones_file.exist?

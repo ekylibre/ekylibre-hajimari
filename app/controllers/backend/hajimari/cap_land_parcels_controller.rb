@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::CapLandParcelsController < Backend::Hajimari::StepController
-  include ::LeafletShapeImporter
 
   def show
     redirect_to action: :edit
