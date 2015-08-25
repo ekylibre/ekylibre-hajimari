@@ -43,7 +43,7 @@ fra:
     equipments: "Equipements"
     file_imports: "Import de fichiers"
     validations: "Finalisation"
-    confirm: "Êtes-vous sûr?"
+    confirm_sentence: "Êtes-vous sûr?"
     building: "Bâtiment"
     reference_levels: "Niveaux de référence"
     edited_levels: "Niveaux modifiés"

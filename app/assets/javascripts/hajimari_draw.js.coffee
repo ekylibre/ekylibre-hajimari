@@ -27,9 +27,6 @@
 
     $el.on 'mapeditor:loaded', ->
 
-      #tmp
-      $('.map').css 'float', 'left'
-
       cap_geojson = $el.data('cap-geojson')
       geojson = $el.data('firstrun-geojson')
 

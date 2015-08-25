@@ -7,8 +7,6 @@
     = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
     = submit_tag :next.tl, class: 'primary', data: {action:'request_zone_levels'}
 
-= render 'layouts/delete_shape_modal'
-
 = modal(:request_zone_levels) do
   .modal-body
     .row

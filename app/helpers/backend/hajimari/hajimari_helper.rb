@@ -1,6 +1,6 @@
 #TIPS: restart server on update
 module Backend::Hajimari::HajimariHelper
-  def step_breadcrumbs_tag(options = {})
+  def step_breadcrumbs_tag
     all_steps = controller.get_steps
     current_step = controller_name.to_sym
 
@@ -19,6 +19,19 @@ module Backend::Hajimari::HajimariHelper
           html.html_safe
         end
       end
+    end
+  end
+
+  def delete_shape_modal
+    modal(:delete_shape) do
+      content_tag(:div, class:'modal-body') do
+        content_tag(:div, class:'row') do
+          content_tag(:div, content_tag(:p, :confirm_sentence.tl), class:'col-md-12')
+        end
+      end.html_safe +
+      content_tag(:div, class:'modal-footer') do
+        link_to(:destroy.ta, '#', data: {action: 'delete'}, class: "btn btn-default")
+      end.html_safe
     end
   end
 end
