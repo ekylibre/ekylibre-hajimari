@@ -17,7 +17,12 @@ add_routes do
   namespace :backend do
     namespace :hajimari, path: "first-run" do
       # Steps
-      resource :activities
+      resource :activities do
+        collection do
+          post :upload
+          post :go_back
+        end
+      end
       resource :global_settings
       resource :cap_imports do
         collection do
