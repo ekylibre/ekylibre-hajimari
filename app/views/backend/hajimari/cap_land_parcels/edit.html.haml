@@ -1,4 +1,4 @@
-= content_for(:before_title, render(partial:'layouts/step_breadcrumbs', locals: {current_step: controller_name.to_sym, all_steps: controller.get_steps}))
+= step_breadcrumbs_tag
 = form_tag({action: :update}, {method: :put}) do
   = shape_field_tag(controller_name, nil, {box: {width: '70%'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { customClass:'responsive-map', back: ['Esri.WorldImagery','OpenStreetMap.HOT','OpenStreetMap.Mapnik','Thunderforest.Landscape'], overlaySelector: {ghostLayer: :cap_clusters.tl, referenceLayer: :reference_cap_parcels.tl, editionLayer: :edited_cap_parcels.tl}, ghost: @clusters_geojson, defaultLabel: :unamed.tl, defaultEditionFeaturePrefix: :cap_parcel_prefix.tl, showStyle: {fillOpacity: 0.7}, editStyle: {fillOpacity: 0.5}, useFeatures: true, controls:{ measure: { show: true }, importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%'}, customClass:'responsive-map'}}})
   = form_actions do

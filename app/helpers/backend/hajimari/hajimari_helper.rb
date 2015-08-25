@@ -1,6 +1,22 @@
+#TIPS: restart server on update
 module Backend::Hajimari::HajimariHelper
-  def step_breadcrumbs_tag
-    #TODO plugin helper doesn't work. + render using content_tag
-    content_for(:before_title, render(partial:'layouts/step_breadcrumbs', locals: {current_step: controller_name().to_sym, all_steps: get_steps}))
+  def step_breadcrumbs_tag(options = {})
+    all_steps = controller.get_steps
+    current_step = controller_name.to_sym
+
+    current_index = all_steps.find_index(current_step)
+    content_tag(:div, class:'container-fluid') do
+      content_tag(:div, class: 'row step-breadcrumbs') do
+        html = ''
+        for step in all_steps do
+          html += content_tag(:div, class: "col-xs-1 step-breadcrumbs-step #{((step.equal? current_step) ? 'active': (all_steps.find_index(step) < current_index) ? 'complete': 'disabled')}") do
+            content_tag(:div, step.tl, class: 'text-center step-breadcrumbs-stepnum') +
+            content_tag(:div, content_tag(:div, '', class: 'progress-bar'), class: 'progress') +
+            link_to('', {controller: step, action: :show}, class: 'step-breadcrumbs-dot')
+          end
+        end
+        html.html_safe
+      end
+    end
   end
 end
