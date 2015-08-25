@@ -39,35 +39,30 @@ add_routes do
       resource :cap_land_parcels do
         collection do
           post :compute
-          post :upload
           post :go_back
         end
       end
       resource :cultivable_zones do
         collection do
           post :compute
-          post :upload
           post :go_back
         end
       end
       resource :zones do
         collection do
           post :compute
-          post :upload
           post :go_back
         end
       end
       resource :building_divisions do
         collection do
           post :compute
-          post :upload
           post :go_back
         end
       end
       resource :storages do
         collection do
           post :compute
-          post :upload
           post :go_back
         end
       end
@@ -78,6 +73,12 @@ add_routes do
         end
         member do
           delete :delete
+        end
+      end
+      resource :file_imports do
+        collection do
+          post :upload
+          post :go_back
         end
       end
       resource :validation do

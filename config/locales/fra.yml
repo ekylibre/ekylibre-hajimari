@@ -26,6 +26,8 @@ fra:
       edit: "Zones de stockage"
     backend/hajimari/equipments:
       edit: "Equipements"
+    backend/hajimari/file_imports:
+      edit: "Import de fichiers"
     backend/hajimari/validations:
       show: "Finalisation"
   labels:
@@ -39,6 +41,7 @@ fra:
     building_divisions: "Zones de bâtiment"
     storages: "Zones de stockage"
     equipments: "Equipements"
+    file_imports: "Import de fichiers"
     validations: "Finalisation"
     confirm: "Êtes-vous sûr?"
     building: "Bâtiment"
