@@ -1,7 +1,5 @@
 <% unless @cap_headers.blank? %>
 var cap = <%= @cap_headers %>;
-var html = '';
-html = "<div>Votre fichier a été importé:</div>";
-html += "<div>Exploitation: " + cap.demandeur.identification_societe.exploitation + "</div>";
+var html = "<div>Votre fichier a été importé</div>";
 $('.render').append(html);
 <% end %>
