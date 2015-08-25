@@ -2,7 +2,7 @@
   = shape_field_tag(nil, nil, {box: {width: '70%'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, 'cap-geojson': @cap_geojson, map_editor: { customClass:'responsive-map', back: ['Esri.WorldImagery','OpenStreetMap.HOT','OpenStreetMap.Mapnik','Thunderforest.Landscape'], overlaySelector: {referenceLayer: :reference_cap_clusters.tl, editionLayer: :edited_cap_clusters.tl}, defaultLabel: :unamed.tl, defaultEditionFeaturePrefix: :cap_cluster_prefix, showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '29%'}, customClass:'responsive-map'}}})
 
   = form_actions do
-    = submit_tag :next.tl, class: 'primary'
     = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
+    = submit_tag :next.tl, class: 'primary'
 
 = render 'layouts/delete_shape_modal'

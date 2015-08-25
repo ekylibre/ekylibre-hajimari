@@ -5,6 +5,6 @@
 %div.render
 = form_tag({action: :update}, {method: :put}) do
   = form_actions do
-    = submit_tag :next.tl, class: 'primary'
     = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
+    = submit_tag :next.tl, class: 'primary'
 
