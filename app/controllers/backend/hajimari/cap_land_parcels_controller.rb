@@ -80,7 +80,7 @@ class Backend::Hajimari::CapLandParcelsController < Backend::Hajimari::StepContr
     cap_import = CapImport.new({file: Hajimari.cap_import_file})
 
     cap_import.shapes({of: [:land_parcels]})
-    @cap_geojson = cap_import.as_geojson
+    cap_geojson = cap_import.as_geojson
 
     #load user-defined shapes
     @firstrun_geojson = {}
@@ -93,7 +93,7 @@ class Backend::Hajimari::CapLandParcelsController < Backend::Hajimari::StepContr
 
     #if user hasn't his own shapes.
     if @firstrun_geojson.empty?
-      @firstrun_geojson = @cap_geojson
+      @firstrun_geojson = cap_geojson
     end
 
     return manifest

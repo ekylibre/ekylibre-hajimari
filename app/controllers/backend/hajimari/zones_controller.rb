@@ -84,7 +84,6 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
       end
     end
 
-
     @cultivable_zones_geojson = {}
     if Hajimari.cultivable_zones_file.exist?
       file = File.read(Hajimari.cultivable_zones_file)
@@ -92,15 +91,6 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
         @cultivable_zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
-
-    if Hajimari.zones_file.exist?
-      file = File.read(Hajimari.zones_file)
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
-        @cap_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
-      end
-    end
-
-    @firstrun_geojson = @cap_geojson
 
     return manifest
   end

@@ -120,7 +120,6 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
         end
       end
 
-      @cap_geojson = @firstrun_geojson
     end
 
     return manifest

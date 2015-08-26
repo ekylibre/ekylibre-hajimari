@@ -45,8 +45,7 @@ fra:
     validations: "Finalisation"
     confirm_sentence: "Êtes-vous sûr?"
     building: "Bâtiment"
-    reference_levels: "Niveaux de référence"
-    edited_levels: "Niveaux modifiés"
+    levels: "Niveaux"
     level: "Niveau"
     unamed: "Sans nom"
     delete_shape: "Supprimer la forme"
@@ -54,18 +53,15 @@ fra:
     cap_clusters: "Ilôts PAC"
     edited_cap_clusters: 'Ilôts PAC modifiés'
     cap_cluster_prefix: 'Ilôt PAC n° '
-    reference_cap_parcels: 'Parcelles PAC de référence'
-    edited_cap_parcels: 'Parcelles PAC modifiées'
+    cap_parcels: 'Parcelles PAC'
     parcels: 'Parcelles'
-    reference_cultivable_zones: 'Zones cultivables de référence'
     cultivable_zones: 'Zones cultivables'
     cap_parcel_prefix: 'Parcelle PAC n° '
     cultivable_zone_prefix: 'Zone cultivable n° '
     add_equipment: "Ajouter un équipement"
     equipment: 'Equipement'
-    building_divisions_and_parcels: 'Zones de batiment et parcelles'
+    building_divisions_and_parcels: 'Zones de bâtiment et parcelles'
     request_zone_levels: 'Niveaux des batiments'
     min_level: 'Niveau min'
     max_level: 'Niveau max'
-    edited_zones: 'Zones modifiés'
-    reference_zones: 'Zones de référence'
+    buildings: 'Bâtiments'
