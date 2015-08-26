@@ -12,6 +12,7 @@ require_javascript "activities"
 require_javascript "hajimari_draw"
 require_javascript "zones"
 require_javascript "map_editor_action_menu"
+require_javascript "file_imports"
 
 add_routes do
   namespace :backend do
@@ -78,6 +79,7 @@ add_routes do
       resource :file_imports do
         collection do
           post :upload
+          post :delete
           post :go_back
         end
       end

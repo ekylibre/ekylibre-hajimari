@@ -1,5 +1,5 @@
-<% unless @cap_headers.blank? %>
-var cap = <%= @cap_headers %>;
-var html = "<div>Votre fichier a été importé.</div>";
-$('.file-burger').append(html);
-<% end %>
+var html = '<%= file_slice_tag @import_file %>';
+$el = $(html).hide();
+$('.file-burger').append($el);
+$el.slideDown();
+$('.file-uploader').find(".spinner-loading").css('visibility', 'hidden');

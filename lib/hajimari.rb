@@ -34,6 +34,10 @@ module Hajimari
       root.join("building_divisions.#{zone || '*'}.json")
     end
 
+    def imports_file(file = nil, type = nil, sep = '$')
+      root.join("import#{sep}#{type || '*'}#{sep}#{file || '*'}")
+    end
+
     def storages_file
       root.join('storages.json')
     end

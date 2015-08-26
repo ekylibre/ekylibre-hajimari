@@ -35,25 +35,42 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
     redirect_to_previous_step
   end
 
-  def upload
-    file_parsed = false
-    @cap_headers = {}
-
-    if remotipart_submitted?
-      uploaded = params[:cap_file]
-      unless uploaded.blank?
-        cap_import = CapImport.new({file: Hajimari.cap_import_file})
-        if cap_import.save uploaded.read
-
-          @cap_headers = cap_import.headers.to_json
-
-        end
-
-        file_parsed = true
-      end
+  def delete
+    file_delete = false
+    unless params[:name].blank? or params[:type].blank?
+      file = Hajimari.imports_file(params[:name], params[:type])
+      File.delete(file) if file.exist?
+      file_delete = true
     end
     respond_to do |format|
-      if remotipart_submitted? and file_parsed
+      if file_delete
+        format.json { head :no_content }
+      else
+        format.json { render json: {error: 'Failed to delete'}, status: 500 }
+      end
+    end
+  end
+
+  def upload
+    file_upload = false
+    @import_file = {}
+
+    if remotipart_submitted?
+      uploaded = params[:file]
+      type = params[:type]
+
+      unless uploaded.blank? or type.blank?
+        filename = Hajimari.imports_file(uploaded.original_filename, type)
+        File.write(filename, uploaded.read)
+
+        @import_file[:name] = uploaded.original_filename
+        @import_file[:type] = type
+        file_upload = true
+      end
+
+    end
+    respond_to do |format|
+      if remotipart_submitted? and file_upload
         format.js
       else
         format.html
@@ -70,7 +87,17 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @cap_imports = (manifest["cap_imports"] || {}).deep_symbolize_keys
+
+    @types = []
+    Nomen::ExchangeNature.list.each do |item|
+      @types << [item.human_name, item.name]
+    end
+
+    @files = []
+    Dir.glob(Hajimari.imports_file) do |file|
+        @files << { name: file.slice(/import\$(.*)\$(.*)/,2), type: file.slice(/import\$(.*)\$(.*)/,1) }
+    end
+
     return manifest
   end
 
