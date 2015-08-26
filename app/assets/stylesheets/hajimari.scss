@@ -40,3 +40,131 @@
   transition: width .6s ease;
 }
 
+
+html.zen {
+  background: $desktop-background;
+  height: 100vh;
+  body {
+    header {
+      h1 {
+        //font-size: $fs-very-huge;
+        //line-height: $lh-very-huge;
+        font-size: 5vh;
+        line-height: $zen-lh-header;
+      }
+    }
+    padding: $zen-padding $zen-w-padding;
+  }
+}
+
+.step-breadcrumbs {
+  height: $zen-step-breadcrumbs;
+  padding-bottom: $zen-bc-padding;
+}
+
+#core {
+  clear: both;
+  @include calc(height, "100vh - #{$zen-padding*2 + $zen-bc-padding + $zen-step-breadcrumbs + $zen-lh-header}");
+}
+
+#core .form-actions {
+  height: $zen-form-actions-height;
+  padding: 2vh 0;
+  width: 100%;
+  float: left;
+}
+
+.responsive-map {
+  float: left;
+  @include calc(height, "100vh - #{$zen-padding*2 + $zen-padding + $zen-step-breadcrumbs + $zen-lh-header + $zen-form-actions-height}");
+}
+
+.file-import {
+  float: left;
+  @include calc(height, "100vh - #{$zen-padding*2 + $zen-padding + $zen-step-breadcrumbs + $zen-lh-header + $zen-form-actions-height}");
+  @include calc(width, "70vw - #{$zen-w-padding}");
+}
+.file-recipe {
+  height: 30vh;
+  padding: 2vh 2vw;
+}
+
+.file-uploader {
+  height: 37vh;
+  padding: 2vh 2vw;
+
+  .controls select, .controls input[type='file']{
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .spinner-loading{
+    display: inline-block;
+    margin-right: 1vw;
+    -webkit-animation: fa-spin 1s infinite steps(8);
+    animation: fa-spin 1s infinite steps(8);
+  }
+}
+.file-burger {
+  float: left;
+  @include calc(width, "30vw - 6vw");
+  @include calc(height, "100vh - #{$zen-padding*2 + $zen-padding + $zen-step-breadcrumbs + $zen-lh-header + $zen-form-actions-height}");
+  border: 1px solid #777777;
+  overflow: auto;
+
+  .file-slice {
+    @include calc(height, "(100vh - #{$zen-padding*2 + $zen-padding + $zen-step-breadcrumbs + $zen-lh-header + $zen-form-actions-height}) / 10");
+    padding: 1vh 1vw;
+    //margin-bottom: -1px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    color: black;
+    //cursor: pointer;
+
+    .label {
+      display: inline-block;
+      line-height: 35px;
+      @include calc(margin-top, "(((100vh - #{$zen-padding*2 + $zen-padding + $zen-step-breadcrumbs + $zen-lh-header + $zen-form-actions-height}) / 10) - 1vh) / 3");
+    }
+    .sublabel {
+      line-height: 10px;
+      margin-top: 0;
+      font-size: 10px;
+      position: absolute;
+    }
+    .actions {
+      float: right;
+      @include calc(margin-top, "(((100vh - #{$zen-padding*2 + $zen-padding + $zen-step-breadcrumbs + $zen-lh-header + $zen-form-actions-height}) / 10) - 1vh) / 3");
+
+      input[data-action='delete'] {
+        background: transparent;
+        border: 1px solid;
+        width: 20px;
+        text-align: center;
+        cursor: pointer;
+      }
+
+    }
+  }
+}
+
+@-webkit-keyframes fa-spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(359deg);
+    transform: rotate(359deg);
+  }
+}
+@keyframes fa-spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(359deg);
+    transform: rotate(359deg);
+  }
+}
