@@ -36,11 +36,19 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
   end
 
   def delete
+    manifest = load_settings
     file_delete = false
-    unless params[:name].blank? or params[:type].blank?
-      file = Hajimari.imports_file(params[:name], params[:type])
-      File.delete(file) if file.exist?
-      file_delete = true
+    unless params[:file].blank? or params[:nature].blank?
+      index = manifest[:imports].find_index { |k| k[:file] == params[:file] and k[:nature] == params[:nature] }
+
+      unless index.nil?
+        manifest[:imports].delete_at index
+        File.write(Hajimari.manifest_file, manifest.to_yaml)
+
+        File.delete(Hajimari.imports_dir.join(params[:file]))
+
+        file_delete = true
+      end
     end
     respond_to do |format|
       if file_delete
@@ -57,15 +65,23 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
 
     if remotipart_submitted?
       uploaded = params[:file]
-      type = params[:type]
+      nature = params[:nature]
 
-      unless uploaded.blank? or type.blank?
-        filename = Hajimari.imports_file(uploaded.original_filename, type)
-        File.write(filename, uploaded.read)
+      unless uploaded.blank? or nature.blank?
+        FileUtils.mkdir_p Hajimari.imports_dir
+        if File.write(Hajimari.imports_dir.join(uploaded.original_filename), uploaded.read)
 
-        @import_file[:name] = uploaded.original_filename
-        @import_file[:type] = type
-        file_upload = true
+          @import_file[:file] = uploaded.original_filename
+          @import_file[:nature] = nature
+
+          manifest = load_settings
+          manifest[:imports] << @import_file
+          File.write(Hajimari.manifest_file, manifest.to_yaml)
+
+          file_upload = true
+        end
+
+
       end
 
     end
@@ -88,12 +104,14 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    @types = Nomen::ExchangeNature.list.collect { |item| [item.human_name, item.name] }
+    @files = manifest[:imports] || {}
+
+    @natures = Nomen::ExchangeNature.list.collect { |item| [item.human_name, item.name] }
 
 
-    @files = Dir.glob(Hajimari.imports_file).collect do |file|
-      { name: file.slice(/import\$(.*)\$(.*)/,2), type: file.slice(/import\$(.*)\$(.*)/,1) }
-    end
+    # @files = Dir.glob(Hajimari.imports_file).collect do |file|
+    #   { name: file.slice(/import\$(.*)\$(.*)/,2), type: file.slice(/import\$(.*)\$(.*)/,1) }
+    # end
 
     return manifest
   end
