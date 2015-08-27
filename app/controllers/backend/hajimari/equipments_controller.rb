@@ -28,8 +28,6 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
   end
 
   def update
-
-
     hash = {}
     hash[:equipments] = load_equipments.as_json.collect{ |k| k.except(:id)} || {}
 
@@ -91,10 +89,32 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
+
+    zones = []
+
+    Dir.glob(Hajimari.building_divisions_file) do |file|
+      file = File.read(file)
+      unless file.blank?
+        zones << JSON.parse(file)
+      end
+    end
+
+    if Hajimari.cultivable_zones_file.exist?
+      file = File.read(Hajimari.cultivable_zones_file)
+      unless file.blank?
+        zones << JSON.parse(file)
+      end
+    end
+
+    @zones = []
+    if zones
+      zones.collect{ |b| b['features'].collect { |k| @zones << k['properties']['name'] } }.flatten
+    end
+
     @equipments = []
 
     (manifest[:equipments] || []).each do |equipment|
-      @equipments << ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type])
+      @equipments << ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type], zone: equipment[:zone])
     end
 
     session.delete(:equipments)

@@ -23,7 +23,7 @@ fra:
     backend/hajimari/building_divisions:
       edit: "Zones de bâtiment"
     backend/hajimari/storages:
-      edit: "Zones de stockage"
+      edit: "Silos et cuves"
     backend/hajimari/equipments:
       edit: "Equipements"
     backend/hajimari/file_imports:
@@ -39,7 +39,7 @@ fra:
     cultivable_zones: "Zones cultivables"
     zones: "Bâtiments"
     building_divisions: "Zones de bâtiment"
-    storages: "Zones de stockage"
+    storages: "Silos et cuves"
     equipments: "Equipements"
     file_imports: "Import de fichiers"
     validations: "Finalisation"

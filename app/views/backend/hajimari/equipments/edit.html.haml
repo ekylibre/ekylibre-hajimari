@@ -3,6 +3,7 @@
 
   = field "Nom de l'équipement", {datatype: :string, name: 'equipment[name]'}
   = field "Type d'équipement", {datatype: :choice, choices: @types, name: 'equipment[type]'}
+  = field "Emplacement", {datatype: :choice, choices: @zones, name: 'equipment[zone]'}
   = submit_tag :add.tl
 
 %table#equipments_table

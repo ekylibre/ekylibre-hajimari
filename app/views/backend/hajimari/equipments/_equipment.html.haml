@@ -1,10 +1,12 @@
 %thead
   %th Nom
   %th Type
+  %th Emplacement
   %th Actions
   %tbody
   - for equipment in @equipments
     %tr
       %td=equipment.name
-      %td=equipment.type
+      %td=equipment.type_human_name
+      %td=equipment.zone rescue ''
       %td=button_to :delete.tl, { action: "delete", id: equipment.id }, method: :delete, remote: true

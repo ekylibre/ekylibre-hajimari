@@ -2,7 +2,9 @@ class HajimariEquipment
   include ActiveModel::Validations
 
   attr_accessor :name
+  attr_reader :type_human_name
   attr_accessor :type
+  attr_accessor :zone
   attr_accessor :id
 
   validates :name, presence: true
@@ -20,11 +22,16 @@ class HajimariEquipment
     end
   end
 
+  def type_human_name
+    @type_human_name = Nomen::ProductNatureVariant.find(@type).human_name if @name.present?
+  end
+
   def as_json
     hash = {}
     hash[:id] = @id
     hash[:name] = @name
     hash[:type] = @type
+    hash[:zone] = @zone
     hash
   end
 

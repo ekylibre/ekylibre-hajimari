@@ -86,7 +86,7 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
     end
 
     if reference_geojson
-      #to reference layer
+      #to ghost layer
       @zones_geojson = reference_geojson.collect{|k| k['features']}.flatten
 
       #to dropdown
