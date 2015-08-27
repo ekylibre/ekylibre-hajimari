@@ -108,13 +108,11 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
 
     @zones = []
     if zones
-      zones.collect{ |b| b['features'].collect { |k| @zones << k['properties']['name'] } }.flatten
+      @zones = zones.collect{ |b| b['features'].collect { |k| k['properties']['name'] } }.flatten
     end
 
-    @equipments = []
-
-    (manifest[:equipments] || []).each do |equipment|
-      @equipments << ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type], zone: equipment[:zone])
+    @equipments = (manifest[:equipments] || []).collect do |equipment|
+      ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type], zone: equipment[:zone])
     end
 
     session.delete(:equipments)

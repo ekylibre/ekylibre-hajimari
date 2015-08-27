@@ -35,6 +35,8 @@
       $el.mapeditor 'view', 'show'
       $el.mapeditor 'view', 'edit' if geojson?
 
+      updateMap()
+
     $el.on 'mapchange', =>
       updateMap()
 

@@ -88,14 +88,11 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    @types = []
-    Nomen::ExchangeNature.list.each do |item|
-      @types << [item.human_name, item.name]
-    end
+    @types = Nomen::ExchangeNature.list.collect { |item| [item.human_name, item.name] }
 
-    @files = []
-    Dir.glob(Hajimari.imports_file) do |file|
-        @files << { name: file.slice(/import\$(.*)\$(.*)/,2), type: file.slice(/import\$(.*)\$(.*)/,1) }
+
+    @files = Dir.glob(Hajimari.imports_file).collect do |file|
+      { name: file.slice(/import\$(.*)\$(.*)/,2), type: file.slice(/import\$(.*)\$(.*)/,1) }
     end
 
     return manifest

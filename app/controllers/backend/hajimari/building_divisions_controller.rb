@@ -59,13 +59,20 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
   def compute
     file_saved = false
 
-    unless params[:shape].blank? or params[:attributes][:current_zone].blank? or not zones_steps.find_index(params[:attributes][:current_zone])
-      begin
-        File.write(Hajimari.building_divisions_file(params[:attributes][:current_zone]), params[:shape].to_s)
-        file_saved = true
-      rescue
-        file_saved = false
-        #TODO: send parsing error
+    unless params[:shape].blank? or params[:attributes][:current_zone].blank? or not zones_steps.find_index(params[:attributes][:current_zone]) or not ::Charta::GeoJSON.valid?(params[:shape])
+
+      load_settings params[:attributes][:current_zone]
+
+      if @zones_geojson['features'].present? and @zones_geojson['features'].length == 1
+
+        file = File.read(Hajimari.zones_file)
+        json = JSON.parse(file)
+
+        json['features'].each do |k|
+          k['properties']['divisions'] = JSON.parse(params[:shape]) if k['properties']['name'] == params[:attributes][:current_zone]
+        end
+
+        file_saved = true if File.write Hajimari.zones_file, json.to_json
       end
     end
 
@@ -109,17 +116,17 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
 
       @zones[:current_zone] = zone
 
-      building_divisions_file = Hajimari.building_divisions_file zone
+      building_divisions = @zones_geojson['features'].collect{ |k| k['properties']['divisions'] }
 
-      #load user-defined shapes
-      @firstrun_geojson = nil
-      if building_divisions_file.exist?
-        file = File.read(building_divisions_file)
-        if not file.blank? and ::Charta::GeoJSON.valid?(file)
-          @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
-        end
+      if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
+        @firstrun_geojson = building_divisions.first
       else
+
         @firstrun_geojson = @zones_geojson
+
+        @firstrun_geojson['features'].each_with_index do |k, v|
+          @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name')
+        end
       end
 
     end
