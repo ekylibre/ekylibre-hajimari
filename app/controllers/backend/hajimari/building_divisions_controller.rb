@@ -109,7 +109,7 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
 
       @zones[:current_zone] = zone
 
-      building_divisions_file =  Hajimari.building_divisions_file zone
+      building_divisions_file = Hajimari.building_divisions_file zone
 
       #load user-defined shapes
       @firstrun_geojson = nil
@@ -118,6 +118,8 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
         if not file.blank? and ::Charta::GeoJSON.valid?(file)
           @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
         end
+      else
+        @firstrun_geojson = @zones_geojson
       end
 
     end
