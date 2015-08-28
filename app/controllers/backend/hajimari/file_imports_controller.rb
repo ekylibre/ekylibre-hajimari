@@ -38,14 +38,15 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
   def delete
     manifest = load_settings
     file_delete = false
-    unless params[:file].blank? or params[:nature].blank?
-      index = manifest[:imports].find_index { |k| k[:file] == params[:file] and k[:nature] == params[:nature] }
+
+    unless params[:id].blank?
+      index = manifest[:imports].find_index { |k| k.keys.include? params[:id].to_sym }
 
       unless index.nil?
         manifest[:imports].delete_at index
         File.write(Hajimari.manifest_file, manifest.to_yaml)
 
-        File.delete(Hajimari.imports_dir.join(params[:file]))
+        File.delete(Hajimari.imports_dir.join(params[:id]))
 
         file_delete = true
       end
@@ -69,13 +70,18 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
 
       unless uploaded.blank? or nature.blank?
         FileUtils.mkdir_p Hajimari.imports_dir
-        if File.write(Hajimari.imports_dir.join(uploaded.original_filename), uploaded.read)
 
-          @import_file[:file] = uploaded.original_filename
-          @import_file[:nature] = nature
+        key = Time.now.to_i.to_s + Time.now.usec.to_s
+
+        if File.write(Hajimari.imports_dir.join(key), uploaded.read)
+
+          @import_file[key.to_sym] = { file: uploaded.original_filename, nature: nature }
 
           manifest = load_settings
+
+          manifest[:imports] ||= []
           manifest[:imports] << @import_file
+
           File.write(Hajimari.manifest_file, manifest.to_yaml)
 
           file_upload = true
@@ -104,14 +110,9 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    @files = manifest[:imports] || {}
+    @files = manifest[:imports] || []
 
     @natures = Nomen::ExchangeNature.list.collect { |item| [item.human_name, item.name] }
-
-
-    # @files = Dir.glob(Hajimari.imports_file).collect do |file|
-    #   { name: file.slice(/import\$(.*)\$(.*)/,2), type: file.slice(/import\$(.*)\$(.*)/,1) }
-    # end
 
     return manifest
   end

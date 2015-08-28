@@ -80,7 +80,7 @@ add_routes do
       resource :file_imports do
         collection do
           post :upload
-          post :delete
+          delete :delete
           post :go_back
         end
       end

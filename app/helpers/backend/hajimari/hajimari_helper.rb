@@ -37,14 +37,16 @@ module Backend::Hajimari::HajimariHelper
 
   def file_slice_tag(options = {})
     import = options
-    file = import.delete(:file)
-    nature = import.delete(:nature)
+
+    internal_id = import.keys.first
+    file = import[internal_id].delete(:file)
+    nature = import[internal_id].delete(:nature)
     html = ''
 
     html += content_tag(:div, {class: 'file-slice'}) do
         content_tag(:div, "#{file}", class: 'label') + content_tag(:div, "(#{nature})", class: 'sublabel') +
         content_tag(:div, class: 'actions') do
-          button_to('×', { action: 'delete', file: file, nature: nature }, method: :post, remote: true, data: {action: 'delete'})
+          button_to('×', { action: 'delete', id: internal_id }, method: :delete, remote: true, data: {action: 'delete'})
         end
       end
     html.html_safe
