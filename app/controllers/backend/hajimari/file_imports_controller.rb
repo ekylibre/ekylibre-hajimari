@@ -40,13 +40,13 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
     file_delete = false
 
     unless params[:id].blank?
-      index = manifest[:imports].find_index { |k| k.keys.include? params[:id].to_sym }
+      index = manifest[:imports][:manual].find_index { |k| k.keys.include? params[:id].to_sym }
 
       unless index.nil?
-        manifest[:imports].delete_at index
+        manifest[:imports][:manual].delete_at index
         File.write(Hajimari.manifest_file, manifest.to_yaml)
 
-        File.delete(Hajimari.imports_dir.join(params[:id]))
+        File.delete(Hajimari.manual_imports_dir.join(params[:id]))
 
         file_delete = true
       end
@@ -69,18 +69,18 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       nature = params[:nature]
 
       unless uploaded.blank? or nature.blank?
-        FileUtils.mkdir_p Hajimari.imports_dir
+        FileUtils.mkdir_p Hajimari.manual_imports_dir
 
         key = Time.now.to_i.to_s + Time.now.usec.to_s
 
-        if File.write(Hajimari.imports_dir.join(key), uploaded.read)
+        if File.write(Hajimari.manual_imports_dir.join(key), uploaded.read)
 
           @import_file[key.to_sym] = { file: uploaded.original_filename, nature: nature }
 
           manifest = load_settings
 
-          manifest[:imports] ||= []
-          manifest[:imports] << @import_file
+          manifest[:imports][:manual] ||= []
+          manifest[:imports][:manual] << @import_file
 
           File.write(Hajimari.manifest_file, manifest.to_yaml)
 
@@ -110,7 +110,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    @files = manifest[:imports] || []
+    @files = if manifest.has_key? :imports and manifest[:imports].has_key? :manual then manifest[:imports][:manual] else [] end
 
     @natures = Nomen::ExchangeNature.list.collect { |item| [item.human_name, item.name] }
 
