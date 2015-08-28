@@ -36,7 +36,6 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
   end
 
   def upload
-    file_parsed = false
     @cap_headers = {}
 
     if remotipart_submitted?
@@ -49,15 +48,10 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
 
         end
 
-        file_parsed = true
       end
     end
     respond_to do |format|
-      if remotipart_submitted? and file_parsed
-        format.js
-      else
-        format.html
-      end
+      format.js
     end
   end
 
@@ -70,7 +64,6 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @cap_imports = (manifest["cap_imports"] || {}).deep_symbolize_keys
     return manifest
   end
 

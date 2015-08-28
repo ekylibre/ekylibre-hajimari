@@ -92,11 +92,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
 
     end
     respond_to do |format|
-      if remotipart_submitted? and file_upload
-        format.js
-      else
-        format.html
-      end
+      format.js
     end
   end
 

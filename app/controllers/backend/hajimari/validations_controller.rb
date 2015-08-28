@@ -20,6 +20,51 @@
 class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepController
 
   def show
+    write_catalog
+
+    checker = check_manifest
+
+
+    steps = get_steps - [:validations]
+
+    @checker = []
+
+    steps.each do |step|
+      @checker << {label: "actions.backend/hajimari/#{step.to_s}.edit".t, checked: checker.fetch(step, {}).present?}
+    end
+  end
+
+  def check_manifest
+    checker = {}
+
+    manifest = YAML.load_file(Hajimari.manifest_file)
+
+    manifest.deep_symbolize_keys!
+
+    checker[:global_settings] = true unless manifest[:country].blank? or manifest[:language].blank?
+    checker.merge!(manifest.except(:imports))
+    checker.merge!(manifest[:imports].fetch(:hajimari, {}))
+    checker[:file_imports] = true if manifest[:imports].key? :manual and manifest[:imports][:manual].present?
+    checker
+  end
+
+  def write_catalog
+
+    catalog = {}
+
+    catalog[:cap_imports] = { file: Hajimari.cap_import_file.basename.to_s, nature: 'cap_imports' } if Hajimari.cap_import_file.exist?
+    catalog[:cap_land_parcel_clusters] = { file: Hajimari.cap_land_parcel_clusters_file.basename.to_s, nature: 'cap_land_parcel_clusters' } if Hajimari.cap_land_parcel_clusters_file.exist?
+    catalog[:cap_land_parcels] = { file: Hajimari.cap_land_parcels_file.basename.to_s, nature: 'cap_land_parcels' } if Hajimari.cap_land_parcels_file.exist?
+    catalog[:cultivable_zones] = { file: Hajimari.cultivable_zones_file.basename.to_s, nature: 'cultivable_zones' } if Hajimari.cultivable_zones_file.exist?
+    catalog[:buildings] = { file: Hajimari.buildings_file.basename.to_s, nature: 'buildings' } if Hajimari.buildings_file.exist?
+    catalog[:storages] = { file: Hajimari.storages_file.basename.to_s, nature: 'storages' } if Hajimari.storages_file.exist?
+
+    manifest = YAML.load_file(Hajimari.manifest_file)
+
+    manifest.deep_merge!({ imports: { hajimari: catalog } })
+
+    File.write(Hajimari.manifest_file, manifest.to_yaml)
+
   end
 
   def run

@@ -20,8 +20,8 @@
 class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepController
 
   def zones_steps
-    if Hajimari.zones_file.exist?
-      file = File.read(Hajimari.zones_file)
+    if Hajimari.buildings_file.exist?
+      file = File.read(Hajimari.buildings_file)
       unless file.blank?
         zones_geojson = JSON.parse(file)
         return zones_geojson['features'].collect{ |k| k['properties']['name'] }
@@ -65,14 +65,14 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
 
       if @zones_geojson['features'].present? and @zones_geojson['features'].length == 1
 
-        file = File.read(Hajimari.zones_file)
+        file = File.read(Hajimari.buildings_file)
         json = JSON.parse(file)
 
         json['features'].each do |k|
           k['properties']['divisions'] = JSON.parse(params[:shape]) if k['properties']['name'] == params[:attributes][:current_zone]
         end
 
-        file_saved = true if File.write Hajimari.zones_file, json.to_json
+        file_saved = true if File.write Hajimari.buildings_file, json.to_json
       end
     end
 
@@ -96,8 +96,8 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
     end
     @zones = (manifest[:zones] || {}).deep_symbolize_keys
 
-    if Hajimari.zones_file.exist?
-      file = File.read(Hajimari.zones_file)
+    if Hajimari.buildings_file.exist?
+      file = File.read(Hajimari.buildings_file)
 
       if not file.blank? and ::Charta::GeoJSON.valid?(file)
         zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil

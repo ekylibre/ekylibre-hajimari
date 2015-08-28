@@ -1,5 +1,7 @@
+<% unless @import_file.blank? %>
 var html = '<%= file_slice_tag @import_file %>';
 $el = $(html).hide();
 $('.file-burger').append($el);
 $el.slideDown();
 $('.file-uploader').find(".spinner-loading").css('visibility', 'hidden');
+<% end %>

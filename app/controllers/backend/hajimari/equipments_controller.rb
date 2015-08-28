@@ -93,8 +93,8 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     zones = []
 
 
-    if Hajimari.zones_file.exist?
-      file = File.read(Hajimari.zones_file)
+    if Hajimari.buildings_file.exist?
+      file = File.read(Hajimari.buildings_file)
 
       if not file.blank? and ::Charta::GeoJSON.valid?(file)
         zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}

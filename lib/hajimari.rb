@@ -7,35 +7,42 @@ module Hajimari
     end
 
     def manifest_file
-      root.join("manifest.yml")
+      root.join('manifest.yml')
     end
 
     def cap_import_file
-      root.join('cap_import_file.xml')
+      hajimari_imports_dir.join('cap_import_file.xml')
     end
 
     def cap_land_parcel_clusters_file
-      root.join('cap_land_parcel_clusters.json')
+      hajimari_imports_dir.join('cap_land_parcel_clusters.json')
     end
 
     def cap_land_parcels_file
-      root.join('cap_land_parcels.json')
+      hajimari_imports_dir.join('cap_land_parcels.json')
     end
 
     def cultivable_zones_file
-      root.join('cultivable_zones.json')
+      hajimari_imports_dir.join('cultivable_zones.json')
     end
 
-    def zones_file
-      root.join('zones.json')
+    def buildings_file
+      hajimari_imports_dir.join('buildings.json')
+    end
+
+    def storages_file
+      hajimari_imports_dir.join('storages.json')
+    end
+
+    ### import directories definition ###
+    def hajimari_imports_dir
+      path = root.join('imports', 'hajimari')
+      FileUtils.mkdir_p root.join('imports', 'hajimari') unless path.exist?
+      path
     end
 
     def manual_imports_dir
       root.join('imports', 'manual')
-    end
-
-    def storages_file
-      root.join('storages.json')
     end
 
   end

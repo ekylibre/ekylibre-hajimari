@@ -68,10 +68,12 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     end
 
     #load cap shapes
-    cap_import = CapImport.new({file: Hajimari.cap_import_file})
+    if Hajimari.cap_import_file.exist?
+      cap_import = CapImport.new({file: Hajimari.cap_import_file})
+      cap_import.shapes({of: [:land_parcel_clusters]})
+      cap_geojson = cap_import.as_geojson
+    end
 
-    cap_import.shapes({of: [:land_parcel_clusters]})
-    cap_geojson = cap_import.as_geojson
 
     #load user-defined shapes
     @firstrun_geojson = {}
@@ -84,10 +86,10 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
 
     #if user hasn't his own shapes.
     if @firstrun_geojson.empty?
-      @firstrun_geojson = cap_geojson
+      @firstrun_geojson = cap_geojson unless cap_geojson.nil?
     end
 
-    @clusters_geojson = cap_geojson
+    @clusters_geojson = cap_geojson unless cap_geojson.nil?
 
     return manifest
   end
