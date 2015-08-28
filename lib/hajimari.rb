@@ -30,10 +30,6 @@ module Hajimari
       root.join('zones.json')
     end
 
-    def building_divisions_file(zone = nil)
-      root.join("building_divisions.#{zone || '*'}.json")
-    end
-
     def manual_imports_dir
       root.join('imports', 'manual')
     end

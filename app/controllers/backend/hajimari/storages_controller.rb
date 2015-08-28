@@ -71,10 +71,18 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
 
     reference_geojson = []
 
-    Dir.glob(Hajimari.building_divisions_file) do |file|
-      file = File.read(file)
-      unless file.blank?
-        reference_geojson << JSON.parse(file)
+    if Hajimari.zones_file.exist?
+      file = File.read(Hajimari.zones_file)
+
+      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+        zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
+
+        building_divisions = zones_geojson.fetch('features',{}).collect{ |k| k['properties']['divisions'] }
+
+        if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
+          reference_geojson << building_divisions
+          reference_geojson.flatten!
+        end
       end
     end
 

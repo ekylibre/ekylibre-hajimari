@@ -92,10 +92,19 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
 
     zones = []
 
-    Dir.glob(Hajimari.building_divisions_file) do |file|
-      file = File.read(file)
-      unless file.blank?
-        zones << JSON.parse(file)
+
+    if Hajimari.zones_file.exist?
+      file = File.read(Hajimari.zones_file)
+
+      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+        zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
+
+        building_divisions = zones_geojson.fetch('features',{}).collect{ |k| k['properties']['divisions'] }
+
+        if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
+          zones << building_divisions
+          zones.flatten!
+        end
       end
     end
 
@@ -112,7 +121,7 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     end
 
     @equipments = (manifest[:equipments] || []).collect do |equipment|
-      ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type], zone: equipment[:zone])
+      ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type], zone:(@zones.include? equipment[:zone]) ? equipment[:zone] : '')
     end
 
     session.delete(:equipments)
