@@ -24,7 +24,6 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
 
     checker = check_manifest
 
-
     steps = get_steps - [:validations]
 
     @checker = []
@@ -44,6 +43,7 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
     checker[:global_settings] = true unless manifest[:country].blank? or manifest[:language].blank?
     checker.merge!(manifest.except(:imports))
     checker.merge!(manifest[:imports].fetch(:hajimari, {}))
+    checker[:building_divisions] = true if manifest[:imports].try(:[], :hajimari).try(:[], :buildings)
     checker[:file_imports] = true if manifest[:imports].key? :manual and manifest[:imports][:manual].present?
     checker
   end

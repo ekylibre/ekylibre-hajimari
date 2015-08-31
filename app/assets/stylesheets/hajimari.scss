@@ -11,10 +11,11 @@
 .step-breadcrumbs > .step-breadcrumbs-step:first-child.active > .progress > .progress-bar {width:0%;}
 .step-breadcrumbs > .step-breadcrumbs-step:last-child.active > .progress > .progress-bar {width: 100%;}
 .step-breadcrumbs > .step-breadcrumbs-step.disabled > .step-breadcrumbs-dot {background-color: #fff;}
+.step-breadcrumbs > .step-breadcrumbs-step.disabled > .step-breadcrumbs-dot:hover {background: lighten(#688ED8, 17%); pointer-events: auto; transition: background ease 0.4s;}
 .step-breadcrumbs > .step-breadcrumbs-step.disabled > .step-breadcrumbs-dot:after {opacity: 0;}
 .step-breadcrumbs > .step-breadcrumbs-step:first-child  > .progress {left: 50%; width: 50%;}
 .step-breadcrumbs > .step-breadcrumbs-step:last-child  > .progress {width: 50%;}
-.step-breadcrumbs > .step-breadcrumbs-step.disabled a.step-breadcrumbs-dot{ pointer-events: none; }
+//.step-breadcrumbs > .step-breadcrumbs-step.disabled a.step-breadcrumbs-dot{ pointer-events: none; }
 
 .progress {
   overflow: hidden;
@@ -119,7 +120,7 @@ html.zen {
     background-color: #fff;
     border: 1px solid #ddd;
     color: black;
-    //cursor: pointer;
+    position: relative;
 
     .label {
       display: inline-block;

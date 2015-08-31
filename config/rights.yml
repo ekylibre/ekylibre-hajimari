@@ -17,6 +17,7 @@ first_run:
     - "backend/hajimari/zones#show"
     - "backend/hajimari/building_divisions#show"
     - "backend/hajimari/storages#show"
+    - "backend/hajimari/file_imports#show"
     - "backend/hajimari/equipments#show"
   execute:
     dependencies:

@@ -59,7 +59,7 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
   def compute
     file_saved = false
 
-    unless params[:shape].blank? or params[:attributes][:current_zone].blank? or not zones_steps.find_index(params[:attributes][:current_zone]) or not ::Charta::GeoJSON.valid?(params[:shape])
+    unless params[:shape].blank? or params[:attributes][:current_zone].blank? or not zones_steps.find_index(params[:attributes][:current_zone]) or not ::Charta::GeoJSON.valid?(params[:shape]) or params[:attributes][:current_zone_internal_id].blank?
 
       load_settings params[:attributes][:current_zone]
 
@@ -68,8 +68,8 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
         file = File.read(Hajimari.buildings_file)
         json = JSON.parse(file)
 
-        json['features'].each do |k|
-          k['properties']['divisions'] = JSON.parse(params[:shape]) if k['properties']['name'] == params[:attributes][:current_zone]
+        json.fetch('features',{}).each do |k|
+          k['properties']['divisions'] = JSON.parse(params[:shape]) if k['properties']['internal_id'] == params[:attributes][:current_zone_internal_id].to_i
         end
 
         file_saved = true if File.write Hajimari.buildings_file, json.to_json
@@ -115,6 +115,7 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
       @zones_geojson = zones_geojson
 
       @zones[:current_zone] = zone
+      @zones[:current_zone_internal_id] = @zones_geojson.try(:[], 'features').collect {|k| k.try(:[], 'properties').try(:[], 'internal_id') }.first
 
       building_divisions = @zones_geojson['features'].collect{ |k| k['properties']['divisions'] }
 

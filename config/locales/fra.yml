@@ -65,3 +65,4 @@ fra:
     min_level: 'Niveau min'
     max_level: 'Niveau max'
     buildings: 'Bâtiments'
+    imported_file: 'Votre fichier a été importé'
