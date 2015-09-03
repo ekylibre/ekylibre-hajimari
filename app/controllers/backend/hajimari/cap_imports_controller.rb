@@ -24,7 +24,6 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
   end
 
   def edit
-    manifest = load_settings
   end
 
   def update
@@ -53,18 +52,6 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
     respond_to do |format|
       format.js
     end
-  end
-
-  protected
-
-  def load_settings
-    manifest = {}
-    if Hajimari.manifest_file.exist?
-      manifest = YAML.load_file(Hajimari.manifest_file)
-    else
-      FileUtils.mkdir_p Hajimari.manifest_file.dirname
-    end
-    return manifest
   end
 
 end

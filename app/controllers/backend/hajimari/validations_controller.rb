@@ -41,10 +41,10 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
     manifest.deep_symbolize_keys!
 
     checker[:global_settings] = true unless manifest[:country].blank? or manifest[:language].blank?
-    checker.merge!(manifest.except(:imports))
-    checker.merge!(manifest[:imports].fetch(:hajimari, {}))
-    checker[:building_divisions] = true if manifest[:imports].try(:[], :hajimari).try(:[], :buildings)
-    checker[:file_imports] = true if manifest[:imports].key? :manual and manifest[:imports][:manual].present?
+    checker.merge!(manifest.except(:files))
+    checker.merge!(manifest[:files].fetch(Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym, {}))
+    checker[:building_divisions] = true if manifest[:files].try(:[], Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym).try(:[], :buildings)
+    checker[:file_imports] = true if manifest[:files].key? :manual and manifest[:files][:manual].present?
     checker
   end
 
@@ -52,16 +52,18 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
 
     catalog = {}
 
-    catalog[:cap_imports] = { file: Hajimari.cap_import_file.basename.to_s, nature: 'cap_imports' } if Hajimari.cap_import_file.exist?
-    catalog[:cap_land_parcel_clusters] = { file: Hajimari.cap_land_parcel_clusters_file.basename.to_s, nature: 'cap_land_parcel_clusters' } if Hajimari.cap_land_parcel_clusters_file.exist?
-    catalog[:cap_land_parcels] = { file: Hajimari.cap_land_parcels_file.basename.to_s, nature: 'cap_land_parcels' } if Hajimari.cap_land_parcels_file.exist?
-    catalog[:cultivable_zones] = { file: Hajimari.cultivable_zones_file.basename.to_s, nature: 'cultivable_zones' } if Hajimari.cultivable_zones_file.exist?
-    catalog[:buildings] = { file: Hajimari.buildings_file.basename.to_s, nature: 'buildings' } if Hajimari.buildings_file.exist?
-    catalog[:storages] = { file: Hajimari.storages_file.basename.to_s, nature: 'storages' } if Hajimari.storages_file.exist?
+    catalog[:cap_imports] = { file: Hajimari.cap_import_file.relative_path_from(Hajimari.root).to_s, nature: 'cap_imports' } if Hajimari.cap_import_file.exist?
+    catalog[:cap_land_parcel_clusters] = { file: Hajimari.cap_land_parcel_clusters_file.relative_path_from(Hajimari.root).to_s, nature: 'cap_land_parcel_clusters' } if Hajimari.cap_land_parcel_clusters_file.exist?
+    catalog[:cap_land_parcels] = { file: Hajimari.cap_land_parcels_file.relative_path_from(Hajimari.root).to_s, nature: 'cap_land_parcels' } if Hajimari.cap_land_parcels_file.exist?
+    catalog[:cultivable_zones] = { file: Hajimari.cultivable_zones_file.relative_path_from(Hajimari.root).to_s, nature: 'cultivable_zones' } if Hajimari.cultivable_zones_file.exist?
+    catalog[:buildings] = { file: Hajimari.buildings_file.relative_path_from(Hajimari.root).to_s, nature: 'buildings' } if Hajimari.buildings_file.exist?
+    catalog[:storages] = { file: Hajimari.storages_file.relative_path_from(Hajimari.root).to_s, nature: 'storages' } if Hajimari.storages_file.exist?
 
     manifest = YAML.load_file(Hajimari.manifest_file)
 
-    manifest.deep_merge!({ imports: { hajimari: catalog } })
+    hash = {}
+    hash[Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s] = catalog
+    manifest.deep_merge!({ files: hash })
 
     File.write(Hajimari.manifest_file, manifest.to_yaml)
 

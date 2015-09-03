@@ -40,13 +40,13 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
     file_delete = false
 
     unless params[:id].blank?
-      index = manifest[:imports][:manual].find_index { |k| k.keys.include? params[:id].to_sym }
+      index = manifest[:files].try(:[], :manual).try(:[], params[:id].to_sym)
 
-      unless index.nil?
-        manifest[:imports][:manual].delete_at index
+      unless index.blank?
+        manifest[:files][:manual].except!(params[:id].to_sym)
         File.write(Hajimari.manifest_file, manifest.to_yaml)
 
-        File.delete(Hajimari.manual_imports_dir.join(params[:id]))
+        FileUtils.remove_dir Hajimari.manual_imports_dir.join(params[:id])
 
         file_delete = true
       end
@@ -61,30 +61,32 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
   end
 
   def upload
-    file_upload = false
     @import_file = {}
+    import_file = {}
 
     if remotipart_submitted?
       uploaded = params[:file]
       nature = params[:nature]
 
       unless uploaded.blank? or nature.blank?
-        FileUtils.mkdir_p Hajimari.manual_imports_dir
 
         key = Time.now.to_i.to_s + Time.now.usec.to_s
+        path = Hajimari.manual_imports_dir.join(key)
 
-        if File.write(Hajimari.manual_imports_dir.join(key), uploaded.read)
+        FileUtils.mkdir_p path
 
-          @import_file[key.to_sym] = { file: uploaded.original_filename, nature: nature }
+        if File.write(path.join(uploaded.original_filename), uploaded.read)
+
+          import_file[key.to_sym] = { file: path.join(uploaded.original_filename).relative_path_from(Hajimari.root).to_s, nature: nature }
 
           manifest = load_settings
 
-          manifest[:imports][:manual] ||= []
-          manifest[:imports][:manual] << @import_file
+          manifest[:files][:manual] ||= {}
+          manifest[:files][:manual].deep_merge!(import_file)
 
           File.write(Hajimari.manifest_file, manifest.to_yaml)
 
-          file_upload = true
+          @import_file[key.to_sym] = { file: uploaded.original_filename, nature: nature }
         end
 
 
@@ -106,8 +108,10 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    @files = if manifest.has_key? :imports and manifest[:imports].has_key? :manual then manifest[:imports][:manual] else [] end
-
+    @files = manifest.try(:[], :files).try(:[], :manual).deep_symbolize_keys!
+    @files.each_key do |k|
+      @files[k].inject(@files[k]){|h, (k, v)| h[:file] = Pathname(Hajimari.root.join(h[:file])).basename.to_s; h}
+    end
     @natures = Nomen::ExchangeNature.list.collect { |item| [item.human_name, item.name] }
 
     return manifest

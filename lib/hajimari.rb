@@ -36,13 +36,13 @@ module Hajimari
 
     ### import directories definition ###
     def hajimari_imports_dir
-      path = root.join('imports', 'hajimari')
-      FileUtils.mkdir_p root.join('imports', 'hajimari') unless path.exist?
+      path = root.join('auto')
+      FileUtils.mkdir_p root.join('auto') unless path.exist?
       path
     end
 
     def manual_imports_dir
-      root.join('imports', 'manual')
+      root.join('manual')
     end
 
   end
