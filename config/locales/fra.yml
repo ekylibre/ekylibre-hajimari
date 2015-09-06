@@ -13,7 +13,7 @@ fra:
     backend/hajimari/cap_imports:
       edit: "Import Déclaration TéléPAC"
     backend/hajimari/cap_land_parcel_clusters:
-      edit: "Ilôts PAC"
+      edit: "Îlots PAC"
     backend/hajimari/cap_land_parcels:
       edit: "Parcelles PAC"
     backend/hajimari/cultivable_zones:
@@ -25,7 +25,7 @@ fra:
     backend/hajimari/storages:
       edit: "Silos et cuves"
     backend/hajimari/equipments:
-      edit: "Equipements"
+      edit: "Équipements"
     backend/hajimari/file_imports:
       edit: "Import de fichiers"
     backend/hajimari/validations:
@@ -34,13 +34,13 @@ fra:
     activities: "Activités"
     global_settings: "Paramètres généraux"
     cap_imports: "Import TéléPAC"
-    cap_land_parcel_clusters: "Ilôts PAC"
+    cap_land_parcel_clusters: "Îlots PAC"
     cap_land_parcels: "Parcelles PAC"
     cultivable_zones: "Zones cultivables"
     zones: "Bâtiments"
     building_divisions: "Zones de bâtiment"
     storages: "Silos et cuves"
-    equipments: "Equipements"
+    equipments: "Équipements"
     file_imports: "Import de fichiers"
     validations: "Finalisation"
     confirm_sentence: "Êtes-vous sûr?"
@@ -49,10 +49,10 @@ fra:
     level: "Niveau"
     unamed: "Sans nom"
     delete_shape: "Supprimer la forme"
-    reference_cap_clusters: "Ilôts PAC de référence"
-    cap_clusters: "Ilôts PAC"
-    edited_cap_clusters: 'Ilôts PAC modifiés'
-    cap_cluster_prefix: 'Ilôt PAC n° '
+    reference_cap_clusters: "Îlots PAC de référence"
+    cap_clusters: "Îlots PAC"
+    edited_cap_clusters: 'Îlots PAC modifiés'
+    cap_cluster_prefix: 'Îlot PAC n° '
     cap_parcels: 'Parcelles PAC'
     parcels: 'Parcelles'
     cultivable_zones: 'Zones cultivables'

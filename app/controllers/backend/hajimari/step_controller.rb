@@ -21,28 +21,39 @@ class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
 
   STEPS = [:global_settings, :activities, :cap_imports, :cap_land_parcel_clusters, :cap_land_parcels, :cultivable_zones, :zones, :building_divisions, :storages, :equipments, :file_imports, :validations]
 
+  helper_method :next_step_path, :previous_step_path
+  
+  hide_action :get_steps
   def get_steps
     STEPS
   end
 
   protected
 
-  def redirect_to_next_step
+  def next_step_path
     step = controller_name.to_sym
     unless index = STEPS.find_index(step)
       raise "Unable to determine next step from #{step}"
     end
     following = STEPS[index + 1]
-    redirect_to controller: following, action: :show
+    {controller: following, action: :show}
   end
 
-  def redirect_to_previous_step
+  def redirect_to_next_step
+    redirect_to next_step_path
+  end
+
+  def previous_step_path
     step = controller_name.to_sym
     unless index = STEPS.find_index(step)
       raise "Unable to determine previous step from #{step}"
     end
     preceding = STEPS[index - 1]
-    redirect_to controller: preceding, action: :show
+    {Controller: preceding, action: :show}
   end
 
+  def redirect_to_previous_step
+    redirect_to previous_step_path
+  end
+  
 end

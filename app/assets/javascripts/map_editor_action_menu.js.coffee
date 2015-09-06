@@ -22,7 +22,6 @@
 
     template: (properties) ->
       html = "<div class='item' data-internal-id='#{properties.internal_id}'>"
-      html += "<div class='label'>#{properties.name || properties.id}</div>"
       html += "<div class='actions'>"
 
       if @options.storageZones?
@@ -61,9 +60,10 @@
 
 
       if properties.removable? and properties.removable == true
-        html += "<button class='close' data-action='delete'>&times;</button>"
+        html += "<button class='close' data-action='delete'></button>"
 
       html += "</div>"
+      html += "<div class='item-label'>#{properties.name || properties.id}</div>"
       html += "</div>"
       $(html)
 

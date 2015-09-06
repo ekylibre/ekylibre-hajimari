@@ -1,8 +1,9 @@
 = step_breadcrumbs_tag
 = form_tag({action: :update}, {method: :put}) do
-  - for setting, value in @settings
-    = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "manifest[#{setting}]"}
+  .form-fields
+    - for setting, value in @settings
+      = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "manifest[#{setting}]"}
 
   = form_actions do
-    = submit_tag :next.tl, class: 'primary'
     = link_to :cancel.tl, :back, class: 'btn'
+    = submit_tag :next.tl, class: 'primary'

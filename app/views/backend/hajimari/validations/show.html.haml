@@ -1,14 +1,17 @@
 = step_breadcrumbs_tag
-- @checker.each do |step|
-  .row
-    .col-md-8.col-md-offset-2
-      .col-md-3=step[:label]
-      .col-md-6{style: 'border-bottom: 1px dotted #333;height: 16px;'}
-      .col-md-1=(step[:checked] ? 'OK': 'Manquant')
-.row
-  .col-md-6.col-md-offset-6
-    = button_to(:reset.tl, {action: :delete}, method: :delete, class: 'btn caution', data: { confirm: :confirm_sentence.tl })
 = form_tag({action: :run}, {method: :post}) do
+  .form-fields
+    - @checker.each do |step|
+      .row
+        .col-md-8.col-md-offset-2
+          .col-md-3= step[:label]
+          .col-md-6{style: 'border-bottom: 1px dotted #333;height: 16px;'}
+          .col-md-1
+            - if step[:checked]
+              .label.label-success= 'OK'
+            - else
+              .label.label-warning= 'Manquant'
   = form_actions do
     = submit_tag :run.tl, class: 'primary'
     = link_to :cancel.tl, :back, class: 'btn'
+    = button_to(:reset.tl, {action: :delete}, method: :delete, class: 'btn caution', data: { confirm: :confirm_sentence.tl })

@@ -42,14 +42,6 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     redirect_to_previous_step
   end
 
-  def load_equipments
-    equipments = []
-    session[:equipments].each do |equipment|
-      equipments << ::HajimariEquipment.new(equipment)
-    end
-    equipments
-  end
-
   def compute
     @equipments = load_equipments
 
@@ -80,6 +72,15 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
   end
 
   protected
+
+  # Load equipments from session
+  def load_equipments
+    equipments = []
+    session[:equipments].each do |equipment|
+      equipments << ::HajimariEquipment.new(equipment)
+    end
+    equipments
+  end
 
   def load_settings
     manifest = {}

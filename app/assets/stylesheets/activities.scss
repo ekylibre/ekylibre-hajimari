@@ -7,7 +7,7 @@
 $border-width: round(0.3*$default-gap);
 
 .activities {
-  padding: $default-gap;
+  margin-bottom: $zen-form-fields-vertical-padding;
   @include columns(4);
   @include respond-to-smaller-than(normal) {
     @include columns(3);

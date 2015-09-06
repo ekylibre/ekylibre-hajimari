@@ -1,6 +1,15 @@
-$zen-padding : 4vh;
-$zen-w-padding : 4vw;
-$zen-lh-header: 6vh;
-$zen-step-breadcrumbs: 12vh;
-$zen-bc-padding: 2vh;
-$zen-form-actions-height: 3vh;
+$action-menu-background: white;
+
+$zen-form-fields-vertical-padding: 5vh;
+$zen-form-fields-horizontal-padding: 5vw;
+$zen-form-actions-height: 60px;
+
+$step-breadcrumbs-color: $active-color;
+$step-breadcrumbs-size: 28px;
+$step-breadcrumbs-thickness: $default-gap;
+$step-breadcrumbs-font-size: $fs-small;
+$step-breadcrumbs-line-height: $lh-normal;
+$step-breadcrumbs-padding: $step-breadcrumbs-thickness;
+$step-breadcrumbs-inner-height: $step-breadcrumbs-line-height + $step-breadcrumbs-size + $step-breadcrumbs-padding;
+$step-breadcrumbs-height: $step-breadcrumbs-inner-height + $step-breadcrumbs-padding;
+

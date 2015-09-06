@@ -1,4 +1,3 @@
-# encoding: utf-8
 # == License
 # Ekylibre - Simple agricultural ERP
 # Copyright (C) 2015 Brice Texier
@@ -118,6 +117,7 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
       @zones_geojson = zones_geojson
 
       @zones[:current_zone] = zone
+      # FIXME @zones_geojson seems to be empty
       @zones[:current_zone_internal_id] = @zones_geojson.try(:[], 'features').collect {|k| k.try(:[], 'properties').try(:[], 'internal_id') }.first
 
       building_divisions = @zones_geojson['features'].collect{ |k| k['properties']['divisions'] }

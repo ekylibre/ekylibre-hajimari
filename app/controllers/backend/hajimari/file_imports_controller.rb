@@ -1,4 +1,3 @@
-# encoding: utf-8
 # == License
 # Ekylibre - Simple agricultural ERP
 # Copyright (C) 2015 Brice Texier
@@ -108,6 +107,8 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
+    manifest[:files] ||= {}
+    manifest[:files][:manual] ||= {}
     @files = manifest.deep_symbolize_keys!.try(:[], :files).try(:[], :manual)
     @files.each_key do |k|
       @files[k].inject(@files[k]){|h, (k, v)| h[:file] = Pathname(Hajimari.root.join(h[:file])).basename.to_s; h}

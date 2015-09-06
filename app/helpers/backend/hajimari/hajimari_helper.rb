@@ -1,3 +1,4 @@
+# coding: utf-8
 #TIPS: restart server on update
 module Backend::Hajimari::HajimariHelper
   def step_breadcrumbs_tag
@@ -44,11 +45,12 @@ module Backend::Hajimari::HajimariHelper
     html = ''
 
     html += content_tag(:div, {class: 'file-slice'}) do
-        content_tag(:div, "#{file}", class: 'label') + content_tag(:div, "(#{nature})", class: 'sublabel') +
-        content_tag(:div, class: 'actions') do
-          button_to('×', { action: 'delete', id: internal_id }, method: :delete, remote: true, data: {action: 'delete'})
-        end
-      end
+      content_tag(:div, class: 'actions') do
+        link_to('', { action: 'delete', id: internal_id }, method: :delete, remote: true, data: {action: 'delete'})
+      end +
+        content_tag(:div, file, class: 'file-name') +
+        content_tag(:div, nature, class: 'file-type')
+    end
     html.html_safe
   end
 end

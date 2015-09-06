@@ -1,21 +1,23 @@
 = step_breadcrumbs_tag
-.file-import
-  -#.file-recipe #set for explanation
-  .file-uploader
-    = form_tag({action: :upload}, {remote: true}) do
-      = field 'Format de fichier', {datatype: :choice, choices: @natures, name: 'nature'}
-      .control-group
-        = label_tag :file, 'Fichier à importer' ,class: 'control-label'
-        .controls
-          = file_field_tag 'file'
-      .control-group
-        .controls
-          = submit_tag I18n.t 'access.interactions.execute', class: 'btn'
-          = content_tag(:div, content_tag(:i), class: 'spinner-loading')
-.file-burger
-  - @files.keys.each do |k|
-    = file_slice_tag @files.slice(k)
-= form_tag({action: :update}, {method: :put}) do
-  = form_actions do
-    = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
-    = submit_tag :next.tl, class: 'primary'
+.form
+  .form-map
+    .file-import
+      -#.file-recipe #set for explanation
+      .file-uploader
+        = form_tag({action: :upload}, {remote: true}) do
+          = field 'Format de fichier', {datatype: :choice, choices: @natures, name: 'nature'}
+          .control-group
+            = label_tag :file, 'Fichier à importer' ,class: 'control-label'
+            .controls
+              = file_field_tag 'file'
+          .control-group
+            .controls
+              = submit_tag I18n.t 'access.interactions.execute', class: 'btn'
+              = content_tag(:div, content_tag(:i), class: 'spinner-loading')
+    .file-burger
+      - @files.keys.each do |k|
+        = file_slice_tag @files.slice(k)
+  = form_tag({action: :update}, {method: :put}) do
+    = form_actions do
+      = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
+      = submit_tag :next.tl, class: 'primary'
