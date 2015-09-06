@@ -7,7 +7,7 @@
         = file_field_tag 'cap_file'
     .control-group
       .controls
-        = submit_tag I18n.t 'access.interactions.execute', class: 'btn'
+        = submit_tag :import.tl, class: 'btn'
   %div.render
   = form_tag({action: :update}, {method: :put}) do
     = form_actions do

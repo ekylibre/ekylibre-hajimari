@@ -63,7 +63,7 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
   def load_settings
     manifest = {}
     if Hajimari.manifest_file.exist?
-      manifest = YAML.load_file(Hajimari.manifest_file)
+      manifest = YAML.load_file(Hajimari.manifest_file).deep_symbolize_keys
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end

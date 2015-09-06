@@ -19,6 +19,7 @@ first_run:
     - "backend/hajimari/storages#show"
     - "backend/hajimari/file_imports#show"
     - "backend/hajimari/equipments#show"
+    - "backend/hajimari/validations#delete"
   execute:
     dependencies:
     - write-first_run

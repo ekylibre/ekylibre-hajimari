@@ -20,21 +20,21 @@
 class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepController
 
   def zones_steps
+    zones_geojson = []
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)
       unless file.blank?
-        zones_geojson = JSON.parse(file)
-        return zones_geojson['features'].collect{ |k| k['properties']['name'] }
+        zones = JSON.parse(file)
+        zones_geojson = zones['features'].collect{ |k| k['properties']['name'] }
       end
     end
+    zones_geojson
   end
 
-  def redirect_to_next_zone(zone)
+  def redirect_to_zone(zone)
     index = zones_steps.find_index(zone)
-    if index + 1 > (zones_steps.length - 1)
-      redirect_to_next_step
-    else
-      zone = zones_steps.at(index + 1)
+    unless index.nil?
+      zone = zones_steps.at(index)
       redirect_to action: :edit, current_zone: zone
      end
   end
@@ -47,9 +47,12 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
     manifest = load_settings params['current_zone']
   end
 
-  def update
-    redirect_to_next_zone params[:current_zone]
+  def switch_building
+    redirect_to_zone params[:zone]
+  end
 
+  def update
+    redirect_to_next_step
   end
 
   def go_back
@@ -90,11 +93,11 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
   def load_settings(zone = nil)
     manifest = {}
     if Hajimari.manifest_file.exist?
-      manifest = YAML.load_file(Hajimari.manifest_file)
+      manifest = YAML.load_file(Hajimari.manifest_file).deep_symbolize_keys
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @zones = (manifest[:zones] || {}).deep_symbolize_keys
+    @zones = (manifest[:zones] || {})
 
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)

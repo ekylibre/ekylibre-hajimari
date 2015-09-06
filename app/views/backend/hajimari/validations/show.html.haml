@@ -5,6 +5,9 @@
       .col-md-3=step[:label]
       .col-md-6{style: 'border-bottom: 1px dotted #333;height: 16px;'}
       .col-md-1=(step[:checked] ? 'OK': 'Manquant')
+.row
+  .col-md-6.col-md-offset-6
+    = button_to(:reset.tl, {action: :delete}, method: :delete, class: 'btn caution', data: { confirm: :confirm_sentence.tl })
 = form_tag({action: :run}, {method: :post}) do
   = form_actions do
     = submit_tag :run.tl, class: 'primary'

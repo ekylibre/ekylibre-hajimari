@@ -42,7 +42,6 @@
 
     $el.on 'mapeditor:feature_add', (e, shape) ->
       $el.mapeditoractionmenu 'insert', shape
-#      $el.mapeditor 'update'
 
     $el.on 'mapeditor:feature_update', (e, shape) ->
       $el.mapeditoractionmenu 'update', shape

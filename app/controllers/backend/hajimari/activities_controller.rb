@@ -35,7 +35,7 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
       h[a] = {}
       h
     end
-    File.write(Hajimari.manifest_file, manifest.to_yaml)
+    File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
     redirect_to_next_step
   end
 
@@ -48,7 +48,7 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
   def load_settings
     manifest = {}
     if Hajimari.manifest_file.exist?
-      manifest = YAML.load_file(Hajimari.manifest_file)
+      manifest = YAML.load_file(Hajimari.manifest_file).deep_symbolize_keys
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end

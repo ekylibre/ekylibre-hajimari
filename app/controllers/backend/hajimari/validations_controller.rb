@@ -33,6 +33,16 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
     end
   end
 
+  def delete
+
+    FileUtils.remove_dir Hajimari.manual_imports_dir if Hajimari.manual_imports_dir.exist?
+    FileUtils.remove_dir Hajimari.hajimari_imports_dir if Hajimari.hajimari_imports_dir.exist?
+    File.write(Hajimari.manifest_file, {}.to_yaml)
+
+
+    redirect_to controller: :global_settings, action: :show
+  end
+
   def check_manifest
     checker = {}
 
@@ -63,7 +73,7 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
 
     hash = {}
     hash[Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s] = catalog
-    manifest.deep_merge!({ files: hash })
+    manifest.deep_merge!({ files: hash }).deep_stringify_keys!
 
     File.write(Hajimari.manifest_file, manifest.to_yaml)
 

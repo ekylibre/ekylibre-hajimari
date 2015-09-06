@@ -65,4 +65,7 @@ fra:
     min_level: 'Niveau min'
     max_level: 'Niveau max'
     buildings: 'Bâtiments'
+    equipment_zone: 'Emplacement'
+    equipment_type: "Type d'équipement"
+    equipment_name: "Nom de l'équipement"
     imported_file: 'Votre fichier a été importé'

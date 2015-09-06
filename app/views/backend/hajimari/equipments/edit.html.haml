@@ -1,10 +1,14 @@
 = step_breadcrumbs_tag
 = form_tag({action: :compute}, {remote: true}) do
-
-  = field "Nom de l'équipement", {datatype: :string, name: 'equipment[name]'}
-  = field "Type d'équipement", {datatype: :choice, choices: @types, name: 'equipment[type]'}
-  = field "Emplacement", {datatype: :choice, choices: @zones, name: 'equipment[zone]'}
-  = submit_tag :add.tl
+  = field :equipment_name.tl, {datatype: :string, name: 'equipment[name]'}
+  = field :equipment_type.tl, {datatype: :choice, choices: @types, name: 'equipment[type]'}
+  .control-group
+    = label_tag 'equipment[zone]', :equipment_zone.tl, class: 'control-label'
+    .controls
+      = select_tag 'equipment[zone]', options_for_select(@zones), include_blank: true
+  .control-group
+    .controls
+      = submit_tag :add.tl
 
 %table#equipments_table
   = render partial: 'equipment'

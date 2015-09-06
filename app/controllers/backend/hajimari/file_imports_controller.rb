@@ -44,7 +44,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
 
       unless index.blank?
         manifest[:files][:manual].except!(params[:id].to_sym)
-        File.write(Hajimari.manifest_file, manifest.to_yaml)
+        File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
 
         FileUtils.remove_dir Hajimari.manual_imports_dir.join(params[:id])
 
@@ -75,7 +75,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
 
         FileUtils.mkdir_p path
 
-        if File.write(path.join(uploaded.original_filename), uploaded.read)
+        if IO.copy_stream(uploaded.tempfile, path.join(uploaded.original_filename))
 
           import_file[key.to_sym] = { file: path.join(uploaded.original_filename).relative_path_from(Hajimari.root).to_s, nature: nature }
 
@@ -84,7 +84,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
           manifest[:files][:manual] ||= {}
           manifest[:files][:manual].deep_merge!(import_file)
 
-          File.write(Hajimari.manifest_file, manifest.to_yaml)
+          File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
 
           @import_file[key.to_sym] = { file: uploaded.original_filename, nature: nature }
         end
@@ -108,7 +108,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    @files = manifest.try(:[], :files).try(:[], :manual).deep_symbolize_keys!
+    @files = manifest.deep_symbolize_keys!.try(:[], :files).try(:[], :manual)
     @files.each_key do |k|
       @files[k].inject(@files[k]){|h, (k, v)| h[:file] = Pathname(Hajimari.root.join(h[:file])).basename.to_s; h}
     end

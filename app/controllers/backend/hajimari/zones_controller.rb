@@ -34,7 +34,7 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
         max_level: params[:max_level]
     }
 
-    File.write(Hajimari.manifest_file, manifest.to_yaml)
+    File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
     redirect_to_next_step
   end
 
@@ -69,7 +69,7 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
   def load_settings
     manifest = {}
     if Hajimari.manifest_file.exist?
-      manifest = YAML.load_file(Hajimari.manifest_file)
+      manifest = YAML.load_file(Hajimari.manifest_file).deep_symbolize_keys
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
