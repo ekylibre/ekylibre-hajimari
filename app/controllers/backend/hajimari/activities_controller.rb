@@ -1,4 +1,3 @@
-# encoding: utf-8
 # == License
 # Ekylibre - Simple agricultural ERP
 # Copyright (C) 2015 Brice Texier
@@ -26,6 +25,7 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
 
   def edit
     manifest = load_settings
+    @activities = manifest[:activities] || {}
   end
 
   def update
@@ -52,7 +52,6 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    @activities = (manifest["activities"] || {}).deep_symbolize_keys
     return manifest
   end
 

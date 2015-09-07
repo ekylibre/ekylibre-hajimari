@@ -1,4 +1,3 @@
-# encoding: utf-8
 # == License
 # Ekylibre - Simple agricultural ERP
 # Copyright (C) 2015 Brice Texier
@@ -46,7 +45,7 @@ class Backend::Hajimari::GlobalSettingsController < Backend::Hajimari::StepContr
     end
     @settings = {}
     [:country, :language].each do |preference_name|
-      @settings[preference_name] = manifest[preference_name.to_s]
+      @settings[preference_name] = manifest[preference_name]
     end
     # Enhance with browser detection
     @settings[:country]  ||= "fr"
