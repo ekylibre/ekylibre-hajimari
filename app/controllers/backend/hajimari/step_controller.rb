@@ -22,7 +22,7 @@ class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
   STEPS = [:global_settings, :activities, :cap_imports, :cap_land_parcel_clusters, :cap_land_parcels, :cultivable_zones, :zones, :building_divisions, :storages, :equipments, :file_imports, :validations]
 
   helper_method :next_step_path, :previous_step_path
-  
+
   hide_action :get_steps
   def get_steps
     STEPS
@@ -55,5 +55,5 @@ class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
   def redirect_to_previous_step
     redirect_to previous_step_path
   end
-  
+
 end

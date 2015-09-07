@@ -129,12 +129,12 @@
         }
       }
     }
-    
+
     .responsive-map {
       @include float(left);
       height: 100%;
     }
-    
+
     .file-import {
       @include float(left);
       height: 100%;
@@ -154,7 +154,7 @@
         }
       }
     }
-    
+
     .file-burger {
       @include float(left);
       @include box-sizing(border-box);
@@ -196,7 +196,7 @@
             margin-right: -1vw;
             @include box-shadow(none);
           }
-          
+
         }
       }
     }
