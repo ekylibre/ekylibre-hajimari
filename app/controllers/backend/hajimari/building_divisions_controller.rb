@@ -97,7 +97,6 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
     @zones = (manifest[:zones] || {})
-
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)
 
@@ -117,22 +116,23 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
       @zones_geojson = zones_geojson
 
       @zones[:current_zone] = zone
-      # FIXME @zones_geojson seems to be empty
-      @zones[:current_zone_internal_id] = @zones_geojson.try(:[], 'features').collect {|k| k.try(:[], 'properties').try(:[], 'internal_id') }.first
+      @zones[:current_zone_internal_id] = @zones_geojson.try(:[], 'features').collect {|k| k.try(:[], 'properties').try(:[], 'internal_id') }.first if @zones_geojson.try(:[], 'features')
 
-      building_divisions = @zones_geojson['features'].collect{ |k| k['properties']['divisions'] }
+      building_divisions = @zones_geojson['features'].collect{ |k| k['properties']['divisions'] } if @zones_geojson.try(:[], 'features')
 
-      if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
-        @firstrun_geojson = building_divisions.first
-      else
+      if not building_divisions.nil?
+        if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
+          @firstrun_geojson = building_divisions.first
+        else
+          @firstrun_geojson = @zones_geojson
 
-        @firstrun_geojson = @zones_geojson
-
-        @firstrun_geojson['features'].each_with_index do |k, v|
-          @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name')
+          if @firstrun_geojson.try(:[],'features')
+            @firstrun_geojson['features'].each_with_index do |k, v|
+              @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name')
+            end
+          end
         end
       end
-
     end
 
     return manifest

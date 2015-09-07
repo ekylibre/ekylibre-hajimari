@@ -67,7 +67,7 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    @parcels_geojson = {}
+    @parcels_geojson = nil
     if Hajimari.cap_land_parcels_file.exist?
       file = File.read(Hajimari.cap_land_parcels_file)
       if not file.blank? and ::Charta::GeoJSON.valid?(file)
@@ -80,12 +80,12 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
     if Hajimari.cultivable_zones_file.exist?
       file = File.read(Hajimari.cultivable_zones_file)
       if not file.blank? and ::Charta::GeoJSON.valid?(file)
-        @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
+        @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
       end
     end
 
     #if empty, load geometries from parcels
-    if @firstrun_geojson.empty?
+    if @firstrun_geojson.empty? and not @parcels_geojson.nil?
       @firstrun_geojson = @parcels_geojson
       @firstrun_geojson['features'].each { |k| k['properties']['name'] = nil }
     end
