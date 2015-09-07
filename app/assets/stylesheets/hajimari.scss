@@ -107,13 +107,16 @@
 .body-zen {
   #core {
     clear: both;
-    @include calc(height, "#{$zen-height} - #{$step-breadcrumbs-height + $zen-header-line-height}");
+    @include calc(height, "#{$zen-height} - #{$step-breadcrumbs-height} - #{$zen-header-line-height}");
     @include box-sizing(border-box);
     > form, > .form {
       height: 100%;
       .form-fields, .form-map {
         @include calc(height, "100% - #{$zen-form-actions-height}");
         @include box-sizing(border-box);
+        .nav-panel {
+          @include calc(height, "100% - #{10px * 2 + $lh-normal}");
+        }
       }
       .form-fields {
         padding: $zen-form-fields-vertical-padding $zen-form-fields-horizontal-padding;
