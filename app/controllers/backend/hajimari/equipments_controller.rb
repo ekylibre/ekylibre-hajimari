@@ -127,7 +127,7 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
 
     session.delete(:equipments)
     session[:equipments] = @equipments.as_json
-    
+
     # give equipment from nomenclature of variant = Nomen::ProductNatureVariant
     @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe, :spreader , :sprayer, :baler, :mower, :forager, :reaper, :trailer, :spreader_trailer, :silage_distributor].map{ |k| [Nomen::ProductNatureVariant[k].human_name, k] }
 
