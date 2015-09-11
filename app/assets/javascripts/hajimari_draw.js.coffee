@@ -20,7 +20,6 @@
             method: 'POST'
             data: data
             error: (request, status, error) ->
-              alert error
               false
             success: (data) ->
               true
@@ -30,10 +29,10 @@
       cap_geojson = $el.data('cap-geojson')
       geojson = $el.data('firstrun-geojson')
 
-      $el.mapeditor 'show', cap_geojson
-      $el.mapeditor 'edit', geojson
-      $el.mapeditor 'view', 'show'
-      $el.mapeditor 'view', 'edit' if geojson?
+      $el.mapeditor 'show', cap_geojson if cap_geojson? and Object.keys(cap_geojson).length
+      $el.mapeditor 'edit', geojson if geojson? and Object.keys(geojson).length
+      $el.mapeditor 'view', 'show' if cap_geojson? and Object.keys(cap_geojson).length
+      $el.mapeditor 'view', 'edit' if geojson? and Object.keys(geojson).length
 
       updateMap()
 

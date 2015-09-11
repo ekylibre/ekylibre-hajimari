@@ -52,9 +52,9 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
 
     checker[:global_settings] = true unless manifest[:country].blank? or manifest[:language].blank?
     checker.merge!(manifest.except(:files))
-    checker.merge!(manifest[:files].fetch(Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym, {}))
-    checker[:building_divisions] = true if manifest[:files].try(:[], Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym).try(:[], :buildings)
-    checker[:file_imports] = true if manifest[:files].key? :manual and manifest[:files][:manual].present?
+    checker.merge!(manifest.fetch(:files,{}).fetch(Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym, {}))
+    checker[:building_divisions] = true if manifest.fetch(:files,{}).try(:[], Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym).try(:[], :buildings)
+    checker[:file_imports] = true if manifest.try(:[], :files).try(:[], :manual).try(:present?)
     checker
   end
 
@@ -73,7 +73,7 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
 
     hash = {}
     hash[Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s] = catalog
-    manifest.deep_merge!({ files: hash }).deep_stringify_keys!
+    manifest.fetch('files', {}).deep_merge!(hash).deep_stringify_keys!
 
     File.write(Hajimari.manifest_file, manifest.to_yaml)
 

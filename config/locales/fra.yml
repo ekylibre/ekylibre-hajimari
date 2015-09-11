@@ -69,3 +69,4 @@ fra:
     equipment_type: "Type d'équipement"
     equipment_name: "Nom de l'équipement"
     imported_file: 'Votre fichier a été importé'
+    missing_buildings: "Vous n'avez pas enregistré de bâtiment pour l'instant"

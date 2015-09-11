@@ -14,4 +14,4 @@
   = form_actions do
     = submit_tag :run.tl, class: 'primary'
     = link_to :cancel.tl, :back, class: 'btn'
-    = button_to(:reset.tl, {action: :delete}, method: :delete, class: 'btn caution', data: { confirm: :confirm_sentence.tl })
+    = link_to(:reset.tl, {action: :delete}, method: :delete, class: 'btn caution', data: { confirm: :confirm_sentence.tl })

@@ -49,7 +49,7 @@ class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
       raise "Unable to determine previous step from #{step}"
     end
     preceding = STEPS[index - 1]
-    {Controller: preceding, action: :show}
+    {controller: preceding, action: :show}
   end
 
   def redirect_to_previous_step

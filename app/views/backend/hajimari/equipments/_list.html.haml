@@ -9,4 +9,4 @@
       %td= equipment.name
       %td= equipment.type_human_name
       %td= equipment.zone rescue ''
-      %td= button_to :delete.tl, { action: "delete", id: equipment.id }, method: :delete, remote: true
+      %td= link_to :delete.tl, { action: "delete", id: equipment.id }, method: :delete, remote: true, class: 'btn'

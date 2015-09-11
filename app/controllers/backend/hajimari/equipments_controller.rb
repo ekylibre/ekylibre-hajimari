@@ -28,13 +28,6 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
   end
 
   def update
-    hash = {}
-    hash[:equipments] = load_equipments.as_json.collect{ |k| k.except(:id)} || {}
-
-    manifest = load_settings
-    manifest.merge!(hash)
-
-    File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
     redirect_to_next_step
   end
 
@@ -43,13 +36,19 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
   end
 
   def compute
-    @equipments = load_equipments
+    manifest = load_settings
 
     unless params[:equipment].blank?
       equipment = ::HajimariEquipment.new(params[:equipment])
       if equipment.valid?
         @equipments << equipment
-        session[:equipments] = @equipments.as_json
+
+        hash = {}
+        hash[:equipments] = @equipments.as_json || {}
+
+        manifest.merge!(hash)
+
+        File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
       end
     end
 
@@ -59,11 +58,17 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
   end
 
   def delete
-    @equipments = load_equipments
+    manifest = load_settings
 
     unless params[:id].blank?
       @equipments = @equipments.reject{|k| k.id == params[:id]}
-      session[:equipments] = @equipments.as_json
+
+      hash = {}
+      hash[:equipments] = @equipments.as_json || {}
+
+      manifest.merge!(hash)
+
+      File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
     end
 
     respond_to do |format|
@@ -76,8 +81,13 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
   # Load equipments from session
   def load_equipments
     equipments = []
-    session[:equipments].each do |equipment|
-      equipments << ::HajimariEquipment.new(equipment)
+
+    if Hajimari.manifest_file.exist?
+      manifest = YAML.load_file(Hajimari.manifest_file).deep_symbolize_keys
+
+      equipments = (manifest[:equipments] || []).collect do |equipment|
+        ::HajimariEquipment.new(id: equipment[:id], name: equipment[:name], type: equipment[:type], zone: (@zones.include? equipment[:zone]) ? equipment[:zone] : '')
+      end
     end
     equipments
   end
@@ -89,7 +99,6 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-
 
     zones = []
 
@@ -121,12 +130,7 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
       @zones = zones.collect{ |b| b['features'].collect { |k| k['properties']['name'] } }.flatten
     end
 
-    @equipments = (manifest[:equipments] || []).collect do |equipment|
-      ::HajimariEquipment.new(name: equipment[:name], type: equipment[:type], zone:(@zones.include? equipment[:zone]) ? equipment[:zone] : '')
-    end
-
-    session.delete(:equipments)
-    session[:equipments] = @equipments.as_json
+    @equipments = load_equipments
 
     # give equipment from nomenclature of variant = Nomen::ProductNatureVariant
     @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe, :spreader , :sprayer, :baler, :mower, :forager, :reaper, :trailer, :spreader_trailer, :silage_distributor].map{ |k| [Nomen::ProductNatureVariant[k].human_name, k] }

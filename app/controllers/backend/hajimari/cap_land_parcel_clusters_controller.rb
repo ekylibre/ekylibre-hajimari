@@ -80,7 +80,7 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
     if Hajimari.cap_land_parcel_clusters_file.exist?
       file = File.read(Hajimari.cap_land_parcel_clusters_file)
       if not file.blank? and ::Charta::GeoJSON.valid?(file)
-        @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
+        @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
       end
     end
 
