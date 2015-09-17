@@ -52,7 +52,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
     end
     respond_to do |format|
       if file_delete
-        format.json { head :no_content }
+        format.json { render json: {status: 'OK'}, status: 201 }
       else
         format.json { render json: {error: 'Failed to delete'}, status: 500 }
       end

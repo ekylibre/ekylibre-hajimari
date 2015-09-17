@@ -51,7 +51,7 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
 
     respond_to do |format|
       if file_saved
-        format.json { head :no_content }
+        format.json { render json: {status: 'OK'}, status: 201 }
       else
         format.json { render json: {error: 'Failed to save'}, status: 500 }
       end
