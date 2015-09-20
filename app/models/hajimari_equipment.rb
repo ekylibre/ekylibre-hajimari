@@ -34,5 +34,4 @@ class HajimariEquipment
     hash[:zone] = @zone
     hash
   end
-
 end

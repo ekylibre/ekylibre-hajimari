@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -40,7 +39,7 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
     if remotipart_submitted?
       uploaded = params[:cap_file]
       unless uploaded.blank?
-        cap_import = CapImport.new({file: Hajimari.cap_import_file})
+        cap_import = CapImport.new(file: Hajimari.cap_import_file)
         if cap_import.save uploaded.read
 
           @cap_headers = cap_import.headers.to_json
@@ -53,5 +52,4 @@ class Backend::Hajimari::CapImportsController < Backend::Hajimari::StepControlle
       format.js
     end
   end
-
 end

@@ -17,8 +17,6 @@
 #
 
 class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepController
-
-
   def show
     redirect_to action: :edit
   end
@@ -29,7 +27,7 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
   end
 
   def update
-    families = params[:activities].select{|k,v| v[:selected].to_i > 0}.keys
+    families = params[:activities].select { |_k, v| v[:selected].to_i > 0 }.keys
     manifest = load_settings
     manifest[:activities] = families.inject({}) do |h, a|
       h[a] = {}
@@ -52,7 +50,6 @@ class Backend::Hajimari::ActivitiesController < Backend::Hajimari::StepControlle
     else
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
-    return manifest
+    manifest
   end
-
 end

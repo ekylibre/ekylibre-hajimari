@@ -17,7 +17,6 @@
 #
 
 class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -54,7 +53,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       if file_delete
         format.json { render json: {status: 'OK'}, status: 201 }
       else
-        format.json { render json: {error: 'Failed to delete'}, status: 500 }
+        format.json { render json: { error: 'Failed to delete' }, status: 500 }
       end
     end
   end
@@ -67,7 +66,7 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
       uploaded = params[:file]
       nature = params[:nature]
 
-      unless uploaded.blank? or nature.blank?
+      unless uploaded.blank? || nature.blank?
 
         key = Time.now.to_i.to_s + Time.now.usec.to_s
         path = Hajimari.manual_imports_dir.join(key)
@@ -87,7 +86,6 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
 
           @import_file[key.to_sym] = { file: uploaded.original_filename, nature: nature }
         end
-
 
       end
 
@@ -111,11 +109,10 @@ class Backend::Hajimari::FileImportsController < Backend::Hajimari::StepControll
     manifest[:files][:manual] ||= {}
     @files = manifest.deep_symbolize_keys!.try(:[], :files).try(:[], :manual)
     @files.each_key do |k|
-      @files[k].inject(@files[k]){|h, (k, v)| h[:file] = Pathname(Hajimari.root.join(h[:file])).basename.to_s; h}
+      @files[k].inject(@files[k]) { |h, (_k, _v)| h[:file] = Pathname(Hajimari.root.join(h[:file])).basename.to_s; h }
     end
     @natures = Nomen::ExchangeNature.list.collect { |item| [item.human_name, item.name] }
 
-    return manifest
+    manifest
   end
-
 end

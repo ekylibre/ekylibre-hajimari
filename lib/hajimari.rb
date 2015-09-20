@@ -1,13 +1,17 @@
 module Hajimari
-
   class << self
-
     def root
-      Ekylibre::Tenant.private_directory.join("plugins", "hajimari")
+      Ekylibre::Tenant.private_directory.join('plugins', 'hajimari')
     end
 
     def manifest_file
       root.join('manifest.yml')
+    end
+
+    def after_login_path(resource)
+      pref = Preference.get!('first_run.proposed', false, :boolean)
+      return nil if pref.value.is_a?(TrueClass)
+      return {controller: 'backend/hajimari/welcomes', action: :show}
     end
 
     def cap_import_file
@@ -44,7 +48,5 @@ module Hajimari
     def manual_imports_dir
       root.join('manual')
     end
-
   end
-
 end

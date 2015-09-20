@@ -17,14 +17,13 @@
 #
 
 class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepController
-
   def zones_steps
     zones_geojson = []
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)
       unless file.blank?
         zones = JSON.parse(file)
-        zones_geojson = zones['features'].collect{ |k| k['properties']['name'] }
+        zones_geojson = zones['features'].collect { |k| k['properties']['name'] }
       end
     end
     zones_geojson
@@ -61,16 +60,16 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
   def compute
     file_saved = false
 
-    unless params[:shape].blank? or params[:attributes][:current_zone].blank? or not zones_steps.find_index(params[:attributes][:current_zone]) or not ::Charta::GeoJSON.valid?(params[:shape]) or params[:attributes][:current_zone_internal_id].blank?
+    unless params[:shape].blank? || params[:attributes][:current_zone].blank? || !zones_steps.find_index(params[:attributes][:current_zone]) || !::Charta::GeoJSON.valid?(params[:shape]) || params[:attributes][:current_zone_internal_id].blank?
 
       load_settings params[:attributes][:current_zone]
 
-      if @zones_geojson['features'].present? and @zones_geojson['features'].length == 1
+      if @zones_geojson['features'].present? && @zones_geojson['features'].length == 1
 
         file = File.read(Hajimari.buildings_file)
         json = JSON.parse(file)
 
-        json.fetch('features',{}).each do |k|
+        json.fetch('features', {}).each do |k|
           k['properties']['divisions'] = JSON.parse(params[:shape]) if k['properties']['internal_id'] == params[:attributes][:current_zone_internal_id].to_i
         end
 
@@ -82,7 +81,7 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
       if file_saved
         format.json { render json: {status: 'OK'}, status: 201 }
       else
-        format.json { render json: {error: 'Failed to save'}, status: 500 }
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
       end
     end
   end
@@ -100,33 +99,31 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)
 
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
 
-        if zone.nil?
-          zone = zones_steps[0] unless zones_steps.empty?
-        end
+        zone = zones_steps[0] unless zones_steps.empty? if zone.nil?
 
       end
 
-      if zone and zones_steps.find_index(zone)
+      if zone && zones_steps.find_index(zone)
         zones_geojson['features'].reject! { |k| k['properties']['name'] != zone }
       end
 
       @zones_geojson = zones_geojson
 
       @zones[:current_zone] = zone
-      @zones[:current_zone_internal_id] = @zones_geojson.try(:[], 'features').collect {|k| k.try(:[], 'properties').try(:[], 'internal_id') }.first if @zones_geojson.try(:[], 'features')
+      @zones[:current_zone_internal_id] = @zones_geojson.try(:[], 'features').collect { |k| k.try(:[], 'properties').try(:[], 'internal_id') }.first if @zones_geojson.try(:[], 'features')
 
-      building_divisions = @zones_geojson['features'].collect{ |k| k['properties']['divisions'] } if @zones_geojson.try(:[], 'features')
+      building_divisions = @zones_geojson['features'].collect { |k| k['properties']['divisions'] } if @zones_geojson.try(:[], 'features')
 
-      if not building_divisions.nil?
+      unless building_divisions.nil?
         if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
           @firstrun_geojson = building_divisions.first
         else
           @firstrun_geojson = @zones_geojson
 
-          if @firstrun_geojson.try(:[],'features')
+          if @firstrun_geojson.try(:[], 'features')
             @firstrun_geojson['features'].each_with_index do |k, v|
               @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name')
             end
@@ -135,7 +132,6 @@ class Backend::Hajimari::BuildingDivisionsController < Backend::Hajimari::StepCo
       end
     end
 
-    return manifest
+    manifest
   end
-
 end

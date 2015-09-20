@@ -1,14 +1,12 @@
 require 'test_helper'
 
 class Backend::Hajimari::CapImportsControllerTest < ActionController::TestCase
-
   def setup
-    @cap_import_file = File.open(Rails.root.join('plugins','hajimari','test', 'fixtures', 'files', 'cap_import_file.xml'))
+    @cap_import_file = File.open(Rails.root.join('plugins', 'hajimari', 'test', 'fixtures', 'files', 'cap_import_file.xml'))
   end
 
   test 'should import cap file and return embedded shapes using geojson' do
-
-    cap_import = CapImport.new({file: Hajimari.cap_import_file})
+    cap_import = CapImport.new(file: Hajimari.cap_import_file)
     cap_import.save @cap_import_file.read
 
     assert cap_import.exist?
@@ -19,7 +17,6 @@ class Backend::Hajimari::CapImportsControllerTest < ActionController::TestCase
 
     assert_equal 'GAEC DUPONT', cap_headers[:demandeur][:identification_societe][:exploitation]
 
-
     assert cap_import.valid?
 
     cap_import.shapes(of: [:land_parcel_clusters], only: [:geometries])
@@ -27,12 +24,9 @@ class Backend::Hajimari::CapImportsControllerTest < ActionController::TestCase
     geometries = cap_import.as_geojson
 
     assert_not_empty geometries
-
-
   end
 
   def teardown
     File.delete Hajimari.cap_import_file
   end
-
 end

@@ -1,4 +1,3 @@
-# encoding: utf-8
 # == License
 # Ekylibre - Simple agricultural ERP
 # Copyright (C) 2015 Brice Texier
@@ -18,25 +17,28 @@
 #
 
 class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
-
   STEPS = [:global_settings, :activities, :cap_imports, :cap_land_parcel_clusters, :cap_land_parcels, :cultivable_zones, :zones, :building_divisions, :storages, :equipments, :file_imports, :validations]
 
-  helper_method :next_step_path, :previous_step_path
+  helper_method :first_step_path, :next_step_path, :previous_step_path, :steps
 
-  hide_action :get_steps
-  def get_steps
+  hide_action :steps
+  def steps
     STEPS
   end
 
   protected
 
+  def first_step_path
+    { controller: STEPS.first, action: :show }
+  end
+
   def next_step_path
     step = controller_name.to_sym
     unless index = STEPS.find_index(step)
-      raise "Unable to determine next step from #{step}"
+      fail "Unable to determine next step from #{step}"
     end
     following = STEPS[index + 1]
-    {controller: following, action: :show}
+    { controller: following, action: :show }
   end
 
   def redirect_to_next_step
@@ -46,14 +48,13 @@ class Backend::Hajimari::StepController < Backend::Hajimari::BaseController
   def previous_step_path
     step = controller_name.to_sym
     unless index = STEPS.find_index(step)
-      raise "Unable to determine previous step from #{step}"
+      fail "Unable to determine previous step from #{step}"
     end
     preceding = STEPS[index - 1]
-    {controller: preceding, action: :show}
+    { controller: preceding, action: :show }
   end
 
   def redirect_to_previous_step
     redirect_to previous_step_path
   end
-
 end

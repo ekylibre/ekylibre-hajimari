@@ -18,15 +18,12 @@
 #
 
 class Backend::HajimariController < Backend::BaseController
-
-
   def show
-    preference = Preference.get!("hajimari.current_step", "none")
-    if preference.value == "none"
-      redirect_to controller: "/backend/hajimari/global_settings", action: "show"
+    preference = Preference.get!('hajimari.current_step', 'none')
+    if preference.value == 'none'
+      redirect_to controller: '/backend/hajimari/global_settings', action: 'show'
     else
-      redirect_to controller: "/backend/hajimari/#{preference.value}", action: "show"
+      redirect_to controller: "/backend/hajimari/#{preference.value}", action: 'show'
     end
   end
-
 end

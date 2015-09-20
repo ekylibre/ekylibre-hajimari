@@ -3,7 +3,7 @@ require 'nokogiri'
 class CapImport
   attr_reader :headers, :shapes
 
-  #TODO: handle a File object instead of calling IO read/write directly
+  # TODO: handle a File object instead of calling IO read/write directly
   def initialize(params = {})
     @params = params.symbolize_keys
     @headers = {}
@@ -15,42 +15,45 @@ class CapImport
   end
 
   def save(xml)
-    File.write self.cap_import_file, xml
+    File.write cap_import_file, xml
   end
 
   def exist?
-    File.exist? self.cap_import_file
+    File.exist? cap_import_file
   end
 
   def valid?
-    self.shapes({of: [:land_parcel_clusters], only: [:geometries]})
-    geometries = self.as_geojson
+    shapes(of: [:land_parcel_clusters], only: [:geometries])
+    geometries = as_geojson
 
     geometries
   end
 
   def headers
-    f = File.open(self.cap_import_file)
+    f = File.open(cap_import_file)
     doc = Nokogiri::XML(f)
 
-    @headers = Hash.from_xml(doc.css('demandeur').to_xml).deep_symbolize_keys! rescue {}
+    @headers = begin
+                 Hash.from_xml(doc.css('demandeur').to_xml).deep_symbolize_keys!
+               rescue
+                 {}
+               end
   end
 
   def sanitize(xml)
-    #TODO: validate telepac xml using xsd,xslt (if any)
+    # TODO: validate telepac xml using xsd,xslt (if any)
 
     xml.to_s.squish
   end
 
   def shapes(options = {})
-
     types = [:land_parcel_clusters, :land_parcels]
     options[:of] ||= types
     options[:to] ||= ''
 
-    f = File.read(self.cap_import_file)
+    f = File.read(cap_import_file)
 
-    f = self.sanitize(f)
+    f = sanitize(f)
 
     doc = Nokogiri::XML(f) do |config|
       config.options = Nokogiri::XML::ParseOptions::NOBLANKS
@@ -66,16 +69,13 @@ class CapImport
 
         land.css('parcelles').unlink unless options[:of].include? :land_parcels
 
-
       else
 
-        if options[:of].include? :land_parcels
-          land = doc.css('parcelle')
-        end
+        land = doc.css('parcelle') if options[:of].include? :land_parcels
 
       end
 
-      if (options[:only].is_a? Array and options[:only].include? :geometries) or (options[:only].is_a? String and options[:only] == :geometries)
+      if (options[:only].is_a?(Array) && options[:only].include?(:geometries)) || (options[:only].is_a?(String) && options[:only] == :geometries)
         land = land.css('geometrie').children
       end
 
@@ -87,27 +87,24 @@ class CapImport
     elsif options[:to].equal? :string
       @shapes = @shapes.to_s
     else
-      #as nokogiri xml nodeset
+      # as nokogiri xml nodeset
       @shapes
     end
   end
 
-
-  #TMP
+  # TMP
   def to_hash
-    doc = Hash.from_xml(File.read(self.cap_import_file))
+    doc = Hash.from_xml(File.read(cap_import_file))
     doc.deep_symbolize_keys!
   end
 
   def as_geojson
-
     geojson_features_collection = {}
     geojson_features = []
 
     @shapes.each do |node|
-
-      #TODO: refactor 'ilôt' and 'parcelles' tags
-      if node.element? and node.name == 'ilot'
+      # TODO: refactor 'ilôt' and 'parcelles' tags
+      if node.element? && node.name == 'ilot'
         geojson_feature = {}
 
         geometry = node.xpath('.//gml:Polygon')
@@ -115,23 +112,23 @@ class CapImport
 
         if ::Charta::GML.valid?(geometry)
 
-          #properties
-          internal_id = (Time.now.to_i.to_s+Time.now.usec.to_s)
+          # properties
+          internal_id = (Time.now.to_i.to_s + Time.now.usec.to_s)
           id = node.attribute('numero-ilot').value || nil
           type = :cap_land_parcel_cluster
           zipcode = node.css('commune').text || nil
 
           geojson_feature = {
-              type: 'Feature',
-              properties: {
-                  internal_id: internal_id,
-                  id: id,
-                  type: type,
-                  zipcode: zipcode,
-                  removable: false
-              }.reject{ |_, v| v.nil? },
-              geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
-          }.reject{ |_, v| v.nil? }
+            type: 'Feature',
+            properties: {
+              internal_id: internal_id,
+              id: id,
+              type: type,
+              zipcode: zipcode,
+              removable: false
+            }.reject { |_, v| v.nil? },
+            geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
+          }.reject { |_, v| v.nil? }
 
           geojson_features << geojson_feature
         else
@@ -139,7 +136,7 @@ class CapImport
         end
       end
 
-      if node.element? and node.name == 'parcelle'
+      if node.element? && node.name == 'parcelle'
         geojson_feature = {}
 
         geometry = node.xpath('.//gml:Polygon')
@@ -147,37 +144,43 @@ class CapImport
 
         if ::Charta::GML.valid?(geometry)
 
-          #properties
-          internal_id = (Time.now.to_i.to_s+Time.now.usec.to_s)
-          id = node.css('descriptif-parcelle').attribute('numero-parcelle').value rescue nil
+          # properties
+          internal_id = (Time.now.to_i.to_s + Time.now.usec.to_s)
+          id = begin
+                 node.css('descriptif-parcelle').attribute('numero-parcelle').value
+               rescue
+                 nil
+               end
           type = :cap_land_parcel
-          code = node.css('code-culture').text rescue nil
+          code = begin
+                   node.css('code-culture').text
+                 rescue
+                   nil
+                 end
 
           geojson_feature = {
-              type: 'Feature',
-              properties: {
-                  internal_id: internal_id,
-                  id: id,
-                  type: type,
-                  code: code,
-                  removable: true
-              }.reject{ |_, v| v.nil? },
-              geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
-          }.reject{ |_, v| v.nil? }
+            type: 'Feature',
+            properties: {
+              internal_id: internal_id,
+              id: id,
+              type: type,
+              code: code,
+              removable: true
+            }.reject { |_, v| v.nil? },
+            geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
+          }.reject { |_, v| v.nil? }
 
           geojson_features << geojson_feature
         else
           return false
         end
       end
-
     end
     geojson_features_collection = {
-        type: 'FeatureCollection',
-        features: geojson_features
+      type: 'FeatureCollection',
+      features: geojson_features
     }
 
     geojson_features_collection
   end
-
 end

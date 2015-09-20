@@ -15,17 +15,20 @@ require_javascript "zones"
 require_javascript "map_editor_action_menu"
 require_javascript "file_imports"
 
+redirect_after_login
+
 add_routes do
   namespace :backend do
     namespace :hajimari, path: "first-run" do
+      resource :welcome
       # Steps
+      resource :global_settings
       resource :activities do
         collection do
           post :upload
           post :go_back
         end
       end
-      resource :global_settings
       resource :cap_imports do
         collection do
           post :upload

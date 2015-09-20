@@ -1,0 +1,10 @@
+= form_tag do
+  .form-fields
+    .content
+      %p= :you_will_start_to_add_your_first_data.tl
+      %ul
+        - steps.each do |step|
+          %li= step.tl
+  = form_actions do
+    = link_to :cancel.tl, backend_root_url, class: 'btn'
+    = link_to(:next.tl, first_step_path, class: 'btn btn-primary')

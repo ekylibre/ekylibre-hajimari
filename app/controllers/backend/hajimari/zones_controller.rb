@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -30,8 +29,8 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
   def update
     manifest = load_settings
     manifest[:zones] = {
-        min_level: params[:min_level],
-        max_level: params[:max_level]
+      min_level: params[:min_level],
+      max_level: params[:max_level]
     }
 
     File.write(Hajimari.manifest_file, manifest.deep_stringify_keys.to_yaml)
@@ -51,7 +50,7 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
         file_saved = true
       rescue
         file_saved = false
-        #TODO: send parsing error
+        # TODO: send parsing error
       end
     end
 
@@ -59,7 +58,7 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
       if file_saved
         format.json { render json: {status: 'OK'}, status: 201 }
       else
-        format.json { render json: {error: 'Failed to save'}, status: 500 }
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
       end
     end
   end
@@ -75,11 +74,11 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
     end
     @zones = (manifest[:zones] || {}).deep_symbolize_keys
 
-    #load user-defined shapes
+    # load user-defined shapes
     @firstrun_geojson = nil
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
@@ -87,12 +86,11 @@ class Backend::Hajimari::ZonesController < Backend::Hajimari::StepController
     @cultivable_zones_geojson = {}
     if Hajimari.cultivable_zones_file.exist?
       file = File.read(Hajimari.cultivable_zones_file)
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         @cultivable_zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
 
-    return manifest
+    manifest
   end
-
 end

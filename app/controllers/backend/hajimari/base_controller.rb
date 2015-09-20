@@ -17,5 +17,5 @@
 #
 
 class Backend::Hajimari::BaseController < Backend::BaseController
-  layout "zen"
+  layout 'zen'
 end

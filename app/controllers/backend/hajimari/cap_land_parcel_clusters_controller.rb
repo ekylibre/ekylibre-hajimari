@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -44,7 +43,7 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
         file_saved = true
       rescue
         file_saved = false
-        #TODO: send parsing error
+        # TODO: send parsing error
       end
     end
 
@@ -52,7 +51,7 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
       if file_saved
         format.json { render json: {status: 'OK'}, status: 201 }
       else
-        format.json { render json: {error: 'Failed to save'}, status: 500 }
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
       end
     end
   end
@@ -67,31 +66,29 @@ class Backend::Hajimari::CapLandParcelClustersController < Backend::Hajimari::St
       FileUtils.mkdir_p Hajimari.manifest_file.dirname
     end
 
-    #load cap shapes
+    # load cap shapes
     if Hajimari.cap_import_file.exist?
-      cap_import = CapImport.new({file: Hajimari.cap_import_file})
-      cap_import.shapes({of: [:land_parcel_clusters]})
+      cap_import = CapImport.new(file: Hajimari.cap_import_file)
+      cap_import.shapes(of: [:land_parcel_clusters])
       cap_geojson = cap_import.as_geojson
     end
 
-
-    #load user-defined shapes
+    # load user-defined shapes
     @firstrun_geojson = {}
     if Hajimari.cap_land_parcel_clusters_file.exist?
       file = File.read(Hajimari.cap_land_parcel_clusters_file)
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
       end
     end
 
-    #if user hasn't his own shapes.
+    # if user hasn't his own shapes.
     if @firstrun_geojson.empty?
       @firstrun_geojson = cap_geojson unless cap_geojson.nil?
     end
 
     @clusters_geojson = cap_geojson unless cap_geojson.nil?
 
-    return manifest
+    manifest
   end
-
 end

@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -61,7 +60,7 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
     manifest = load_settings
 
     unless params[:id].blank?
-      @equipments = @equipments.reject{|k| k.id == params[:id]}
+      @equipments = @equipments.reject { |k| k.id == params[:id] }
 
       hash = {}
       hash[:equipments] = @equipments.as_json || {}
@@ -102,14 +101,13 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
 
     zones = []
 
-
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)
 
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
 
-        building_divisions = zones_geojson.fetch('features',{}).collect{ |k| k['properties']['divisions'] }
+        building_divisions = zones_geojson.fetch('features', {}).collect { |k| k['properties']['divisions'] }
 
         if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
           zones << building_divisions
@@ -120,22 +118,19 @@ class Backend::Hajimari::EquipmentsController < Backend::Hajimari::StepControlle
 
     if Hajimari.cultivable_zones_file.exist?
       file = File.read(Hajimari.cultivable_zones_file)
-      unless file.blank?
-        zones << JSON.parse(file)
-      end
+      zones << JSON.parse(file) unless file.blank?
     end
 
     @zones = []
     if zones
-      @zones = zones.collect{ |b| b['features'].collect { |k| k['properties']['name'] } }.flatten
+      @zones = zones.collect { |b| b['features'].collect { |k| k['properties']['name'] } }.flatten
     end
 
     @equipments = load_equipments
 
     # give equipment from nomenclature of variant = Nomen::ProductNatureVariant
-    @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe, :spreader , :sprayer, :baler, :mower, :forager, :reaper, :trailer, :spreader_trailer, :silage_distributor].map{ |k| [Nomen::ProductNatureVariant[k].human_name, k] }
+    @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe, :spreader, :sprayer, :baler, :mower, :forager, :reaper, :trailer, :spreader_trailer, :silage_distributor].map { |k| [Nomen::ProductNatureVariant[k].human_name, k] }
 
-    return manifest
+    manifest
   end
-
 end

@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -45,7 +44,7 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
         file_saved = true
       rescue
         file_saved = false
-        #TODO: send parsing error
+        # TODO: send parsing error
       end
     end
 
@@ -53,7 +52,7 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
       if file_saved
         format.json { render json: {status: 'OK'}, status: 201 }
       else
-        format.json { render json: {error: 'Failed to save'}, status: 500 }
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
       end
     end
   end
@@ -74,10 +73,10 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
     if Hajimari.buildings_file.exist?
       file = File.read(Hajimari.buildings_file)
 
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         zones_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
 
-        building_divisions = zones_geojson.fetch('features',{}).collect{ |k| k['properties']['divisions'] }
+        building_divisions = zones_geojson.fetch('features', {}).collect { |k| k['properties']['divisions'] }
 
         if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
           reference_geojson << building_divisions
@@ -88,29 +87,26 @@ class Backend::Hajimari::StoragesController < Backend::Hajimari::StepController
 
     if Hajimari.cap_land_parcels_file.exist?
       file = File.read(Hajimari.cap_land_parcels_file)
-      unless file.blank?
-        reference_geojson << JSON.parse(file)
-      end
+      reference_geojson << JSON.parse(file) unless file.blank?
     end
 
     if reference_geojson
-      #to ghost layer
-      @zones_geojson = reference_geojson.collect{|k| k['features']}.flatten
+      # to ghost layer
+      @zones_geojson = reference_geojson.collect { |k| k['features'] }.flatten
 
-      #to dropdown
-      @zones = reference_geojson.collect{ |b| b['features'].collect { |k| { internal_id: k['properties']['internal_id'], name: k['properties']['name'] || k['properties']['id'], level: k['properties']['level'] }.reject{ |_,v| v.blank? } } }.flatten
+      # to dropdown
+      @zones = reference_geojson.collect { |b| b['features'].collect { |k| { internal_id: k['properties']['internal_id'], name: k['properties']['name'] || k['properties']['id'], level: k['properties']['level'] }.reject { |_, v| v.blank? } } }.flatten
     end
 
-    #load user-defined shapes
+    # load user-defined shapes
     @firstrun_geojson = nil
     if Hajimari.storages_file.exist?
       file = File.read(Hajimari.storages_file)
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
 
-    return manifest
+    manifest
   end
-
 end

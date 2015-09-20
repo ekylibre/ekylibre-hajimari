@@ -17,8 +17,6 @@
 #
 
 class Backend::Hajimari::GlobalSettingsController < Backend::Hajimari::StepController
-
-
   def show
     redirect_to action: :edit
   end
@@ -48,9 +46,8 @@ class Backend::Hajimari::GlobalSettingsController < Backend::Hajimari::StepContr
       @settings[preference_name] = manifest[preference_name]
     end
     # Enhance with browser detection
-    @settings[:country]  ||= "fr"
-    @settings[:language] ||= "fra"
-    return manifest
+    @settings[:country] ||= 'fr'
+    @settings[:language] ||= 'fra'
+    manifest
   end
-
 end

@@ -1,4 +1,3 @@
-# encoding: utf-8
 # == License
 # Ekylibre - Simple agricultural ERP
 # Copyright (C) 2015 Brice Texier
@@ -18,27 +17,24 @@
 #
 
 class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepController
-
   def show
     write_catalog
 
     checker = check_manifest
 
-    steps = get_steps - [:validations]
+    steps = steps - [:validations]
 
     @checker = []
 
     steps.each do |step|
-      @checker << {label: "actions.backend/hajimari/#{step.to_s}.edit".t, checked: checker.fetch(step, {}).present?}
+      @checker << { label: "actions.backend/hajimari/#{step}.edit".t, checked: checker.fetch(step, {}).present? }
     end
   end
 
   def delete
-
     FileUtils.remove_dir Hajimari.manual_imports_dir if Hajimari.manual_imports_dir.exist?
     FileUtils.remove_dir Hajimari.hajimari_imports_dir if Hajimari.hajimari_imports_dir.exist?
     File.write(Hajimari.manifest_file, {}.to_yaml)
-
 
     redirect_to controller: :global_settings, action: :show
   end
@@ -50,16 +46,15 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
 
     manifest.deep_symbolize_keys!
 
-    checker[:global_settings] = true unless manifest[:country].blank? or manifest[:language].blank?
+    checker[:global_settings] = true unless manifest[:country].blank? || manifest[:language].blank?
     checker.merge!(manifest.except(:files))
-    checker.merge!(manifest.fetch(:files,{}).fetch(Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym, {}))
-    checker[:building_divisions] = true if manifest.fetch(:files,{}).try(:[], Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym).try(:[], :buildings)
+    checker.merge!(manifest.fetch(:files, {}).fetch(Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym, {}))
+    checker[:building_divisions] = true if manifest.fetch(:files, {}).try(:[], Hajimari.hajimari_imports_dir.relative_path_from(Hajimari.root).to_s.to_sym).try(:[], :buildings)
     checker[:file_imports] = true if manifest.try(:[], :files).try(:[], :manual).try(:present?)
     checker
   end
 
   def write_catalog
-
     catalog = {}
 
     catalog[:cap_imports] = { file: Hajimari.cap_import_file.relative_path_from(Hajimari.root).to_s, nature: 'cap_imports' } if Hajimari.cap_import_file.exist?
@@ -76,11 +71,9 @@ class Backend::Hajimari::ValidationsController < Backend::Hajimari::StepControll
     manifest.fetch('files', {}).deep_merge!(hash).deep_stringify_keys!
 
     File.write(Hajimari.manifest_file, manifest.to_yaml)
-
   end
 
   def run
     Hajimari::FirstRunJob.perform_later(Hajimari.root.to_s)
   end
-
 end

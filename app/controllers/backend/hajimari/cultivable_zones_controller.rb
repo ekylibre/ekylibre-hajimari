@@ -18,7 +18,6 @@
 #
 
 class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -44,7 +43,7 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
         file_saved = true
       rescue
         file_saved = false
-        #TODO: send parsing error
+        # TODO: send parsing error
       end
     end
 
@@ -52,7 +51,7 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
       if file_saved
         format.json { render json: {status: 'OK'}, status: 201 }
       else
-        format.json { render json: {error: 'Failed to save'}, status: 500 }
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
       end
     end
   end
@@ -70,7 +69,7 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
     @parcels_geojson = nil
     if Hajimari.cap_land_parcels_file.exist?
       file = File.read(Hajimari.cap_land_parcels_file)
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         @parcels_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : nil
       end
     end
@@ -79,19 +78,17 @@ class Backend::Hajimari::CultivableZonesController < Backend::Hajimari::StepCont
 
     if Hajimari.cultivable_zones_file.exist?
       file = File.read(Hajimari.cultivable_zones_file)
-      if not file.blank? and ::Charta::GeoJSON.valid?(file)
+      if !file.blank? && ::Charta::GeoJSON.valid?(file)
         @firstrun_geojson = (parse = JSON.parse(file) and parse['features'].any?) ? parse : {}
       end
     end
 
-    #if empty, load geometries from parcels
-    if @firstrun_geojson.empty? and not @parcels_geojson.nil?
+    # if empty, load geometries from parcels
+    if @firstrun_geojson.empty? && !@parcels_geojson.nil?
       @firstrun_geojson = @parcels_geojson
       @firstrun_geojson['features'].each { |k| k['properties']['name'] = nil }
     end
 
-
-    return manifest
+    manifest
   end
-
 end
