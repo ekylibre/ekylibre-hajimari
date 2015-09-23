@@ -1,0 +1,10 @@
+.container-fluid
+  .row.step-breadcrumbs
+    - current_index = current_step_index
+    - width = 100.0 / steps.count
+    - steps.each_with_index do |step, index|
+      .col-xs-1.step-breadcrumbs-step{class: (index == current_index) ? 'active' : (index < current_index) ? 'complete' : 'disabled', style: "width: #{width}%"}
+        .text-center.step-breadcrumbs-stepnum= human_step_name(step)
+        .step-progress
+          .step-progress-bar
+        = link_to('', { controller: step, action: :show }, class: 'step-breadcrumbs-dot')

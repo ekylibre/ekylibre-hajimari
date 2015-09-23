@@ -1,0 +1,6 @@
+- step_breadcrumbs_tag
+= delete_shape_modal
+= form_tag({action: :update}, {method: :put}) do
+  .form-map
+    = shape_field_tag(controller_name, nil, {box: {width: '70%'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, map_editor: { customClass:'responsive-map', back: ['Esri.WorldImagery','OpenStreetMap.HOT','OpenStreetMap.Mapnik','Thunderforest.Landscape'], overlaySelector: {ghostLayer: :cap_clusters.tl, editionLayer: :cap_parcels.tl}, ghost: @clusters_geojson, defaultLabel: :unnamed.tl, defaultEditionFeaturePrefix: :cap_parcel_prefix.tl, showStyle: {fillOpacity: 0.7}, editStyle: {fillOpacity: 0.5}, useFeatures: true, controls: { measure: { show: true }, importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '30%'}, customClass: 'responsive-map'}}})
+  = render 'link_actions'

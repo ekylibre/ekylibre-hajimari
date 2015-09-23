@@ -46,14 +46,14 @@
         left: $step-breadcrumbs-thickness;
       }
     }
-    & > .progress {
+    & > .step-progress {
       position: relative;
       height: $step-breadcrumbs-thickness;
       margin: ($step-breadcrumbs-size - $step-breadcrumbs-thickness)/2 0;
       overflow: hidden;
       background-color: white;
       border-radius: 0;
-      & > .progress-bar {
+      & > .step-progress-bar {
         width: 0px;
         background: lighten($step-breadcrumbs-color, 17%);
         @include float(left);
@@ -67,10 +67,10 @@
       }
     }
     &.complete {
-      > .progress > .progress-bar {width: 100%;}
+      > .step-progress > .step-progress-bar {width: 100%;}
     }
     &.active {
-      > .progress > .progress-bar {width: 50%;}
+      > .step-progress > .step-progress-bar {width: 50%;}
     }
     &.disabled > .step-breadcrumbs-dot {
       background-color: white;
@@ -83,19 +83,19 @@
       }
     }
     &.first-child {
-      > .progress {
+      > .step-progress {
         left: 50%;
         width: 50%;
       }
-      &.active > .progress > .progress-bar {
+      &.active > .step-progress > .step-progress-bar {
         width: 0%;
       }
     }
     &.last-child {
-      > .progress {
+      > .step-progress {
         width: 50%;
       }
-      &.active > .progress > .progress-bar {
+      &.active > .step-progress > .step-progress-bar {
         width: 100%;
       }
     }

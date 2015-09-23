@@ -3,43 +3,46 @@ fra:
     resources:
       first_run: "Assistant d'import initial"
   actions:
-    backend/hajimari:
+    hajimari:
       show: "Assistant import initial"
-    backend/hajimari/welcomes:
+    hajimari/welcomes:
       show: "Au commencement..."
-    backend/hajimari/global_settings:
+    hajimari/global_settings:
       edit: "Paramètres généraux"
-      show: "Paramètres généraux"
-    backend/hajimari/activities:
+    hajimari/activities:
       edit: "Activités de l'exploitation"
-    backend/hajimari/cap_imports:
+    hajimari/telepac_files:
       edit: "Import Déclaration TéléPAC"
-    backend/hajimari/cap_land_parcel_clusters:
+    hajimari/cap_land_parcel_clusters:
       edit: "Îlots PAC"
-    backend/hajimari/cap_land_parcels:
+    hajimari/cap_land_parcels:
       edit: "Parcelles PAC"
-    backend/hajimari/cultivable_zones:
+    hajimari/cultivable_zones:
       edit: "Zones cultivables"
-    backend/hajimari/zones:
+    hajimari/buildings:
       edit: "Bâtiments"
-    backend/hajimari/building_divisions:
+    hajimari/building_divisions:
       edit: "Zones de bâtiment"
-    backend/hajimari/storages:
+    hajimari/storages:
       edit: "Silos et cuves"
-    backend/hajimari/equipments:
+    hajimari/equipments:
       edit: "Équipements"
-    backend/hajimari/file_imports:
+    hajimari/file_imports:
       edit: "Import de fichiers"
-    backend/hajimari/validations:
+    hajimari/validations:
       show: "Finalisation"
+      run: "En cours d'initialisation"
   labels:
-    activities: "Activités"
-    global_settings: "Paramètres généraux"
-    cap_imports: "Import TéléPAC"
+    activities_step: "Activités"
     cap_land_parcel_clusters: "Îlots PAC"
     cap_land_parcels: "Parcelles PAC"
+    company: "Société"
     cultivable_zones: "Zones cultivables"
-    zones: "Bâtiments"
+    imported_file: 'Votre fichier a été importé'
+    missing: "Manquant"
+    ok: "OK"
+    pacage_number: "N° PACAGE"
+    reset_all_data: "Effacer et recommencer"
     building_divisions: "Zones de bâtiment"
     storages: "Silos et cuves"
     equipments: "Équipements"
@@ -49,7 +52,7 @@ fra:
     building: "Bâtiment"
     levels: "Niveaux"
     level: "Niveau"
-    unamed: "Sans nom"
+    unnamed: "Sans nom"
     delete_shape: "Supprimer la forme"
     reference_cap_clusters: "Îlots PAC de référence"
     cap_clusters: "Îlots PAC"
@@ -63,13 +66,15 @@ fra:
     add_equipment: "Ajouter un équipement"
     equipment: 'Equipement'
     building_divisions_and_parcels: 'Zones de bâtiment et parcelles'
-    request_zone_levels: 'Niveaux des batiments'
+    request_building_levels: 'Niveaux des batiments'
     min_level: 'Niveau min'
     max_level: 'Niveau max'
     buildings: 'Bâtiments'
     equipment_zone: 'Emplacement'
     equipment_type: "Type d'équipement"
     equipment_name: "Nom de l'équipement"
-    imported_file: 'Votre fichier a été importé'
     missing_buildings: "Vous n'avez pas enregistré de bâtiment pour l'instant"
     new_equipment: 'Nouvel équipement'
+    telepac_files: "Import TéléPAC"
+    uploaded_file: "Fichier importé"
+    buildings: "Bâtiments"

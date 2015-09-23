@@ -1,0 +1,118 @@
+# == License
+# Ekylibre - Simple agricultural ERP
+# Copyright (C) 2015 Brice Texier
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+class Hajimari::StepController < Hajimari::BaseController
+  # Welcome must be always the first, Validation must be always the last.
+  STEPS = [:welcomes, :global_settings, :activities, :telepac_files, :cap_land_parcel_clusters, :cap_land_parcels, :cultivable_zones, :buildings, :building_divisions, :storages, :equipments, :file_imports, :validations]
+
+  helper_method :first_step_path, :next_step_path, :previous_step_path, :steps, :effective_steps, :current_step_index, :human_step_name
+
+  hide_action :steps, :effective_steps, :current_step, :current_step_index, :human_step_name
+  def steps
+    STEPS
+  end
+
+  def effective_steps
+    steps[1..-2]
+  end
+
+  def current_step
+    controller_name.to_sym
+  end
+
+  def current_step_index
+    step = current_step
+    index = steps.find_index(step)
+    fail "Unable to determine next step from #{step}" unless index
+    index
+  end
+
+  def human_step_name(step = nil)
+    step ||= current_step
+    default = [
+      "actions.hajimari/#{step}.edit".to_sym,
+      "actions.hajimari/#{step}.show".to_sym,
+      "actions.hajimari/#{step}.index".to_sym,
+      "labels.#{step}".to_sym,
+      step.to_s.humanize
+    ]
+    "labels.#{step}_step".t(default: default)
+  end
+
+  hide_action :report
+  def report
+    :undefined
+  end
+
+  class << self
+    def imports
+      @imports ||= {}
+    end
+
+    attr_writer :imports
+
+    def inherited(subclass)
+      subclass.imports = imports
+    end
+
+    def has_import(name, options = {})
+      imports[name] = options
+    end
+  end
+
+  protected
+
+  # nature is assumed to be the default name
+  def find_import(nature = :ekylibre_backup, name = nil)
+    name ||= nature
+    Hajimari::Import.find_or_initialize("#{name}".gsub(/[^\w\/\.]+/, '_'), nature, name: name)
+  end
+
+  def read_geojson(nature)
+    import = find_import(nature)
+    import.read_geojson
+  end
+
+  def first_step_path
+    { controller: steps.first, action: :show }
+  end
+
+  def next_step_path
+    { controller: steps[current_step_index + 1], action: :show }
+  end
+
+  def redirect_to_next_step
+    redirect_to next_step_path
+  end
+
+  def previous_step_path
+    { controller: steps[current_step_index - 1], action: :show }
+  end
+
+  def redirect_to_previous_step
+    redirect_to previous_step_path
+  end
+
+  def load_manifest
+    Hajimari.load_manifest
+  end
+
+  def write_manifest(hash = {})
+    Hajimari.write_manifest(hash)
+  end
+end

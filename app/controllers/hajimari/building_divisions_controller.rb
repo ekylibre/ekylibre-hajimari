@@ -1,0 +1,129 @@
+# == License
+# Ekylibre - Simple agricultural ERP
+# Copyright (C) 2015 Brice Texier
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+class Hajimari::BuildingDivisionsController < Hajimari::StepController
+  helper_method :buildings_steps
+
+  def show
+    redirect_to action: :edit
+  end
+
+  def edit
+    load_settings(params['current_building'])
+  end
+
+  def switch_building
+    redirect_to_building params[:building]
+  end
+
+  def update
+    redirect_to_next_step
+  end
+
+  def compute
+    file_saved = false
+
+    unless params[:shape].blank? || params[:attributes][:current_building].blank? || !buildings_steps.find_index(params[:attributes][:current_building]) || !::Charta::GeoJSON.valid?(params[:shape]) || params[:attributes][:current_building_internal_id].blank?
+
+      load_settings(params[:attributes][:current_building])
+
+      if @buildings_geojson['features'].present? && @buildings_geojson['features'].length == 1
+        import = find_import(:buildings_json)
+        json = JSON.parse(import.read)
+
+        json.fetch('features', {}).each do |k|
+          k['properties']['divisions'] = JSON.parse(params[:shape]) if k['properties']['internal_id'] == params[:attributes][:current_building_internal_id].to_i
+        end
+        import.data = json.to_json
+        file_saved = true
+      end
+    end
+
+    respond_to do |format|
+      if file_saved
+        format.json { render json: { status: 'OK' }, status: 201 }
+      else
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
+      end
+    end
+  end
+
+  def report
+    import = find_import(:buildings_json)
+    import.exist? ? :ok : :missing
+  end
+
+  protected
+
+  def buildings_steps
+    buildings_geojson = []
+    import = find_import(:buildings_json)
+    if import.exist?
+      buildings = import.read_geojson
+      if buildings
+        buildings_geojson = buildings['features'].collect { |k| k['properties']['name'] }
+      end
+    end
+    buildings_geojson
+  end
+
+  def redirect_to_building(building)
+    index = buildings_steps.find_index(building)
+    unless index.nil?
+      building = buildings_steps.at(index)
+      redirect_to action: :edit, current_building: building
+     end
+  end
+
+  def load_settings(building = nil)
+    manifest = Hajimari.load_manifest
+    @buildings = manifest[:buildings] || {}
+    import = find_import(:buildings_json)
+    if import.exist?
+      buildings_geojson = import.read_geojson
+      building = buildings_steps[0] if building.nil?
+
+      if building && buildings_steps.find_index(building)
+        buildings_geojson['features'].reject! { |k| k['properties']['name'] != building }
+      end
+
+      @buildings_geojson = buildings_geojson
+
+      @buildings[:current_building] = building
+      @buildings[:current_building_internal_id] = @buildings_geojson.try(:[], 'features').collect { |k| k.try(:[], 'properties').try(:[], 'internal_id') }.first if @buildings_geojson.try(:[], 'features')
+
+      building_divisions = @buildings_geojson['features'].collect { |k| k['properties']['divisions'] } if @buildings_geojson.try(:[], 'features')
+
+      unless building_divisions.nil?
+        if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
+          @firstrun_geojson = building_divisions.first
+        else
+          @firstrun_geojson = @buildings_geojson
+
+          if @firstrun_geojson.try(:[], 'features')
+            @firstrun_geojson['features'].each_with_index do |k, v|
+              @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name')
+            end
+          end
+        end
+      end
+    end
+
+    manifest
+  end
+end

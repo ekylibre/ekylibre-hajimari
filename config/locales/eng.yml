@@ -3,13 +3,18 @@ eng:
     resources:
       first_run: "Initial import assistant"
   actions:
-    backend/hajimari:
+    hajimari:
       show: "Initial import assistant"
-    backend/hajimari/activities:
+    hajimari/activities:
       edit: "Farm activities"
-    backend/hajimari/global_settings:
+    hajimari/global_settings:
       edit: "Global settings"
-      show: "Global settings"
-    backend/hajimari/validations:
+    hajimari/validations:
       show: "Finalization"
-      
+  labels:
+    company: "Company"
+    missing: "Missing"
+    ok: "OK"
+    pacage_number: "PACAGE number"
+    reset_all_data: "Reset all data"
+    uploaded_file: "Uploaded file"

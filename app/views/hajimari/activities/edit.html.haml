@@ -1,0 +1,8 @@
+- step_breadcrumbs_tag
+= form_tag({action: :update}, {method: :put}) do
+  .form-fields
+    .activities
+      - Nomen::ActivityFamily.roots.each do |root|
+        = render "activity", family: root, depth: 0
+
+  = render 'default_actions'

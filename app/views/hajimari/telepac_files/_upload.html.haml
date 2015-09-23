@@ -1,0 +1,16 @@
+- if @telepac_file.exist?
+  - infos = @telepac_file.infos
+  - producteurs = infos[:producteurs][:producteur]
+  - producteurs = [infos[:producteurs][:producteur]] unless producteurs.is_a?(Array)
+  #telepac-file.panel.panel-info
+    .panel-heading= :uploaded_file.tl
+    .panel-body
+      - producteurs.each do |producteur|
+        = render 'productor', productor: producteur
+
+.panel.panel-default
+  .panel-body
+    .control-group
+      = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+      .controls
+        = file_field_tag 'telepac_file'

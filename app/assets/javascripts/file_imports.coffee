@@ -7,10 +7,13 @@
       $el = $(e.delegateTarget).find(".spinner-loading")
       $el.css 'visibility', 'visible'
 
-    $(".file-burger").on 'ajax:success', 'form', (e) ->
-      $(e.currentTarget).closest('.file-slice').slideUp().remove()
+    $(document).on 'ajax:success', '.file-remove', (e) ->
+      $(e.currentTarget).closest('.file-slice').slideUp ->
+        $(this).remove()
       false
 
+    $(document).on 'change', 'form#telepac.file-uploader input[type="file"]', (event) ->
+      $(this).closest('form').submit()
 
   return false
 

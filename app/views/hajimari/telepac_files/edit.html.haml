@@ -1,0 +1,5 @@
+- step_breadcrumbs_tag
+= form_tag({action: :upload}, {remote: true, class: "file-uploader", id: "telepac"}) do
+  .form-fields
+    #upload= render('upload')
+  = render 'link_actions'

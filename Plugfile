@@ -11,113 +11,69 @@ add_theme_stylesheet "*", "actionmenu"
 
 require_javascript "activities"
 require_javascript "hajimari_draw"
-require_javascript "zones"
+require_javascript "buildings"
 require_javascript "map_editor_action_menu"
 require_javascript "file_imports"
 
 redirect_after_login
 
 add_routes do
-  namespace :backend do
-    namespace :hajimari, path: "first-run" do
-      resource :welcome
-      # Steps
-      resource :global_settings
-      resource :activities do
-        collection do
-          post :upload
-          post :go_back
-        end
-      end
-      resource :cap_imports do
-        collection do
-          post :upload
-          post :go_back
-        end
-      end
-      resource :cap_land_parcel_clusters do
-        collection do
-          post :compute
-          post :go_back
-        end
-      end
-      resource :cap_land_parcels do
-        collection do
-          post :compute
-          post :go_back
-        end
-      end
-      resource :cultivable_zones do
-        collection do
-          post :compute
-          post :go_back
-        end
-      end
-      resource :zones do
-        collection do
-          post :compute
-          post :go_back
-        end
-      end
-      resource :building_divisions do
-        collection do
-          post :compute
-          post :switch_building
-          post :go_back
-        end
-      end
-      resource :storages do
-        collection do
-          post :compute
-          post :go_back
-        end
-      end
-      resource :equipments do
-        collection do
-          post :compute
-          post :go_back
-        end
-        member do
-          delete :delete
-        end
-      end
-      resource :file_imports do
-        collection do
-          post :upload
-          delete :delete
-          post :go_back
-        end
-      end
-      resource :validation do
-        collection do
-          post :run
-          delete :delete
-          post :go_back
-        end
+  namespace :hajimari, path: "first-run" do
+    resource :welcome
+    # Steps
+    resource :global_settings, path: 'global-settings'
+    resource :activities
+    resource :telepac_file, path: 'telepac' do
+      collection do
+        post :upload
       end
     end
-    resource :hajimari, path: "first-run", controller: :hajimari, only: [:show]
-  end
-end
-
-
-extend_navigation do
-  part :tools do
-    group :exchange do
-      item :hajimari do
-        page "backend/hajimari#show"
-        page "backend/hajimari/activities#show"
-        page "backend/hajimari/activities#edit"
-        page "backend/hajimari/activities#update"
-        page "backend/hajimari/global_settings#show"
-        page "backend/hajimari/global_settings#edit"
-        page "backend/hajimari/global_settings#update"
-        page "backend/hajimari/cap_imports#show"
-        page "backend/hajimari/cap_imports#edit"
-        page "backend/hajimari/cap_imports#update"
-        page "backend/hajimari/validations#show"
-        page "backend/hajimari/validations#run"
+    resource :cap_land_parcel_clusters, path: 'cap-land-parcel-clusters' do
+      collection do
+        post :compute
+      end
+    end
+    resource :cap_land_parcels, path: 'cap-land-parcels' do
+      collection do
+        post :compute
+      end
+    end
+    resource :cultivable_zones, path: 'cultivable-zones' do
+      collection do
+        post :compute
+      end
+    end
+    resource :buildings do
+      collection do
+        post :compute
+      end
+    end
+    resource :building_divisions, path: 'building-divisions' do
+      collection do
+        post :compute
+        post :switch_building
+      end
+    end
+    resource :storages do
+      collection do
+        post :compute
+      end
+    end
+    resource :equipments do
+      collection do
+        post :compute
+      end
+    end
+    resource :file_imports do
+      collection do
+        post :upload
+      end
+    end
+    resource :validation do
+      collection do
+        post :run
       end
     end
   end
+  resource :hajimari, path: "first-run", controller: :hajimari, only: [:show]
 end

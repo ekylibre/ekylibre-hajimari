@@ -1,0 +1,7 @@
+- step_breadcrumbs_tag
+= form_tag({action: :update}, {method: :put}) do
+  .form-fields
+    - @settings.each do |setting, value|
+      = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "manifest[#{setting}]"}
+
+  = render 'default_actions'

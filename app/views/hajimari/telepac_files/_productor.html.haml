@@ -1,0 +1,29 @@
+.productor
+  %dl.dl-horizontal
+    %dt= :pacage_number.tl
+    %dd= productor[:numero_pacage]
+  %dl.dl-horizontal
+    %dt= :campaign.tl
+    %dd= productor[:campagne]
+  - demandeur = productor[:demandeur]
+  - if demandeur
+    - identification_societe = demandeur[:identification_societe]
+    - if identification_societe
+      %dl.dl-horizontal
+        %dt= :company.tl
+        %dd= identification_societe[:exploitation]
+        - if identification_societe[:associes].is_a?(Hash)
+          - associes = identification_societe[:associes][:associe]
+          - if associes
+            :ruby
+              associes = [associes] unless associes.is_a?(Array)
+              list = associes.map do |a|
+                id = a[:identite]
+                "#{id[:prenoms]} #{id[:nom]} (#{a[:numero_pacage]})"
+              end
+            %dd= list.to_sentence
+  - if productor[:rpg]
+    - if productor[:rpg][:ilot].is_a?(Array)
+      %dl.dl-horizontal
+        %dt= :cap_land_parcel_clusters.tl
+        %dd= productor[:rpg][:ilot].count

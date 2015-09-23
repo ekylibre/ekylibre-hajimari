@@ -8,45 +8,32 @@ module Hajimari
       root.join('manifest.yml')
     end
 
-    def after_login_path(resource)
-      pref = Preference.get!('first_run.proposed', false, :boolean)
+    def proposed_preference
+      Preference.get!('first_run.proposed', false, :boolean)
+    end
+
+    def after_login_path(_resource)
+      pref = proposed_preference
       return nil if pref.value.is_a?(TrueClass)
-      return {controller: 'backend/hajimari/welcomes', action: :show}
+      { controller: :hajimari, action: :show }
     end
 
-    def cap_import_file
-      hajimari_imports_dir.join('cap_import_file.xml')
+    def imports_dir
+      root.join('imports')
     end
 
-    def cap_land_parcel_clusters_file
-      hajimari_imports_dir.join('cap_land_parcel_clusters.json')
+    def load_manifest
+      manifest = {}
+      if Hajimari.manifest_file.exist?
+        manifest = YAML.load_file(Hajimari.manifest_file).deep_symbolize_keys
+      else
+        FileUtils.mkdir_p Hajimari.manifest_file.dirname
+      end
+      manifest
     end
 
-    def cap_land_parcels_file
-      hajimari_imports_dir.join('cap_land_parcels.json')
-    end
-
-    def cultivable_zones_file
-      hajimari_imports_dir.join('cultivable_zones.json')
-    end
-
-    def buildings_file
-      hajimari_imports_dir.join('buildings.json')
-    end
-
-    def storages_file
-      hajimari_imports_dir.join('storages.json')
-    end
-
-    ### import directories definition ###
-    def hajimari_imports_dir
-      path = root.join('auto')
-      FileUtils.mkdir_p root.join('auto') unless path.exist?
-      path
-    end
-
-    def manual_imports_dir
-      root.join('manual')
+    def write_manifest(hash = {})
+      File.write(Hajimari.manifest_file, hash.deep_stringify_keys.to_yaml)
     end
   end
 end

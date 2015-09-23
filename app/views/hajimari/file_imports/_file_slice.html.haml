@@ -1,0 +1,5 @@
+.file-slice
+  .actions
+    = link_to('', { action: 'destroy', id: key }, method: :delete, remote: true, class: 'file-remove', data: { action: 'delete' })
+  .file-name= File.basename(file)
+  .file-type= Nomen::ExchangeNature.find(nature).human_name

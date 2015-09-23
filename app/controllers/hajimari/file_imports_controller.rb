@@ -1,0 +1,91 @@
+# == License
+# Ekylibre - Simple agricultural ERP
+# Copyright (C) 2015 Brice Texier
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+class Hajimari::FileImportsController < Hajimari::StepController
+  def show
+    redirect_to action: :edit
+  end
+
+  def edit
+    manifest = load_settings
+  end
+
+  def destroy
+    manifest = load_settings
+    file_delete = false
+    unless params[:id].blank?
+      manifest[:imports] ||= {}
+      if import = manifest[:imports].delete(params[:id].to_sym)
+        Hajimari.write_manifest(manifest)
+        FileUtils.rm_rf(Hajimari.root.join(import[:file]).dirname)
+        file_delete = true
+      end
+    end
+    respond_to do |format|
+      if file_delete
+        format.json { render json: { status: 'OK' }, status: 201 }
+      else
+        format.json { render json: { error: 'Failed to delete' }, status: 500 }
+      end
+    end
+  end
+
+  def upload
+    if remotipart_submitted?
+      uploaded = params[:file]
+      nature = Nomen::ExchangeNature.find(params[:nature])
+      if uploaded && nature
+        uid = Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(36**4).to_s(36)
+        key = "import_#{uid}".to_sym
+        path = Hajimari.imports_dir.join('manual', uid, uploaded.original_filename)
+        FileUtils.mkdir_p path.dirname
+        if IO.copy_stream(uploaded.tempfile, path)
+          import = {
+            file: path.relative_path_from(Hajimari.root).to_s,
+            nature: nature.name,
+            additional: true
+          }
+          manifest = load_settings
+          manifest[:imports] ||= {}
+          manifest[:imports][key] = import
+          Hajimari.write_manifest(manifest)
+          @import = import.merge(key: key)
+        end
+      end
+    end
+    respond_to do |format|
+      format.js
+    end
+  end
+
+  def report
+    load_settings
+    @files.any? ? :ok : :missing
+  end
+
+  protected
+
+  def load_settings
+    manifest = Hajimari.load_manifest
+    manifest[:imports] ||= {}
+    @files = manifest[:imports].select do |_k, v|
+      v[:additional]
+    end
+    manifest
+  end
+end

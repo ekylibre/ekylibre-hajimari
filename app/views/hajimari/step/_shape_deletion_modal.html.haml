@@ -1,0 +1,7 @@
+= modal(:delete_shape) do
+  .modal-body
+    .row
+      .col-md-12
+        %p= :confirm_sentence.tl
+  .modal-footer
+    = link_to(:destroy.ta, '#', data: { action: 'delete' }, class: 'btn btn-default')

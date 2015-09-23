@@ -1,9 +1,0 @@
-= step_breadcrumbs_tag
-= delete_shape_modal
-= form_tag({action: :update}, {method: :put}) do
-  .form-map
-    = shape_field_tag(nil, nil, {box: {width: '70%'}, data: { 'compute-url': url_for(action: 'compute'), 'firstrun-geojson': @firstrun_geojson, map_editor: { customClass: 'responsive-map', back: ['Esri.WorldImagery','OpenStreetMap.HOT','OpenStreetMap.Mapnik','Thunderforest.Landscape'], overlaySelector: {ghostLayer: :reference_cap_clusters.tl, editionLayer: :edited_cap_clusters.tl}, ghost: @clusters_geojson, defaultLabel: :unamed.tl, defaultEditionFeaturePrefix: :cap_cluster_prefix.tl, showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '30%'}, customClass:'responsive-map'}}})
-
-  = form_actions do
-    = link_to :previous.tl, {action: :go_back}, method: :post, class:'btn'
-    = submit_tag :next.tl, class: 'primary'

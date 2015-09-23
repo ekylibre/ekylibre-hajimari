@@ -1,0 +1,120 @@
+# == License
+# Ekylibre - Simple agricultural ERP
+# Copyright (C) 2015 Brice Texier
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+class Hajimari::EquipmentsController < Hajimari::StepController
+
+  def show
+    redirect_to action: :edit
+  end
+
+  def edit
+    load_settings
+  end
+
+  def update
+    redirect_to_next_step
+  end
+
+  def compute
+    load_settings
+    unless params[:equipment].blank?
+      equipment = ::Hajimari::Equipment.new(params[:equipment])
+      if equipment.valid?
+        @equipments << equipment
+        import = find_import(:equipments_json)
+        import.data = @equipments.to_json
+      end
+    end
+
+    respond_to do |format|
+      format.js
+    end
+  end
+
+  def destroy
+    manifest = load_settings
+    unless params[:id].blank?
+      @equipments = @equipments.reject { |k| k.id == params[:id] }
+      import = find_import(:equipments_json)
+      if @equipments.empty?
+        import.destroy
+      else
+        import.data = @equipments.to_json
+      end
+    end
+    respond_to do |format|
+      format.js { render 'compute' }
+    end
+  end
+
+  def report
+    import = find_import(:equipments_json)
+    import.exist? ? :ok : :missing
+  end
+
+  protected
+
+  def load_settings
+    manifest = Hajimari.load_manifest
+
+    zones = []
+
+    import = find_import(:buildings_json)
+    if import.exist?
+      zones_geojson = import.read_geojson
+      if zones_geojson
+        building_divisions = zones_geojson.fetch('features', {}).collect { |k| k['properties']['divisions'] }
+        if building_divisions.length > 0 && ::Charta::GeoJSON.valid?(building_divisions.first)
+          zones << building_divisions
+          zones.flatten!
+        end
+      end
+    end
+
+    import = find_import(:cultivable_zones_json)
+    if import.exist?
+      json = import.read_geojson
+      zones << json unless json.blank?
+    end
+
+    @zones = []
+    if zones
+      @zones = zones.collect { |b| b['features'].collect { |k| k['properties']['name'] } }.flatten
+    end
+
+    @equipments = []
+    import = find_import(:equipments_json)
+    if import.exist?
+      @equipments = import.read_json.collect do |equipment|
+        equipment.delete(:zone) unless @zones.include? equipment[:zone]
+        ::Hajimari::Equipment.new(equipment)
+      end
+    end
+
+    # give equipment from nomenclature of variant = Nomen::ProductNatureVariant
+    @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe,
+              :spreader, :sprayer, :baler, :mower, :forager, :reaper, :trailer,
+              :spreader_trailer, :silage_distributor].map { |k|
+      [Nomen::ProductNatureVariant[k].human_name, k]
+    }.sort { |a,b|
+      a.first <=> b.first
+    }
+
+    manifest
+  end
+end
