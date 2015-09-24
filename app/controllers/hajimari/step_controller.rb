@@ -22,6 +22,8 @@ class Hajimari::StepController < Hajimari::BaseController
 
   helper_method :first_step_path, :next_step_path, :previous_step_path, :steps, :effective_steps, :current_step_index, :human_step_name
 
+  before_action :save_current_step, on: [:edit, :show, :index]
+
   hide_action :steps, :effective_steps, :current_step, :current_step_index, :human_step_name
   def steps
     STEPS
@@ -76,6 +78,12 @@ class Hajimari::StepController < Hajimari::BaseController
   end
 
   protected
+
+  def save_current_step
+    preference = Hajimari.current_step_preference
+    preference.value = current_step
+    preference.save!
+  end
 
   # nature is assumed to be the default name
   def find_import(nature = :ekylibre_backup, name = nil)

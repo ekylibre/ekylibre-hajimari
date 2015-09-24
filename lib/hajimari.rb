@@ -9,13 +9,16 @@ module Hajimari
     end
 
     def proposed_preference
-      Preference.get!('first_run.proposed', false, :boolean)
+      Preference.get!('first_run.assistant.proposed', false, :boolean)
+    end
+
+    def current_step_preference
+      Preference.get!('first_run.assistant.current_step', 'none', :string)
     end
 
     def after_login_path(_resource)
-      pref = proposed_preference
-      return nil if pref.value.is_a?(TrueClass)
-      { controller: :hajimari, action: :show }
+      return nil if proposed_preference.value || Ekylibre::FirstRun.executed_preference.value
+      { controller: '/hajimari', action: :show }
     end
 
     def imports_dir
@@ -33,7 +36,15 @@ module Hajimari
     end
 
     def write_manifest(hash = {})
-      File.write(Hajimari.manifest_file, hash.deep_stringify_keys.to_yaml)
+      File.write(Hajimari.manifest_file, hash.deep_stringify_keys.merge('version' => 2).to_yaml)
+    end
+
+    # Load manifest in write mode
+    def open_manifest
+      fail "Need block" unless block_given?
+      manifest = load_manifest
+      yield manifest
+      write_manifest manifest
     end
   end
 end
