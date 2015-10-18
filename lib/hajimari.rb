@@ -16,6 +16,11 @@ module Hajimari
       Preference.get!('first_run.assistant.current_step', 'none', :string)
     end
 
+    def reset
+      Preference.destroy current_step_preference.id
+      FileUtils.rm_rf Hajimari.root
+    end
+
     def after_login_path(_resource)
       return nil if proposed_preference.value || Ekylibre::FirstRun.executed_preference.value
       { controller: '/hajimari', action: :show }

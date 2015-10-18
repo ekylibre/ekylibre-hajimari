@@ -23,11 +23,12 @@ class Hajimari::GlobalSettingsController < Hajimari::StepController
 
   def edit
     manifest = load_manifest
-    @settings = manifest.slice(:country, :language, :currency)
+    @settings = manifest.slice(:country, :language, :currency, :host)
     # Enhance with browser detection
     @settings[:country] ||= 'fr'
     @settings[:language] ||= 'fra'
     @settings[:currency] ||= 'EUR'
+    @settings[:host] ||= request.host
   end
 
   def update
@@ -39,7 +40,7 @@ class Hajimari::GlobalSettingsController < Hajimari::StepController
 
   def report
     manifest = load_manifest
-    missings = [:country, :language, :currency].select { |info| manifest[info].blank? }
+    missings = [:country, :language, :currency, :host].select { |info| manifest[info].blank? }
     missings.any? ? :missing : :ok
   end
 end

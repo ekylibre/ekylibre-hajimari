@@ -4,6 +4,10 @@ module Hajimari
       new(relative_path, nature, options)
     end
 
+    def self.dir
+      Hajimari.imports_dir
+    end
+
     attr_reader :name, :nature, :relative_path
 
     def initialize(relative_path, nature, options = {})
@@ -19,7 +23,7 @@ module Hajimari
     delegate :exist?, to: :path
 
     def path
-      Hajimari.imports_dir.join(relative_path)
+      self.class.dir.join(relative_path)
     end
 
     def data=(content)
@@ -28,8 +32,8 @@ module Hajimari
       manifest = Hajimari.load_manifest
       manifest[:imports] ||= {}
       manifest[:imports][name] = {
-        file: path.relative_path_from(Hajimari.root).to_s,
-        nature: nature
+        file: path.relative_path_from(self.class.dir).to_s,
+        nature: nature.to_s
       }
       Hajimari.write_manifest(manifest)
     end

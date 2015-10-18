@@ -31,7 +31,7 @@ class Hajimari::ValidationsController < Hajimari::StepController
   end
 
   def destroy
-    FileUtils.rm_rf Hajimari.root
+    Hajimari.reset
     redirect_to controller: '/hajimari', action: :show
   end
 end
