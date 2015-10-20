@@ -27,21 +27,16 @@ class Hajimari::FileImportsController < Hajimari::StepController
 
   def destroy
     manifest = load_settings
-    file_delete = false
     unless params[:id].blank?
       manifest[:imports] ||= {}
-      if import = manifest[:imports].delete(params[:id].to_sym)
+      import = manifest[:imports].delete(params[:id].to_sym)
+      if import
         Hajimari.write_manifest(manifest)
         FileUtils.rm_rf(Hajimari.imports_dir.join(import[:file]).dirname)
-        file_delete = true
       end
     end
     respond_to do |format|
-      if file_delete
-        format.json { render json: { status: 'OK' }, status: 201 }
-      else
-        format.json { render json: { error: 'Failed to delete' }, status: 500 }
-      end
+      format.json { render json: { status: 'OK' }, status: 201 }
     end
   end
 
@@ -55,16 +50,21 @@ class Hajimari::FileImportsController < Hajimari::StepController
         path = Hajimari.imports_dir.join('manual', uid, uploaded.original_filename)
         FileUtils.mkdir_p path.dirname
         if IO.copy_stream(uploaded.tempfile, path)
+          valid = ActiveExchanger::Base.check(nature.name, path)
           import = {
             file: path.relative_path_from(Hajimari.imports_dir).to_s,
             nature: nature.name,
             additional: true
           }
-          manifest = load_settings
-          manifest[:imports] ||= {}
-          manifest[:imports][key] = import
-          Hajimari.write_manifest(manifest)
-          @import = import.merge(key: key)
+          if valid
+            manifest = load_settings
+            manifest[:imports] ||= {}
+            manifest[:imports][key] = import
+            Hajimari.write_manifest(manifest)
+            @import = import.merge(key: key)
+          else
+            @import = import.merge(key: key, error: "Invalid file")
+          end
         end
       end
     end
