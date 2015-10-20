@@ -79,3 +79,6 @@ fra:
     uploaded_file: "Fichier importé"
     buildings: "Bâtiments"
     you_will_start_to_add_your_first_data: "Vous allez commencer par ajouter vos premières données"
+  notifications:
+    messages:
+      all_data_import_finished: "Toutes vos données ont été importées"

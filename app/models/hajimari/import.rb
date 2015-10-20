@@ -18,6 +18,7 @@ module Hajimari
       @relative_path = relative_path.gsub(/\_(json|csv|xml)$/, '.\1')
       @nature = nature
       @name = options[:name] || @relative_path.to_s.downcase.gsub(/\W+/, '_').to_sym
+      @runnable = !options[:run].is_a?(FalseClass)
     end
 
     delegate :exist?, to: :path
@@ -29,13 +30,15 @@ module Hajimari
     def data=(content)
       FileUtils.mkdir_p(path.dirname)
       File.write(path, content)
-      manifest = Hajimari.load_manifest
-      manifest[:imports] ||= {}
-      manifest[:imports][name] = {
-        file: path.relative_path_from(self.class.dir).to_s,
-        nature: nature.to_s
-      }
-      Hajimari.write_manifest(manifest)
+      if @runnable
+        manifest = Hajimari.load_manifest
+        manifest[:imports] ||= {}
+        manifest[:imports][name] = {
+          file: path.relative_path_from(self.class.dir).to_s,
+          nature: nature.to_s
+        }
+        Hajimari.write_manifest(manifest)
+      end
     end
     alias_method :write, :data=
 
@@ -73,5 +76,6 @@ module Hajimari
     rescue
       return nil
     end
+
   end
 end

@@ -36,7 +36,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
       equipment = ::Hajimari::Equipment.new(params[:equipment])
       if equipment.valid?
         @equipments << equipment
-        import = find_import(:equipments_json)
+        import = find_import(:ekylibre_equipments_json)
         import.data = @equipments.to_json
       end
     end
@@ -50,7 +50,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     manifest = load_settings
     unless params[:id].blank?
       @equipments = @equipments.reject { |k| k.id == params[:id] }
-      import = find_import(:equipments_json)
+      import = find_import(:ekylibre_equipments_json)
       if @equipments.empty?
         import.destroy
       else
@@ -63,7 +63,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
   end
 
   def report
-    import = find_import(:equipments_json)
+    import = find_import(:ekylibre_equipments_json)
     import.exist? ? :ok : :missing
   end
 
@@ -74,7 +74,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
 
     zones = []
 
-    import = find_import(:buildings_json)
+    import = find_import(:ekylibre_buildings_json)
     if import.exist?
       zones_geojson = import.read_geojson
       if zones_geojson
@@ -86,7 +86,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
       end
     end
 
-    import = find_import(:cultivable_zones_json)
+    import = find_import(:ekylibre_cultivable_zones_json)
     if import.exist?
       json = import.read_geojson
       zones << json unless json.blank?
@@ -98,7 +98,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     end
 
     @equipments = []
-    import = find_import(:equipments_json)
+    import = find_import(:ekylibre_equipments_json)
     if import.exist?
       @equipments = import.read_json.collect do |equipment|
         equipment.delete(:zone) unless @zones.include? equipment[:zone]

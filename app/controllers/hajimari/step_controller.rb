@@ -18,7 +18,7 @@
 
 class Hajimari::StepController < Hajimari::BaseController
   # Welcome must be always the first, Validation must be always the last.
-  STEPS = [:welcomes, :global_settings, :activities, :telepac_files, :cap_land_parcel_clusters, :cap_land_parcels, :cultivable_zones, :buildings, :building_divisions, :storages, :equipments, :file_imports, :validations]
+  STEPS = [:welcomes, :global_settings, :activities, :telepac_files, :cap_land_parcel_clusters, :cap_land_parcels, :cultivable_zones, :buildings, :building_divisions, :equipments, :file_imports, :validations] # , :storages
 
   helper_method :first_step_path, :next_step_path, :previous_step_path, :steps, :effective_steps, :current_step_index, :human_step_name
 
@@ -88,7 +88,7 @@ class Hajimari::StepController < Hajimari::BaseController
   # nature is assumed to be the default name
   def find_import(nature = :ekylibre_backup, name = nil)
     name ||= nature
-    Hajimari::Import.find_or_initialize("#{name}".gsub(/[^\w\/\.]+/, '_'), nature, name: name)
+    Hajimari::Import.find_or_initialize(name.to_s.gsub(/[^\w\/\.]+/, '_'), nature, name: name)
   end
 
   def read_geojson(nature)

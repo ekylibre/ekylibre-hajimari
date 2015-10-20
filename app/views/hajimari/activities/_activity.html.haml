@@ -1,4 +1,4 @@
-- selected = @activities[family.name.to_sym]
+- selected = @activities.include?(family.name.to_s)
 .activity-branch{class: "activity-depth-#{depth} with#{'out' unless family.children.any?}-children#{' selected' if selected}"}
   = hidden_field_tag("activities[#{family.name}][selected]", (selected ? 1 : 0))
   = link_to(family.human_name, "#", class: "activity#{' selected' if selected}", data: {select_activity: "activities[#{family.name}][selected]"})

@@ -23,22 +23,23 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
   def edit
     manifest = load_manifest
-    @activities = manifest[:activities] || {}
+    manifest[:company] ||= {}
+    @activities = manifest[:company][:activities] || {}
   end
 
   def update
     families = params[:activities].select { |_k, v| v[:selected].to_i > 0 }.keys
     manifest = load_manifest
-    manifest[:activities] = families.inject({}) do |h, a|
-      h[a] = {}
-      h
-    end
+    manifest[:company] ||= {}
+    manifest[:company][:activities] = families.map(&:to_s)
     write_manifest(manifest)
     redirect_to_next_step
   end
 
   def report
     manifest = load_manifest
-    (manifest[:activities].is_a?(Hash) && manifest[:activities].any?) ? :ok : :missing
+    manifest[:company] ||= {}
+    activities = manifest[:company][:activities]
+    (activities.is_a?(Array) && activities.any?) ? :ok : :missing
   end
 end

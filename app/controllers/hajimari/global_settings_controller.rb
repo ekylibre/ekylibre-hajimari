@@ -23,24 +23,28 @@ class Hajimari::GlobalSettingsController < Hajimari::StepController
 
   def edit
     manifest = load_manifest
-    @settings = manifest.slice(:country, :language, :currency, :host)
+    @company = manifest[:company] || {}
+    @preferences = manifest[:preferences] || {}
+    @settings = @preferences.slice(:country, :language, :currency)
     # Enhance with browser detection
     @settings[:country] ||= 'fr'
     @settings[:language] ||= 'fra'
     @settings[:currency] ||= 'EUR'
-    @settings[:host] ||= request.host
+    @company[:name] ||= request.host.split(/\./).first.humanize
   end
 
   def update
     manifest = load_manifest
-    manifest.deep_merge!(params[:manifest])
+    manifest.deep_merge!(preferences: params[:preferences])
+    manifest.deep_merge!(company: params[:company])
     write_manifest(manifest)
     redirect_to_next_step
   end
 
   def report
     manifest = load_manifest
-    missings = [:country, :language, :currency, :host].select { |info| manifest[info].blank? }
+    preferences = manifest[:preferences] || {}
+    missings = [:country, :language, :currency, :host].select { |info| preferences[info].blank? }
     missings.any? ? :missing : :ok
   end
 end

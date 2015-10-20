@@ -29,7 +29,7 @@ class Hajimari::CapLandParcelsController < Hajimari::StepController
     file_saved = false
 
     unless params['shape'].blank?
-      import = find_import(:cap_land_parcels_json)
+      import = find_import(:ekylibre_cap_land_parcels_json)
       import.data = params['shape'].to_s
       file_saved = true
     end
@@ -44,7 +44,7 @@ class Hajimari::CapLandParcelsController < Hajimari::StepController
   end
 
   def report
-    import = find_import(:cap_land_parcels_json)
+    import = find_import(:ekylibre_cap_land_parcels_json)
     import.exist? ? :ok : :missing
   end
 
@@ -54,10 +54,10 @@ class Hajimari::CapLandParcelsController < Hajimari::StepController
     manifest = Hajimari.load_manifest
 
     # load user-defined shapes
-    @clusters_geojson = read_geojson(:cap_land_parcel_clusters_json) || {}
+    @clusters_geojson = read_geojson(:ekylibre_cap_land_parcel_clusters_json) || {}
 
     # load user-defined shapes
-    @firstrun_geojson = read_geojson(:cap_land_parcels_json) || {}
+    @firstrun_geojson = read_geojson(:ekylibre_cap_land_parcels_json) || {}
 
     # if user hasn't his own shapes.
     if @firstrun_geojson.empty?
@@ -65,9 +65,19 @@ class Hajimari::CapLandParcelsController < Hajimari::StepController
       if telepac_file.exist?
         cap_geojson = telepac_file.as_geojson(of: :land_parcels)
         @firstrun_geojson = cap_geojson
+      else
+        @firstrun_geojson = read_geojson(:ekylibre_cap_land_parcel_clusters_json) || {}
+        @firstrun_geojson['features'].each_with_index do |feature, index|
+          feature['properties'] ||= {}
+          name = feature['properties']['name']
+          if name.blank?
+            feature['properties']['name'] = "##{index + 1}"
+          else
+            feature['properties']['name'] = "#{name} (##{index + 1})"
+          end
+        end
       end
     end
-
     manifest
   end
 end
