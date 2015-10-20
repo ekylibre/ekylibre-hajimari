@@ -3,7 +3,7 @@
 
   $(document).ready ->
 
-    $el = $('input[data-map-editor]')
+    $el = $('input.hajimari_step_form[data-map-editor]')
 
     updateMap = () ->
       if $el.is(':ui-mapeditor')
