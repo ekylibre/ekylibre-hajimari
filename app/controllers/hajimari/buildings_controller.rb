@@ -39,7 +39,7 @@ class Hajimari::BuildingsController < Hajimari::StepController
     file_saved = false
 
     unless params['shape'].blank?
-      import = find_import(:buildings_json)
+      import = find_import(:ekylibre_buildings_json)
       import.data = params['shape'].to_s
       file_saved = true
     end
@@ -54,7 +54,7 @@ class Hajimari::BuildingsController < Hajimari::StepController
   end
 
   def report
-    import = find_import(:buildings_json)
+    import = find_import(:ekylibre_buildings_json)
     import.exist? ? :ok : :missing
   end
 
@@ -65,9 +65,9 @@ class Hajimari::BuildingsController < Hajimari::StepController
     @buildings = manifest[:buildings] || {}
 
     # load user-defined shapes
-    @firstrun_geojson = read_geojson(:buildings_json)
+    @firstrun_geojson = read_geojson(:ekylibre_buildings_json)
 
-    @cultivable_zones_geojson = read_geojson(:cultivable_zones_json)
+    @cultivable_zones_geojson = read_geojson(:ekylibre_cultivable_zones_json)
 
     manifest
   end

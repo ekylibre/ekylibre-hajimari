@@ -29,7 +29,7 @@ class Hajimari::CultivableZonesController < Hajimari::StepController
     file_saved = false
 
     unless params['shape'].blank?
-      import = find_import(:cultivable_zones_json)
+      import = find_import(:ekylibre_cultivable_zones_json)
       import.data = params['shape'].to_s
       file_saved = true
     end
@@ -44,7 +44,7 @@ class Hajimari::CultivableZonesController < Hajimari::StepController
   end
 
   def report
-    import = find_import(:cultivable_zones_json)
+    import = find_import(:ekylibre_cultivable_zones_json)
     import.exist? ? :ok : :missing
   end
 
@@ -53,9 +53,9 @@ class Hajimari::CultivableZonesController < Hajimari::StepController
   def load_settings
     manifest = Hajimari.load_manifest
 
-    @parcels_geojson = read_geojson(:cap_land_parcels_json)
+    @parcels_geojson = read_geojson(:ekylibre_cap_land_parcels_json)
 
-    @firstrun_geojson = read_geojson(:cultivable_zones_json) || {}
+    @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
 
     # if empty, load geometries from parcels
     if @firstrun_geojson.empty? && !@parcels_geojson.nil?

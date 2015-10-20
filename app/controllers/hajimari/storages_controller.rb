@@ -34,7 +34,7 @@ class Hajimari::StoragesController < Hajimari::StepController
     file_saved = false
 
     unless params['shape'].blank?
-      import = find_import(:storages_json)
+      import = find_import(:ekylibre_storages_json)
       import.data = params['shape'].to_s
       file_saved = true
     end
@@ -49,7 +49,7 @@ class Hajimari::StoragesController < Hajimari::StepController
   end
 
   def report
-    import = find_import(:storages_json)
+    import = find_import(:ekylibre_storages_json)
     import.exist? ? :ok : :missing
   end
 
@@ -61,7 +61,7 @@ class Hajimari::StoragesController < Hajimari::StepController
 
     reference_geojson = []
 
-    import = find_import(:buildings_json)
+    import = find_import(:ekylibre_buildings_json)
     if import.exist?
       buildings_geojson = import.read_geojson
       if buildings_geojson
@@ -74,7 +74,7 @@ class Hajimari::StoragesController < Hajimari::StepController
       end
     end
 
-    import = find_import(:cap_land_parcels_json)
+    import = find_import(:ekylibre_cap_land_parcels_json)
     if import.exist?
       json = import.read_geojson
       reference_geojson << json unless json.blank?
@@ -89,7 +89,7 @@ class Hajimari::StoragesController < Hajimari::StepController
     end
 
     # load user-defined shapes
-    @firstrun_geojson = read_geojson(:storages_json)
+    @firstrun_geojson = read_geojson(:ekylibre_storages_json)
 
     manifest
   end

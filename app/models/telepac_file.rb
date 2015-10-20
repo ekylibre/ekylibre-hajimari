@@ -3,7 +3,7 @@ require 'nokogiri'
 
 class TelepacFile < Hajimari::Import
   def self.find_or_initialize
-    new('telepac_file.xml', :telepac_statement)
+    new('telepac_file.xml', :telepac_statement, run: false)
   end
 
   def infos

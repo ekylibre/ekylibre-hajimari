@@ -32,7 +32,7 @@ class Hajimari::FileImportsController < Hajimari::StepController
       manifest[:imports] ||= {}
       if import = manifest[:imports].delete(params[:id].to_sym)
         Hajimari.write_manifest(manifest)
-        FileUtils.rm_rf(Hajimari.root.join(import[:file]).dirname)
+        FileUtils.rm_rf(Hajimari.imports_dir.join(import[:file]).dirname)
         file_delete = true
       end
     end
@@ -56,7 +56,7 @@ class Hajimari::FileImportsController < Hajimari::StepController
         FileUtils.mkdir_p path.dirname
         if IO.copy_stream(uploaded.tempfile, path)
           import = {
-            file: path.relative_path_from(Hajimari.root).to_s,
+            file: path.relative_path_from(Hajimari.imports_dir).to_s,
             nature: nature.name,
             additional: true
           }

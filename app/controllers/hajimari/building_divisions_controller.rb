@@ -43,7 +43,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
       load_settings(params[:attributes][:current_building])
 
       if @buildings_geojson['features'].present? && @buildings_geojson['features'].length == 1
-        import = find_import(:buildings_json)
+        import = find_import(:ekylibre_buildings_json)
         json = JSON.parse(import.read)
 
         json.fetch('features', {}).each do |k|
@@ -64,7 +64,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
   end
 
   def report
-    import = find_import(:buildings_json)
+    import = find_import(:ekylibre_buildings_json)
     import.exist? ? :ok : :missing
   end
 
@@ -72,7 +72,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
 
   def buildings_steps
     buildings_geojson = []
-    import = find_import(:buildings_json)
+    import = find_import(:ekylibre_buildings_json)
     if import.exist?
       buildings = import.read_geojson
       if buildings
@@ -93,7 +93,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
   def load_settings(building = nil)
     manifest = Hajimari.load_manifest
     @buildings = manifest[:buildings] || {}
-    import = find_import(:buildings_json)
+    import = find_import(:ekylibre_buildings_json)
     if import.exist?
       buildings_geojson = import.read_geojson
       building = buildings_steps[0] if building.nil?

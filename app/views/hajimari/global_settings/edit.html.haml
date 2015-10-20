@@ -1,7 +1,12 @@
 - step_breadcrumbs_tag
 = form_tag({action: :update}, {method: :put}) do
   .form-fields
+    = field "company".tl, {datatype: :string, value: @company[:name], name: "company[name]"}
+    - [:mail_line_4, :mail_line_6, :phone].each do |c|
+      = field EntityAddress.human_attribute_name(c), {datatype: :string, value: @company[c], name: "company[#{c}]"}
+    %hr
     - @settings.each do |setting, value|
-      = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "manifest[#{setting}]"}
+      = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "preferences[#{setting}]"}
+    = hidden_field_tag('preferences[host]', request.host)
 
   = render 'default_actions'

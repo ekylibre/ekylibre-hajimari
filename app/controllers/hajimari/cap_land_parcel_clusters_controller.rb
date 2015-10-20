@@ -28,7 +28,7 @@ class Hajimari::CapLandParcelClustersController < Hajimari::StepController
   def compute
     file_saved = false
     unless params['shape'].blank?
-      import = find_import(:cap_land_parcel_clusters_json)
+      import = find_import(:ekylibre_cap_land_parcel_clusters_json)
       import.data = params['shape'].to_s
       file_saved = true
     end
@@ -42,7 +42,7 @@ class Hajimari::CapLandParcelClustersController < Hajimari::StepController
   end
 
   def report
-    import = find_import(:cap_land_parcel_clusters_json)
+    import = find_import(:ekylibre_cap_land_parcel_clusters_json)
     import.exist? ? :ok : :missing
   end
 
@@ -52,7 +52,7 @@ class Hajimari::CapLandParcelClustersController < Hajimari::StepController
     manifest = Hajimari.load_manifest
 
     # load user-defined shapes
-    @firstrun_geojson = read_geojson(:cap_land_parcel_clusters_json) || {}
+    @firstrun_geojson = read_geojson(:ekylibre_cap_land_parcel_clusters_json) || {}
 
     # if user hasn't his own shapes.
     telepac_file = TelepacFile.find_or_initialize
