@@ -10,7 +10,8 @@
 
 .panel.panel-default
   .panel-body
+    %p= :telepac_upload_your_xml_file.tl
     .control-group
       = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
       .controls
-        = file_field_tag 'telepac_file'
+        = file_field_tag 'telepac_file', accept: 'text/xml'

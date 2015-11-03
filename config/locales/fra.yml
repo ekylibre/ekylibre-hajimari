@@ -77,6 +77,7 @@ fra:
     new_equipment: 'Nouvel équipement'
     telepac_files: "Import TéléPAC"
     uploaded_file: "Fichier importé"
+    telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration (au format XML) que vous aurez préalablement exportée sur TéléPAC."
     buildings: "Bâtiments"
     you_will_start_to_add_your_first_data: "Vous allez commencer par ajouter vos premières données"
   notifications:
