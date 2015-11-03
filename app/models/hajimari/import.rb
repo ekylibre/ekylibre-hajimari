@@ -29,7 +29,7 @@ module Hajimari
 
     def data=(content)
       FileUtils.mkdir_p(path.dirname)
-      File.write(path, content)
+      File.write(path, content) if File.writable?(path)
       if @runnable
         manifest = Hajimari.load_manifest
         manifest[:imports] ||= {}
