@@ -9,11 +9,11 @@ module Hajimari
     end
 
     def proposed_preference
-      Preference.get!('first_run.assistant.proposed', false, :boolean)
+      Preference.get('first_run.assistant.proposed', false)
     end
 
     def current_step_preference
-      Preference.get!('first_run.assistant.current_step', 'none', :string)
+      Preference.get('first_run.assistant.current_step', 'none')
     end
 
     def reset
