@@ -93,7 +93,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     end
 
     @zones = []
-    if zones
+    unless zones.empty?
       @zones = zones.collect { |b| b['features'].collect { |k| k['properties']['name'] } }.flatten
     end
 
