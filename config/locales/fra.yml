@@ -34,6 +34,7 @@ fra:
       run: "En cours d'initialisation"
   labels:
     activities_step: "Activités"
+    buildings: "Bâtiments"
     cap_land_parcel_clusters: "Îlots PAC"
     cap_land_parcels: "Parcelles PAC"
     company: "Société"
@@ -76,9 +77,8 @@ fra:
     missing_buildings: "Vous n'avez pas enregistré de bâtiment pour l'instant. Vous pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer ce message en cliquant sur suivant."
     new_equipment: 'Nouvel équipement'
     telepac_files: "Import TéléPAC"
+    telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration au format XML que vous aurez préalablement exportée sur TéléPAC."
     uploaded_file: "Fichier importé"
-    telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration (au format XML) que vous aurez préalablement exportée sur TéléPAC."
-    buildings: "Bâtiments"
     you_will_start_to_add_your_first_data: "Vous allez commencer par ajouter vos premières données"
   notifications:
     messages:
