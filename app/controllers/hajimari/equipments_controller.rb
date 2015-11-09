@@ -78,7 +78,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     if import.exist?
       zones_geojson = import.read_geojson
       if zones_geojson
-        building_divisions = zones_geojson.fetch('features', {}).collect { |k| k['properties']['divisions'] }
+        building_divisions = zones_geojson.fetch('features', {}).collect { |k| k['properties']['divisions'] }.reject{|k| k.nil?}
         if building_divisions.length > 0 && ::Charta::GeoJSON.valid?(building_divisions.first)
           zones << building_divisions
           zones.flatten!
