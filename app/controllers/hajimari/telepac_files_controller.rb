@@ -25,6 +25,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
 
   def edit
     @telepac_file = TelepacFile.find_or_initialize
+    @cap_geojson = []
   end
 
   def update
@@ -33,6 +34,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
 
   def upload
     @telepac_file = TelepacFile.find_or_initialize
+    @cap_geojson = []
     if remotipart_submitted?
       uploaded = params[:telepac_file]
       @telepac_file.data = uploaded.read unless uploaded.blank?

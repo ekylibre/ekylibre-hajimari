@@ -2,16 +2,41 @@
   - infos = @telepac_file.infos
   - producteurs = infos[:producteurs][:producteur]
   - producteurs = [infos[:producteurs][:producteur]] unless producteurs.is_a?(Array)
-  #telepac-file.panel.panel-info
-    .panel-heading= :uploaded_file.tl
-    .panel-body
-      - producteurs.each do |producteur|
-        = render 'productor', productor: producteur
+  .form-fields
+    #upload
+      #telepac-file.panel.panel-info
+        .panel-heading= :uploaded_file.tl
+        .panel-body
+          - producteurs.each do |producteur|
+            = render 'productor', productor: producteur
 
-.panel.panel-default
-  .panel-body
-    %p= :telepac_upload_your_xml_file.tl
-    .control-group
-      = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
-      .controls
-        = file_field_tag 'telepac_file', accept: 'text/xml'
+      .panel.panel-default
+        .panel-body
+          %p= :telepac_upload_your_xml_file.tl
+          =link_to 'Je souhaite récupérer mon fichier TéléPAC maintenant', 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank'
+          .control-group
+            = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+            .controls
+              = file_field_tag 'telepac_file', accept: 'text/xml'
+
+  :ruby
+    data = []
+    data = @telepac_file.as_visualization
+
+
+  - if data.any?
+    -#TODO: change style
+    .form-map
+      = visualization(box: {height: "100%"}) do |v|
+        - v.serie :main, data
+        - v.background "Esri.WorldImagery"
+        - v.background "OpenStreetMap.HOT"
+        - v.background "OpenStreetMap.Mapnik"
+        - v.background "Thunderforest.Landscape"
+        -#- v.choropleth :interventions_count, :main
+        - v.categories :production, :main
+        - v.control :zoom
+        - v.control :scale
+        - v.control :fullscreen
+        - v.control :layer_selector
+

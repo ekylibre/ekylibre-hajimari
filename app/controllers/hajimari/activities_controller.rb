@@ -33,6 +33,20 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     manifest[:company] ||= {}
     manifest[:company][:activities] = families.map(&:to_s)
     write_manifest(manifest)
+
+    #Add variants matching to activities
+    variants = {}
+
+    f = YAML.load_file(Hajimari.variants_file).deep_symbolize_keys
+    families.each do |family|
+
+      variants[family.to_sym] = f[family.to_sym] || {}
+    end
+
+    import = find_import(:ekylibre_variants_json)
+    import.data = variants.compact.to_json
+
+
     redirect_to_next_step
   end
 

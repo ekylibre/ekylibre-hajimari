@@ -146,4 +146,25 @@ class TelepacFile < Hajimari::Import
 
     geojson_features_collection
   end
+
+  def as_visualization(options = {})
+    data = []
+    cap = as_geojson(of: :land_parcels)
+    cap[:features].each do |feature|
+      item = {
+          name: feature[:properties][:id],
+          shape: feature[:geometry],
+          shape_color: "#FF3300",
+          production: transcode(feature[:properties][:code])
+      }
+      data << item
+    end
+    data
+  end
+
+  def transcode(crop_code)
+    capLandParcel = Struct.new(:main_crop_code)
+    cap_land_parcel  = capLandParcel.new(crop_code)
+    Ekylibre::Plugin::Cap::TelepacFile.where(cap_land_parcel)
+  end
 end

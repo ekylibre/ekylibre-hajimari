@@ -31,6 +31,11 @@ class Hajimari::GlobalSettingsController < Hajimari::StepController
     @settings[:language] ||= 'fra'
     @settings[:currency] ||= 'EUR'
     @company[:name] ||= request.host.split(/\./).first.humanize
+
+    @telepac_file = TelepacFile.find_or_initialize
+    if @telepac_file.exist?
+      @company[:name] = @telepac_file.infos[:producteurs][:producteur][:demandeur][:identification_societe][:exploitation]
+    end
   end
 
   def update
