@@ -14,7 +14,8 @@ class TelepacFile < Hajimari::Import
   end
 
   def valid?
-    as_geojson(of: [:land_parcel_clusters], only: [:geometries])
+    i = infos
+    as_geojson(of: [:land_parcel_clusters], only: [:geometries]) and !i.nil? and i.try(:[], :producteurs) and i.try(:[], :producteurs).try(:fetch, :producteur)
   end
 
   def sanitize(xml)

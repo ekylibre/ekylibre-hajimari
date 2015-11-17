@@ -1,14 +1,39 @@
 - if @telepac_file.exist?
-  - infos = @telepac_file.infos
-  - producteurs = infos[:producteurs][:producteur]
-  - producteurs = [infos[:producteurs][:producteur]] unless producteurs.is_a?(Array)
+
   .form-fields
     #upload
       #telepac-file.panel.panel-info
         .panel-heading= :uploaded_file.tl
         .panel-body
-          - producteurs.each do |producteur|
-            = render 'productor', productor: producteur
+          - if @telepac_file.valid?
+            - infos = @telepac_file.infos
+            - producteurs = infos[:producteurs][:producteur]
+            - producteurs = [infos[:producteurs][:producteur]] unless producteurs.is_a?(Array)
+
+            - producteurs.each do |producteur|
+              = render 'productor', productor: producteur
+
+            :ruby
+              data = []
+              data = @telepac_file.as_visualization
+
+
+            - if data.any?
+              .form-map.col-md-4
+                = visualization(box: {height: "100%"}) do |v|
+                  - v.serie :main, data
+                  - v.background "Esri.WorldImagery"
+                  - v.background "OpenStreetMap.HOT"
+                  - v.background "OpenStreetMap.Mapnik"
+                  - v.background "Thunderforest.Landscape"
+                  -#- v.choropleth :interventions_count, :main
+                  - v.categories :production, :main
+                  - v.control :zoom
+                  - v.control :scale
+                  - v.control :fullscreen
+                  - v.control :layer_selector
+          - else
+            %span Le fichier n'est pas valide !
 
       .panel.panel-default
         .panel-body
@@ -18,25 +43,4 @@
             = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
             .controls
               = file_field_tag 'telepac_file', accept: 'text/xml'
-
-  :ruby
-    data = []
-    data = @telepac_file.as_visualization
-
-
-  - if data.any?
-    -#TODO: change style
-    .form-map
-      = visualization(box: {height: "100%"}) do |v|
-        - v.serie :main, data
-        - v.background "Esri.WorldImagery"
-        - v.background "OpenStreetMap.HOT"
-        - v.background "OpenStreetMap.Mapnik"
-        - v.background "Thunderforest.Landscape"
-        -#- v.choropleth :interventions_count, :main
-        - v.categories :production, :main
-        - v.control :zoom
-        - v.control :scale
-        - v.control :fullscreen
-        - v.control :layer_selector
 
