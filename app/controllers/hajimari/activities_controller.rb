@@ -24,7 +24,20 @@ class Hajimari::ActivitiesController < Hajimari::StepController
   def edit
     manifest = load_manifest
     manifest[:company] ||= {}
+
+    #TODO reactivate when abaci are up to date
+    # select activities according to telepac_file
+    cap_activities = []
+    # telepac_file = TelepacFile.find_or_initialize
+    # if telepac_file.exist?
+    #   cap_activities = telepac_file.activities
+    # end
+
+    #TMP:
+    # cap_activities = [:durum_wheat_crops, :common_wheat_crops]
     @activities = manifest[:company][:activities] || {}
+    @activities += cap_activities.collect(&:to_s)
+    @activities.uniq! if @activities.is_a? Array
   end
 
   def update
@@ -33,19 +46,6 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     manifest[:company] ||= {}
     manifest[:company][:activities] = families.map(&:to_s)
     write_manifest(manifest)
-
-    #Add variants matching to activities
-    variants = {}
-
-    f = YAML.load_file(Hajimari.variants_file).deep_symbolize_keys
-    families.each do |family|
-
-      variants[family.to_sym] = f[family.to_sym] || {}
-    end
-
-    import = find_import(:ekylibre_variants_json)
-    import.data = variants.compact.to_json
-
 
     redirect_to_next_step
   end

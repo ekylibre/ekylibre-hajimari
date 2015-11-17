@@ -8,11 +8,6 @@ module Hajimari
       root.join('manifest.yml')
     end
 
-    def variants_file
-      #TODO: change path
-      Ekylibre.root.join('plugins','hajimari', 'abaci', 'variety_variants.yml')
-    end
-
     def proposed_preference
       Preference.get('first_run.assistant.proposed', false)
     end
