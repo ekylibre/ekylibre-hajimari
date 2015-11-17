@@ -164,8 +164,8 @@ class TelepacFile < Hajimari::Import
   def transcode(crop_code)
     capLandParcel = Struct.new(:main_crop_code)
     cap_land_parcel  = capLandParcel.new(crop_code)
-    row = Ekylibre::Plugin::Cap::TelepacFile.where(cap_land_parcel)
-    # row.label_fr
+    row = Ekylibre::Plugin::Cap::TelepacFile.find(cap_land_parcel)
+    row.is_a?(Abaci::Row) ? row.label_fr: row
   end
 
   def activities
