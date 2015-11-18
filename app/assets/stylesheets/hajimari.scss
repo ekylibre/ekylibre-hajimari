@@ -183,6 +183,9 @@
           color: $neutral-color;
           font-variant: italic;
         }
+        .file-error {
+          color: $invalid-color;
+        }
         .actions {
           @include float(right);
           *[data-action='delete'] {

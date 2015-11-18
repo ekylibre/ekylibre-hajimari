@@ -78,7 +78,7 @@ fra:
     new_equipment: 'Nouvel équipement'
     telepac_files: "Import TéléPAC"
     telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration au format XML que vous aurez préalablement exportée sur TéléPAC."
-    telepac_your_file_is_invalid: "Le fichier n'est pas valide !"
+    the_file_is_invalid: "Le fichier n'est pas valide !"
     uploaded_file: "Fichier importé"
     you_will_start_to_add_your_first_data: "Vous allez commencer par ajouter vos premières données"
   notifications:

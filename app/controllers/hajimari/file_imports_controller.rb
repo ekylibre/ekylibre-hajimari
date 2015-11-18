@@ -63,7 +63,7 @@ class Hajimari::FileImportsController < Hajimari::StepController
             Hajimari.write_manifest(manifest)
             @import = import.merge(key: key)
           else
-            @import = import.merge(key: key, error: "Invalid file")
+            @import = import.merge(key: key, error: :the_file_is_invalid.tl)
           end
         end
       end
