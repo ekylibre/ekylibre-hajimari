@@ -203,6 +203,29 @@
         }
       }
     }
+
+    #upload{
+      height: inherit;
+
+      #telepac-file{
+        height: inherit;
+
+        .panel-body{
+          height: inherit;
+
+          .productor {
+            padding: 0;
+            height: 30%;
+          }
+
+          .form-map{
+            //height: calc(100% - 15px);
+            height: 70%;
+          }
+
+        }
+      }
+    }
   }
 }
 

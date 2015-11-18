@@ -19,7 +19,7 @@
 
 
             - if data.any?
-              .form-map.col-md-4
+              .form-map
                 = visualization(box: {height: "100%"}) do |v|
                   - v.serie :main, data
                   - v.background "Esri.WorldImagery"
