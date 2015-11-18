@@ -26,6 +26,7 @@ add_routes do
     resource :telepac_file, path: 'telepac' do
       collection do
         post :upload
+        get :map
       end
     end
     resource :cap_land_parcel_clusters, path: 'cap-land-parcel-clusters' do

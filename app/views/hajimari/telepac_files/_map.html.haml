@@ -1,0 +1,18 @@
+:ruby
+  data = []
+  data = @telepac_file.as_visualization
+
+- if data.any? and onload
+  .form-map
+    = visualization(box: {height: "100%"}) do |v|
+      - v.serie :main, data
+      - v.background "Esri.WorldImagery"
+      - v.background "OpenStreetMap.HOT"
+      - v.background "OpenStreetMap.Mapnik"
+      - v.background "Thunderforest.Landscape"
+      -#- v.choropleth :interventions_count, :main
+      - v.categories :production, :main
+      - v.control :zoom
+      - v.control :scale
+      - v.control :fullscreen
+      - v.control :layer_selector

@@ -1,1 +1,15 @@
-$('#upload').html('<%= j render('upload') -%>');
+$('#upload').html("<%= j render partial: 'upload', locals: {onload: false} -%>");
+// Called via ajax instead of using partials: remotipart seems to interpret javascript and break map rendering.
+$.ajax({
+  url: '<%= map_hajimari_telepac_file_path %>',
+  method: 'get',
+  success: function(data) {
+    console.log('success');
+    $('#map').html(data);
+
+    $.loadVisualizations();
+  },
+  error: function(data){
+    console.log('err');
+  }
+});

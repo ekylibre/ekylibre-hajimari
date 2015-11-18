@@ -44,6 +44,14 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
     end
   end
 
+  def map
+    @telepac_file = TelepacFile.find_or_initialize
+
+    respond_to do |format|
+      format.html { render(partial: 'map', locals: {onload: true}) }
+    end
+  end
+
   def report
     import = TelepacFile.find_or_initialize
     import.exist? ? :ok : :missing

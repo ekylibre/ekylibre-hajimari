@@ -19,6 +19,7 @@ eng:
     reset_all_data: "Reset all data"
     uploaded_file: "Uploaded file"
     you_will_start_to_add_your_first_data: "You will start to add your first data"
+    telepac_your_file_is_invalid: "Your file is invalid!"
   notifications:
     messages:
       all_data_import_finished: "All data have been imported"

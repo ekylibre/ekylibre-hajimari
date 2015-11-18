@@ -218,10 +218,15 @@
             height: 30%;
           }
 
-          .form-map{
-            //height: calc(100% - 15px);
+          #map {
             height: 70%;
+
+            .form-map{
+              //height: calc(100% - 15px);
+              height: 100%;
+            }
           }
+
 
         }
       }
