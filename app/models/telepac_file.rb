@@ -166,13 +166,13 @@ class TelepacFile < Hajimari::Import
     capLandParcel = Struct.new(:main_crop_code)
     cap_land_parcel  = capLandParcel.new(crop_code)
     row = Ekylibre::Plugin::Cap::TelepacFile.find(cap_land_parcel)
-    row.is_a?(Abaci::Row) ? row.label_fr: row
+    return row.first.label_fr
   end
 
   def activities
     cap = as_geojson(of: :land_parcels)
     cap[:features].collect do |feature|
-      transcode(feature[:properties][:code]).activity
+      transcode(feature[:properties][:code])
     end.uniq
   end
 end

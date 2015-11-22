@@ -28,14 +28,14 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     #TODO reactivate when abaci are up to date
     # select activities according to telepac_file
     cap_activities = []
-    # telepac_file = TelepacFile.find_or_initialize
-    # if telepac_file.exist?
-    #   cap_activities = telepac_file.activities
-    # end
+    telepac_file = TelepacFile.find_or_initialize
+    if telepac_file.exist?
+      cap_activities = telepac_file.activities
+    end
 
-    #TMP:
+    # TMP:
     # cap_activities = [:durum_wheat_crops, :common_wheat_crops]
-    @activities = manifest[:company][:activities] || {}
+    @activities = manifest[:company][:activities] || []
     @activities += cap_activities.collect(&:to_s)
     @activities.uniq! if @activities.is_a? Array
   end
