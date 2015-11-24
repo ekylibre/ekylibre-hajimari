@@ -22,7 +22,12 @@ add_routes do
     resource :welcome
     # Steps
     resource :global_settings, path: 'global-settings'
-    resource :activities
+    resource :activities do
+      collection do
+        get :varieties
+        post :compute
+      end
+    end
     resource :telepac_file, path: 'telepac' do
       collection do
         post :upload

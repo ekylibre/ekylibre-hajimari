@@ -21,33 +21,88 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     redirect_to action: :edit
   end
 
+  def varieties
+
+    types = {}
+    types[:vegetal_crops] = :plant
+    types[:animal_farming] = :animal
+
+    activity_family = params[:activity] ? params[:activity][:family] : :vegetal
+
+    type = types[activity_family.to_sym]
+
+    @varieties = Nomen::Varieties.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort{ |a, b| a[0] <=> b[0] }
+
+    render partial: 'varieties', locals: { items: @varieties, query: params[:q] }
+  end
+
   def edit
     manifest = load_manifest
     manifest[:company] ||= {}
 
-    #TODO reactivate when abaci are up to date
-    # select activities according to telepac_file
-    cap_activities = []
-    telepac_file = TelepacFile.find_or_initialize
-    if telepac_file.exist?
-      cap_activities = telepac_file.activities
+    @families = Nomen::ActivityFamily.roots.select{ |k| [:vegetal_crops, :animal_farming].include? k.name.to_sym }.collect do |family|
+      [family.human_name, family.name]
     end
 
-    # TMP:
-    # cap_activities = [:durum_wheat_crops, :common_wheat_crops]
     @activities = manifest[:company][:activities] || []
-    @activities += cap_activities.collect(&:to_s)
-    @activities.uniq! if @activities.is_a? Array
+
+    # first load ? Fill with telepac and write manifest
+    if @activities.blank?
+
+      cap_activities = []
+      telepac_file = TelepacFile.find_or_initialize
+      if telepac_file.exist?
+        cap_activities = telepac_file.activities
+      end
+
+      @activities = cap_activities
+      manifest[:company][:activities] = @activities
+      write_manifest(manifest)
+    end
   end
 
-  def update
-    families = params[:activities].select { |_k, v| v[:selected].to_i > 0 }.keys
-    manifest = load_manifest
-    manifest[:company] ||= {}
-    manifest[:company][:activities] = families.map(&:to_s)
-    write_manifest(manifest)
+  def compute
+    unless params[:activity].blank? or params[:activity][:name].blank? or params[:activity][:family].blank? or params[:activity][:variety].blank?
 
-    redirect_to_next_step
+      manifest = load_manifest
+      manifest[:company] ||= {}
+
+      @activities = manifest[:company][:activities] || []
+
+      id = Time.now.to_i.to_s + Time.now.usec.to_s
+
+      activity = params[:activity]
+      activity[:id] = id
+      activity[:label_fr] = params[:activity][:name]
+
+      @activities << activity
+      manifest[:company][:activities] = @activities
+
+      write_manifest(manifest)
+
+    end
+
+    respond_to do |format|
+      format.js
+    end
+  end
+
+  def destroy
+    unless params[:id].blank?
+      manifest = load_manifest
+      manifest[:company] ||= {}
+      @activities = manifest[:company][:activities] || []
+
+      @activities.reject! { |k| k.key? :id and k[:id] == params[:id] }
+
+      manifest[:company][:activities] = @activities
+
+      write_manifest(manifest)
+
+    end
+    respond_to do |format|
+      format.js { render 'compute' }
+    end
   end
 
   def report

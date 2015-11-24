@@ -33,6 +33,8 @@ fra:
       show: "Finalisation"
       run: "En cours d'initialisation"
   labels:
+    activity_family: "Famille d'activités"
+    activity_name: "Activité"
     activities_step: "Activités"
     buildings: "Bâtiments"
     cap_land_parcel_clusters: "Îlots PAC"
@@ -41,6 +43,7 @@ fra:
     cultivable_zones: "Zones cultivables"
     imported_file: 'Votre fichier a été importé'
     missing: "Manquant"
+    new_activity: 'Nouvelle activité'
     ok: "OK"
     pacage_number: "N° PACAGE"
     reset_all_data: "Effacer et recommencer"
@@ -80,6 +83,7 @@ fra:
     telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration au format XML que vous aurez préalablement exportée sur TéléPAC."
     the_file_is_invalid: "Le fichier n'est pas valide !"
     uploaded_file: "Fichier importé"
+    variety: "Variété"
     you_will_start_to_add_your_first_data: "Vous allez commencer par ajouter vos premières données"
   notifications:
     messages:

@@ -12,12 +12,15 @@ eng:
     hajimari/validations:
       show: "Finalization"
   labels:
+    activity_family: "Activity family"
     company: "Company"
     missing: "Missing"
+    new_activity: 'New activity'
     ok: "OK"
     pacage_number: "PACAGE number"
     reset_all_data: "Reset all data"
     uploaded_file: "Uploaded file"
+    variety: "Variety"
     you_will_start_to_add_your_first_data: "You will start to add your first data"
     the_file_is_invalid: "The file is invalid!"
   notifications:

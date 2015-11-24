@@ -1,8 +1,24 @@
 - step_breadcrumbs_tag
-= form_tag({action: :update}, {method: :put}) do
+= form_tag({action: :compute}, {method: :post, remote: true}) do
   .form-fields
-    .activities
-      - Nomen::ActivityFamily.roots.each do |root|
-        = render "activity", family: root, depth: 0
+
+    .fieldset
+      .fieldset-legend= :new_activity.tl
+
+      = field :activity_family.tl, {datatype: :choice, choices: @families, name: 'activity[family]'}
+
+      .control-group
+        = label_tag :activity_variety, :variety.tl, class:'control-label'
+        .controls
+          .input-append
+            = text_field_tag(:activity_variety, nil, name: 'activity[variety]', data: { selector: varieties_hajimari_activities_path, with: '#activity_family' })
+
+      = field :activity_name.tl, {datatype: :string, name: 'activity[name]'}
+
+      = form_actions do
+        = submit_tag :add.tl
+
+    .fieldset
+      %table#activities_table= render 'list'
 
   = render 'default_actions'

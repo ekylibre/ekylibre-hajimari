@@ -1,0 +1,8 @@
+- if items.any?
+  %ul.items-list
+    - items.each do |item|
+      %li.item{data: {item: {label: item[0], id: item[1]}}}
+        = highlight(item[0], query)
+- else
+  %span.items-status.items-status-empty
+    = :no_results.tl

@@ -1,0 +1,10 @@
+%thead
+  %th= :activity.tl
+  %th= :activity_family.tl
+  %th
+%tbody
+  - @activities.each do |activity|
+    %tr
+      %td= activity[:label_fr]
+      %td= Nomen::ActivityFamily[activity[:family]].human_name
+      %td= link_to :destroy.tl, { action: :destroy, id: activity[:id] }, method: :delete, remote: true, class: 'btn' unless activity[:id].nil?
