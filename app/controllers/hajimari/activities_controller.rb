@@ -22,7 +22,6 @@ class Hajimari::ActivitiesController < Hajimari::StepController
   end
 
   def varieties
-
     types = {}
     types[:vegetal_crops] = :plant
     types[:animal_farming] = :animal
@@ -31,7 +30,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
     type = types[activity_family.to_sym]
 
-    @varieties = Nomen::Varieties.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort{ |a, b| a[0] <=> b[0] }
+    @varieties = Nomen::Varieties.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort { |a, b| a[0] <=> b[0] }
 
     render partial: 'varieties', locals: { items: @varieties, query: params[:q] }
   end
@@ -40,7 +39,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     manifest = load_manifest
     manifest[:company] ||= {}
 
-    @families = Nomen::ActivityFamily.roots.select{ |k| [:vegetal_crops, :animal_farming].include? k.name.to_sym }.collect do |family|
+    @families = Nomen::ActivityFamily.roots.select { |k| [:vegetal_crops, :animal_farming].include? k.name.to_sym }.collect do |family|
       [family.human_name, family.name]
     end
 
@@ -51,9 +50,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
       cap_activities = []
       telepac_file = TelepacFile.find_or_initialize
-      if telepac_file.exist?
-        cap_activities = telepac_file.activities
-      end
+      cap_activities = telepac_file.activities if telepac_file.exist?
 
       @activities = cap_activities
       manifest[:company][:activities] = @activities
@@ -63,7 +60,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
   end
 
   def compute
-    unless params[:activity].blank? or params[:activity][:name].blank? or params[:activity][:family].blank? or params[:activity][:variety].blank?
+    unless params[:activity].blank? || params[:activity][:name].blank? || params[:activity][:family].blank? || params[:activity][:variety].blank?
 
       manifest = load_manifest
       manifest[:company] ||= {}
@@ -94,7 +91,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
       manifest[:company] ||= {}
       @activities = manifest[:company][:activities] || []
 
-      @activities.reject! { |k| k.key? :id and k[:id] == params[:id] }
+      @activities.reject! { |k| k.key?(:id) && k[:id] == params[:id] }
 
       manifest[:company][:activities] = @activities
 

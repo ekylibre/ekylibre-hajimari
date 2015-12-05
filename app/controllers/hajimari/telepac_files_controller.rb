@@ -48,7 +48,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
     @telepac_file = TelepacFile.find_or_initialize
 
     respond_to do |format|
-      format.html { render(partial: 'map', locals: {onload: true}) }
+      format.html { render(partial: 'map', locals: { onload: true }) }
     end
   end
 

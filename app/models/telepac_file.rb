@@ -91,7 +91,7 @@ class TelepacFile < Hajimari::Import
               zipcode: zipcode,
               removable: false
             }.reject { |_, v| v.nil? },
-            geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
+            geometry: ::Charta.from_gml(geometry.to_xml).transform(:WGS84).to_geojson
           }.reject { |_, v| v.nil? }
 
           geojson_features << geojson_feature
@@ -131,7 +131,7 @@ class TelepacFile < Hajimari::Import
               code: code,
               removable: true
             }.reject { |_, v| v.nil? },
-            geometry: ::Charta::Geometry.new(geometry.to_xml, nil, 'gml').transform(:WGS84).to_geojson
+            geometry: ::Charta.from_gml(geometry.to_xml).transform(:WGS84).to_geojson
           }.reject { |_, v| v.nil? }
 
           geojson_features << geojson_feature
@@ -153,9 +153,9 @@ class TelepacFile < Hajimari::Import
     cap = as_geojson(of: :land_parcels)
     cap[:features].each do |feature|
       item = {
-          name: feature[:properties][:id],
-          shape: feature[:geometry],
-          production: transcode(feature[:properties][:code]).label_fr
+        name: feature[:properties][:id],
+        shape: feature[:geometry],
+        production: transcode(feature[:properties][:code]).label_fr
       }
       data << item
     end

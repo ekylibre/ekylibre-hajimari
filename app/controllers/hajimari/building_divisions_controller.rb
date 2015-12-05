@@ -87,7 +87,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
     unless index.nil?
       building = buildings_steps.at(index)
       redirect_to action: :edit, current_building: building
-     end
+    end
   end
 
   def load_settings(building = nil)

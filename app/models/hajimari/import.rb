@@ -27,7 +27,7 @@ module Hajimari
       self.class.dir.join(relative_path)
     end
 
-    def data=(content)
+    def write(content)
       FileUtils.mkdir_p(path.dirname)
       File.write(path, content)
       if @runnable
@@ -40,7 +40,7 @@ module Hajimari
         Hajimari.write_manifest(manifest)
       end
     end
-    alias_method :write, :data=
+    alias_method :data=, :write
 
     def destroy
       manifest = Hajimari.load_manifest
@@ -76,6 +76,5 @@ module Hajimari
     rescue
       return nil
     end
-
   end
 end
