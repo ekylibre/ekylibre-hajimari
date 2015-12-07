@@ -8,7 +8,7 @@
       .control-group
         = label_tag 'equipment[zone]', :equipment_zone.tl, class: 'control-label'
         .controls
-          = select_tag 'equipment[zone]', options_for_select(@zones), include_blank: true
+          = select_tag 'equipment[zone]', grouped_options_for_select(@zones), include_blank: true
       = form_actions do
         = submit_tag :add.tl
 
