@@ -117,7 +117,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
 
           if @firstrun_geojson.try(:[], 'features')
             @firstrun_geojson['features'].each_with_index do |k, v|
-              @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name')
+              @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name').deep_stringify_keys.merge({ 'name': I18n.t(:main_zone_of, zone: k['properties']['name'], scope: 'labels') })
             end
           end
         end

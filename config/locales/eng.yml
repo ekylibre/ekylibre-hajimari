@@ -14,6 +14,7 @@ eng:
   labels:
     activity_family: "Activity family"
     company: "Company"
+    main_zone_of: "Main zone of %{zone}"
     missing: "Missing"
     new_activity: 'New activity'
     ok: "OK"
