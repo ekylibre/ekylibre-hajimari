@@ -11,6 +11,12 @@ module HajimariHelper
     render partial: 'shape_deletion_modal'
   end
 
+  def help_zone(n = nil)
+    content_for(:help_zone) do
+      render partial: 'help_zone', locals: { notice: n}
+    end
+  end
+
   def file_slice_tag(options = {})
     render partial: 'file_slice', locals: options
   end

@@ -105,9 +105,22 @@
 
 
 .body-zen {
+
+  .help-zone{
+    height: $zen-help-zone-height;
+    margin-bottom: $zen-help-zone-margin;
+    margin-top: $zen-help-zone-margin;
+    overflow: hidden;
+
+    .info {
+      @include is-icon;
+      @include use-icon(info-circle);
+      color: $base-color;
+    }
+  }
   #core {
     clear: both;
-    @include calc(height, "#{$zen-height} - #{$step-breadcrumbs-height} - #{$zen-header-line-height}");
+    @include calc(height, "#{$zen-height} - #{$step-breadcrumbs-height} - #{$zen-header-line-height} - #{$zen-help-zone-height + 2 * $zen-help-zone-margin}");
     @include box-sizing(border-box);
     > form, > .form {
       height: 100%;
