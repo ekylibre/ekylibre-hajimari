@@ -59,7 +59,7 @@ class Hajimari::CultivableZonesController < Hajimari::StepController
     if @firstrun_geojson.empty?
       telepac_file = TelepacFile.find_or_initialize
       if telepac_file.exist?
-        cap_geojson = telepac_file.as_geojson(of: :land_parcels)
+        cap_geojson = telepac_file.as_geojson(of: :land_parcel_clusters)
         @firstrun_geojson = cap_geojson
 
       end

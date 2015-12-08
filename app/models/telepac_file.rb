@@ -89,7 +89,7 @@ class TelepacFile < Hajimari::Import
               id: id,
               type: type,
               zipcode: zipcode,
-              removable: false
+              removable: true
             }.reject { |_, v| v.nil? },
             geometry: ::Charta.from_gml(geometry.to_xml).transform(:WGS84).to_geojson
           }.reject { |_, v| v.nil? }
