@@ -41,6 +41,7 @@ fra:
     cap_land_parcels: "Parcelles PAC"
     company: "Société"
     cultivable_zones: "Zones cultivables"
+    draw_your_cultivable_zones: "Dessinez vos zones cultivables. Celles-ci sont déduites de votre import PAC le cas échéant."
     imported_file: 'Votre fichier a été importé'
     missing: "Manquant"
     new_activity: 'Nouvelle activité'
