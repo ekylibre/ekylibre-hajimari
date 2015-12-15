@@ -28,6 +28,12 @@ class TelepacFile < Hajimari::Import
     options[:of] ||= types
     options[:to] ||= ''
 
+    file = "#{Hajimari.abaci_dir}/comsimp2015.csv"
+    f = File.open(file)
+    @table = Abaci.read(f)
+    @geocoding_hash = {}
+    @geolocator = {}
+
     f = File.read(path)
     f = sanitize(f)
 
@@ -82,16 +88,31 @@ class TelepacFile < Hajimari::Import
           type = :cap_land_parcel_cluster
           zipcode = node.css('commune').text || nil
 
+          unless zipcode.nil? or zipcode.size != 5
+            nccenr = ''
+
+            nccenr = @geocoding_hash[zipcode] if @geocoding_hash.include? zipcode
+
+            if nccenr.blank?
+              nccenr = zip_geocoder(zipcode)
+              @geocoding_hash[zipcode] = nccenr
+            end
+
+            id = nccenr unless nccenr.blank?
+
+          end
+
           geojson_feature = {
-            type: 'Feature',
-            properties: {
-              internal_id: internal_id,
-              id: id,
-              type: type,
-              zipcode: zipcode,
-              removable: true
-            }.reject { |_, v| v.nil? },
-            geometry: ::Charta.from_gml(geometry.to_xml).transform(:WGS84).to_geojson
+              type: 'Feature',
+              properties: {
+                  internal_id: internal_id,
+                  # id: id,
+                  name: id,
+                  type: type,
+                  zipcode: zipcode,
+                  removable: true
+              }.reject { |_, v| v.nil? },
+              geometry: ::Charta.from_gml(geometry.to_xml).transform(:WGS84).to_geojson
           }.reject { |_, v| v.nil? }
 
           geojson_features << geojson_feature
@@ -111,27 +132,27 @@ class TelepacFile < Hajimari::Import
           # properties
           internal_id = (Time.now.to_i.to_s + Time.now.usec.to_s)
           id = begin
-                 node.css('descriptif-parcelle').attribute('numero-parcelle').value
-               rescue
-                 nil
-               end
+            node.css('descriptif-parcelle').attribute('numero-parcelle').value
+          rescue
+            nil
+          end
           type = :cap_land_parcel
           code = begin
-                   node.css('code-culture').text
-                 rescue
-                   nil
-                 end
+            node.css('code-culture').text
+          rescue
+            nil
+          end
 
           geojson_feature = {
-            type: 'Feature',
-            properties: {
-              internal_id: internal_id,
-              id: id,
-              type: type,
-              code: code,
-              removable: true
-            }.reject { |_, v| v.nil? },
-            geometry: ::Charta.from_gml(geometry.to_xml).transform(:WGS84).to_geojson
+              type: 'Feature',
+              properties: {
+                  internal_id: internal_id,
+                  id: id,
+                  type: type,
+                  code: code,
+                  removable: true
+              }.reject { |_, v| v.nil? },
+              geometry: ::Charta.from_gml(geometry.to_xml).transform(:WGS84).to_geojson
           }.reject { |_, v| v.nil? }
 
           geojson_features << geojson_feature
@@ -140,9 +161,45 @@ class TelepacFile < Hajimari::Import
         end
       end
     end
+
+    geojson_features.sort_by! { |obj| obj[:properties][:name] }
+
+    new_features = []
+
+    geojson_features.collect{ |obj| obj[:properties][:name] }.uniq.each do |name|
+      cpt = 1
+      features = geojson_features.select { |obj| obj[:properties][:name] == name }
+      features.sort! do |a, b|
+        compare = nil
+        a_centroid = ::Charta.from_geojson(a[:geometry]).transform(:WGS84).centroid
+        b_centroid = ::Charta.from_geojson(b[:geometry]).transform(:WGS84).centroid
+
+        # lat
+        if a_centroid[0] > b_centroid[0]
+          compare = -1
+        elsif a_centroid[0] < b_centroid[0]
+          compare = 1
+        else
+          #  compare long
+          if a_centroid[1] > b_centroid[1]
+            compare = -1
+          elsif a_centroid[1] < b_centroid[1]
+            compare = 1
+          end
+        end
+        compare
+      end
+      features.inject({}) do |_, v|
+        v[:properties][:name] = "#{v[:properties][:name]} ##{cpt}"
+        cpt += 1
+      end
+      new_features << features
+    end
+    geojson_features = new_features.flatten
+
     geojson_features_collection = {
-      type: 'FeatureCollection',
-      features: geojson_features
+        type: 'FeatureCollection',
+        features: geojson_features
     }
 
     geojson_features_collection
@@ -153,9 +210,9 @@ class TelepacFile < Hajimari::Import
     cap = as_geojson(of: :land_parcels)
     cap[:features].each do |feature|
       item = {
-        name: feature[:properties][:id],
-        shape: feature[:geometry],
-        production: transcode(feature[:properties][:code]).label_fr
+          name: feature[:properties][:id],
+          shape: feature[:geometry],
+          production: transcode(feature[:properties][:code]).label_fr
       }
       data << item
     end
@@ -164,7 +221,7 @@ class TelepacFile < Hajimari::Import
 
   def transcode(crop_code)
     capLandParcel = Struct.new(:main_crop_code)
-    cap_land_parcel  = capLandParcel.new(crop_code)
+    cap_land_parcel = capLandParcel.new(crop_code)
     row = Ekylibre::Plugin::Cap::TelepacFile.find(cap_land_parcel)
     return row.first
   end
@@ -173,8 +230,13 @@ class TelepacFile < Hajimari::Import
     cap = as_geojson(of: :land_parcels)
     cap[:features].collect do |feature|
       feature[:properties][:code]
-    end.uniq!.collect do | code |
+    end.uniq!.collect do |code|
       {name: code, label_fr: transcode(code).label_fr, family: :vegetal_crops, variety: transcode(code).variety}
     end
+  end
+
+  def zip_geocoder(zipcode)
+    row = @table.where(DEP: zipcode[0..1], COM: zipcode[2..4])
+    return (row.size == 1) ? row.first.NCCENR : nil
   end
 end

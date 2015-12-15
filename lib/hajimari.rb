@@ -30,6 +30,10 @@ module Hajimari
       root.join('imports')
     end
 
+    def abaci_dir
+      Ekylibre.root.join('plugins', 'hajimari', 'abaci')
+    end
+
     def load_manifest
       manifest = {}
       if Hajimari.manifest_file.exist?
