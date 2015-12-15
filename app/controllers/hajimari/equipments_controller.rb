@@ -78,11 +78,14 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     if import.exist?
       zones_geojson = import.read_geojson
       if zones_geojson
-        building_divisions = zones_geojson.fetch('features', {}).collect { |k| k['properties']['divisions'] }.compact
-        if building_divisions.length > 0 && ::Charta::GeoJSON.valid?(building_divisions.first)
-          building_divisions.collect! { |b| b['features'].collect { |k| k['properties']['name'] } }.flatten!
-          zones << [:building_divisions.tl, building_divisions]
+        zones_geojson.fetch('features', {}).each do |building|
+          building_divisions = building['properties']['divisions'].fetch('features', {}).compact
+          if building_divisions.length > 0 && ::Charta::GeoJSON.valid?(building_divisions.first)
+            building_divisions.collect! { |b| b['properties']['name'] }.flatten!
+            zones << [building['properties']['name'], building_divisions]
+          end
         end
+
       end
     end
 
@@ -94,7 +97,6 @@ class Hajimari::EquipmentsController < Hajimari::StepController
 
     @zones = []
     unless zones.empty?
-      # @zones = zones.collect { |b| b['features'].collect { |k| k['properties']['name'] } }.flatten
       @zones = zones
     end
 
