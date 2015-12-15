@@ -18,8 +18,6 @@
 
 .panel.panel-default
   .panel-body
-    %p= :telepac_upload_your_xml_file.tl
-    =link_to 'Je souhaite récupérer mon fichier TéléPAC maintenant', 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank'
     .control-group
       = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
       .controls
