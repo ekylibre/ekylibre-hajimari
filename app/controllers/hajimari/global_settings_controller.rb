@@ -33,7 +33,7 @@ class Hajimari::GlobalSettingsController < Hajimari::StepController
     @company[:name] ||= request.host.split(/\./).first.humanize
 
     @telepac_file = TelepacFile.find_or_initialize
-    if @telepac_file.exist?
+    if @telepac_file.exist? and @telepac_file.infos.present? and @telepac_file.infos.try(:[], :exploitation).present?
       @company[:name] = @telepac_file.infos[:producteurs][:producteur][:demandeur][:identification_societe][:exploitation]
     end
   end
