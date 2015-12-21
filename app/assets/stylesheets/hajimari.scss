@@ -134,6 +134,11 @@
       .form-fields {
         padding: $zen-form-fields-vertical-padding $zen-form-fields-horizontal-padding;
         overflow: auto;
+
+        .land_parcel_cluster_count {
+          float: right;
+          color: inherit;
+        }
       }
       .form-actions {
         @include box-sizing(border-box);
@@ -235,7 +240,7 @@
           }
 
           #map {
-            height: 60%;
+            height: 100%;
 
             .form-map{
               //height: calc(100% - 15px);
