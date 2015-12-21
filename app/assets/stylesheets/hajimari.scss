@@ -139,6 +139,11 @@
           float: right;
           color: inherit;
         }
+
+        .close {
+          @include is_icon;
+          @include use-icon(close);
+        }
       }
       .form-actions {
         @include box-sizing(border-box);

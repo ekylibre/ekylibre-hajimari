@@ -7,4 +7,4 @@
     %tr
       %td= activity[:label_fr]
       %td= Nomen::ActivityFamily[activity[:family]].human_name
-      %td= link_to :destroy.tl, { action: :destroy, id: activity[:id] }, method: :delete, remote: true, class: 'btn' unless activity[:id].nil?
+      %td= link_to '', { action: :destroy, id: activity[:id] }, method: :delete, remote: true, class: 'close' unless activity[:id].nil?
