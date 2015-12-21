@@ -212,6 +212,7 @@ class TelepacFile < Hajimari::Import
       item = {
           name: feature[:properties][:id],
           shape: feature[:geometry],
+          shapeColor: Activity.color(:vegetal_crops, transcode(feature[:properties][:code]).variety),
           production: transcode(feature[:properties][:code]).label_fr
       }
       data << item
