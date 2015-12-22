@@ -130,6 +130,18 @@
         .nav-panel {
           @include calc(height, "100% - #{10px * 2 + $lh-normal}");
         }
+
+        .building {
+          @include is-icon(14px);
+          @include use-icon(barn);
+
+          text-align: center;
+          vertical-align: middle;
+
+          &:before {
+            padding-right: 5px;
+          }
+        }
       }
       .form-fields {
         padding: $zen-form-fields-vertical-padding $zen-form-fields-horizontal-padding;
