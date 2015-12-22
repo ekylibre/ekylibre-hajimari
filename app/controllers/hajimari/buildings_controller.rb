@@ -26,12 +26,6 @@ class Hajimari::BuildingsController < Hajimari::StepController
   end
 
   def update
-    manifest = load_settings
-    manifest[:buildings] = {
-      min_level: params[:min_level],
-      max_level: params[:max_level]
-    }
-    Hajimari.write_manifest(manifest)
     redirect_to_next_step
   end
 

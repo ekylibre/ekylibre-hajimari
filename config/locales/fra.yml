@@ -86,6 +86,7 @@ fra:
     missing_buildings: "Vous n'avez pas enregistré de bâtiment pour l'instant. Vous pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer ce message en cliquant sur suivant."
     new_equipment: 'Nouvel équipement'
     retrieve_my_telepac_file: 'Récupérer mon fichier TéléPAC'
+    short_level_label: 'Niv.'
     telepac_files: "Import TéléPAC"
     telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration au format XML que vous aurez préalablement exportée sur TéléPAC."
     the_file_is_invalid: "Le fichier n'est pas valide !"

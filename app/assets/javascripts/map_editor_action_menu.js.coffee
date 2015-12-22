@@ -48,13 +48,18 @@
         html += "<select data-action='change_level'>"
         html += '<option></option>'
 
-        for level in [parseInt(@options.multiLevels.minLevel)..parseInt(@options.multiLevels.maxLevel)]
+        for level in [parseInt(@options.multiLevels.maxLevel)..parseInt(@options.multiLevels.minLevel)]
           selected = ""
 
           if level == parseInt(properties.level)
             selected = "selected"
 
-          html += "<option value='#{level}' #{selected}>#{level}</option>"
+          if level == 0
+            label = 'RDC' #TODO i18n this
+          else
+            label = "#{@options.multiLevels.levelLabel} #{level}"
+
+          html += "<option value='#{level}' #{selected}>#{label}</option>"
 
         html += "</select>"
 
