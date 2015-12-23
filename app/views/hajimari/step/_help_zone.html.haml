@@ -2,8 +2,8 @@
   .panel.panel-info
     .panel-body
       .row
-        %p.col-md-10
+        .col-md-10
           %i.info
           = notice.html_safe
-        %p.col-md-1.help-link= button_tag :help.tl, data: { toggle: 'modal', target: '#map-editor-explanation' }, type: :button, class: 'btn'
+        .col-md-1.help-link= button_tag :help.tl, data: { toggle: 'modal', target: '#map-editor-explanation' }, type: :button, class: 'btn'
 = map_editor_explanation_modal

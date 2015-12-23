@@ -106,17 +106,18 @@
 
 .body-zen {
 
+  .no-gutter > div
+  {
+    padding-left:0;
+    padding-right:0;
+    margin-bottom: 10px;
+    float: left;
+  }
+
   #map-editor-explanation {
     .row {
       margin-left: 0;
       margin-right: 0;
-    }
-    .no-gutter > div
-    {
-      padding-left:0;
-      padding-right:0;
-      margin-bottom: 10px;
-      float: left;
     }
 
     .leaflet-button-mirroring {
