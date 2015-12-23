@@ -17,7 +17,7 @@ module HajimariHelper
 
   def help_zone(n = nil)
     content_for(:help_zone) do
-      render partial: 'help_zone', locals: { notice: n}
+      render partial: 'help_zone', locals: { notice: n }
     end
   end
 

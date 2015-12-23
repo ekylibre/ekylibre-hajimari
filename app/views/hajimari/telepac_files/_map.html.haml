@@ -1,8 +1,7 @@
 :ruby
-  data = []
   data = @telepac_file.as_visualization
 
-- if data.any? and onload
+- if data && data.any? && onload
   .form-map
     = visualization(box: {height: "100%"}) do |v|
       - v.serie :main, data

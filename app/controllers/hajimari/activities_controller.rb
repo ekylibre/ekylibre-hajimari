@@ -44,23 +44,11 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     end
 
     @activities = manifest[:company][:activities] || []
-
-    # first load ? Fill with telepac and write manifest
-    if @activities.blank?
-
-      cap_activities = []
-      telepac_file = TelepacFile.find_or_initialize
-      cap_activities = telepac_file.activities if telepac_file.exist?
-
-      @activities = cap_activities
-      manifest[:company][:activities] = @activities
-      manifest[:preferences][:create_activities_from_telepac] = true
-      write_manifest(manifest)
-    end
   end
 
   def compute
-    unless params[:activity].blank? || params[:activity][:name].blank? || params[:activity][:family].blank? || params[:activity][:variety].blank?
+    unless params[:activity].blank? || params[:activity][:name].blank? ||
+           params[:activity][:family].blank? || params[:activity][:variety].blank?
 
       manifest = load_manifest
       manifest[:company] ||= {}
@@ -77,7 +65,6 @@ class Hajimari::ActivitiesController < Hajimari::StepController
       manifest[:company][:activities] = @activities
 
       write_manifest(manifest)
-
     end
 
     respond_to do |format|
@@ -90,13 +77,9 @@ class Hajimari::ActivitiesController < Hajimari::StepController
       manifest = load_manifest
       manifest[:company] ||= {}
       @activities = manifest[:company][:activities] || []
-
       @activities.reject! { |k| k.key?(:id) && k[:id] == params[:id] }
-
       manifest[:company][:activities] = @activities
-
       write_manifest(manifest)
-
     end
     respond_to do |format|
       format.js { render 'compute' }
@@ -106,13 +89,13 @@ class Hajimari::ActivitiesController < Hajimari::StepController
   def report
     manifest = load_manifest
     manifest[:company] ||= {}
-    activities = manifest[:company][:activities]
+    activities = manifest[:company][:activities] || []
 
     # only added activities
-    activities.select! { |a| a.has_key?(:id) }
+    activities.select! { |a| a.key?(:id) }
 
     csv_string = CSV.generate do |csv|
-      csv << ['name', 'family' ,'variety']
+      csv << %w(name family variety)
       activities.collect do |a|
         [a[:name], a[:family], a[:variety]]
       end.each do |row|

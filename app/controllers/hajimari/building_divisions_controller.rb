@@ -56,9 +56,9 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
 
     respond_to do |format|
       if file_saved
-        format.json { render json: {status: 'OK'}, status: 201 }
+        format.json { render json: { status: 'OK' }, status: 201 }
       else
-        format.json { render json: {error: 'Failed to save'}, status: 500 }
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
       end
     end
   end
@@ -117,7 +117,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
 
           if @firstrun_geojson.try(:[], 'features')
             @firstrun_geojson['features'].each_with_index do |k, v|
-              @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name').deep_stringify_keys.merge({'name': I18n.t(:main_zone_of, zone: k['properties']['name'], scope: 'labels')})
+              @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name').deep_stringify_keys.merge('name': I18n.t(:main_zone_of, zone: k['properties']['name'], scope: 'labels'))
             end
           end
         end

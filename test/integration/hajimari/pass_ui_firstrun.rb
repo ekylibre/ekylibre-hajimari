@@ -58,7 +58,6 @@ class PassUiFirstRun < CapybaraIntegrationTest
     click_link :next.tl
     wait_for_ajax
     assert_equal 'actions.hajimari/global_settings.edit'.t, find('#title').text, 'Not redirected to the next step'
-
   end
 
   test "should pass 'global settings' step" do
@@ -68,7 +67,7 @@ class PassUiFirstRun < CapybaraIntegrationTest
 
     name = FFaker::Name.name
     address = FFaker::AddressFR.street_address
-    city = FFaker::AddressFR.postal_code + " " + FFaker::AddressFR.city
+    city = FFaker::AddressFR.postal_code + ' ' + FFaker::AddressFR.city
     phone = FFaker::PhoneNumberFR.phone_number
     country = Nomen::Country[:fr].human_name
     language = Nomen::Language[:fra].human_name
@@ -89,11 +88,10 @@ class PassUiFirstRun < CapybaraIntegrationTest
     wait_for_ajax
     assert_equal 'actions.hajimari/activities.edit'.t, find('#title').text, 'Not redirected to the next step'
 
-    manifest = Hajimari::load_manifest
+    manifest = Hajimari.load_manifest
     assert_equal 'fr', manifest[:preferences][:country], 'No matching country in the manifest'
     assert_equal 'fra', manifest[:preferences][:language], 'No matching language in the manifest'
     assert_equal 'EUR', manifest[:preferences][:currency], 'No matching currency in the manifest'
-
   end
 
   test "should pass 'activities' step" do
@@ -101,11 +99,10 @@ class PassUiFirstRun < CapybaraIntegrationTest
     assert_equal 'actions.hajimari/activities.edit'.t, find('#title').text, 'Not on the activities step'
     wait_for_ajax
 
-    manifest = Hajimari::load_manifest
+    manifest = Hajimari.load_manifest
     activities = manifest[:company][:activities]
 
     table = all(:xpath, "//table[@id='activities_table']//tr[position()>1]")
-
 
     # assert_equal activities.count, table.count
 
@@ -125,11 +122,8 @@ class PassUiFirstRun < CapybaraIntegrationTest
     # assert_equal activities.count, new_table.count
     # assert_equal table.count+1, new_table.count
 
-
     click_link_or_button(:next.tl)
     wait_for_ajax
     assert_equal 'actions.hajimari/cultivable_zones.edit'.t, find('#title').text, 'Not redirected to the next step'
-
   end
-
 end

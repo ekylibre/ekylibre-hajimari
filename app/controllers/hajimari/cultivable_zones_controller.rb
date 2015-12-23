@@ -22,7 +22,7 @@ class Hajimari::CultivableZonesController < Hajimari::StepController
   end
 
   def edit
-    load_settings
+    @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
   end
 
   def compute
@@ -46,25 +46,5 @@ class Hajimari::CultivableZonesController < Hajimari::StepController
   def report
     import = find_import(:ekylibre_cultivable_zones_json)
     import.exist? ? :ok : :missing
-  end
-
-  protected
-
-  def load_settings
-    manifest = Hajimari.load_manifest
-
-    @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
-
-    # if user hasn't his own shapes.
-    if @firstrun_geojson.empty?
-      telepac_file = TelepacFile.find_or_initialize
-      if telepac_file.exist?
-        cap_geojson = telepac_file.as_geojson(of: :land_parcel_clusters)
-        @firstrun_geojson = cap_geojson
-
-      end
-    end
-
-    manifest
   end
 end

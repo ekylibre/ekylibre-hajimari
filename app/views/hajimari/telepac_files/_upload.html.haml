@@ -1,18 +1,9 @@
 - if @telepac_file.exist?
 
   - if @telepac_file.valid?
-
-    - infos = @telepac_file.infos
-    - producteurs = infos[:producteurs][:producteur]
-    - producteurs = [infos[:producteurs][:producteur]] unless producteurs.is_a?(Array)
-
-    - panel_label = nil
-    - panel_lpc_count = 0
-
-    - producteurs.each do |producteur|
-      - panel_label = "#{producteur[:demandeur][:identification_societe][:exploitation]} (#{producteur[:numero_pacage]})"
-      - panel_lpc_count = producteur[:rpg][:ilot].count if producteur[:rpg][:ilot].is_a? Array
-
+    - producteur = @telepac_file.infos
+    - panel_label = "#{producteur[:demandeur][:identification_societe][:exploitation]} (#{producteur[:numero_pacage]})"
+    - panel_lpc_count = @telepac_file.islets.count
     #telepac-file.panel.panel-info
       .panel-heading
         = panel_label || :uploaded_file.tl
@@ -22,7 +13,7 @@
           = render partial: 'map', locals: {onload: onload}
   - else
     .alert.alert-danger
-      %span=:the_file_is_invalid.tl
+      %span= :the_file_is_invalid.tl
 
 .panel.panel-default
   .panel-body

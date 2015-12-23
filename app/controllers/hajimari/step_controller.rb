@@ -18,9 +18,12 @@
 
 class Hajimari::StepController < Hajimari::BaseController
   # Welcome must be always the first, Validation must be always the last.
-  STEPS = [:welcomes, :telepac_files, :global_settings, :activities, :cultivable_zones, :buildings, :building_divisions, :equipments, :file_imports, :validations] # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
+  STEPS = [:welcomes, :telepac_files, :global_settings, :activities,
+           :cultivable_zones, :buildings, :building_divisions, :equipments,
+           :file_imports, :validations] # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
 
-  helper_method :first_step_path, :next_step_path, :previous_step_path, :steps, :effective_steps, :current_step_index, :human_step_name
+  helper_method :first_step_path, :next_step_path, :previous_step_path,
+                :steps, :effective_steps, :current_step_index, :human_step_name
 
   before_action :save_current_step, on: [:edit, :show, :index]
 
@@ -94,6 +97,11 @@ class Hajimari::StepController < Hajimari::BaseController
   def read_geojson(nature)
     import = find_import(nature)
     import.read_geojson
+  end
+
+  def write_geojson(nature, data)
+    import = find_import(nature)
+    import.data = data
   end
 
   def first_step_path

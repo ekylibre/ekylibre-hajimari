@@ -24,8 +24,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def edit
-    @telepac_file = TelepacFile.find_or_initialize
-    @cap_geojson = []
+    @telepac_file = Hajimari::TelepacFile.find_or_initialize
   end
 
   def update
@@ -33,11 +32,38 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def upload
-    @telepac_file = TelepacFile.find_or_initialize
-    @cap_geojson = []
+    @telepac_file = Hajimari::TelepacFile.find_or_initialize
     if remotipart_submitted?
       uploaded = params[:telepac_file]
-      @telepac_file.data = uploaded.read unless uploaded.blank?
+      unless uploaded.blank?
+        @telepac_file.data = uploaded.read
+
+        manifest = load_manifest
+        manifest[:company] ||= {}
+
+        # Sets company infos
+        if @telepac_file.valid? &&
+           @telepac_file.infos.try(:[], :demandeur).try(:[], :identification_societe).try(:[], :exploitation)
+          manifest[:company][:name] ||= @telepac_file.infos[:demandeur][:identification_societe][:exploitation]
+        end
+
+        # Sets activities
+        manifest[:company][:activities] ||= []
+        if manifest[:company][:activities].empty?
+          manifest[:company][:activities] = @telepac_file.activities
+          manifest[:preferences] ||= {}
+          manifest[:preferences][:create_activities_from_telepac] = true
+        end
+
+        # Sets cultivable_zones
+        cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)
+        unless cultivable_zones
+          @telepac_file.sort_islets!
+          write_geojson(:ekylibre_cultivable_zones_json, @telepac_file.islets_geojson.to_json)
+        end
+
+        write_manifest(manifest)
+      end
     end
     respond_to do |format|
       format.js
@@ -45,15 +71,14 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def map
-    @telepac_file = TelepacFile.find_or_initialize
-
+    @telepac_file = Hajimari::TelepacFile.find_or_initialize
     respond_to do |format|
       format.html { render(partial: 'map', locals: { onload: true }) }
     end
   end
 
   def report
-    import = TelepacFile.find_or_initialize
+    import = Hajimari::TelepacFile.find_or_initialize
     import.exist? ? :ok : :missing
   end
 end

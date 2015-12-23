@@ -6,7 +6,7 @@ fra:
     hajimari:
       show: "Assistant import initial"
     hajimari/welcomes:
-      show: "Au commencement..."
+      show: "Bienvenue dans l'assistant de démarrage"
     hajimari/global_settings:
       edit: "Paramètres généraux"
     hajimari/activities:
@@ -101,8 +101,8 @@ fra:
     delete_an_existing_division: "Supprimer une zone existante. Cliquez sur la zone pour la supprimer."
     create_a_new_division: "Créer une nouvelle zone. Cliquez sur la carte pour ajouter un point et fermez le dessin pour créer la zone."
     variety: "Variété"
-    you_are_ready_to_start: "Vous allez être guidé dans les différentes étapes pour ajouter vos premières données. A la fin de l'assistant, vous obtiendrez votre interface personnalisée et prête à l'emploi."
-    you_will_start_to_add_your_first_data: "Les étapes vous permettront d'importer les données suivantes:"
+    you_are_ready_to_start: "Vous allez être guidé dans les différentes étapes pour configurer simplement votre exploitation. Vous pourrez revenir en arrière ou sauter des étapes grâce à la barre d'avancement située au dessus du titre de l'étape. À la fin, vous pourrez ainsi commencer à utiliser le logiciel dans de bonnes conditions."
+    you_will_start_to_add_your_first_data: "Les étapes vous permettront d'importer les données suivantes\_:"
     welcome_on_first_run_wizard: "Bienvenue sur l'assistant de démarrage"
     zoom_on_map: "Zoomer sur la carte."
   notifications:
