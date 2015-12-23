@@ -11,6 +11,10 @@ module HajimariHelper
     render partial: 'shape_deletion_modal'
   end
 
+  def map_editor_explanation_modal
+    render partial: 'map_editor_explanation_modal'
+  end
+
   def help_zone(n = nil)
     content_for(:help_zone) do
       render partial: 'help_zone', locals: { notice: n}

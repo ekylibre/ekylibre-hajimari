@@ -83,6 +83,7 @@ fra:
     equipment_zone: 'Emplacement'
     equipment_type: "Type d'équipement"
     equipment_name: "Nom de l'équipement"
+    map_editor_explanation: 'Aide à la prise en main de la carte'
     missing_buildings: "Vous n'avez pas enregistré de bâtiment pour l'instant. Vous pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer ce message en cliquant sur suivant."
     new_equipment: 'Nouvel équipement'
     retrieve_my_telepac_file: 'Récupérer mon fichier TéléPAC.'
@@ -90,11 +91,20 @@ fra:
     telepac_files: "Import TéléPAC"
     telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration au format XML que vous aurez préalablement exportée sur TéléPAC."
     the_file_is_invalid: "Le fichier n'est pas valide !"
+    unzoom_map: "Dézoomer la carte."
     uploaded_file: "Fichier importé"
+    increase_map_on_fullscreen: "Agrandir la carte en plein écran."
+    edit_an_existing_division: "Éditer une zone existante. Glissez-déposez un point pour le déplacer, Ctrl+clique gauche pour le supprimer."
+    import_zones_from_third_party_softwares: "Importer des zones à partir d'un logiciel tiers, au format GeoJSON, GML ou KML."
+    measurement_tools: "Outil de mesure, pour des calculs de distances et de surfaces."
+    layers_management: "La gestion des couches, pour changer de fond de carte et affiner les représentations visuelles à afficher."
+    delete_an_existing_division: "Supprimer une zone existante. Cliquez sur la zone pour la supprimer."
+    create_a_new_division: "Créer une nouvelle zone. Cliquez sur la carte pour ajouter un point et fermez le dessin pour créer la zone."
     variety: "Variété"
     you_are_ready_to_start: "Vous allez être guidé dans les différentes étapes pour ajouter vos premières données. A la fin de l'assistant, vous obtiendrez votre interface personnalisée et prête à l'emploi."
     you_will_start_to_add_your_first_data: "Les étapes vous permettront d'importer les données suivantes:"
     welcome_on_first_run_wizard: "Bienvenue sur l'assistant de démarrage"
+    zoom_on_map: "Zoomer sur la carte."
   notifications:
     messages:
       all_data_import_finished: "Toutes vos données ont été importées"

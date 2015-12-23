@@ -1,0 +1,50 @@
+= modal(:map_editor_explanation) do
+  .modal-body
+    .row.no-gutter
+      .leaflet-draw-toolbar.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-control-zoom-in', type: :button
+      .col-md-11
+        %span.explanation=:zoom_on_map.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-control-zoom-out', type: :button
+      .col-md-11
+        %span.explanation=:unzoom_map.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-control-zoom-fullscreen', type: :button
+      .col-md-11
+        %span.explanation=:increase_map_on_fullscreen.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-draw-toolbar leaflet-draw-draw-polygon', type: :button
+      .col-md-11
+        %span.explanation=:create_a_new_division.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-draw-toolbar leaflet-draw-edit-edit', type: :button
+      .col-md-11
+        %span.explanation=:edit_an_existing_division.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-draw-toolbar leaflet-draw-edit-remove', type: :button
+      .col-md-11
+        %span.explanation=:delete_an_existing_division.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-draw-toolbar leaflet-importer-ctrl', type: :button
+      .col-md-11
+        %span.explanation=:import_zones_from_third_party_softwares.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.leaflet-control-measure.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-draw-toolbar leaflet-control-measure-toggle', type: :button
+      .col-md-11
+        %span.explanation=:measurement_tools.tl
+    .row.no-gutter
+      .leaflet-draw-toolbar.leaflet-control-layers.button-explanation
+        = button_tag '', class: 'leaflet-button-mirroring leaflet-draw-toolbar leaflet-control-layers-toggle', type: :button
+      .col-md-11
+        %span.explanation=:layers_management.tl
+
+  .modal-footer
+    = button_tag :close.tl, data: { dismiss: 'modal' }, type: :button, class: 'btn btn-default'

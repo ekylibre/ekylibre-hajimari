@@ -106,6 +106,50 @@
 
 .body-zen {
 
+  #map-editor-explanation {
+    .row {
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .no-gutter > div
+    {
+      padding-left:0;
+      padding-right:0;
+      margin-bottom: 10px;
+      float: left;
+    }
+
+    .leaflet-button-mirroring {
+      @include is-icon;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      border: 1px solid #b9b9b9;
+      text-decoration: none;
+
+      background: #F0F0F0;
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
+      display: block;
+      color: #3f70ce;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .button-explanation {
+      margin-top: 0;
+      width: 32px;
+      margin-right: 10px;
+      background: none;
+      @include box-shadow(none);
+      border: none;
+    }
+
+    .explanation {
+      line-height: 30px;
+    }
+  }
+
   .help-zone{
     height: $zen-help-zone-height;
     margin-bottom: $zen-help-zone-margin;
@@ -116,6 +160,11 @@
       @include is-icon;
       @include use-icon(info-circle);
       color: $base-color;
+    }
+
+    .help-link {
+      text-align: right;
+      float: right;
     }
   }
   #core {
