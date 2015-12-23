@@ -54,7 +54,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
       @activities = cap_activities
       manifest[:company][:activities] = @activities
-      manifest[:preferences][:create_activity_from_telepac] = true
+      manifest[:preferences][:create_activities_from_telepac] = true
       write_manifest(manifest)
     end
   end

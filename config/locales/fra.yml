@@ -108,3 +108,4 @@ fra:
   notifications:
     messages:
       all_data_import_finished: "Toutes vos données ont été importées"
+      your_data_are_being_imported: "Vos données sont en train d'être importées"

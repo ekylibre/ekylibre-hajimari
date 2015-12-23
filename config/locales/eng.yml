@@ -28,3 +28,4 @@ eng:
   notifications:
     messages:
       all_data_import_finished: "All data have been imported"
+      your_data_are_being_imported: "Your data are being imported"
