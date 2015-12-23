@@ -269,6 +269,29 @@
         }
       }
     }
+
+    .welcome {
+      .panel-heading > h2 {
+        color: white;
+        text-shadow: none;
+      }
+
+      .panel-body {
+        .start {
+          margin-bottom: 20px;
+        }
+
+        ul {
+          margin-left: 20px;
+          padding-top: 10px;
+
+          li {
+            list-style-type: disc;
+            padding-bottom: 10px;
+          }
+        }
+      }
+    }
   }
 }
 

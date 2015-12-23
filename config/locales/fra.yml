@@ -92,7 +92,9 @@ fra:
     the_file_is_invalid: "Le fichier n'est pas valide !"
     uploaded_file: "Fichier importé"
     variety: "Variété"
-    you_will_start_to_add_your_first_data: "Vous allez commencer par ajouter vos premières données"
+    you_are_ready_to_start: "Vous allez être guidé dans les différentes étapes pour ajouter vos premières données. A la fin de l'assistant, vous obtiendrez votre interface personnalisée et prête à l'emploi."
+    you_will_start_to_add_your_first_data: "Les étapes vous permettront d'importer les données suivantes:"
+    welcome_on_first_run_wizard: "Bienvenue sur l'assistant de démarrage"
   notifications:
     messages:
       all_data_import_finished: "Toutes vos données ont été importées"
