@@ -107,6 +107,22 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     manifest = load_manifest
     manifest[:company] ||= {}
     activities = manifest[:company][:activities]
+
+    # only added activities
+    activities.select! { |a| a.has_key?(:id) }
+
+    csv_string = CSV.generate do |csv|
+      csv << ['name', 'family' ,'variety']
+      activities.collect do |a|
+        [a[:name], a[:family], a[:variety]]
+      end.each do |row|
+        csv << row
+      end
+    end
+
+    import = find_import(:ekylibre_activities)
+    import.data = csv_string
+
     (activities.is_a?(Array) && activities.any?) ? :ok : :missing
   end
 end
