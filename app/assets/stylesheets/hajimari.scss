@@ -135,6 +135,17 @@
       color: #3f70ce;
       font-size: 14px;
       margin: 0;
+
+      &:before {
+        width: 30px;
+        height: 30px;
+        display: block;
+        line-height: 30px;
+        font-size: 14px;
+
+        //background-color: inherit;
+        //border: inherit;
+      }
     }
 
     .button-explanation {
@@ -144,6 +155,16 @@
       background: none;
       @include box-shadow(none);
       border: none;
+    }
+
+    .button-explanation-measure {
+      border: 1px solid #b9b9b9;
+      text-decoration: none;
+      background: #F0F0F0;
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
+      width: 30px;
+      height: 30px;
     }
 
     .explanation {
