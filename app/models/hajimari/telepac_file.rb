@@ -155,7 +155,7 @@ module Hajimari
     def city_name(insee_number)
       name = Hajimari::TelepacFile.insee_hash[insee_number]
       if name.blank?
-        row = Hajimari::TelepacFile.insee_communes.where(DEP: insee_number[0..1], COM: insee_number[2..4])
+        row = Hajimari::TelepacFile.insee_communes.where(DEP: insee_number[0..1], COM: insee_number[2..4].to_i.to_s)
         if row.size == 1
           name = row.first.NCCENR
           Hajimari::TelepacFile.insee_hash[insee_number] = name
