@@ -149,7 +149,7 @@ module Hajimari
     protected
 
     def cap_production(crop_code)
-      Cap::TelepacFile.find({ main_crop_code: crop_code }.to_struct).first
+      CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct).first
     end
 
     def city_name(insee_number)
