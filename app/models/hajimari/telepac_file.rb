@@ -17,8 +17,8 @@ module Hajimari
 
     def valid?
       productor.present?
-      # i = infos
-      # as_geojson(of: [:land_parcel_clusters], only: [:geometries]) && !i.nil? && i.try(:[], :producteurs) && i.try(:[], :producteurs).try(:fetch, :producteur)
+    # i = infos
+    # as_geojson(of: [:land_parcel_clusters], only: [:geometries]) && !i.nil? && i.try(:[], :producteurs) && i.try(:[], :producteurs).try(:fetch, :producteur)
     rescue
       return false
     end
