@@ -23,7 +23,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
   def varieties
     types = {}
-    types[:vegetal_crops] = :plant
+    types[:plant_farming] = :plant
     types[:animal_farming] = :animal
 
     activity_family = params[:activity] ? params[:activity][:family] : :vegetal
@@ -39,7 +39,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     manifest = load_manifest
     manifest[:company] ||= {}
 
-    @families = Nomen::ActivityFamily.roots.select { |k| [:vegetal_crops, :animal_farming].include? k.name.to_sym }.collect do |family|
+    @families = Nomen::ActivityFamily.roots.select { |k| [:plant_farming, :animal_farming].include? k.name.to_sym }.collect do |family|
       [family.human_name, family.name]
     end
 

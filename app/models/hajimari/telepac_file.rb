@@ -133,7 +133,7 @@ module Hajimari
         {
           name: land_parcel.numero,
           shape: land_parcel.geometrie.transform(:WGS84).to_geojson,
-          shapeColor: Activity.color(:vegetal_crops, prod.variety),
+          shapeColor: Activity.color(:plant_farming, prod.variety),
           production: prod.label_fr
         }
       end
@@ -142,7 +142,7 @@ module Hajimari
     def activities
       land_parcels.map(&:code_culture).uniq.map do |code|
         prod = cap_production(code)
-        { name: code, label_fr: prod.label_fr, family: :vegetal_crops, variety: prod.variety }
+        { name: code, label_fr: prod.label_fr, family: :plant_farming, variety: prod.variety }
       end
     end
 

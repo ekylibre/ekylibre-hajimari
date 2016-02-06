@@ -106,7 +106,7 @@ class PassUiFirstRun < CapybaraIntegrationTest
 
     # assert_equal activities.count, table.count
 
-    # select 'vegetal_crops', from: 'activity[family]'
+    # select 'plant_farming', from: 'activity[family]'
 
     # find_link('a', href: '#activity_variety').click
     # find(:xpath, "//ul[@class='items-list']/li[1]").click
