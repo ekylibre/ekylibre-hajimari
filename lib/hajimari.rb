@@ -22,7 +22,7 @@ module Hajimari
     end
 
     def after_login_path(_resource)
-      return nil if proposed_preference.value
+      return nil if proposed_preference.value || 'first_run.executed'
       { controller: '/hajimari', action: :show }
     end
 
