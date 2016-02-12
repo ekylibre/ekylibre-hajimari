@@ -12,6 +12,10 @@ module Hajimari
       Preference.get('first_run.assistant.proposed', false)
     end
 
+    def executed_preference
+      Preference.get('first_run.executed', false)
+    end
+
     def current_step_preference
       Preference.get('first_run.assistant.current_step', 'none')
     end
@@ -22,7 +26,7 @@ module Hajimari
     end
 
     def after_login_path(_resource)
-      return nil if proposed_preference.value || 'first_run.executed'
+      return nil if proposed_preference.value || executed_preference.value
       { controller: '/hajimari', action: :show }
     end
 
