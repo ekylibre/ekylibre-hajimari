@@ -1,0 +1,126 @@
+---
+ita:
+  access:
+    resources:
+      first_run: assistente importazione iniziale
+  actions:
+    hajimari:
+      show: assistente importazione iniziale
+    hajimari/activities:
+      edit: attività agricole
+    hajimari/global_settings:
+      edit: Impostazioni globali
+    hajimari/validations:
+      show: finalizzazione
+      run: L&#39;inizializzazione
+    hajimari/building_divisions:
+      edit: aree edificabili
+    hajimari/buildings:
+      edit: edifici
+    hajimari/cap_land_parcel_clusters:
+      edit: isole della PAC
+    hajimari/cap_land_parcels:
+      edit: trame PAC
+    hajimari/cultivable_zones:
+      edit: aree coltivabili
+    hajimari/equipments:
+      edit: servizi
+    hajimari/file_imports:
+      edit: Importare file
+    hajimari/storages:
+      edit: Silos e serbatoi
+    hajimari/telepac_files:
+      edit: Importa Dichiarazione Telepac
+    hajimari/welcomes:
+      show: Benvenuti nella procedura guidata di avvio
+  labels:
+    activity_family: famiglia Attività
+    company: Società
+    missing: Mancanti
+    new_activity: nuova attività
+    ok: ok
+    pacage_number: numero pacage
+    reset_all_data: Ripristinare tutti i dati
+    retrieve_my_telepac_file: Recuperare il mio file Telepac.
+    uploaded_file: Il file caricato
+    variety: Varietà
+    you_will_start_to_add_your_first_data: Si inizierà aggiungere la prima dei dati
+    the_file_is_invalid: Il file non è valido!
+    activities_step: attività
+    activity_name: Attività
+    add_equipment: attrezzature Aggiunta
+    add_your_activities: Aggiungere le attività di cui avete bisogno. Le attività
+      sono dedotti dal vostro all&#39;importazione appropriato Telepac.
+    add_your_equipment: Aggiungere la vostra attrezzatura. È inoltre possibile associare
+      una posizione che avete precedentemente definito (superficie coltivabile o area
+      dell&#39;edificio).
+    building: Costruzione
+    building_divisions: aree edificabili
+    building_divisions_and_parcels: aree edificabili e terreni
+    buildings: edifici
+    cap_cluster_prefix: CAP isola No.
+    cap_clusters: isole della PAC
+    cap_land_parcel_clusters: isole della PAC
+    cap_land_parcels: appezzamenti Cap
+    cap_parcel_prefix: PAC Plot No.
+    cap_parcels: trame PAC
+    confirm_sentence: Sei sicuro?
+    create_a_new_division: Creare una nuova zona. Fare clic sulla mappa per aggiungere
+      un punto e chiudere il disegno per creare la zona.
+    cultivable_zone_prefix: superficie coltivabile No.
+    cultivable_zones: zone coltivabili
+    delete_an_existing_division: Eliminare una zona esistente. Fare clic sulla casella
+      per rimuoverlo.
+    delete_shape: Elimina modulo
+    draw_your_building_divisions: Disegna i tuoi aree edificabili. Per impostazione
+      predefinita, viene creata una zona principale per il vostro edificio.
+    draw_your_buildings: Disegna i tuoi edifici, che vi spartirete zona nella fase
+      successiva.
+    draw_your_cultivable_zones: Disegnare le aree in cui si hanno le colture. Questi
+      sono dedotti dal vostro PAC di importazione, se necessario.
+    edit_an_existing_division: Modifica di una zona esistente. Trascinare un punto
+      per spostare, Ctrl + click sinistro per rimuoverlo.
+    edited_cap_clusters: Isole modificato PAC
+    equipment: attrezzatura
+    equipment_name: Nome di attrezzature
+    equipment_type: Tipo di macchina
+    equipment_zone: luogo
+    equipments: apparecchiature
+    file_imports: Importare file
+    import_zones_from_third_party_softwares: zone di import da software di terze parti,
+      il formato GeoJSON GML e KML.
+    imported_file: Il file è stato importato
+    increase_map_on_fullscreen: Ingrandire la mappa a schermo intero.
+    layers_management: livelli di gestione, per cambiare la mappa di base e perfezionare
+      le rappresentazioni visive di mostrare.
+    level: Livello
+    levels: livelli
+    map_editor_explanation: Domanda della mappa presa
+    max_level: livello massimo
+    measurement_tools: strumento di misurazione, per il calcolo delle distanze e delle
+      aree.
+    min_level: livello min
+    missing_buildings: Non hai salvato edificio per ora. È possibile tornare al passo
+      precedente per dichiarare i vostri edifici o ignorare questo messaggio facendo
+      clic su Avanti.
+    new_equipment: nuove attrezzature
+    parcels: pacchi
+    reference_cap_clusters: CAP di riferimento isolotti
+    request_building_levels: i livelli di edifici
+    storages: Silos e serbatoi
+    telepac_files: Importa Telepac
+    telepac_upload_your_xml_file: "È possibile importare la sua dichiarazione in formato
+      XML che avete precedentemente esportato in Telepac."
+    unnamed: Senza nome
+    unzoom_map: Zoom indietro mappa.
+    validations: finalizzazione
+    welcome_on_first_run_wizard: Benvenuti nella procedura guidata di avvio
+    you_are_ready_to_start: Sarete guidati attraverso i passaggi per configurare facilmente
+      l&#39;operazione. È possibile tornare indietro o saltare avanti attraverso la
+      barra di avanzamento che si trova sopra il titolo del palco. Alla fine, si sarà
+      in grado di iniziare a utilizzare il software in buone condizioni.
+    zoom_on_map: Zoom sulla mappa.
+  notifications:
+    messages:
+      all_data_import_finished: Tutti i dati sono stati importati
+      your_data_are_being_imported: I Suoi dati vengono importati

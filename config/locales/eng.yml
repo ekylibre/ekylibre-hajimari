@@ -1,31 +1,110 @@
+---
 eng:
   access:
     resources:
-      first_run: "Initial import assistant"
+      first_run: Wizard initial import
   actions:
     hajimari:
-      show: "Initial import assistant"
+      show: initial import wizard
     hajimari/activities:
-      edit: "Farm activities"
+      edit: Operating activities
+    hajimari/building_divisions:
+      edit: building areas
+    hajimari/buildings:
+      edit: buildings
+    hajimari/cap_land_parcel_clusters:
+      edit: CAP islands
+    hajimari/cap_land_parcels:
+      edit: PAC plots
+    hajimari/cultivable_zones:
+      edit: arable areas
+    hajimari/equipments:
+      edit: amenities
+    hajimari/file_imports:
+      edit: Import files
     hajimari/global_settings:
-      edit: "Global settings"
+      edit: General Settings
+    hajimari/storages:
+      edit: Silos and tanks
+    hajimari/telepac_files:
+      edit: Import Declaration TELEPAC
     hajimari/validations:
-      show: "Finalization"
+      run: Initializing
+      show: Finalisation
+    hajimari/welcomes:
+      show: Welcome to the Startup Wizard
   labels:
-    activity_family: "Activity family"
-    company: "Company"
-    main_zone_of: "Main zone of %{zone}"
-    missing: "Missing"
-    new_activity: 'New activity'
-    ok: "OK"
-    pacage_number: "PACAGE number"
-    reset_all_data: "Reset all data"
-    retrieve_my_telepac_file: 'Retrieve my telePAC file.'
-    uploaded_file: "Uploaded file"
-    variety: "Variety"
-    you_will_start_to_add_your_first_data: "You will start to add your first data"
-    the_file_is_invalid: "The file is invalid!"
+    activities_step: activities
+    activity_family: Family activities
+    activity_name: Activity
+    add_equipment: Adding equipment
+    add_your_activities: Add the activities you need. The activities are deducted from your import TELEPAC appropriate.
+    add_your_equipment: Add Your Equipment. You can also associate a location that you have previously defined (cultivable area or building area).
+    building: Building
+    building_divisions: building areas
+    building_divisions_and_parcels: building areas and plots
+    buildings: buildings
+    cap_cluster_prefix: CAP island No.
+    cap_clusters: CAP islands
+    cap_land_parcel_clusters: CAP islands
+    cap_land_parcels: PAC plots
+    cap_parcel_prefix: PAC plot No.
+    cap_parcels: PAC plots
+    company: Society
+    confirm_sentence: Are you sure?
+    create_a_new_division: Create a new zone. Click on the map to add a point and close the drawing to create the zone.
+    cultivable_zone_prefix: cultivable area No.
+    cultivable_zones: arable areas
+    delete_an_existing_division: Delete an existing zone. Click the box to remove it.
+    delete_shape: Delete form
+    draw_your_building_divisions: Draw your building areas. By default, a main area for your building is created.
+    draw_your_buildings: Draw your buildings, which ye shall divide area in the next step.
+    draw_your_cultivable_zones: Draw the areas where you have crops. These are deducted from your PAC import if necessary.
+    edit_an_existing_division: Edit an existing zone. Drag a point to move, Ctrl + left click to remove it.
+    edited_cap_clusters: Islands modified PAC
+    equipment: Equipment
+    equipment_name: Name of equipment
+    equipment_type: Type of equipment
+    equipment_zone: Location
+    equipments: amenities
+    file_imports: Import files
+    import_zones_from_third_party_softwares: Import zones from third party software, the GeoJSON format GML and KML.
+    imported_file: Your file has been imported
+    increase_map_on_fullscreen: Enlarge map in full screen.
+    layers_management: layers of management, to change the base map and refine the visual representations to show.
+    level: Level
+    levels: levels
+    main_zone_of: main area of ​​%{zone}
+    map_editor_explanation: Question of the map grip
+    max_level: max level
+    measurement_tools: measurement tool, for calculations of distances and areas.
+    min_level: level min
+    missing: Missing
+    missing_buildings: You have not saved building for now. You can return to the previous step to declare your buildings or ignore this message by clicking Next.
+    new_activity: new activity
+    new_equipment: new equipment
+    ok: OK
+    pacage_number: No. GRAZING
+    parcels: plots
+    reference_cap_clusters: Islets reference CAP
+    request_building_levels: buildings levels
+    reset_all_data: Delete and start over
+    retrieve_my_telepac_file: Retrieve TELEPAC file.
+    short_level_label: Lv.
+    storages: Silos and tanks
+    telepac_files: Import TELEPAC
+    telepac_upload_your_xml_file: You can import your statement in XML format that you have previously exported to TELEPAC.
+    the_file_is_invalid: The file is invalid!
+    unnamed: Nameless
+    unzoom_map: Zoom out the map.
+    uploaded_file: imported file
+    validations: Finalisation
+    variety: Variety
+    welcome_on_first_run_wizard: Welcome to the Startup Wizard
+    you_are_ready_to_start: You will be guided through the steps to easily configure your operation. You can go back or skip ahead through the progress bar located above the title of the stage. In the end, you will be able to start using the software in good conditions.
+    you_will_start_to_add_your_first_data: 'The steps will allow you to import the following data:'
+    zoom_on_map: Zoom on the map.
   notifications:
     messages:
-      all_data_import_finished: "All data have been imported"
-      your_data_are_being_imported: "Your data are being imported"
+      all_data_import_finished: All of your data was imported
+      your_data_are_being_imported: Your data is being imported

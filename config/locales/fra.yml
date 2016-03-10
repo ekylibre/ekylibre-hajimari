@@ -1,111 +1,129 @@
+---
 fra:
   access:
     resources:
-      first_run: "Assistant d'import initial"
+      first_run: Assistant d'import initial
   actions:
     hajimari:
-      show: "Assistant import initial"
+      show: Assistant import initial
     hajimari/welcomes:
-      show: "Bienvenue dans l'assistant de démarrage"
+      show: Bienvenue dans l'assistant de démarrage
     hajimari/global_settings:
-      edit: "Paramètres généraux"
+      edit: Paramètres généraux
     hajimari/activities:
-      edit: "Activités de l'exploitation"
+      edit: Activités de l'exploitation
     hajimari/telepac_files:
-      edit: "Import Déclaration TéléPAC"
+      edit: Import Déclaration TéléPAC
     hajimari/cap_land_parcel_clusters:
       edit: "Îlots PAC"
     hajimari/cap_land_parcels:
-      edit: "Parcelles PAC"
+      edit: Parcelles PAC
     hajimari/cultivable_zones:
-      edit: "Zones cultivables"
+      edit: Zones cultivables
     hajimari/buildings:
-      edit: "Bâtiments"
+      edit: Bâtiments
     hajimari/building_divisions:
-      edit: "Zones de bâtiment"
+      edit: Zones de bâtiment
     hajimari/storages:
-      edit: "Silos et cuves"
+      edit: Silos et cuves
     hajimari/equipments:
       edit: "Équipements"
     hajimari/file_imports:
-      edit: "Import de fichiers"
+      edit: Import de fichiers
     hajimari/validations:
-      show: "Finalisation"
-      run: "En cours d'initialisation"
+      show: Finalisation
+      run: En cours d'initialisation
   labels:
-    activity_family: "Famille d'activités"
-    activity_name: "Activité"
-    activities_step: "Activités"
-    add_your_activities: "Ajoutez les activités qui vous correspondent. Les activités sont déduites de votre import téléPAC le cas échéant."
-    add_your_equipment: "Ajoutez vos équipments. Vous pouvez également associer un emplacement que vous aurez préalablement défini (zone cultivable ou zone de bâtiment)."
-    buildings: "Bâtiments"
+    activity_family: Famille d'activités
+    activity_name: Activité
+    activities_step: Activités
+    add_your_activities: Ajoutez les activités qui vous correspondent. Les activités
+      sont déduites de votre import téléPAC le cas échéant.
+    add_your_equipment: Ajoutez vos équipments. Vous pouvez également associer un
+      emplacement que vous aurez préalablement défini (zone cultivable ou zone de
+      bâtiment).
+    buildings: Bâtiments
     cap_land_parcel_clusters: "Îlots PAC"
-    cap_land_parcels: "Parcelles PAC"
-    company: "Société"
-    cultivable_zones: "Zones cultivables"
-    draw_your_buildings: 'Dessinez vos bâtiments, que vous diviserez en zone lors de la prochaine étape.'
-    draw_your_building_divisions: "Dessinez vos zones de bâtiments. Par défaut, une zone principale correspondant à votre bâtiment est créée."
-    draw_your_cultivable_zones: "Dessinez les zones sur lesquelles vous avez des cultures. Celles-ci sont déduites de votre import PAC le cas échéant."
-    imported_file: 'Votre fichier a été importé'
-    missing: "Manquant"
-    new_activity: 'Nouvelle activité'
-    ok: "OK"
-    pacage_number: "N° PACAGE"
-    reset_all_data: "Effacer et recommencer"
-    building_divisions: "Zones de bâtiment"
-    storages: "Silos et cuves"
+    cap_land_parcels: Parcelles PAC
+    company: Société
+    cultivable_zones: Zones cultivables
+    draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zone lors de
+      la prochaine étape.
+    draw_your_building_divisions: Dessinez vos zones de bâtiments. Par défaut, une
+      zone principale correspondant à votre bâtiment est créée.
+    draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures.
+      Celles-ci sont déduites de votre import PAC le cas échéant.
+    imported_file: Votre fichier a été importé
+    missing: Manquant
+    new_activity: Nouvelle activité
+    ok: OK
+    pacage_number: N° PACAGE
+    reset_all_data: Effacer et recommencer
+    building_divisions: Zones de bâtiment
+    storages: Silos et cuves
     equipments: "Équipements"
-    file_imports: "Import de fichiers"
-    validations: "Finalisation"
+    file_imports: Import de fichiers
+    validations: Finalisation
     confirm_sentence: "Êtes-vous sûr?"
-    building: "Bâtiment"
-    levels: "Niveaux"
-    level: "Niveau"
-    main_zone_of: "Zone principale de %{zone}"
-    unnamed: "Sans nom"
-    delete_shape: "Supprimer la forme"
+    building: Bâtiment
+    levels: Niveaux
+    level: Niveau
+    main_zone_of: Zone principale de %{zone}
+    unnamed: Sans nom
+    delete_shape: Supprimer la forme
     reference_cap_clusters: "Îlots PAC de référence"
     cap_clusters: "Îlots PAC"
-    edited_cap_clusters: 'Îlots PAC modifiés'
-    cap_cluster_prefix: 'Îlot PAC n° '
-    cap_parcels: 'Parcelles PAC'
-    parcels: 'Parcelles'
-    cultivable_zones: 'Zones cultivables'
+    edited_cap_clusters: "Îlots PAC modifiés"
+    cap_cluster_prefix: "Îlot PAC n° "
+    cap_parcels: Parcelles PAC
+    parcels: Parcelles
     cap_parcel_prefix: 'Parcelle PAC n° '
     cultivable_zone_prefix: 'Zone cultivable n° '
-    add_equipment: "Ajouter un équipement"
-    equipment: 'Equipement'
-    building_divisions_and_parcels: 'Zones de bâtiment et parcelles'
-    request_building_levels: 'Niveaux des batiments'
-    min_level: 'Niveau min'
-    max_level: 'Niveau max'
-    buildings: 'Bâtiments'
-    equipment_zone: 'Emplacement'
-    equipment_type: "Type d'équipement"
-    equipment_name: "Nom de l'équipement"
-    map_editor_explanation: 'Aide à la prise en main de la carte'
-    missing_buildings: "Vous n'avez pas enregistré de bâtiment pour l'instant. Vous pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer ce message en cliquant sur suivant."
-    new_equipment: 'Nouvel équipement'
-    retrieve_my_telepac_file: 'Récupérer mon fichier TéléPAC.'
-    short_level_label: 'Niv.'
-    telepac_files: "Import TéléPAC"
-    telepac_upload_your_xml_file: "Vous pouvez importer votre déclaration au format XML que vous aurez préalablement exportée sur TéléPAC."
-    the_file_is_invalid: "Le fichier n'est pas valide !"
-    unzoom_map: "Dézoomer la carte."
-    uploaded_file: "Fichier importé"
-    increase_map_on_fullscreen: "Agrandir la carte en plein écran."
-    edit_an_existing_division: "Éditer une zone existante. Glissez-déposez un point pour le déplacer, Ctrl+clique gauche pour le supprimer."
-    import_zones_from_third_party_softwares: "Importer des zones à partir d'un logiciel tiers, au format GeoJSON, GML ou KML."
-    measurement_tools: "Outil de mesure, pour des calculs de distances et de surfaces."
-    layers_management: "La gestion des couches, pour changer de fond de carte et affiner les représentations visuelles à afficher."
-    delete_an_existing_division: "Supprimer une zone existante. Cliquez sur la zone pour la supprimer."
-    create_a_new_division: "Créer une nouvelle zone. Cliquez sur la carte pour ajouter un point et fermez le dessin pour créer la zone."
-    variety: "Variété"
-    you_are_ready_to_start: "Vous allez être guidé dans les différentes étapes pour configurer simplement votre exploitation. Vous pourrez revenir en arrière ou sauter des étapes grâce à la barre d'avancement située au dessus du titre de l'étape. À la fin, vous pourrez ainsi commencer à utiliser le logiciel dans de bonnes conditions."
-    you_will_start_to_add_your_first_data: "Les étapes vous permettront d'importer les données suivantes\_:"
-    welcome_on_first_run_wizard: "Bienvenue sur l'assistant de démarrage"
-    zoom_on_map: "Zoomer sur la carte."
+    add_equipment: Ajouter un équipement
+    equipment: Equipement
+    building_divisions_and_parcels: Zones de bâtiment et parcelles
+    request_building_levels: Niveaux des batiments
+    min_level: Niveau min
+    max_level: Niveau max
+    equipment_zone: Emplacement
+    equipment_type: Type d'équipement
+    equipment_name: Nom de l'équipement
+    map_editor_explanation: Aide à la prise en main de la carte
+    missing_buildings: Vous n'avez pas enregistré de bâtiment pour l'instant. Vous
+      pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer
+      ce message en cliquant sur suivant.
+    new_equipment: Nouvel équipement
+    retrieve_my_telepac_file: Récupérer mon fichier TéléPAC.
+    short_level_label: Niv.
+    telepac_files: Import TéléPAC
+    telepac_upload_your_xml_file: Vous pouvez importer votre déclaration au format
+      XML que vous aurez préalablement exportée sur TéléPAC.
+    the_file_is_invalid: Le fichier n'est pas valide !
+    unzoom_map: Dézoomer la carte.
+    uploaded_file: Fichier importé
+    increase_map_on_fullscreen: Agrandir la carte en plein écran.
+    edit_an_existing_division: "Éditer une zone existante. Glissez-déposez un point
+      pour le déplacer, Ctrl+clique gauche pour le supprimer."
+    import_zones_from_third_party_softwares: Importer des zones à partir d'un logiciel
+      tiers, au format GeoJSON, GML ou KML.
+    measurement_tools: Outil de mesure, pour des calculs de distances et de surfaces.
+    layers_management: La gestion des couches, pour changer de fond de carte et affiner
+      les représentations visuelles à afficher.
+    delete_an_existing_division: Supprimer une zone existante. Cliquez sur la zone
+      pour la supprimer.
+    create_a_new_division: Créer une nouvelle zone. Cliquez sur la carte pour ajouter
+      un point et fermez le dessin pour créer la zone.
+    variety: Variété
+    you_are_ready_to_start: Vous allez être guidé dans les différentes étapes pour
+      configurer simplement votre exploitation. Vous pourrez revenir en arrière ou
+      sauter des étapes grâce à la barre d'avancement située au dessus du titre de
+      l'étape. À la fin, vous pourrez ainsi commencer à utiliser le logiciel dans
+      de bonnes conditions.
+    you_will_start_to_add_your_first_data: 'Les étapes vous permettront d''importer
+      les données suivantes :'
+    welcome_on_first_run_wizard: Bienvenue sur l'assistant de démarrage
+    zoom_on_map: Zoomer sur la carte.
   notifications:
     messages:
-      all_data_import_finished: "Toutes vos données ont été importées"
-      your_data_are_being_imported: "Vos données sont en train d'être importées"
+      all_data_import_finished: Toutes vos données ont été importées
+      your_data_are_being_imported: Vos données sont en train d'être importées

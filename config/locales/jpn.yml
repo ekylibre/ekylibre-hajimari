@@ -1,0 +1,108 @@
+---
+jpn:
+  access:
+    resources:
+      first_run: "最初のインポートアシスタント"
+  actions:
+    hajimari:
+      show: "最初のインポートアシスタント"
+    hajimari/activities:
+      edit: "ファーム活動"
+    hajimari/global_settings:
+      edit: "グローバル設定"
+    hajimari/validations:
+      show: "ファイナライズ"
+      run: "初期化"
+    hajimari/building_divisions:
+      edit: "建築分野"
+    hajimari/buildings:
+      edit: "建物"
+    hajimari/cap_land_parcel_clusters:
+      edit: CAPの島々
+    hajimari/cap_land_parcels:
+      edit: PACプロット
+    hajimari/cultivable_zones:
+      edit: "耕地エリア"
+    hajimari/equipments:
+      edit: "アメニティ"
+    hajimari/file_imports:
+      edit: "ファイルのインポート"
+    hajimari/storages:
+      edit: "サイロや戦車"
+    hajimari/telepac_files:
+      edit: "インポート宣言TELEPAC"
+    hajimari/welcomes:
+      show: "スタートアップウィザードへようこそ"
+  labels:
+    activity_family: "活動家"
+    company: "会社"
+    missing: "行方不明"
+    new_activity: "新しいアクティビティ"
+    ok: "[OK]"
+    pacage_number: PACAGE番号
+    reset_all_data: "すべてのデータをリセット"
+    retrieve_my_telepac_file: "私telePACファイルを取得します。"
+    uploaded_file: "アップロードされたファイル"
+    variety: "多様"
+    you_will_start_to_add_your_first_data: "あなたは最初にデータを追加するために開始されます"
+    the_file_is_invalid: "ファイルが不正です！"
+    activities_step: "活動"
+    activity_name: "アクティビティ"
+    add_equipment: "機器を追加します"
+    add_your_activities: "あなたが必要とする活動を追加します。活動は、あなたの輸入TELEPACの適切なから控除されます。"
+    add_your_equipment: "あなたの機器を追加します。また、あなたは以前に定義した場所（耕作面積や建築面積）を関連付けることができます。"
+    building: "建物"
+    building_divisions: "建築分野"
+    building_divisions_and_parcels: "建物領域とプロット"
+    buildings: "建物"
+    cap_cluster_prefix: CAP島号
+    cap_clusters: CAPの島々
+    cap_land_parcel_clusters: CAPの島々
+    cap_land_parcels: "キャップ土地区画"
+    cap_parcel_prefix: PACプロット号
+    cap_parcels: PACプロット
+    confirm_sentence: "本気ですか？"
+    create_a_new_division: "新しいゾーンを作成します。ポイントを追加し、ゾーンを作成するために図面を閉じるには、地図上でクリックしてください。"
+    cultivable_zone_prefix: "耕作面積号"
+    cultivable_zones: "耕作地帯"
+    delete_an_existing_division: "既存のゾーンを削除します。それを削除するには、ボックスをクリックします。"
+    delete_shape: "フォームを削除"
+    draw_your_building_divisions: "建物の領域を描画します。デフォルトでは、建物のための主要な領域が作成されます。"
+    draw_your_buildings: "あなたがたは、次のステップで領域を分割しなければならないあなたの建物を、描画します。"
+    draw_your_cultivable_zones: "あなたは作物を持っている分野を描画します。必要であれば、これらは、あなたのPACのインポートから控除されます。"
+    edit_an_existing_division: "既存のゾーンを編集します。移動するポイントをドラッグして、Ctrlキーを押しながら、それを削除するために左クリック。"
+    edited_cap_clusters: "諸島は、PACを修正しました"
+    equipment: "装置"
+    equipment_name: "機器の名前"
+    equipment_type: "機種"
+    equipment_zone: "ロケーション"
+    equipments: "機器"
+    file_imports: "ファイルのインポート"
+    import_zones_from_third_party_softwares: "サードパーティ製のソフトウェア、にGeoJSONフォーマットGMLやKMLからインポートゾーン。"
+    imported_file: "あなたのファイルがインポートされています"
+    increase_map_on_fullscreen: "フルスクリーンでマップを拡大。"
+    layers_management: "管理者層は、ベースマップを変更して表示するように視覚的表現を絞り込みます。"
+    level: "レベル"
+    levels: "レベル"
+    map_editor_explanation: "地図グリップの質問"
+    max_level: "最大レベル"
+    measurement_tools: "距離と面積の計算のための測定ツール、。"
+    min_level: "レベル分"
+    missing_buildings: "あなたは今の建物を保存していません。あなたの建物を宣言するか、[次へ]をクリックして、このメッセージを無視して前のステップに戻ることができます。"
+    new_equipment: "新しい機器"
+    parcels: "小包"
+    reference_cap_clusters: "膵島参照CAP"
+    request_building_levels: "建物レベル"
+    short_level_label: LV。
+    storages: "サイロや戦車"
+    telepac_files: "インポートTELEPAC"
+    telepac_upload_your_xml_file: "あなたは以前TELEPACにエクスポートしたXML形式であなたの文をインポートすることができます。"
+    unnamed: "無名"
+    unzoom_map: "地図をズームアウト。"
+    welcome_on_first_run_wizard: "スタートアップウィザードへようこそ"
+    you_are_ready_to_start: "あなたは簡単に自分の動作を設定するための手順を通って案内されます。あなたが戻っやステージのタイトルの上に位置するプログレスバーを介して前方にスキップすることができます。最後に、あなたは良い条件でのソフトウェアの使用を開始することができるようになります。"
+    zoom_on_map: "地図上で拡大します。"
+  notifications:
+    messages:
+      all_data_import_finished: "すべてのデータがインポートされました"
+      your_data_are_being_imported: "あなたのデータはインポートされています"
