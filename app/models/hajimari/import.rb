@@ -11,7 +11,8 @@ module Hajimari
     attr_reader :name, :nature, :relative_path
 
     def initialize(relative_path, nature, options = {})
-      unless Nomen::ExchangeNature.find(nature)
+      # unless Nomen::ExchangeNature.find(nature)
+      unless ActiveExchanger::Base.find(nature)
         puts "Unknown exchange nature: #{nature.inspect}".red
         Rails.logger.warn("Unknown exchange nature: #{nature.inspect}")
       end

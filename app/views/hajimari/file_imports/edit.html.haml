@@ -5,7 +5,7 @@
       -#.file-recipe #set for explanation
       .file-uploader
         = form_tag({action: :upload}, {remote: true}) do
-          = field 'Format de fichier', {datatype: :choice, choices: Nomen::ExchangeNature.selection, name: 'nature'}
+          = field 'Format de fichier', {datatype: :choice, choices: ActiveExchanger::Base.importers_selection, name: 'nature'}
           .control-group
             = label_tag :file, 'Fichier à importer' ,class: 'control-label'
             .controls

@@ -43,14 +43,14 @@ class Hajimari::FileImportsController < Hajimari::StepController
   def upload
     if remotipart_submitted?
       uploaded = params[:file]
-      nature = Nomen::ExchangeNature.find(params[:nature])
+      nature = ActiveExchanger::Base.find(params[:nature])
       if uploaded && nature
         uid = Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(36**4).to_s(36)
         key = "import_#{uid}".to_sym
         path = Hajimari.imports_dir.join('manual', uid, uploaded.original_filename)
         FileUtils.mkdir_p path.dirname
         if IO.copy_stream(uploaded.tempfile, path)
-          valid = ActiveExchanger::Base.check(nature.name, path)
+          valid = ActiveExchanger::Base.check(nature.exchanger_name, path)
           import = {
             file: path.relative_path_from(Hajimari.imports_dir).to_s,
             nature: nature.name,
