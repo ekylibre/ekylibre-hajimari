@@ -53,7 +53,7 @@ class Hajimari::FileImportsController < Hajimari::StepController
           valid = ActiveExchanger::Base.check(nature.exchanger_name, path)
           import = {
             file: path.relative_path_from(Hajimari.imports_dir).to_s,
-            nature: nature.name,
+            nature: nature.exchanger_name.to_s,
             additional: true
           }
           if valid
