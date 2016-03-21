@@ -79,10 +79,10 @@ class Hajimari::EquipmentsController < Hajimari::StepController
       zones_geojson = import.read_geojson
       if zones_geojson
         zones_geojson.fetch('features', {}).each do |building|
-          building_divisions = building['properties']['divisions'].fetch('features', {}).compact
+          building_divisions = building.fetch('properties',{}).fetch('divisions',{}).fetch('features', {}).compact
           if building_divisions.length > 0 && ::Charta::GeoJSON.valid?(building_divisions.first)
-            building_divisions.collect! { |b| b['properties']['name'] }.flatten!
-            zones << [building['properties']['name'], building_divisions]
+            building_divisions.collect! { |b| b.fetch('properties', {}).fetch('name', {}) }.flatten!
+            zones << [building.fetch('properties', {}).fetch('name', {}), building_divisions]
           end
         end
 
@@ -92,7 +92,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     import = find_import(:ekylibre_cultivable_zones_json)
     if import.exist?
       json = import.read_geojson
-      zones << [ :cultivable_zones.tl, json['features'].collect { |k| k['properties']['name'] }.flatten] unless json.blank?
+      zones << [ :cultivable_zones.tl, json['features'].collect { |k| k.fetch('properties', {}).fetch('name', {}) }.flatten] if json.present? && json.has_key?('features') && json['features'].is_a?(Array)
     end
 
     @zones = []
