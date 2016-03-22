@@ -95,17 +95,15 @@ module Hajimari
       islets.sort! do |a, b|
         a_centroid = a.geometrie.centroid
         b_centroid = b.geometrie.centroid
-        a.city_name <=> b.city_name && a_centroid[0] <=> b_centroid[0] && a_centroid[1] <=> b_centroid[1]
+        a_centroid[0] <=> b_centroid[0] && a_centroid[1] <=> b_centroid[1]
+      end.sort! do |a, b|
+        a.city_name <=> b.city_name
       end
-      last_commune = nil
-      counter = 1
+      towns = {}
       islets.each do |i|
-        if last_commune != i.commune
-          last_commune = i.commune
-          counter = 1
-        end
+        counter = towns.key?(i.commune) ? towns[i.commune] + 1 : 1
         i.name = "#{i.city_name} ##{counter}"
-        counter += 1
+        towns[i.commune] = counter
       end
     end
 
