@@ -49,11 +49,9 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
 
         # Sets activities
         manifest[:company][:activities] ||= []
-        if manifest[:company][:activities].empty?
-          manifest[:company][:activities] = @telepac_file.activities
-          manifest[:preferences] ||= {}
-          manifest[:preferences][:create_activities_from_telepac] = true
-        end
+        manifest[:company][:activities] = @telepac_file.activities
+        manifest[:preferences] ||= {}
+        manifest[:preferences][:create_activities_from_telepac] = true
 
         # Sets cultivable_zones
         cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)

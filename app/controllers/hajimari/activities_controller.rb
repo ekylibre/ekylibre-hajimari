@@ -44,6 +44,11 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     end
 
     @activities = manifest[:company][:activities] || []
+
+    unless @activities.present? and @activities.all?{|a| a.is_a? Hash and a.key?(:name) and a.key?(:label_fr) and a.key?(:variety)}
+      @activities = []
+    end
+
   end
 
   def compute
