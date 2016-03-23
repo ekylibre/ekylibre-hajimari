@@ -54,7 +54,7 @@ module Hajimari
 
     # Load manifest in write mode
     def open_manifest
-      fail 'Need block' unless block_given?
+      raise 'Need block' unless block_given?
       manifest = load_manifest
       yield manifest
       write_manifest manifest

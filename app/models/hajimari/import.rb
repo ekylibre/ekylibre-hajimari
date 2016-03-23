@@ -40,7 +40,7 @@ module Hajimari
         Hajimari.write_manifest(manifest)
       end
     end
-    alias_method :data=, :write
+    alias data= write
 
     def destroy
       manifest = Hajimari.load_manifest
@@ -50,10 +50,10 @@ module Hajimari
       Hajimari.write_manifest(manifest)
     end
 
-    alias_method :remove, :destroy
+    alias remove destroy
 
     def read
-      fail 'No file' unless exist?
+      raise 'No file' unless exist?
       File.read(path)
     end
 

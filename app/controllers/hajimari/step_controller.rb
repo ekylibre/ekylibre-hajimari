@@ -20,7 +20,7 @@ class Hajimari::StepController < Hajimari::BaseController
   # Welcome must be always the first, Validation must be always the last.
   STEPS = [:welcomes, :telepac_files, :global_settings, :activities,
            :cultivable_zones, :buildings, :building_divisions, :equipments,
-           :file_imports, :validations] # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
+           :file_imports, :validations].freeze # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
 
   helper_method :first_step_path, :next_step_path, :previous_step_path,
                 :steps, :effective_steps, :current_step_index, :human_step_name
@@ -43,7 +43,7 @@ class Hajimari::StepController < Hajimari::BaseController
   def current_step_index
     step = current_step
     index = steps.find_index(step)
-    fail "Unable to determine next step from #{step}" unless index
+    raise "Unable to determine next step from #{step}" unless index
     index
   end
 

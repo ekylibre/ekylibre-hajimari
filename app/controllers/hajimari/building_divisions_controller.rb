@@ -76,7 +76,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
     if import.exist?
       buildings = import.read_geojson
       if buildings
-        buildings_geojson = buildings.fetch('features', {}).collect { |k| k.fetch('properties', {}).fetch('name', {})}
+        buildings_geojson = buildings.fetch('features', {}).collect { |k| k.fetch('properties', {}).fetch('name', {}) }
       end
     end
     buildings_geojson
@@ -110,7 +110,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
       building_divisions = @buildings_geojson['features'].collect { |k| k.fetch('properties', {}).fetch('divisions', {}) } if @buildings_geojson.try(:[], 'features')
 
       unless building_divisions.nil?
-        if not building_divisions.length == 0 and ::Charta::GeoJSON.valid?(building_divisions.first)
+        if (building_divisions.length != 0) && ::Charta::GeoJSON.valid?(building_divisions.first)
           @firstrun_geojson = building_divisions.first
         else
           @firstrun_geojson = @buildings_geojson

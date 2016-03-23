@@ -17,7 +17,6 @@
 #
 
 class Hajimari::EquipmentsController < Hajimari::StepController
-
   def show
     redirect_to action: :edit
   end
@@ -79,7 +78,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
       zones_geojson = import.read_geojson
       if zones_geojson
         zones_geojson.fetch('features', {}).each do |building|
-          building_divisions = building.fetch('properties',{}).fetch('divisions',{}).fetch('features', {}).compact
+          building_divisions = building.fetch('properties', {}).fetch('divisions', {}).fetch('features', {}).compact
           if building_divisions.length > 0 && ::Charta::GeoJSON.valid?(building_divisions.first)
             building_divisions.collect! { |b| b.fetch('properties', {}).fetch('name', {}) }.flatten!
             zones << [building.fetch('properties', {}).fetch('name', {}), building_divisions]
@@ -92,13 +91,11 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     import = find_import(:ekylibre_cultivable_zones_json)
     if import.exist?
       json = import.read_geojson
-      zones << [ :cultivable_zones.tl, json['features'].collect { |k| k.fetch('properties', {}).fetch('name', {}) }.flatten] if json.present? && json.has_key?('features') && json['features'].is_a?(Array)
+      zones << [:cultivable_zones.tl, json['features'].collect { |k| k.fetch('properties', {}).fetch('name', {}) }.flatten] if json.present? && json.key?('features') && json['features'].is_a?(Array)
     end
 
     @zones = []
-    unless zones.empty?
-      @zones = zones
-    end
+    @zones = zones unless zones.empty?
 
     @equipments = []
     import = find_import(:ekylibre_equipments_json)
@@ -112,11 +109,11 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     # give equipment from nomenclature of variant = Nomen::ProductNatureVariant
     @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe,
               :spreader, :sprayer, :baler, :mower, :forager, :reaper, :trailer,
-              :spreader_trailer, :silage_distributor].map { |k|
-      [Nomen::ProductNatureVariant[k].human_name, k]
-    }.sort { |a,b|
+              :spreader_trailer, :silage_distributor].map do |k|
+               [Nomen::ProductNatureVariant[k].human_name, k]
+             end.sort do |a, b|
       a.first <=> b.first
-    }
+    end
 
     manifest
   end

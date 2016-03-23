@@ -71,11 +71,11 @@ class Hajimari::CapLandParcelsController < Hajimari::StepController
           @firstrun_geojson['features'].each_with_index do |feature, index|
             feature['properties'] ||= {}
             name = feature['properties']['name']
-            if name.blank?
-              feature['properties']['name'] = "##{index + 1}"
-            else
-              feature['properties']['name'] = "#{name} (##{index + 1})"
-            end
+            feature['properties']['name'] = if name.blank?
+                                              "##{index + 1}"
+                                            else
+                                              "#{name} (##{index + 1})"
+                                            end
           end
         end
       end
