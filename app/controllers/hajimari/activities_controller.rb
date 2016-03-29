@@ -51,13 +51,13 @@ class Hajimari::ActivitiesController < Hajimari::StepController
   end
 
   def compute
+    manifest = load_manifest
+    manifest[:company] ||= {}
+
+    @activities = manifest[:company][:activities] || []
+
     unless params[:activity].blank? || params[:activity][:name].blank? ||
            params[:activity][:family].blank? || params[:activity][:variety].blank?
-
-      manifest = load_manifest
-      manifest[:company] ||= {}
-
-      @activities = manifest[:company][:activities] || []
 
       id = Time.now.to_i.to_s + Time.now.usec.to_s
 
