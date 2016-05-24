@@ -1,7 +1,7 @@
-author "Brice Texier <brice@ekylibre.com>"
+author "Nicolas Procureur <nprocureur@ekylibre.com>, Brice Texier <brice@ekylibre.com>"
 
 name "hajimari"
-version "0.4.7"
+version "0.4.8"
 app '>= 1.1.0', '< 3.0.0'
 
 add_theme_stylesheet "*", "variables"
