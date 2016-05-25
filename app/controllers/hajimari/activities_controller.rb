@@ -32,6 +32,10 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
     @varieties = Nomen::Varieties.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort { |a, b| a[0] <=> b[0] }
 
+    unless params[:q].nil? or params[:q].empty?
+      @varieties.select!{|human_name, name| human_name =~ /#{params[:q]}/i }
+    end
+
     render partial: 'varieties', locals: { items: @varieties, query: params[:q] }
   end
 
