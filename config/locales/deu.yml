@@ -20,7 +20,7 @@ deu:
     hajimari/cap_land_parcel_clusters:
       edit: CAP Inseln
     hajimari/cap_land_parcels:
-      edit: PAC Plots
+      edit: PAC land parcels
     hajimari/cultivable_zones:
       edit: Ackerflächen
     hajimari/equipments:
@@ -61,7 +61,7 @@ deu:
     cap_land_parcel_clusters: CAP Inseln
     cap_land_parcels: Cap Parzellen
     cap_parcel_prefix: PAC Grundstück Nr
-    cap_parcels: PAC Plots
+    cap_parcels: PAC land parcels
     confirm_sentence: Bist du sicher?
     create_a_new_division: Erstellen Sie eine neue Zone. Klicken Sie auf die Karte,
       um einen Punkt hinzuzufügen und die Zeichnung schließen die Zone zu erstellen.
@@ -101,7 +101,6 @@ deu:
       vorherigen Schritt zurückkehren Ihre Gebäude zu erklären, oder ignorieren Sie
       diese Meldung mit Weiter.
     new_equipment: neue Ausrüstung
-    parcels: Pakete
     reference_cap_clusters: Inselchen Referenz CAP
     request_building_levels: Gebäude Ebenen
     storages: Silos und Tanks

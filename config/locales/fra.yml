@@ -76,7 +76,6 @@ fra:
     edited_cap_clusters: "Îlots PAC modifiés"
     cap_cluster_prefix: "Îlot PAC n° "
     cap_parcels: Parcelles PAC
-    parcels: Parcelles
     cap_parcel_prefix: 'Parcelle PAC n° '
     cultivable_zone_prefix: 'Zone cultivable n° '
     add_equipment: Ajouter un équipement

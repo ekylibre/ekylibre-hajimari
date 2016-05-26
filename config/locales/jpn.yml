@@ -90,7 +90,6 @@ jpn:
     min_level: "レベル分"
     missing_buildings: "あなたは今の建物を保存していません。あなたの建物を宣言するか、[次へ]をクリックして、このメッセージを無視して前のステップに戻ることができます。"
     new_equipment: "新しい機器"
-    parcels: "小包"
     reference_cap_clusters: "膵島参照CAP"
     request_building_levels: "建物レベル"
     short_level_label: LV。

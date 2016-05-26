@@ -62,7 +62,7 @@ ita:
     cap_clusters: isole della PAC
     cap_land_parcel_clusters: isole della PAC
     cap_land_parcels: appezzamenti Cap
-    cap_parcel_prefix: PAC Plot No.
+    cap_parcel_prefix: PAC land parcel No.
     cap_parcels: trame PAC
     confirm_sentence: Sei sicuro?
     create_a_new_division: Creare una nuova zona. Fare clic sulla mappa per aggiungere
@@ -104,7 +104,6 @@ ita:
       precedente per dichiarare i vostri edifici o ignorare questo messaggio facendo
       clic su Avanti.
     new_equipment: nuove attrezzature
-    parcels: pacchi
     reference_cap_clusters: CAP di riferimento isolotti
     request_building_levels: i livelli di edifici
     storages: Silos e serbatoi

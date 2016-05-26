@@ -90,7 +90,6 @@ cmn:
     min_level: "级分"
     missing_buildings: "您还没有现在保存的建筑物。您可以返回到上一步申报您的建筑物或通过单击下一步忽略此消息。"
     new_equipment: "新设备"
-    parcels: "地块"
     reference_cap_clusters: "胰岛参考CAP"
     request_building_levels: "建筑等级"
     short_level_label: "吕。"

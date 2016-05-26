@@ -15,7 +15,7 @@ eng:
     hajimari/cap_land_parcel_clusters:
       edit: CAP islands
     hajimari/cap_land_parcels:
-      edit: PAC plots
+      edit: PAC land parcels
     hajimari/cultivable_zones:
       edit: arable areas
     hajimari/equipments:
@@ -42,14 +42,14 @@ eng:
     add_your_equipment: Add Your Equipment. You can also associate a location that you have previously defined (cultivable area or building area).
     building: Building
     building_divisions: building areas
-    building_divisions_and_parcels: building areas and plots
+    building_divisions_and_parcels: building areas and land parcels
     buildings: buildings
     cap_cluster_prefix: CAP island No.
     cap_clusters: CAP islands
     cap_land_parcel_clusters: CAP islands
-    cap_land_parcels: PAC plots
-    cap_parcel_prefix: PAC plot No.
-    cap_parcels: PAC plots
+    cap_land_parcels: CAP land parcels
+    cap_parcel_prefix: CAP land parcel No.
+    cap_parcels: CAP land parcels
     company: Society
     confirm_sentence: Are you sure?
     create_a_new_division: Create a new zone. Click on the map to add a point and close the drawing to create the zone.
@@ -85,7 +85,6 @@ eng:
     new_equipment: new equipment
     ok: OK
     pacage_number: No. GRAZING
-    parcels: plots
     reference_cap_clusters: Islets reference CAP
     request_building_levels: buildings levels
     reset_all_data: Delete and start over

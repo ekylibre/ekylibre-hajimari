@@ -100,7 +100,6 @@ arb:
     missing_buildings: "هل يتم حفظ المبنى في الوقت الراهن. يمكنك العودة إلى الخطوة
       السابقة لإعلان المباني الخاصة بك أو تجاهل هذه الرسالة عن طريق النقر فوق التالي."
     new_equipment: "معدات جديدة"
-    parcels: "الطرود"
     reference_cap_clusters: "الجزر CAP المرجعية"
     request_building_levels: "مستويات المباني"
     short_level_label: "الوقف."
