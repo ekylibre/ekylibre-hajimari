@@ -32,7 +32,7 @@ spa:
     hajimari/telepac_files:
       edit: Declaración de Importación Telepac
     hajimari/welcomes:
-      show: Bienvenido al Asistente de inicio
+      edit: Bienvenido al Asistente de inicio
   labels:
     activity_family: Actividad familia
     company: Empresa

@@ -32,7 +32,7 @@ arb:
     hajimari/telepac_files:
       edit: "استيراد إعلان TELEPAC"
     hajimari/welcomes:
-      show: "مرحبا بك في معالج بدء التشغيل"
+      edit: "مرحبا بك في معالج بدء التشغيل"
   labels:
     activity_family: "أسرة النشاط"
     company: "شركة"

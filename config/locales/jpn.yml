@@ -32,7 +32,7 @@ jpn:
     hajimari/telepac_files:
       edit: "インポート宣言TELEPAC"
     hajimari/welcomes:
-      show: "スタートアップウィザードへようこそ"
+      edit: "スタートアップウィザードへようこそ"
   labels:
     activity_family: "活動家"
     company: "会社"

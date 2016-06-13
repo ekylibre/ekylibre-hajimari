@@ -32,7 +32,7 @@ ita:
     hajimari/telepac_files:
       edit: Importa Dichiarazione Telepac
     hajimari/welcomes:
-      show: Benvenuti nella procedura guidata di avvio
+      edit: Benvenuti nella procedura guidata di avvio
   labels:
     activity_family: famiglia Attività
     company: Società

@@ -32,7 +32,7 @@ eng:
       run: Initializing
       show: Finalisation
     hajimari/welcomes:
-      show: Welcome to the Startup Wizard
+      edit: Welcome to the Startup Wizard
   labels:
     activities_step: activities
     activity_family: Family activities

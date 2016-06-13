@@ -32,7 +32,7 @@ cmn:
     hajimari/telepac_files:
       edit: "进口申报TELEPAC"
     hajimari/welcomes:
-      show: "欢迎启动向导"
+      edit: "欢迎启动向导"
   labels:
     activity_family: "家庭活动"
     company: "公司"

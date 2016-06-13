@@ -32,7 +32,7 @@ por:
     hajimari/telepac_files:
       edit: Declaração de Importação TELEPAC
     hajimari/welcomes:
-      show: Bem-vindo ao Assistente de Inicialização
+      edit: Bem-vindo ao Assistente de Inicialização
   labels:
     activity_family: Família atividade
     company: Companhia

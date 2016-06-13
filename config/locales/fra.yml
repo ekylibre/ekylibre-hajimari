@@ -7,7 +7,7 @@ fra:
     hajimari:
       show: Assistant import initial
     hajimari/welcomes:
-      show: Bienvenue dans l'assistant de démarrage
+      edit: Bienvenue dans l'assistant de démarrage
     hajimari/global_settings:
       edit: Paramètres généraux
     hajimari/activities:
