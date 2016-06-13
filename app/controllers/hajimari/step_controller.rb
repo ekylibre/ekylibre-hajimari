@@ -26,6 +26,7 @@ class Hajimari::StepController < Hajimari::BaseController
                 :steps, :effective_steps, :current_step_index, :human_step_name
 
   before_action :save_current_step, on: [:edit, :show, :index]
+  before_action :get_validation_reports, on: [:edit, :show, :index]
 
   hide_action :steps, :effective_steps, :current_step, :current_step_index, :human_step_name
   def steps
@@ -130,5 +131,12 @@ class Hajimari::StepController < Hajimari::BaseController
 
   def write_manifest(hash = {})
     Hajimari.write_manifest(hash)
+  end
+
+  def get_validation_reports
+    @reports = effective_steps.each_with_object({}) do |step, hash|
+      hash[step] = "hajimari/#{step}_controller".camelize.constantize.new.report
+      hash
+    end
   end
 end

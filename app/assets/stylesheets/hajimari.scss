@@ -24,10 +24,12 @@
       font-size: $fs-normal;
     }
     & > .step-breadcrumbs-dot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       position: absolute;
       width: $step-breadcrumbs-size;
       height: $step-breadcrumbs-size;
-      display: block;
       background: lighten($step-breadcrumbs-color, 17%);
       top: $step-breadcrumbs-line-height + $step-breadcrumbs-size/2;
       left: 50%;
@@ -37,13 +39,27 @@
       @include transition(background ease 0.4s);
       &:after {
         content: ' ';
+        border: 1px solid rgba(black, 0.2);
         width: $step-breadcrumbs-size - 2 * $step-breadcrumbs-thickness;
         height: $step-breadcrumbs-size - 2 * $step-breadcrumbs-thickness;
-        background: $step-breadcrumbs-color;
+        background: white;
         border-radius: 50%;
-        position: absolute;
-        top: $step-breadcrumbs-thickness;
-        left: $step-breadcrumbs-thickness;
+      }
+    }
+    & > .step-breadcrumbs-ok {
+      &:after{
+        background: scale-color($light-success-color, $lightness: -10%);
+      }
+    }
+    & > .step-breadcrumbs-missing {
+      &:after{
+        background: white;
+      }
+    }
+    & > .step-breadcrumbs-undefined {
+      background: $caution-color;
+      &:after{
+        background: $caution-color;
       }
     }
     & > .step-progress {
@@ -71,6 +87,11 @@
     }
     &.active {
       > .step-progress > .step-progress-bar {width: 50%;}
+      > .step-breadcrumbs-dot {
+        &:after{
+          background: ($step-breadcrumbs-color);
+        }
+      }
     }
     &.disabled > .step-breadcrumbs-dot {
       background-color: white;
@@ -79,7 +100,6 @@
         pointer-events: auto;
       }
       &:after {
-        opacity: 0;
       }
     }
     &.first-child {

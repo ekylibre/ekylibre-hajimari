@@ -3,7 +3,7 @@
   .form-fields
     .panel.panel-default
       .panel-body
-        - @report.each do |step, report|
+        - @reports.each do |step, report|
           .row{class: report}
             .col-md-8.col-md-offset-2
               .col-md-4= human_step_name(step)

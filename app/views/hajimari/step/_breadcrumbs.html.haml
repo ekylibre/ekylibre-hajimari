@@ -7,4 +7,5 @@
         .text-center.step-breadcrumbs-stepnum= human_step_name(step)
         .step-progress
           .step-progress-bar
-        = link_to('', { controller: step, action: :show }, class: 'step-breadcrumbs-dot')
+        - state_class = @reports[step].nil? ? nil : 'step-breadcrumbs-'+@reports[step].to_s
+        = link_to('', { controller: step, action: :show }, class: ['step-breadcrumbs-dot', state_class])
