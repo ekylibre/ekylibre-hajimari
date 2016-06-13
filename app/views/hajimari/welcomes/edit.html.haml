@@ -1,0 +1,23 @@
+- step_breadcrumbs_tag
+= form_tag({action: :update}, {method: :put}) do
+  .form-fields
+    .scontent.welcome
+      .panel
+        -# .panel-heading= :welcome_on_first_run_wizard.tl
+        .panel-body
+          %p.start= :you_are_ready_to_start.tl
+          .col-md-10.col-md-offset-1
+            = field "company".tl, {datatype: :string, value: @company[:name], name: "company[name]"}
+            - [:mail_line_4, :mail_line_6].each do |c|
+              = field EntityAddress.human_attribute_name(c), {datatype: :string, value: @company[c], name: "company[#{c}]"}
+            = field 'enumerize.entity_address.canal.phone'.t,{datatype: :string, value: @company[:phone], name: "company[phone]"}
+            %hr
+            - @settings.each do |setting, value|
+              = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "preferences[#{setting}]"}
+            = hidden_field_tag('preferences[host]', request.host)
+
+    = form_actions do
+      - if @done
+        = link_to :cancel.tl, backend_root_url, class: 'btn', data: {no_turbolink: true}
+      = button_tag :next.tl, class: 'btn btn-primary'
+

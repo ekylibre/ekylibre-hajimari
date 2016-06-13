@@ -18,8 +18,45 @@
 
 class Hajimari::WelcomesController < Hajimari::StepController
   def show
+    redirect_to action: :edit
+  end
+
+  def edit
+    manifest = load_manifest
+    @company = manifest[:company] || {}
+    @preferences = manifest[:preferences] || {}
+    @company[:name] ||= request.host.split(/\./).first.humanize
+    @done = check_if_done(@preferences) == :ok
+
     pref = Hajimari.proposed_preference
     pref.value = true
     pref.save!
+
+    @settings = @preferences.slice(:country, :language, :currency)
+    # Enhance with browser detection
+    @settings[:country] ||= 'fr'
+    @settings[:language] ||= 'fra'
+    @settings[:currency] ||= 'EUR'
+  end
+
+  def update
+    manifest = load_manifest
+    manifest.deep_merge!(preferences: params[:preferences])
+    manifest.deep_merge!(company: params[:company])
+    write_manifest(manifest)
+    redirect_to_next_step
+  end
+
+  def report
+    manifest = load_manifest
+    preferences = manifest[:preferences] || {}
+    check_if_done(preferences)
+  end
+
+  private
+
+  def check_if_done(preferences)
+    missings = [:host, :country, :language, :currency].select { |info| preferences[info].blank? }
+    missings.any? ? :missing : :ok
   end
 end
