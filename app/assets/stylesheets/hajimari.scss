@@ -39,7 +39,7 @@
       @include transition(background ease 0.4s);
       &:after {
         content: ' ';
-        border: 1px solid rgba(black, 0.2);
+        border: 2px solid rgba($active-color, 0.3);
         width: $step-breadcrumbs-size - 2 * $step-breadcrumbs-thickness;
         height: $step-breadcrumbs-size - 2 * $step-breadcrumbs-thickness;
         background: white;
