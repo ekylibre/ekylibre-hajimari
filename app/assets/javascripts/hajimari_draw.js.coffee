@@ -24,6 +24,7 @@
             success: (data) ->
               true
 
+
     $el.on 'mapeditor:loaded', ->
 
       cap_geojson = $el.data('cap-geojson')
@@ -40,6 +41,7 @@
       updateMap()
 
     $el.on 'mapeditor:feature_add', (e, shape) ->
+
       $el.mapeditoractionmenu 'insert', shape
 
     $el.on 'mapeditor:feature_update', (e, shape) ->

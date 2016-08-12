@@ -63,6 +63,9 @@
 
         html += "</select>"
 
+      if @options.button
+        html += "<button type='button' class='item_button'></button>"
+
 
       if properties.removable? and properties.removable == true
         html += "<button class='close' data-action='delete'></button>"
@@ -74,6 +77,7 @@
 
     insert: (geojson) ->
       if geojson.properties?
+
         $render = @template(geojson.properties)
         @$menu.append $render
 
@@ -114,6 +118,10 @@
             $element.removeClass 'updated'
           ,1000)
 
+    apply: (internal_id,fun) ->
+      $element = @$menu.find("div[data-internal-id='#{internal_id}']")
+      fun($element)
+
     remove: (element) ->
       $el = $(element)
       if $el
@@ -129,10 +137,8 @@
         $element = @$menu.find("div[data-internal-id='#{geojson.properties.internal_id}']")
         @remove($element)
 
-
     _destroy: ->
       @$menu.remove()
-
 
     _resize: ->
       if @options.box?
