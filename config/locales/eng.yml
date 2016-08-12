@@ -5,56 +5,55 @@ eng:
       first_run: Wizard initial import
   actions:
     hajimari:
-      show: initial import wizard
+      show: Initial import wizard
     hajimari/activities:
-      edit: Operating activities
+      edit: Activities
     hajimari/building_divisions:
-      edit: building areas
+      edit: Building areas
     hajimari/buildings:
-      edit: buildings
+      edit: Buildings
     hajimari/cap_land_parcel_clusters:
-      edit: CAP islands
+      edit: CAP islets
     hajimari/cap_land_parcels:
-      edit: PAC land parcels
+      edit: CAP land parcels
     hajimari/cultivable_zones:
-      edit: arable areas
+      edit: Cultivable zones
     hajimari/equipments:
-      edit: amenities
+      edit: Equipment
     hajimari/file_imports:
       edit: Import files
     hajimari/global_settings:
-      edit: General Settings
+      edit: General settings
     hajimari/storages:
       edit: Silos and tanks
     hajimari/telepac_files:
-      edit: Import Declaration TELEPAC
+      edit: Import TelePAC file
     hajimari/validations:
       run: Initializing
       show: Finalisation
     hajimari/welcomes:
       edit: Welcome to the Startup Wizard
   labels:
-    activities_step: activities
+    activities_step: Activities
     activity_family: Family activities
     activity_name: Activity
     add_equipment: Adding equipment
     add_your_activities: Add the activities you need. The activities are deducted from your import TELEPAC appropriate.
     add_your_equipment: Add Your Equipment. You can also associate a location that you have previously defined (cultivable area or building area).
     building: Building
-    building_divisions: building areas
-    building_divisions_and_parcels: building areas and land parcels
-    buildings: buildings
+    building_divisions: Building areas
+    building_divisions_and_parcels: Building areas and land parcels
+    buildings: Buildings
     cap_cluster_prefix: CAP island No.
     cap_clusters: CAP islands
     cap_land_parcel_clusters: CAP islands
-    cap_land_parcels: CAP land parcels
     cap_parcel_prefix: CAP land parcel No.
     cap_parcels: CAP land parcels
     company: Society
     confirm_sentence: Are you sure?
     create_a_new_division: Create a new zone. Click on the map to add a point and close the drawing to create the zone.
-    cultivable_zone_prefix: cultivable area No.
-    cultivable_zones: arable areas
+    cultivable_zone_prefix: Cultivable zone No.
+    cultivable_zones: Cultivable zones
     delete_an_existing_division: Delete an existing zone. Click the box to remove it.
     delete_shape: Delete form
     draw_your_building_divisions: Draw your building areas. By default, a main area for your building is created.
@@ -66,7 +65,6 @@ eng:
     equipment_name: Name of equipment
     equipment_type: Type of equipment
     equipment_zone: Location
-    equipments: amenities
     file_imports: Import files
     import_zones_from_third_party_softwares: Import zones from third party software, the GeoJSON format GML and KML.
     imported_file: Your file has been imported
@@ -74,21 +72,21 @@ eng:
     layers_management: layers of management, to change the base map and refine the visual representations to show.
     level: Level
     levels: levels
-    main_zone_of: main area of ​​%{zone}
+    main_zone_of: Main area of %{zone}
     map_editor_explanation: Question of the map grip
-    max_level: max level
+    max_level: Max. level
     measurement_tools: measurement tool, for calculations of distances and areas.
-    min_level: level min
+    min_level: Min. level
     missing: Missing
     missing_buildings: You have not saved building for now. You can return to the previous step to declare your buildings or ignore this message by clicking Next.
     new_activity: new activity
     new_equipment: new equipment
     ok: OK
-    pacage_number: No. GRAZING
+    pacage_number: PACAGE number
     reference_cap_clusters: Islets reference CAP
-    request_building_levels: buildings levels
+    request_building_levels: Buildings levels
     reset_all_data: Delete and start over
-    retrieve_my_telepac_file: Retrieve TELEPAC file.
+    retrieve_my_telepac_file: Retrieve TELEPAC file
     short_level_label: Lv.
     storages: Silos and tanks
     telepac_files: Import TELEPAC
