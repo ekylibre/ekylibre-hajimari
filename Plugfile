@@ -1,7 +1,7 @@
 author "Nicolas Procureur <nprocureur@ekylibre.com>, Brice Texier <brice@ekylibre.com>"
 
 name "hajimari"
-version "0.4.13"
+version "0.5.0"
 app '>= 1.1.0', '< 3.0.0'
 
 add_theme_stylesheet "*", "variables"
@@ -19,6 +19,9 @@ redirect_after_login
 
 add_routes do
   namespace :hajimari, path: "first-run" do
+    namespace :v1 do
+      post :seed, to: "seedings#create"
+    end
     resource :welcome
     # Steps
     resource :global_settings, path: 'global-settings'

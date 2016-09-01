@@ -119,8 +119,7 @@ module Hajimari
             zipcode: islet.commune,
             removable: true
           }.reject { |_, v| v.nil? },
-          geometry: islet.geometrie.transform(:WGS84).to_json_object
-        }
+          geometry: islet.geometrie.transform(:WGS84).to_json_object }
       end
       { type: 'FeatureCollection', features: features }
     end

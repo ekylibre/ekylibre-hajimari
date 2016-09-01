@@ -32,8 +32,8 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
     @varieties = Nomen::Varieties.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort { |a, b| a[0] <=> b[0] }
 
-    unless params[:q].nil? or params[:q].empty?
-      @varieties.select!{|human_name, name| human_name =~ /#{params[:q]}/i }
+    unless params[:q].nil? || params[:q].empty?
+      @varieties.select! { |human_name, _name| human_name =~ /#{params[:q]}/i }
     end
 
     render partial: 'varieties', locals: { items: @varieties, query: params[:q] }
@@ -114,6 +114,6 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     import = find_import(:ekylibre_activities)
     import.data = csv_string
 
-    (activities.is_a?(Array) && activities.any?) ? :ok : :missing
+    activities.is_a?(Array) && activities.any? ? :ok : :missing
   end
 end
