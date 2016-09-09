@@ -1,26 +1,26 @@
-author "Nicolas Procureur <nprocureur@ekylibre.com>, Brice Texier <brice@ekylibre.com>"
+author 'Nicolas Procureur <nprocureur@ekylibre.com>, Brice Texier <brice@ekylibre.com>'
 
-name "hajimari"
-version "0.5.1"
+name 'hajimari'
+version '0.5.1'
 app '>= 1.1.0', '< 3.0.0'
 
-add_theme_stylesheet "*", "variables"
-add_theme_stylesheet "*", "hajimari"
-add_theme_stylesheet "*", "activities"
-add_theme_stylesheet "*", "actionmenu"
+add_theme_stylesheet '*', 'hajimari/tekyla/variables'
+add_theme_stylesheet '*', 'hajimari/tekyla/main'
+add_theme_stylesheet '*', 'hajimari/tekyla/activities'
+add_theme_stylesheet '*', 'hajimari/tekyla/actionmenu'
 
-require_javascript "activities"
-require_javascript "hajimari_draw"
-require_javascript "buildings"
-require_javascript "map_editor_action_menu"
-require_javascript "file_imports"
+require_javascript 'hajimari/activities'
+require_javascript 'hajimari/draw'
+require_javascript 'hajimari/buildings'
+require_javascript 'hajimari/file_imports'
+require_javascript 'map_editor_action_menu'
 
 redirect_after_login
 
 add_routes do
-  namespace :hajimari, path: "first-run" do
+  namespace :hajimari, path: 'first-run' do
     namespace :v1 do
-      post :seed, to: "seedings#create"
+      post :seed, to: 'seedings#create'
     end
     resource :welcome
     # Steps
@@ -84,5 +84,5 @@ add_routes do
       end
     end
   end
-  resource :hajimari, path: "first-run", controller: :hajimari, only: [:show]
+  resource :hajimari, path: 'first-run', controller: :hajimari, only: [:show]
 end
