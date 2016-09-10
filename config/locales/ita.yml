@@ -12,7 +12,7 @@ ita:
       edit: Impostazioni globali
     hajimari/validations:
       show: finalizzazione
-      run: L&#39;inizializzazione
+      run: L’inizializzazione
     hajimari/building_divisions:
       edit: aree edificabili
     hajimari/buildings:
@@ -50,10 +50,10 @@ ita:
     activity_name: Attività
     add_equipment: attrezzature Aggiunta
     add_your_activities: Aggiungere le attività di cui avete bisogno. Le attività
-      sono dedotti dal vostro all&#39;importazione appropriato Telepac.
+      sono dedotti dal vostro all’importazione appropriato Telepac.
     add_your_equipment: Aggiungere la vostra attrezzatura. È inoltre possibile associare
       una posizione che avete precedentemente definito (superficie coltivabile o area
-      dell&#39;edificio).
+      dell’edificio).
     building: Costruzione
     building_divisions: aree edificabili
     building_divisions_and_parcels: aree edificabili e terreni
@@ -115,9 +115,9 @@ ita:
     validations: finalizzazione
     welcome_on_first_run_wizard: Benvenuti nella procedura guidata di avvio
     you_are_ready_to_start: Sarete guidati attraverso i passaggi per configurare facilmente
-      l&#39;operazione. È possibile tornare indietro o saltare avanti attraverso la
-      barra di avanzamento che si trova sopra il titolo del palco. Alla fine, si sarà
-      in grado di iniziare a utilizzare il software in buone condizioni.
+      l’operazione. È possibile tornare indietro o saltare avanti attraverso la barra
+      di avanzamento che si trova sopra il titolo del palco. Alla fine, si sarà in
+      grado di iniziare a utilizzare il software in buone condizioni.
     zoom_on_map: Zoom sulla mappa.
   notifications:
     messages:
