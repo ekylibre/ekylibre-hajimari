@@ -13,7 +13,10 @@
             = field 'enumerize.entity_address.canal.phone'.t,{datatype: :string, value: @company[:phone], name: "company[phone]"}
             %hr
             - @settings.each do |setting, value|
-              = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "preferences[#{setting}]"}
+              - if setting == :language
+                = field "preferences.#{setting}".t, {name: "preferences[#{setting}]", datatype: :choice, choices: options_for_select(available_languages, value), value: value}
+              - else
+                = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "preferences[#{setting}]"}
             = hidden_field_tag('preferences[host]', request.host)
 
     = form_actions do
