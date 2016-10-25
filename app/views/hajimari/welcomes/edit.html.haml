@@ -19,8 +19,8 @@
                 = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "preferences[#{setting}]"}
             = hidden_field_tag('preferences[host]', request.host)
 
-    = form_actions do
-      - if @done
-        = link_to :cancel.tl, backend_root_url, class: 'btn', data: {no_turbolink: true}
-      = button_tag :next.tl, class: 'btn btn-primary'
+  = form_actions do
+    - if @done
+      = link_to :cancel.tl, backend_root_url, class: 'btn', data: {no_turbolink: true}
+    = button_tag :next.tl, class: 'btn btn-primary'
 

@@ -8,7 +8,7 @@
       .panel-heading
         = panel_label || :uploaded_file.tl
         #span.land_parcel_cluster_count= "#{panel_lpc_count} #{:cap_land_parcel_clusters.tl}"
-      .panel-body
+      .panel-body.stuck
         #map
           = render partial: 'map', locals: {onload: onload}
   - else
