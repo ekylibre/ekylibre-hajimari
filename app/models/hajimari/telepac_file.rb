@@ -127,6 +127,7 @@ module Hajimari
     def as_visualization
       land_parcels.map do |land_parcel|
         prod = cap_production(land_parcel.code_culture)
+        next if prod.nil?
         {
           name: land_parcel.numero,
           shape: land_parcel.geometrie.transform(:WGS84).to_geojson,
@@ -139,6 +140,7 @@ module Hajimari
     def activities
       land_parcels.map(&:code_culture).uniq.map do |code|
         prod = cap_production(code)
+        next if prod.nil?
         { name: code, label_fr: prod.label_fr, family: :plant_farming, variety: prod.variety }
       end
     end
@@ -146,7 +148,8 @@ module Hajimari
     protected
 
     def cap_production(crop_code)
-      CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct).first
+      abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
+      abaci.present? ? abaci.first : nil
     end
 
     def city_name(insee_number)
