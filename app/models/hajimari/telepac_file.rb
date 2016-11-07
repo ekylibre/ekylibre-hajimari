@@ -31,9 +31,14 @@ module Hajimari
     def productor
       puts 'Parse TelePAC file'.green
       return @productor if @productor
-      doc ||= Nokogiri::XML(File.read(path)) do |config|
-        config.strict.nonet.noblanks
+      begin
+        doc ||= Nokogiri::XML(File.read(path)) do |config|
+          config.strict.nonet.noblanks
+        end
+      rescue
+        return nil
       end
+      return if doc.nil?
       productor_tag = doc.xpath('//xmlns:producteur').first
       @productor = Hash.from_xml(productor_tag.xpath('xmlns:demandeur').to_xml).deep_symbolize_keys
       @productor[:demandeur] ||= {}

@@ -1,5 +1,5 @@
 :ruby
-  data = @telepac_file.as_visualization
+  data = @telepac_file.as_visualization if @telepac_file.valid?
 
 - if data && data.any? && onload
   .form-map

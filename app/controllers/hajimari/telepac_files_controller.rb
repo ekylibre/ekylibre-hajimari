@@ -36,31 +36,36 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
     if remotipart_submitted?
       uploaded = params[:telepac_file]
       unless uploaded.blank?
-        @telepac_file.data = uploaded.read
 
-        manifest = load_manifest
-        manifest[:company] ||= {}
+        begin
+          @telepac_file.data = uploaded.read
 
-        # Sets company infos
-        if @telepac_file.valid? &&
-           @telepac_file.infos.try(:[], :demandeur).try(:[], :identification_societe).try(:[], :exploitation)
-          manifest[:company][:name] ||= @telepac_file.infos[:demandeur][:identification_societe][:exploitation]
+          manifest = load_manifest
+          manifest[:company] ||= {}
+
+          # Sets company infos
+          if @telepac_file.valid? &&
+              @telepac_file.infos.try(:[], :demandeur).try(:[], :identification_societe).try(:[], :exploitation)
+            manifest[:company][:name] ||= @telepac_file.infos[:demandeur][:identification_societe][:exploitation]
+          end
+
+          # Sets activities
+          manifest[:company][:activities] ||= []
+          manifest[:company][:activities] = @telepac_file.activities
+          manifest[:preferences] ||= {}
+          manifest[:preferences][:create_activities_from_telepac] = true
+
+          # Sets cultivable_zones
+          cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)
+          unless cultivable_zones
+            @telepac_file.sort_islets!
+            write_geojson(:ekylibre_cultivable_zones_json, @telepac_file.islets_geojson.to_json)
+          end
+
+          write_manifest(manifest)
+        rescue
+          nil
         end
-
-        # Sets activities
-        manifest[:company][:activities] ||= []
-        manifest[:company][:activities] = @telepac_file.activities
-        manifest[:preferences] ||= {}
-        manifest[:preferences][:create_activities_from_telepac] = true
-
-        # Sets cultivable_zones
-        cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)
-        unless cultivable_zones
-          @telepac_file.sort_islets!
-          write_geojson(:ekylibre_cultivable_zones_json, @telepac_file.islets_geojson.to_json)
-        end
-
-        write_manifest(manifest)
       end
     end
     respond_to do |format|
@@ -71,7 +76,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   def map
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
     respond_to do |format|
-      format.html { render(partial: 'map', locals: { onload: true }) }
+      format.html { render(partial: 'map', locals: {onload: true}) }
     end
   end
 
