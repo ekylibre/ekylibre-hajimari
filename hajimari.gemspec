@@ -13,5 +13,5 @@ Gem::Specification.new do |s|
   s.description = "First run"
   s.license     = "MIT"
 
-  s.files = Dir["{app,config,db,lib}/**/*", "Rakefile", "README.rdoc"]
+  s.files = Dir["{app,config,db,lib}/**/*", "abaci/*", "Rakefile", "README.rdoc"]
 end
