@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name        = 'hajimari'
-  s.version     = '0.5.6'
+  s.version     = '0.5.7'
   s.date        = '2016-11-17'
   s.summary     = "Hajimari"
   s.description = "First run"
