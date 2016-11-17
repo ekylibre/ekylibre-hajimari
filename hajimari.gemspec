@@ -1,13 +1,17 @@
+$:.push File.expand_path("../lib", __FILE__)
+
+# Maintain your gem's version:
+require "hajimari/version"
+
 Gem::Specification.new do |s|
   s.name        = 'hajimari'
-  s.version     = '0.5.6'
-  s.date        = '2016-11-17'
-  s.summary     = "Hajimari"
-  s.description = "First run"
+  s.version     = FooBar::VERSION
   s.authors     = ["Alexandre Lécuelle"]
-  s.email       = 'alexandre.lecuelle@ekylibre.com'
-  s.files       = ["lib/hajimari.rb"]
-  s.homepage    =
-    'https://forge.ekylibre.com/projects/hajimari'
-  s.license       = 'MIT'
+  s.email       = ["alecuelle@ekylibre.com"]
+  s.homepage    = "https://forge.ekylibre.com/projects/hajimari/repository"
+  s.summary     = "First run"
+  s.description = "First run"
+  s.license     = "MIT"
+
+  s.files = Dir["{app,config,db,lib}/**/*", "Rakefile", "README.rdoc"]
 end

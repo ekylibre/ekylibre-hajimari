@@ -1,3 +1,5 @@
+require "hajimari/engine"
+
 module Hajimari
   class << self
     def root
