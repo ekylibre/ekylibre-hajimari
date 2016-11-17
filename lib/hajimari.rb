@@ -29,7 +29,7 @@ module Hajimari
 
     def after_login_path(_resource)
       return nil if proposed_preference.value || executed_preference.value
-      { controller: '/hajimari', action: :show }
+      { controller: '/hajimari/application', action: :show }
     end
 
     def imports_dir
