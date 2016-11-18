@@ -3,7 +3,7 @@ require "hajimari/engine"
 module Hajimari
   class << self
     def root
-      Ekylibre::Tenant.private_directory.join('plugins', 'hajimari')
+      Ekylibre::Tenant.private_directory.join('app')
     end
 
     def manifest_file
@@ -37,7 +37,7 @@ module Hajimari
     end
 
     def abaci_dir
-      Ekylibre.root.join('plugins', 'hajimari', 'abaci')
+      Ekylibre.root.join('db', 'hajimari', 'abaci')
     end
 
     def load_manifest
