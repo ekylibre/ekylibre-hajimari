@@ -18,4 +18,5 @@
 
 class Hajimari::BaseController < Backend::BaseController
   layout 'zen'
+  helper Hajimari::Engine.helpers
 end
