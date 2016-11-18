@@ -5,6 +5,8 @@ Rails.application.routes.draw do
       post :seed, to: 'seedings#create'
     end
 
+    resource :hajimari, controller: :hajimari, only: [:show]
+
     resource :welcome
 
     # Steps
@@ -78,7 +80,5 @@ Rails.application.routes.draw do
       end
     end
   end
-
-  resource :hajimari, path: 'first-run', controller: :hajimari, only: [:show]
 
 end
