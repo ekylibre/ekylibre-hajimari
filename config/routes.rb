@@ -79,6 +79,6 @@ Rails.application.routes.draw do
     end
   end
 
-  resource :hajimari, path: 'first-run', controller: :hajimari, only: [:show]
+  resource :hajimari, path: 'first-run', controller: :application, only: [:show]
 
 end
