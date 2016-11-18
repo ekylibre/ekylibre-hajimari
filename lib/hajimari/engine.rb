@@ -3,7 +3,7 @@ module Hajimari
     isolate_namespace Hajimari
 
     config.to_prepare do
-      HajimariController.helper(HajimariHelper)
+      Hajimari::BaseController.helper(HajimariHelper)
     end
   end
 end
