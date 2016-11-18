@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
 
   namespace :hajimari, path: 'first-run' do
+
+    resource :hajimari, controller: :application, only: [:show]
+
     namespace :v1 do
       post :seed, to: 'seedings#create'
     end
@@ -79,6 +82,6 @@ Rails.application.routes.draw do
     end
   end
 
-  resource :hajimari, path: 'first-run', controller: :application, only: [:show]
+  # resource :hajimari, path: 'first-run', controller: :hajimari, only: [:show]
 
 end
