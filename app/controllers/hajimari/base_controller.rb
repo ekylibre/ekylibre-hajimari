@@ -16,6 +16,6 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::BaseController < ::ApplicationController
+class Hajimari::BaseController < Backend::BaseController
   layout 'zen'
 end
