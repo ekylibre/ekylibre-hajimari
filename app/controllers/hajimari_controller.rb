@@ -1,4 +1,4 @@
-class HajimariController < Backend::BaseController
+class HajimariController < ::ApplicationController
   def show
     preference = Hajimari.current_step_preference
     if Hajimari::StepController::STEPS.include?(preference.value.to_sym)
