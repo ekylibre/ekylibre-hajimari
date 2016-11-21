@@ -1,7 +1,6 @@
 PATH
   remote: .
   specs:
-    hajimari (0.5.7)
 
 GEM
   remote: https://rubygems.org/

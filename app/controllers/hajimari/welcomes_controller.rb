@@ -16,8 +16,6 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-require_dependency "hajimari/base_controller"
-
 class Hajimari::WelcomesController < Hajimari::StepController
   def show
     redirect_to action: :edit
