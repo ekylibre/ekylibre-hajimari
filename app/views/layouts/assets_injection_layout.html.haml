@@ -1,0 +1,4 @@
+- css = stylesheet_link_tag('hajimari')
+- initial_body = yield
+- body = css + initial_body
+= render(layout: "layouts/zen", inline: body)

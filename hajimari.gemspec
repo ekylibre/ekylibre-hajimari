@@ -1,6 +1,5 @@
 $:.push File.expand_path("../lib", __FILE__)
 
-# Maintain your gem's version:
 require "hajimari/version"
 
 Gem::Specification.new do |s|
@@ -14,4 +13,7 @@ Gem::Specification.new do |s|
   s.license     = "MIT"
 
   s.files = Dir["{app,config,db,lib}/**/*", "Rakefile", "README.rdoc"]
+
+  s.add_dependency "sass-rails", "~> 5.0"
+  s.add_dependency "coffee-rails", "~> 4.1.0"
 end

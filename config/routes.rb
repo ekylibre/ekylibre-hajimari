@@ -1,82 +1,86 @@
 # Hajimari::Engine.routes.draw do
 Rails.application.routes.draw do
 
-  root to: 'application#show'
-
-  namespace :v1 do
-    post :seed, to: 'seedings#create'
+  scope module: :hajimari do
+    get 'first-run', to: 'application#show'
   end
 
-  resource :welcome
-
-  # Steps
-  resource :global_settings, path: 'global-settings'
-  resource :activities do
-    collection do
-      get :varieties
-      post :compute
+  namespace :hajimari, path: 'first-run' do
+    namespace :v1 do
+      post :seed, to: 'seedings#create'
     end
-  end
 
-  resource :telepac_file, path: 'telepac' do
-    collection do
-      post :upload
-      get :map
+    resource :welcome
+    
+    # Steps
+    resource :global_settings, path: 'global-settings'
+    resource :activities do
+      collection do
+        get :varieties
+        post :compute
+      end
     end
-  end
 
-  resource :cap_land_parcel_clusters, path: 'cap-land-parcel-clusters' do
-    collection do
-      post :compute
+    resource :telepac_file, path: 'telepac' do
+      collection do
+        post :upload
+        get :map
+      end
     end
-  end
 
-  resource :cap_land_parcels, path: 'cap-land-parcels' do
-    collection do
-      post :compute
+    resource :cap_land_parcel_clusters, path: 'cap-land-parcel-clusters' do
+      collection do
+        post :compute
+      end
     end
-  end
 
-  resource :cultivable_zones, path: 'cultivable-zones' do
-    collection do
-      post :compute
+    resource :cap_land_parcels, path: 'cap-land-parcels' do
+      collection do
+        post :compute
+      end
     end
-  end
 
-  resource :buildings do
-    collection do
-      post :compute
+    resource :cultivable_zones, path: 'cultivable-zones' do
+      collection do
+        post :compute
+      end
     end
-  end
 
-  resource :building_divisions, path: 'building-divisions' do
-    collection do
-      post :compute
-      post :switch_building
+    resource :buildings do
+      collection do
+        post :compute
+      end
     end
-  end
 
-  resource :storages do
-    collection do
-      post :compute
+    resource :building_divisions, path: 'building-divisions' do
+      collection do
+        post :compute
+        post :switch_building
+      end
     end
-  end
 
-  resource :equipments do
-    collection do
-      post :compute
+    resource :storages do
+      collection do
+        post :compute
+      end
     end
-  end
 
-  resource :file_imports do
-    collection do
-      post :upload
+    resource :equipments do
+      collection do
+        post :compute
+      end
     end
-  end
 
-  resource :validation do
-    collection do
-      post :run
+    resource :file_imports do
+      collection do
+        post :upload
+      end
+    end
+
+    resource :validation do
+      collection do
+        post :run
+      end
     end
   end
 end

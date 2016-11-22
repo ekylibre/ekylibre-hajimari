@@ -1,3 +1,3 @@
 module Hajimari
-  VERSION = '0.5.20'
+  VERSION = '1.0.0'
 end
