@@ -1,4 +1,5 @@
 - css = stylesheet_link_tag('hajimari')
+- js = javascript_include_tag('hajimari')
 - initial_body = yield
-- body = css + initial_body
+- body = css + js + initial_body
 = render(layout: "layouts/zen", inline: body)
