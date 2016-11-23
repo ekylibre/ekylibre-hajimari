@@ -37,7 +37,7 @@ module Hajimari
     end
 
     def abaci_dir
-      Ekylibre.root.join('db', 'hajimari', 'abaci')
+      Hajimari::Engine.root.join('abaci')
     end
 
     def load_manifest
