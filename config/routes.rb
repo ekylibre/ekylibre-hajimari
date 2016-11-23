@@ -1,4 +1,3 @@
-# Hajimari::Engine.routes.draw do
 Rails.application.routes.draw do
 
   scope module: :hajimari do
@@ -11,7 +10,7 @@ Rails.application.routes.draw do
     end
 
     resource :welcome
-    
+
     # Steps
     resource :global_settings, path: 'global-settings'
     resource :activities do

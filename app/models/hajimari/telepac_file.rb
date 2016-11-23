@@ -8,7 +8,7 @@ module Hajimari
     @@insee_hash = {}
 
     def self.find_or_initialize
-      new('telepac_cap_statement.xml', :telepac_v2016_cap_statements)
+      new('telepac_cap_statement.xml', :cap_telepac_v2016_cap_statements)
     end
 
     def infos
