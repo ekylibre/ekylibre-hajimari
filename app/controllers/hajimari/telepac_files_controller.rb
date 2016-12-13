@@ -38,7 +38,8 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
       unless uploaded.blank?
 
         begin
-          @telepac_file.data = uploaded.read
+          file = uploaded.open
+          @telepac_file.data = file.read.force_encoding('ISO-8859-1')
 
           manifest = load_manifest
           manifest[:company] ||= {}
