@@ -33,7 +33,7 @@ module Hajimari
     end
 
     def imports_dir
-      root.join('imports')
+      Rails.root.join('private', Ekylibre::Tenant.current, "plugins", "hajimari", "imports")
     end
 
     def abaci_dir

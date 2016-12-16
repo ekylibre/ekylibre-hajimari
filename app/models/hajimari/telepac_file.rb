@@ -1,8 +1,13 @@
 require 'nokogiri'
 
 module Hajimari
-  class TelepacFile < Hajimari::Import
+  class TelepacFile < Hajimari::SimplePaperclip
     cattr_reader :insee_communes, :insee_hash
+
+
+    has_attached_file :telepac_file_test,
+      path: ":rails_root/private/:tenant/plugins/hajimari/imports/:filename"
+
 
     @@insee_communes = Abaci.read(Hajimari.abaci_dir.join('comsimp2015.csv'))
     @@insee_hash = {}
@@ -153,7 +158,7 @@ module Hajimari
     protected
 
     def cap_production(crop_code)
-      abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
+      abaci = Cap::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
       abaci.present? ? abaci.first : nil
     end
 

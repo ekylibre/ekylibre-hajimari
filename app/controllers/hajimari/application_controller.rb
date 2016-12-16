@@ -1,7 +1,7 @@
 module Hajimari
   class ApplicationController < Backend::BaseController
 
-    layout 'assets_injection_layout'
+    layout 'zen'
 
     def show
 
