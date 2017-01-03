@@ -24,7 +24,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def edit
-    @telepac_file = Hajimari::TelepacFile.find_or_initialize
+    @telepac_file = Hajimari::TelepacFile.new
   end
 
   def update
@@ -32,15 +32,17 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def upload
-    @telepac_file = Hajimari::TelepacFile.find_or_initialize
+    @telepac_file = Hajimari::TelepacFile.new
+    @telepac_file.import = params[:telepac_file_test]
+    @telepac_file.save
+
     if remotipart_submitted?
-      uploaded = params[:telepac_file]
-      unless uploaded.blank?
 
+      unless @telepac_file.import.blank?
         begin
-          @telepac_file.data = uploaded.read
+          @telepac_file.update_manifest
 
-          manifest = load_manifest
+	        manifest = load_manifest
           manifest[:company] ||= {}
 
           # Sets company infos
@@ -74,14 +76,14 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def map
-    @telepac_file = Hajimari::TelepacFile.find_or_initialize
+    @telepac_file = Hajimari::TelepacFile.new
     respond_to do |format|
       format.html { render(partial: 'map', locals: {onload: true}) }
     end
   end
 
   def report
-    import = Hajimari::TelepacFile.find_or_initialize
+    import = Hajimari::TelepacFile.new
     import.exist? ? :ok : :missing
   end
 end

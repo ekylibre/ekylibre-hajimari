@@ -1,19 +1,18 @@
 require 'nokogiri'
 
 module Hajimari
-  class TelepacFile < Hajimari::SimplePaperclip
+  class TelepacFile < Hajimari::Import
     cattr_reader :insee_communes, :insee_hash
-
-
-    has_attached_file :telepac_file_test,
-      path: ":rails_root/private/:tenant/plugins/hajimari/imports/:filename"
-
 
     @@insee_communes = Abaci.read(Hajimari.abaci_dir.join('comsimp2015.csv'))
     @@insee_hash = {}
 
-    def self.find_or_initialize
-      new('telepac_cap_statement.xml', :cap_telepac_v2016_cap_statements)
+    # def self.find_or_initialize
+    #   new('telepac_cap_statement.xml')
+    # end
+
+    def initialize(relative_path: 'telepac_cap_statement.xml', nature: '', options: {})
+	super(relative_path: relative_path, nature: nature, options: options)
     end
 
     def infos
@@ -37,13 +36,14 @@ module Hajimari
       puts 'Parse TelePAC file'.green
       return @productor if @productor
       begin
-        doc ||= Nokogiri::XML(File.read(path)) do |config|
+        doc ||= Nokogiri::XML(File.read(self.import.path)) do |config|
           config.strict.nonet.noblanks
         end
       rescue
         return nil
       end
       return if doc.nil?
+
       productor_tag = doc.xpath('//xmlns:producteur').first
       @productor = Hash.from_xml(productor_tag.xpath('xmlns:demandeur').to_xml).deep_symbolize_keys
       @productor[:demandeur] ||= {}
