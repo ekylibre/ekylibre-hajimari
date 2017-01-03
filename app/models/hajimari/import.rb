@@ -10,6 +10,7 @@ module Hajimari
     define_model_callbacks :destroy, only: [:before, :after]
 
     attr_accessor :id, :import_file_name
+    attr_reader :name, :nature, :relative_path
 
     has_attached_file :import,
        path: ":private/plugins/hajimari/imports/:id/:filename"
@@ -50,39 +51,14 @@ module Hajimari
       end
     end
 
-
-
-
-
-
-
-    # def self.find_or_initialize(relative_path, nature, options = {})
-    #   new(relative_path, nature, options)
-    # end
-
     def self.dir
-     Hajimari.imports_dir
+      Hajimari.imports_dir
     end
-
-    attr_reader :name, :nature, :relative_path
-
-    # def initialize(relative_path, nature, options = {})
-    #   unless ActiveExchanger::Base.find(nature)
-    #     puts "Unknown exchanger: #{nature.inspect}".red
-    #     Rails.logger.warn("Unknown exchange nature: #{nature.inspect}")
-    #   end
-    #   @relative_path = relative_path.gsub(/\_(json|csv|xml)$/, '.\1')
-    #   @nature = nature
-    #   @name = options[:name] || @relative_path.to_s.downcase.gsub(/\W+/, '_').to_sym
-    #   @runnable = !options[:run].is_a?(FalseClass)
-    # end
-
-    # delegate :exist?, to: :path
 
     def path
       self.class.dir.join(relative_path)
     end
-
+    
     def exist?
       self.import.exists?
     end
@@ -98,7 +74,6 @@ module Hajimari
       if @runnable
         manifest = Hajimari.load_manifest
         manifest[:imports] ||= {}
-	byebug
         manifest[:imports][name] = {
 	  file: self.import.instance.path.relative_path_from(self.class.dir).to_s,
           nature: nature.to_s
@@ -106,21 +81,11 @@ module Hajimari
         Hajimari.write_manifest(manifest)
       end
     end
-
-    def destroy
-      manifest = Hajimari.load_manifest
-      manifest[:imports] ||= {}
-      import = manifest[:imports].delete(name)
-      FileUtils.rm_rf(path) if import
-      Hajimari.write_manifest(manifest)
-    end
-
-    alias remove destroy
-
-    def read
-      raise 'No file' unless exist?
-      File.read(path)
-    end
+    
+    # def destroy
+    #   raise 'No file' unless exist?
+    #   File.read(path)
+    # end
 
     # Try to read file as GeoJSON
     # Test is any feature present

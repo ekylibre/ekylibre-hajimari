@@ -7,11 +7,7 @@ module Hajimari
     @@insee_communes = Abaci.read(Hajimari.abaci_dir.join('comsimp2015.csv'))
     @@insee_hash = {}
 
-    # def self.find_or_initialize
-    #   new('telepac_cap_statement.xml')
-    # end
-
-    def initialize(relative_path: 'telepac_cap_statement.xml', nature: '', options: {})
+    def initialize(relative_path: 'telepac_cap_statement.xml', nature: :telepac_v2016_cap_statements, options: {})
 	super(relative_path: relative_path, nature: nature, options: options)
     end
 

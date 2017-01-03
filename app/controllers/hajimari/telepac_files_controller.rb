@@ -40,9 +40,10 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
 
       unless @telepac_file.import.blank?
         begin
+
           @telepac_file.update_manifest
 
-	        manifest = load_manifest
+	  manifest = load_manifest
           manifest[:company] ||= {}
 
           # Sets company infos
