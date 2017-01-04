@@ -24,7 +24,7 @@ module Hajimari
     end
 
     def write(content)
-      super(content)
+      super(content, encoding: 'ISO-8859-1')
       @productor = nil
     end
 

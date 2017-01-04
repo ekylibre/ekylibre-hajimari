@@ -17,6 +17,11 @@ module Hajimari
 
     do_not_validate_attachment_file_type :import
 
+    def self.find_or_initialize(path, nature, options)
+      new_import = new(relative_path: path, nature: nature, options: options)
+      new_import.import = File.read(path)
+    end
+
     def initialize(relative_path: '', nature: '', options: {})
       @id = SecureRandom.uuid
       @nature = nature
@@ -63,9 +68,17 @@ module Hajimari
       self.import.exists?
     end
 
-    def write(content)
-      FileUtils.mkdir_p(path.dirname)
-      File.write(path, content)
+    def write(content, encoding: nil)
+      file = File.new(relative_path, "w")
+
+      if encoding.nil?
+	file.write(content)
+      else
+	file.write(content.force_encoding(encoding))
+      end
+
+      self.import = file
+      self.save
       update_manifest
     end
     alias data= write
