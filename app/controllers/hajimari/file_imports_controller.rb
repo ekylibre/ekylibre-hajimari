@@ -43,32 +43,41 @@ module Hajimari
 
     def upload
       if remotipart_submitted?
-        uploaded = params[:file]
+
+        file = params[:file]
         nature = ActiveExchanger::Base.exchangers[params[:nature].to_sym]
-        if uploaded && nature
-          uid = Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(36**4).to_s(36)
-          key = "import_#{uid}".to_sym
-          path = Hajimari.imports_dir.join('manual', uid, uploaded.original_filename)
-          FileUtils.mkdir_p path.dirname
-          if IO.copy_stream(uploaded.tempfile, path)
-            valid = ActiveExchanger::Base.check(nature.exchanger_name, path)
-            import = {
-              file: path.relative_path_from(Hajimari.imports_dir).to_s,
-              nature: nature.exchanger_name.to_s,
-              additional: true
-            }
-            if valid
-              manifest = load_settings
-              manifest[:imports] ||= {}
-              manifest[:imports][key] = import
-              Hajimari.write_manifest(manifest)
-              @import = import.merge(key: key)
-            else
-              @import = import.merge(key: key, error: :the_file_is_invalid.tl)
-            end
-          end
+
+        imported_file = Hajimari::Import.find_or_initialize(file.original_filename, nature, options: { name: file.original_filename, manual: true })
+
+        if imported_file.exist?
+          imported_file.update_manifest
         end
+
+        # if uploaded && nature
+        #   uid = Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(36**4).to_s(36)
+        #   key = "import_#{uid}".to_sym
+        #   path = Hajimari.imports_dir.join('manual', uid, uploaded.original_filename)
+        #   FileUtils.mkdir_p path.dirname
+        #   if IO.copy_stream(uploaded.tempfile, path)
+        #     valid = ActiveExchanger::Base.check(nature.exchanger_name, path)
+        #     import = {
+        #       file: path.relative_path_from(Hajimari.imports_dir).to_s,
+        #       nature: nature.exchanger_name.to_s,
+        #       additional: true
+        #     }
+        #     if valid
+        #       manifest = load_settings
+        #       manifest[:imports] ||= {}
+        #       manifest[:imports][key] = import
+        #       Hajimari.write_manifest(manifest)
+        #       @import = import.merge(key: key)
+        #     else
+        #       @import = import.merge(key: key, error: :the_file_is_invalid.tl)
+        #     end
+        #   end
+        # end
       end
+
       respond_to do |format|
         format.js
       end

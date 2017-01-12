@@ -7,8 +7,8 @@ module Hajimari
     @@insee_communes = Abaci.read(Hajimari.abaci_dir.join('comsimp2015.csv'))
     @@insee_hash = {}
 
-    def initialize(relative_path: 'telepac_cap_statement.xml', nature: :telepac_v2016_cap_statements, options: {})
-	super(relative_path: relative_path, nature: nature, options: options)
+    def self.find_or_initialize
+      new(relative_path: 'telepac_cap_statement.xml', nature: :cap_telepac_v2016_cap_statements)
     end
 
     def infos
@@ -55,7 +55,6 @@ module Hajimari
       counters = {}
       productor_tag.xpath('xmlns:rpg/xmlns:ilot').each do |islet_tag|
         islet = {
-          # internal_id: (Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(1000).to_s(36)),
           internal_id: (Time.now.to_i.to_s + Time.now.usec.to_s),
           land_parcels: []
         }
@@ -79,6 +78,7 @@ module Hajimari
         end
         @productor[:islets] << islet.to_struct
       end
+
       @productor
     end
 

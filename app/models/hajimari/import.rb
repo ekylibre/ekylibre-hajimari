@@ -17,17 +17,30 @@ module Hajimari
 
     do_not_validate_attachment_file_type :import
 
-    def self.find_or_initialize(path, nature, options)
-      new_import = new(relative_path: path, nature: nature, options: options)
-      new_import.import = File.read(path)
+    def self.find_or_initialize(relative_path, nature, options: {})
+      new(relative_path: relative_path, nature: nature, options: options)
     end
 
     def initialize(relative_path: '', nature: '', options: {})
-      @id = SecureRandom.uuid
+      unless ActiveExchanger::Base.find(nature)
+        puts "Unknown exchanger: #{nature.inspect}".red
+        Rails.logger.warn("Unknown exchange nature: #{nature.inspect}")
+      end
+
+      manifest = Hajimari.load_manifest
+
       @nature = nature
       @relative_path = relative_path.gsub(/\_(json|csv|xml)$/, '.\1')
       @name = options[:name] || @relative_path.to_s.downcase.gsub(/\W+/, '_').to_sym
       @runnable = !options[:run].is_a?(FalseClass)
+
+      @id = SecureRandom.uuid if options[:manual]
+      @id = @name unless options[:manual]
+
+      unless manifest.empty? || manifest[:imports][@name.to_sym].nil?
+        file_path = Hajimari.imports_dir.join(manifest[:imports][@name.to_sym][:file])
+        self.import = File.open(file_path) if File.exists?(file_path) unless file_path.nil?
+      end
     end
 
     def to_model
@@ -59,11 +72,13 @@ module Hajimari
     def self.dir
       Hajimari.imports_dir
     end
+    
+    delegate :exist?, to: :path
 
     def path
-      self.class.dir.join(relative_path)
+      self.class.dir.join(id.to_s, relative_path)
     end
-    
+
     def exist?
       self.import.exists?
     end
@@ -72,9 +87,9 @@ module Hajimari
       file = File.new(relative_path, "w")
 
       if encoding.nil?
-	file.write(content)
+	       file.write(content)
       else
-	file.write(content.force_encoding(encoding))
+	       file.write(content.force_encoding(encoding))
       end
 
       self.import = file
@@ -85,20 +100,23 @@ module Hajimari
 
     def update_manifest
       if @runnable
+
+        file_path = self.import.path.split('/').last(2).join('/') unless self.import.path.nil?
+        
         manifest = Hajimari.load_manifest
         manifest[:imports] ||= {}
         manifest[:imports][name] = {
-	  file: self.import.instance.path.relative_path_from(self.class.dir).to_s,
+	        file: file_path,
           nature: nature.to_s
         }
         Hajimari.write_manifest(manifest)
       end
     end
-    
-    # def destroy
-    #   raise 'No file' unless exist?
-    #   File.read(path)
-    # end
+
+    def read 
+      raise 'No file' unless exist?
+      File.read(path)
+    end
 
     # Try to read file as GeoJSON
     # Test is any feature present

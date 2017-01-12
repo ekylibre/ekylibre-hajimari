@@ -24,7 +24,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def edit
-    @telepac_file = Hajimari::TelepacFile.new
+    @telepac_file = Hajimari::TelepacFile.find_or_initialize
   end
 
   def update
@@ -32,7 +32,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def upload
-    @telepac_file = Hajimari::TelepacFile.new
+    @telepac_file = Hajimari::TelepacFile.find_or_initialize
     @telepac_file.import = params[:telepac_file_test]
     @telepac_file.save
 
@@ -77,14 +77,14 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def map
-    @telepac_file = Hajimari::TelepacFile.new
+    @telepac_file = Hajimari::TelepacFile.find_or_initialize
     respond_to do |format|
       format.html { render(partial: 'map', locals: {onload: true}) }
     end
   end
 
   def report
-    import = Hajimari::TelepacFile.new
+    import = Hajimari::TelepacFile.find_or_initialize
     import.exist? ? :ok : :missing
   end
 end

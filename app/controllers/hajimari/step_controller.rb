@@ -92,7 +92,7 @@ class Hajimari::StepController < Hajimari::ApplicationController
   # nature is assumed to be the default name
   def find_import(nature = :ekylibre_backup, name = nil)
     name ||= nature
-    Hajimari::Import.new(relative_path: name.to_s.gsub(/[^\w\/\.]+/, '_'), nature: nature, options: { name: name })
+    Hajimari::Import.find_or_initialize(name.to_s.gsub(/[^\w\/\.]+/, '_'), nature, options: { name: name })
   end
 
   def read_geojson(nature)
