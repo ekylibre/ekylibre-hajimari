@@ -9,13 +9,13 @@ module Hajimari
     define_model_callbacks :save, only: [:after]
     define_model_callbacks :destroy, only: [:before, :after]
 
-    attr_accessor :id, :import_file_name
-    attr_reader :name, :nature, :relative_path
+    attr_accessor :id, :document_file_name
+    attr_reader :name, :nature, :relative_path, :manual
 
-    has_attached_file :import,
+    has_attached_file :document,
        path: ":private/plugins/hajimari/imports/:id/:filename"
 
-    do_not_validate_attachment_file_type :import
+    do_not_validate_attachment_file_type :document
 
     def self.find_or_initialize(relative_path, nature, options: {})
       new(relative_path: relative_path, nature: nature, options: options)
@@ -34,12 +34,20 @@ module Hajimari
       @name = options[:name] || @relative_path.to_s.downcase.gsub(/\W+/, '_').to_sym
       @runnable = !options[:run].is_a?(FalseClass)
 
-      @id = SecureRandom.uuid if options[:manual]
-      @id = @name unless options[:manual]
+      if options[:manual]
+        @id = SecureRandom.uuid
+        @manual = true
+      else
+        @id = @name
+        @manual = false
+      end
+
+      # @id = SecureRandom.uuid if options[:manual]
+      # @id = @name unless options[:manual]
 
       unless manifest.empty? || manifest[:imports][@name.to_sym].nil?
         file_path = Hajimari.imports_dir.join(manifest[:imports][@name.to_sym][:file])
-        self.import = File.open(file_path) if File.exists?(file_path) unless file_path.nil?
+        # self.document = File.open(file_path) if File.exists?(file_path) unless file_path.nil?
       end
     end
 
@@ -72,19 +80,27 @@ module Hajimari
     def self.dir
       Hajimari.imports_dir
     end
-    
-    delegate :exist?, to: :path
+
+    # delegate :exist?, to: :path
 
     def path
       self.class.dir.join(id.to_s, relative_path)
     end
 
     def exist?
-      self.import.exists?
+      return false if path.nil?
+      File.exist?(path)
+      # self.document.exists?
+    end
+
+    def new_record?
+      !exist?
     end
 
     def write(content, encoding: nil)
-      file = File.new(relative_path, "w")
+      temp_path = Ekylibre::Tenant::private_directory.join('tmp', @name.to_s,  File.basename(relative_path.to_s).to_s)
+      FileUtils.mkdir_p(temp_path.dirname.to_s)
+      file = File.new(temp_path, "w")
 
       if encoding.nil?
 	       file.write(content)
@@ -92,7 +108,7 @@ module Hajimari
 	       file.write(content.force_encoding(encoding))
       end
 
-      self.import = file
+      self.document = file
       self.save
       update_manifest
     end
@@ -101,8 +117,8 @@ module Hajimari
     def update_manifest
       if @runnable
 
-        file_path = self.import.path.split('/').last(2).join('/') unless self.import.path.nil?
-        
+        file_path = self.document.path.split('/').last(2).join('/') unless self.document.path.nil?
+
         manifest = Hajimari.load_manifest
         manifest[:imports] ||= {}
         manifest[:imports][name] = {
@@ -113,9 +129,13 @@ module Hajimari
       end
     end
 
-    def read 
-      raise 'No file' unless exist?
-      File.read(path)
+    def read
+      if new_record?
+        Paperclip.io_adapters.for(self.document).read
+      else
+        File.read(path)
+      end
+      # raise 'No file' unless exist?
     end
 
     # Try to read file as GeoJSON
@@ -136,6 +156,15 @@ module Hajimari
       return nil
     rescue
       return nil
+    end
+
+    def to_hash
+      {
+        file: relative_path,
+        nature: nature,
+        manual: manual,
+        key: name
+      }
     end
   end
 end

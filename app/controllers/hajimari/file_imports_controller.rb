@@ -45,13 +45,20 @@ module Hajimari
       if remotipart_submitted?
 
         file = params[:file]
-        nature = ActiveExchanger::Base.exchangers[params[:nature].to_sym]
+        # nature = ActiveExchanger::Base.exchangers[params[:nature].to_sym]
 
-        imported_file = Hajimari::Import.find_or_initialize(file.original_filename, nature, options: { name: file.original_filename, manual: true })
+        imported_file = Hajimari::Import.find_or_initialize(file.original_filename, params[:nature], options: { name: file.original_filename, manual: true })
 
-        if imported_file.exist?
-          imported_file.update_manifest
+        if imported_file.document.save
+          imported_file.update_manifest if imported_file.exist?
+          @import = imported_file.to_hash
         end
+
+        byebug
+
+        # if imported_file.exist?
+          # imported_file.update_manifest
+        # end
 
         # if uploaded && nature
         #   uid = Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(36**4).to_s(36)

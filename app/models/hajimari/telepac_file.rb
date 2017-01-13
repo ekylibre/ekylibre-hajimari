@@ -15,14 +15,6 @@ module Hajimari
       productor
     end
 
-    def valid?
-      productor.present?
-    # i = infos
-    # as_geojson(of: [:land_parcel_clusters], only: [:geometries]) && !i.nil? && i.try(:[], :producteurs) && i.try(:[], :producteurs).try(:fetch, :producteur)
-    rescue
-      return false
-    end
-
     def write(content)
       super(content, encoding: 'ISO-8859-1')
       @productor = nil
@@ -30,15 +22,19 @@ module Hajimari
 
     def productor
       puts 'Parse TelePAC file'.green
+      byebug
       return @productor if @productor
       begin
-        doc ||= Nokogiri::XML(File.read(self.import.path)) do |config|
+        byebug
+        doc ||= Nokogiri::XML(read) do |config|
           config.strict.nonet.noblanks
         end
       rescue
         return nil
       end
       return if doc.nil?
+
+      byebug
 
       productor_tag = doc.xpath('//xmlns:producteur').first
       @productor = Hash.from_xml(productor_tag.xpath('xmlns:demandeur').to_xml).deep_symbolize_keys
@@ -131,6 +127,7 @@ module Hajimari
     end
 
     def as_visualization
+      byebug
       land_parcels.map do |land_parcel|
         prod = cap_production(land_parcel.code_culture)
         next if prod.nil?

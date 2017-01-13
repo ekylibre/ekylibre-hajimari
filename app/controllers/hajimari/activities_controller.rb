@@ -94,7 +94,8 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     end
   end
 
-  def report
+  def write
+
     manifest = load_manifest
     manifest[:company] ||= {}
     activities = manifest[:company][:activities] || []
@@ -114,6 +115,11 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     import = find_import(:ekylibre_activities)
     import.data = csv_string
 
-    activities.is_a?(Array) && activities.any? ? :ok : :missing
+    # activities.is_a?(Array) && activities.any? ? :ok : :missing
+  end
+
+  def report
+    import = find_import(:ekylibre_activities)
+    import.exist? ? :ok : :missing
   end
 end

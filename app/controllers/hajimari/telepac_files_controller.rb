@@ -33,17 +33,17 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
 
   def upload
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
-    @telepac_file.import = params[:telepac_file_test]
+    @telepac_file.document = params[:telepac_file_test]
     @telepac_file.save
 
     if remotipart_submitted?
 
-      unless @telepac_file.import.blank?
+      unless @telepac_file.document.blank?
         begin
 
           @telepac_file.update_manifest
 
-	  manifest = load_manifest
+	        manifest = load_manifest
           manifest[:company] ||= {}
 
           # Sets company infos
@@ -71,6 +71,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
         end
       end
     end
+
     respond_to do |format|
       format.js
     end
@@ -78,6 +79,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
 
   def map
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
+    byebug
     respond_to do |format|
       format.html { render(partial: 'map', locals: {onload: true}) }
     end
