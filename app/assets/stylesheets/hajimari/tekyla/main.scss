@@ -47,18 +47,18 @@
       }
     }
     & > .step-breadcrumbs-ok {
-      &:after{
+      &:after {
         background: scale-color($light-success-color, $lightness: -10%);
       }
     }
     & > .step-breadcrumbs-missing {
-      &:after{
+      &:after {
         background: white;
       }
     }
     & > .step-breadcrumbs-undefined {
       background: $caution-color;
-      &:after{
+      &:after {
         background: $caution-color;
       }
     }
@@ -83,12 +83,16 @@
       }
     }
     &.complete {
-      > .step-progress > .step-progress-bar {width: 100%;}
+      > .step-progress > .step-progress-bar {
+        width: 100%;
+      }
     }
     &.active {
-      > .step-progress > .step-progress-bar {width: 50%;}
+      > .step-progress > .step-progress-bar {
+        width: 50%;
+      }
       > .step-breadcrumbs-dot {
-        &:after{
+        &:after {
           background: ($step-breadcrumbs-color);
         }
       }
@@ -123,13 +127,11 @@
   }
 }
 
-
 .body-zen {
 
-  .no-gutter > div
-  {
-    padding-left:0;
-    padding-right:0;
+  .no-gutter > div {
+    padding-left: 0;
+    padding-right: 0;
     margin-bottom: 10px;
     float: left;
   }
@@ -192,7 +194,7 @@
     }
   }
 
-  .help-zone{
+  .help-zone {
     height: $zen-help-zone-height;
     margin-bottom: $zen-help-zone-margin;
     margin-top: $zen-help-zone-margin;
@@ -271,7 +273,7 @@
       }
       .file-uploader {
         padding: 2vh 2vw;
-        .controls select, .controls input[type='file']{
+        .controls select, .controls input[type='file'] {
           width: 100%;
           max-width: 100%;
         }
@@ -332,13 +334,13 @@
       }
     }
 
-    #upload{
+    #upload {
       height: inherit;
 
-      #telepac-file{
+      #telepac-file {
         height: inherit;
 
-        .panel-body{
+        .panel-body {
           height: inherit;
 
           .productor {
@@ -349,7 +351,7 @@
           #map {
             height: 100%;
 
-            .form-map{
+            .form-map {
               //height: calc(100% - 15px);
               height: 100%;
             }
@@ -382,9 +384,14 @@
         }
       }
     }
-  .stuck {
-    padding: 0;
-  }
+    .stuck {
+      padding: 0;
+    }
+
+    .full-map {
+      width: 100%;
+      height: 100%;
+    }
   }
 }
 

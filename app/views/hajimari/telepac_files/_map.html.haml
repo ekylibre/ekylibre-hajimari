@@ -3,7 +3,7 @@
 
 - if data && data.any? && onload
   .form-map
-    = visualization(box: {height: "100%"}) do |v|
+    = visualization({ box: {height: "100%"} }, { class: 'full-map' }) do |v|
       - v.serie :main, data
       -#- v.choropleth :interventions_count, :main
       - v.categories :production, :main
