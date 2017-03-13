@@ -46,7 +46,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
 
           # Sets company infos
           if @telepac_file.valid? &&
-              @telepac_file.infos.try(:[], :demandeur).try(:[], :identification_societe).try(:[], :exploitation)
+             @telepac_file.infos.try(:[], :demandeur).try(:[], :identification_societe).try(:[], :exploitation)
             manifest[:company][:name] ||= @telepac_file.infos[:demandeur][:identification_societe][:exploitation]
           end
 
@@ -77,7 +77,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   def map
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
     respond_to do |format|
-      format.html { render(partial: 'map', locals: {onload: true}) }
+      format.html { render(partial: 'map', locals: { onload: true }) }
     end
   end
 

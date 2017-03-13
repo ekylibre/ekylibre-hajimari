@@ -17,8 +17,7 @@
 #
 
 class Hajimari::ValidationsController < Hajimari::StepController
-  def show
-  end
+  def show; end
 
   def run
     Hajimari::FirstRunJob.perform_later(Hajimari.root.to_s)

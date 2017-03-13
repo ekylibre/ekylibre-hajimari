@@ -110,10 +110,8 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe,
               :spreader, :sprayer, :baler, :mower, :forager, :reaper, :trailer,
               :spreader_trailer, :silage_distributor].map do |k|
-               [Nomen::ProductNatureVariant[k].human_name, k]
-             end.sort do |a, b|
-      a.first <=> b.first
-    end
+      [Nomen::ProductNatureVariant[k].human_name, k]
+    end.sort_by(&:first)
 
     manifest
   end
