@@ -13,6 +13,7 @@ require_javascript 'hajimari/activities'
 require_javascript 'hajimari/draw'
 require_javascript 'hajimari/buildings'
 require_javascript 'hajimari/file_imports'
+require_javascript 'hajimari/welcomes'
 require_javascript 'map_editor_action_menu'
 
 redirect_after_login

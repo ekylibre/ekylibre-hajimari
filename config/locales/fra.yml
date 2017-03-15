@@ -42,6 +42,7 @@ fra:
     add_your_equipment: Ajoutez vos équipments. Vous pouvez également associer un
       emplacement que vous aurez préalablement défini (zone cultivable ou zone de
       bâtiment).
+    born_at: Date de création
     buildings: Bâtiments
     cap_land_parcel_clusters: "Îlots PAC"
     cap_land_parcels: Parcelles PAC

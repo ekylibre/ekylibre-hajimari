@@ -8,6 +8,7 @@
           %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
             = field "company".tl, {datatype: :string, value: @company[:name], name: "company[name]"}
+            = field "born_at".tl, {datatype: :string, value: @company[:born_at], name: "company[born_at]", id: "companyBornAt"}
             - [:mail_line_4, :mail_line_6].each do |c|
               = field EntityAddress.human_attribute_name(c), {datatype: :string, value: @company[c], name: "company[#{c}]"}
             = field 'enumerize.entity_address.canal.phone'.t,{datatype: :string, value: @company[:phone], name: "company[phone]"}

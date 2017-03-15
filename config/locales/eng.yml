@@ -40,6 +40,7 @@ eng:
     add_equipment: Adding equipment
     add_your_activities: Add the activities you need. The activities are deducted from your import TELEPAC appropriate.
     add_your_equipment: Add Your Equipment. You can also associate a location that you have previously defined (cultivable area or building area).
+    born_at: Created at
     building: Building
     building_divisions: Building areas
     building_divisions_and_parcels: Building areas and land parcels
