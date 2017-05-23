@@ -8,7 +8,7 @@ module Hajimari
     @@insee_hash = {}
 
     def self.find_or_initialize
-      new('telepac_cap_statement.xml', :telepac_v2016_cap_statements)
+      new('telepac_cap_statement.xml', :telepac_v2017_cap_statements)
     end
 
     def infos
@@ -42,12 +42,20 @@ module Hajimari
       productor_tag = doc.xpath('//xmlns:producteur').first
       @productor = Hash.from_xml(productor_tag.xpath('xmlns:demandeur').to_xml).deep_symbolize_keys
       @productor[:demandeur] ||= {}
+      @productor[:demandeur][:identification_individuelle] ||= {}
       @productor[:demandeur][:identification_societe] ||= {}
       @productor[:demandeur][:identification_societe][:associes] ||= {}
       if @productor[:demandeur][:identification_societe][:associes][:associe]
         @productor[:demandeur][:identification_societe][:associes] =
           @productor[:demandeur][:identification_societe][:associes].delete(:associe)
       end
+
+      @productor[:identity] = if @productor[:demandeur][:identification_individuelle].present?
+                                @productor[:demandeur][:identification_individuelle][:identite].values.join(' ')
+                              elsif @productor[:demandeur][:identification_societe].present?
+                                @productor[:demandeur][:identification_societe][:exploitation]
+                              end
+
       @productor[:numero_pacage] = productor_tag.attr('numero-pacage').to_s
       @productor[:campagne] = productor_tag.attr('campagne').to_s
       @productor[:islets] = []

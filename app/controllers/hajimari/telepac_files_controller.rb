@@ -45,9 +45,8 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
           manifest[:company] ||= {}
 
           # Sets company infos
-          if @telepac_file.valid? &&
-             @telepac_file.infos.try(:[], :demandeur).try(:[], :identification_societe).try(:[], :exploitation)
-            manifest[:company][:name] ||= @telepac_file.infos[:demandeur][:identification_societe][:exploitation]
+          if @telepac_file.valid? && @telepac_file.infos[:identity]
+            manifest[:company][:name] = @telepac_file.infos[:identity] unless manifest[:company][:name].present?
           end
 
           # Sets activities
