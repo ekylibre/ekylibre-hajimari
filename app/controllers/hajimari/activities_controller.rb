@@ -100,7 +100,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     activities = manifest[:company][:activities] || []
 
     # only added activities
-    activities.select! { |a| a.key?(:id) }
+    activities.select! { |a| !a.nil? && a.key?(:id) }
 
     csv_string = CSV.generate do |csv|
       csv << %w(name family variety)
