@@ -116,6 +116,7 @@ deu:
       oder zu überspringen über dem Titel der Bühne befindet. Am Ende werden Sie in
       der Lage sein, die Software in einem guten Zustand zu beginnen.
     zoom_on_map: Zoom auf der Karte.
+    born_at: Hergestellt in
   notifications:
     messages:
       all_data_import_finished: Alle Daten wurden importiert

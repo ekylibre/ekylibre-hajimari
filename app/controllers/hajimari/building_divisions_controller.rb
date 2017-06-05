@@ -99,7 +99,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
       building = buildings_steps[0] if building.nil?
 
       if building && buildings_steps.find_index(building)
-        buildings_geojson['features'].reject! { |k| k['properties']['name'] != building }
+        buildings_geojson['features'].select! { |k| k['properties']['name'] == building }
       end
 
       @buildings_geojson = buildings_geojson

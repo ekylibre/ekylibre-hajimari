@@ -119,6 +119,7 @@ ita:
       di avanzamento che si trova sopra il titolo del palco. Alla fine, si sarà in
       grado di iniziare a utilizzare il software in buone condizioni.
     zoom_on_map: Zoom sulla mappa.
+    born_at: Creato in
   notifications:
     messages:
       all_data_import_finished: Tutti i dati sono stati importati

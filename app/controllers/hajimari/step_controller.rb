@@ -18,15 +18,15 @@
 
 class Hajimari::StepController < Hajimari::BaseController
   # Welcome must be always the first, Validation must be always the last.
-  STEPS = [:welcomes, :telepac_files, :activities, :cultivable_zones,
-           :buildings, :building_divisions, :equipments, :file_imports,
-           :validations].freeze # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
+  STEPS = %i[welcomes telepac_files activities cultivable_zones
+             buildings building_divisions equipments file_imports
+             validations].freeze # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
 
   helper_method :first_step_path, :next_step_path, :previous_step_path,
                 :steps, :effective_steps, :current_step_index, :human_step_name
 
-  before_action :save_current_step, on: [:edit, :show, :index]
-  before_action :get_validation_reports, on: [:edit, :show, :index]
+  before_action :save_current_step, on: %i[edit show index]
+  before_action :get_validation_reports, on: %i[edit show index]
 
   hide_action :steps, :effective_steps, :current_step, :current_step_index, :human_step_name
   def steps
