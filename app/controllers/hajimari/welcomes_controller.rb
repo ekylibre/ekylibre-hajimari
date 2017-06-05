@@ -56,7 +56,7 @@ class Hajimari::WelcomesController < Hajimari::StepController
   private
 
   def check_if_done(preferences)
-    missings = [:host, :country, :language, :currency].select { |info| preferences[info].blank? }
+    missings = %i[host country language currency].select { |info| preferences[info].blank? }
     missings.any? ? :missing : :ok
   end
 end

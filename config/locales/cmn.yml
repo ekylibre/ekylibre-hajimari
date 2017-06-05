@@ -102,6 +102,7 @@ cmn:
     welcome_on_first_run_wizard: "欢迎启动向导"
     you_are_ready_to_start: "您将通过步骤轻松地配置您的操作指导。你可以回去或通过位于舞台的标题上方的进度条跳过。最后，你就可以开始使用情况良好的软件。"
     zoom_on_map: "缩放地图上。"
+    born_at: "在创建"
   notifications:
     messages:
       all_data_import_finished: "所有的数据已导入"

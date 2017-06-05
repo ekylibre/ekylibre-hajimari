@@ -70,7 +70,7 @@ module Hajimari
     def read_json
       if exist?
         content = read
-        return JSON.parse(content) unless content.blank?
+        return JSON.parse(content) if content.present?
       end
       return nil
     rescue

@@ -35,7 +35,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
     if remotipart_submitted?
       uploaded = params[:telepac_file]
-      unless uploaded.blank?
+      if uploaded.present?
 
         begin
           file = uploaded.open
