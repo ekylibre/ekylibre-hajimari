@@ -33,7 +33,7 @@ class Hajimari::StoragesController < Hajimari::StepController
   def compute
     file_saved = false
 
-    unless params['shape'].blank?
+    if params['shape'].present?
       import = find_import(:ekylibre_storages_json)
       import.data = params['shape'].to_s
       file_saved = true
@@ -77,7 +77,7 @@ class Hajimari::StoragesController < Hajimari::StepController
     import = find_import(:ekylibre_cap_land_parcels_json)
     if import.exist?
       json = import.read_geojson
-      reference_geojson << json unless json.blank?
+      reference_geojson << json if json.present?
     end
 
     if reference_geojson

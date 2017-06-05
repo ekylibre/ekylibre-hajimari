@@ -28,7 +28,7 @@ module Hajimari
 
     def destroy
       manifest = load_settings
-      unless params[:id].blank?
+      if params[:id].present?
         manifest[:imports] ||= {}
         import = manifest[:imports].delete(params[:id].to_sym)
         if import

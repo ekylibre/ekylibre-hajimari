@@ -28,7 +28,7 @@ class Hajimari::CapLandParcelsController < Hajimari::StepController
   def compute
     file_saved = false
 
-    unless params['shape'].blank?
+    if params['shape'].present?
       import = find_import(:ekylibre_cap_land_parcels_json)
       import.data = params['shape'].to_s
       file_saved = true

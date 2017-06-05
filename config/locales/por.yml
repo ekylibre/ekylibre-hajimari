@@ -116,6 +116,7 @@ por:
       acima do título do palco. No final, você será capaz de começar a usar o software
       em boas condições.
     zoom_on_map: Zoom no mapa.
+    born_at: Criado em
   notifications:
     messages:
       all_data_import_finished: Todos os dados foram importados

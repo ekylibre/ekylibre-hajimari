@@ -13,7 +13,7 @@ class Hajimari::TelepacFilesControllerTest < ActionController::TestCase
 
     infos = telepac_file.infos
     assert_not_empty infos
-    assert_equal 'GAEC DUPONT', infos[:producteurs][:producteur][:demandeur][:identification_societe][:exploitation]
+    assert_equal 'GAEC DUPONT', infos[:identity]
 
     assert telepac_file.valid?
 

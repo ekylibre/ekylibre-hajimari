@@ -30,9 +30,9 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
     type = types[activity_family.to_sym]
 
-    @varieties = Nomen::Varieties.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort { |a, b| a[0] <=> b[0] }
+    @varieties = Nomen::Varieties.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort_by { |a| a[0] }
 
-    unless params[:q].nil? || params[:q].empty?
+    if params[:q].present?
       @varieties.select! { |human_name, _name| human_name =~ /#{params[:q]}/i }
     end
 
@@ -43,7 +43,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     manifest = load_manifest
     manifest[:company] ||= {}
 
-    @families = Nomen::ActivityFamily.roots.select { |k| [:plant_farming, :animal_farming].include? k.name.to_sym }.collect do |family|
+    @families = Nomen::ActivityFamily.roots.select { |k| %i[plant_farming animal_farming].include? k.name.to_sym }.collect do |family|
       [family.human_name, family.name]
     end
 
@@ -81,7 +81,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
   end
 
   def destroy
-    unless params[:id].blank?
+    if params[:id].present?
       manifest = load_manifest
       manifest[:company] ||= {}
       @activities = manifest[:company][:activities] || []
@@ -103,7 +103,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
     activities.select! { |a| a.key?(:id) }
 
     csv_string = CSV.generate do |csv|
-      csv << %w(name family variety)
+      csv << %w[name family variety]
       activities.collect do |a|
         [a[:name], a[:family], a[:variety]]
       end.each do |row|
