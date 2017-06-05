@@ -155,7 +155,7 @@ module Hajimari
         prod = cap_production(code)
         next if prod.nil?
         { name: code, label_fr: prod.label_fr, family: :plant_farming, variety: prod.variety }
-      end
+      end.compact
     end
 
     protected
