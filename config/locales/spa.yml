@@ -117,6 +117,7 @@ spa:
       por encima del título de la etapa. Al final, usted será capaz de empezar a utilizar
       el software en buenas condiciones.
     zoom_on_map: Zoom en el mapa.
+    born_at: Creado en
   notifications:
     messages:
       all_data_import_finished: Todos los datos han sido importados

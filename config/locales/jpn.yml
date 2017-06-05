@@ -101,6 +101,7 @@ jpn:
     welcome_on_first_run_wizard: "スタートアップウィザードへようこそ"
     you_are_ready_to_start: "あなたは簡単に自分の動作を設定するための手順を通って案内されます。あなたが戻っやステージのタイトルの上に位置するプログレスバーを介して前方にスキップすることができます。最後に、あなたは良い条件でのソフトウェアの使用を開始することができるようになります。"
     zoom_on_map: "地図上で拡大します。"
+    born_at: "で作成されました"
   notifications:
     messages:
       all_data_import_finished: "すべてのデータがインポートされました"
