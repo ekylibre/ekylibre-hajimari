@@ -1,0 +1,7 @@
+.file-slice{class: "#{'error' if local_assigns[:error]}"}
+  .actions
+    = link_to('', { action: 'destroy', id: key }, method: :delete, remote: true, class: 'file-remove', data: { action: 'delete' })
+  .file-name= File.basename(file)
+  .file-type= ActiveExchanger::Base.find(nature).human_name
+  - if local_assigns[:error]
+    .file-error= error
