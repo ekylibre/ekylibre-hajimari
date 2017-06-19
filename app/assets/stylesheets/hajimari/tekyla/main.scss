@@ -48,7 +48,7 @@
     }
     & > .step-breadcrumbs-ok {
       &:after {
-        background: scale-color($light-success-color, $lightness: -10%);
+        background: white;
       }
     }
     & > .step-breadcrumbs-missing {
