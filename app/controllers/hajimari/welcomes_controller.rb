@@ -44,7 +44,11 @@ class Hajimari::WelcomesController < Hajimari::StepController
     manifest.deep_merge!(preferences: params[:preferences])
     manifest.deep_merge!(company: params[:company])
     write_manifest(manifest)
-    redirect_to_next_step
+    if %i[fr gf].include? load_manifest[:preferences][:country]
+      redirect_to_next_step
+    else
+      redirect_to_step(:activities)
+    end
   end
 
   def report
