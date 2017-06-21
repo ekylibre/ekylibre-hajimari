@@ -7,7 +7,7 @@ fra:
     hajimari:
       show: Assistant import initial
     hajimari/welcomes:
-      edit: Bienvenue dans l'assistant de démarrage
+      edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
     hajimari/global_settings:
       edit: Paramètres généraux
     hajimari/activities:
@@ -52,8 +52,9 @@ fra:
       la prochaine étape.
     draw_your_building_divisions: Dessinez vos zones de bâtiments. Par défaut, une
       zone principale correspondant à votre bâtiment est créée.
-    draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures.
-      Celles-ci sont déduites de votre import PAC le cas échéant.
+    draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures
+      (cliquez sur l’étoile pour dessiner votre polygone). Celles-ci sont déjà déduites
+      de votre PAC si vous l’avez importée au préalable.
     imported_file: Votre fichier a été importé
     missing: Manquant
     new_activity: Nouvelle activité
@@ -96,8 +97,11 @@ fra:
     retrieve_my_telepac_file: Récupérer mon fichier TéléPAC.
     short_level_label: Niv.
     telepac_files: Import TéléPAC
-    telepac_upload_your_xml_file: Vous pouvez importer votre déclaration au format
-      XML que vous aurez préalablement exportée sur TéléPAC.
+    telepac_upload_your_xml_file: Si vous le souhaitez, importez votre parcellaire
+      plus simplement à l’aide de votre fichier TelePAC 2017. Sinon, vous pourrez
+      importer un fichier cartographique et / ou dessiner votre parcellaire plus tard.
+    import_pac_only_for_france: "Attention : Le service TelePAC n’est disponible que
+      pour les exploitations situées en France."
     the_file_is_invalid: Le fichier n'est pas valide !
     unzoom_map: Dézoomer la carte.
     uploaded_file: Fichier importé

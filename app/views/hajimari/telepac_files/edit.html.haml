@@ -7,5 +7,5 @@
         = render partial: 'upload', locals: {onload: true}
     = render 'link_actions'
 - else
-  Vous ne pouvez pas declarer votre Pac car vous n'etes pas en france !
+  = :import_pac_only_for_france.tl
   = render 'link_actions'

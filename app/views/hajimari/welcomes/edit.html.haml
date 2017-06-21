@@ -10,7 +10,7 @@
             = field "company".tl, { datatype: :string, value: @company[:name], name: "company[name]" }
             = field "born_at".tl, { datatype: :string, value: @company[:born_at], name: "company[born_at]" }
             - [:mail_line_4, :mail_line_6].each do |c|
-              = field EntityAddress.human_attribute_name(c), { datatype: :string, value: @company[c], name: "company[#{c}]" }
+              = field EntityAddress.human_attribute_name(c), { datatype: :string, value: @company[c], name: "company[#{c}]", placeholder: c == :mail_line_4 ? '' : '33130 Bègles'  }
             = field 'enumerize.entity_address.canal.phone'.t,{ datatype: :string, value: @company[:phone], name: "company[phone]" }
             %hr
             - @settings.each do |setting, value|
@@ -24,4 +24,3 @@
     - if @done
       = link_to :cancel.tl, backend_root_url, class: 'btn', data: { no_turbolink: true }
     = button_tag :next.tl, class: 'btn btn-primary'
-
