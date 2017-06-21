@@ -23,7 +23,7 @@ fra:
     hajimari/buildings:
       edit: Bâtiments
     hajimari/building_divisions:
-      edit: Zones de bâtiment
+      edit: Découpage de bâtiment
     hajimari/storages:
       edit: Silos et cuves
     hajimari/equipments:
@@ -48,10 +48,11 @@ fra:
     cap_land_parcels: Parcelles PAC
     company: Société
     cultivable_zones: Zones cultivables
-    draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zone lors de
-      la prochaine étape.
+    draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zone lors
+      de la prochaine étape (cliquez sur l’étoile pour dessiner votre polygone).
     draw_your_building_divisions: Dessinez vos zones de bâtiments. Par défaut, une
       zone principale correspondant à votre bâtiment est créée.
+    floors_beta: "Version Béta : les étages peuvent être définis mais ne sont pas encore utilisables."
     draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures
       (cliquez sur l’étoile pour dessiner votre polygone). Celles-ci sont déjà déduites
       de votre PAC si vous l’avez importée au préalable.
@@ -60,7 +61,11 @@ fra:
     new_activity: Nouvelle activité
     ok: OK
     pacage_number: N° PACAGE
+    congrat_steps_finished: Félicitations. Vous avez terminé les étapes de l’assistant
+      de démarrage. Pour enregistrer vos paramètres cliquez sur “Terminer la configuration”.
+      Vous pouvez encore modifier vos paramètres en cliquant sur “Précédent” ou sur une des étapes de la barre d’avancement en haut.
     reset_all_data: Effacer et recommencer
+    finish_setup: Terminer la configuration 
     building_divisions: Zones de bâtiment
     storages: Silos et cuves
     equipments: "Équipements"

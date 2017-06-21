@@ -195,7 +195,6 @@
   }
 
   .help-zone {
-    height: $zen-help-zone-height;
     margin-bottom: $zen-help-zone-margin;
     margin-top: $zen-help-zone-margin;
     overflow: hidden;
@@ -402,4 +401,8 @@
   100% {
     @include transform(rotate(359deg));
   }
+}
+
+#notice {
+  display: inline-block;
 }

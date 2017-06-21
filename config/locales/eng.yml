@@ -9,7 +9,7 @@ eng:
     hajimari/activities:
       edit: Activities
     hajimari/building_divisions:
-      edit: Building areas
+      edit: Building rooms
     hajimari/buildings:
       edit: Buildings
     hajimari/cap_land_parcel_clusters:
@@ -58,7 +58,8 @@ eng:
     delete_an_existing_division: Delete an existing zone. Click the box to remove it.
     delete_shape: Delete form
     draw_your_building_divisions: Draw your building areas. By default, a main area for your building is created.
-    draw_your_buildings: Draw your buildings, which ye shall divide area in the next step.
+    draw_your_buildings: Draw your buildings, which you shall divide into area in the next step (click the star). 
+    floors_beta: "Beta version : floors can be defined but couldn't yet be used."
     draw_your_cultivable_zones: Draw the areas where you have crops (click the star). These are deducted from your PAC if you imported it.
     edit_an_existing_division: Edit an existing zone. Drag a point to move, Ctrl + left click to remove it.
     edited_cap_clusters: Islands modified PAC
@@ -86,7 +87,10 @@ eng:
     pacage_number: PACAGE number
     reference_cap_clusters: Islets reference CAP
     request_building_levels: Buildings levels
+    congrat_steps_finished: Congratulations. You completed Startup wizard steps. To save your parameters click “Finish setup”.
+      You can yet modify your parameters by clicking “Previous” or by clicking on a step of the progress bar above.
     reset_all_data: Delete and start over
+    finish_setup: Finish setup
     retrieve_my_telepac_file: Retrieve TELEPAC file
     short_level_label: Lv.
     storages: Silos and tanks
