@@ -1,5 +1,5 @@
 - step_breadcrumbs_tag
-- if %i[fr gf].include? Hajimari.load_manifest[:preferences][:country].to_sym
+- if %i[fr gf gp mq gf re yt].include? Hajimari.load_manifest[:preferences][:country].to_sym
   = help_zone :telepac_upload_your_xml_file.tl + ' ' + link_to(:retrieve_my_telepac_file.tl, 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank').html_safe
   = form_tag({action: :upload}, {remote: true, class: "file-uploader", id: "telepac"}) do
     .form-fields

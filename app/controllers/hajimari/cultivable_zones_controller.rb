@@ -22,8 +22,17 @@ class Hajimari::CultivableZonesController < Hajimari::StepController
   end
 
   def edit
-    @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
+    if read_geojson(:ekylibre_cultivable_zones_json).present?
+      @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
+    else
+      country_code_data = JSON.parse(File.read('config/abaci/geography/country_codes.json'))
+      iso3_country = country_code_data.find { |d| d['alpha-2'] == load_manifest[:preferences][:country].upcase}['alpha-3']
+      file = File.read('config/abaci/geography/countries.geojson')
+      data = JSON.parse(file)
+      @country_geo_json = data['features'].find{ |f| f['id'] == iso3_country }
+    end
   end
+
 
   def compute
     file_saved = false
