@@ -22,11 +22,27 @@ class Hajimari::ValidationsController < Hajimari::StepController
   def run
     Hajimari::FirstRunJob.perform_later(Hajimari.root.to_s)
     notify_success :your_data_are_being_imported
-    redirect_to backend_root_url
+    redirect_to action: :running
   end
 
   def destroy
     Hajimari.reset
     redirect_to controller: '/hajimari', action: :show
+  end
+
+  def running
+    progress = Progress.fetch('first_run')
+    @value = 0
+    @value = progress.value if progress
+  end
+
+  def run_progress
+    # @value = rand(0..100)
+    progress = Progress.fetch('first_run')
+    if progress
+      @value = progress.value
+      return render partial: 'progress', locals: { value: @value }
+    end
+    # redirect
   end
 end

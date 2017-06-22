@@ -1,0 +1,7 @@
+.form-fields
+  .panel.panel-default
+    .panel-body
+      = :configuration_in_progress.tl
+
+-# .import{data: {refresh_after: 5, url: progress_backend_import_path(import)}}
+= render('hajimari/validations/progress', value: @value)

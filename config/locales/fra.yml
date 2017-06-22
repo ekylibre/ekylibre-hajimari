@@ -33,6 +33,7 @@ fra:
     hajimari/validations:
       show: Finalisation
       run: En cours d'initialisation
+      running: Configuration
   labels:
     activity_family: Famille d'activités
     activity_name: Activité
@@ -65,7 +66,8 @@ fra:
       de démarrage. Pour enregistrer vos paramètres cliquez sur “Terminer la configuration”.
       Vous pouvez encore modifier vos paramètres en cliquant sur “Précédent” ou sur une des étapes de la barre d’avancement en haut.
     reset_all_data: Effacer et recommencer
-    finish_setup: Terminer la configuration 
+    finish_setup: Terminer la configuration
+    configuration_in_progress: Configuration de l'application en cours
     building_divisions: Zones de bâtiment
     storages: Silos et cuves
     equipments: "Équipements"
