@@ -4,4 +4,6 @@
       = :configuration_in_progress.tl
 
 -# .import{data: {refresh_after: 5, url: progress_backend_import_path(import)}}
-= render('hajimari/validations/progress', value: @value)
+.progress{data: {refresh_after: 5, url: run_progress_hajimari_validation_path}}
+  .progress-bar.progress-bar-striped{role: "progressbar", 'aria-valuenow': "#{@value}", 'aria-valuemin': 0, 'aria-valuemax': 100, style: "width:#{@value}%"}
+    = "#{@value}"

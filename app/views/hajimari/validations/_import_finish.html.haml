@@ -1,0 +1,8 @@
+.progress
+  .progress-bar.progress-bar-striped{role: "progressbar", 'aria-valuenow': "#{value}", 'aria-valuemin': 0, 'aria-valuemax': 100, style: "width:#{value}%"}
+    = "#{value}%"
+
+.text-center
+  %h2.title-welcome= :welcome_to_your_farm.tl
+  %br
+  = link_to(:start_my_farm.tl, backend_root_url, class: 'btn btn-primary')

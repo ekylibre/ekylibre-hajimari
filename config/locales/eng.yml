@@ -31,6 +31,7 @@ eng:
     hajimari/validations:
       run: Initializing
       show: Finalisation
+      running: Configuration
     hajimari/welcomes:
       edit: Welcome to Ekylibre Startup Wizard
   labels:
@@ -91,6 +92,7 @@ eng:
       You can yet modify your parameters by clicking “Previous” or by clicking on a step of the progress bar above.
     reset_all_data: Delete and start over
     finish_setup: Finish setup
+    configuration_in_progress: Application setup running...
     retrieve_my_telepac_file: Retrieve TELEPAC file
     short_level_label: Lv.
     storages: Silos and tanks
@@ -109,6 +111,8 @@ eng:
     you_are_ready_to_start: You will be guided through the steps to easily configure your operation. You can go back or skip ahead through the progress bar located above the title of the stage. In the end, you will be able to start using the software in good conditions.
     you_will_start_to_add_your_first_data: 'The steps will allow you to import the following data:'
     zoom_on_map: Zoom on the map.
+    welcome_to_your_farm: Welcome to your Ekylibre farm
+    start_my_farm: Start my Ekylibre farm
   notifications:
     messages:
       all_data_import_finished: All of your data was imported

@@ -2,10 +2,57 @@ module Hajimari
   class FirstRunJob < ActiveJob::Base
     queue_as :critical
 
+    TIMEOUT = 3000
+
     def perform(path)
+      tenant = Ekylibre::Tenant.current
+      @threads = {}
+      @threads[:import] = Thread.new { Ekylibre::Tenant.switch(tenant) { import(path) } }
+      @threads[:monitor] = Thread.new { Ekylibre::Tenant.switch(tenant) { monitor } }
+      @threads.values.each(&:join)
+    end
+
+    private
+
+    def import(path)
       folder = Ekylibre::FirstRun::Folder.new(path)
-      folder.run
+      begin
+        folder.run
+      rescue RuntimeError => e
+        path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
+        FileUtils.mkdir_p(path.dirname)
+        File.write(path, "#{e.class} : #{e.message}")
+        @threads[:monitor].exit
+        raise e
+      end
       User.notify_administrators(:all_data_import_finished, {}, level: :success)
+    end
+
+    def monitor
+      value = 0
+      puts "monitor"
+      loop do
+        progress ||= Progress.fetch('first_run')
+        next if progress.nil?
+        old_value = value
+        break if old_value.nonzero? && value.zero?
+
+        value = progress.value
+        time = Time.now
+        path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.monitor')
+        if value != old_value
+          changed_at = time
+          # Add a line in file :
+          #  "#{time}, #{progress}""
+          FileUtils.mkdir_p(path.dirname)
+          File.write(path, "#{time}, #{value}")
+        end
+        if time - (changed_at || time) > TIMEOUT
+          file = File.open(path)
+          SupportMailers.first_run_errors(file.read).deliver_now
+        end
+        sleep 1
+      end
     end
   end
 end
