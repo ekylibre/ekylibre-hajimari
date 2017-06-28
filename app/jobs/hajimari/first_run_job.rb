@@ -31,28 +31,42 @@ module Hajimari
     def monitor
       value = 0
       puts "monitor"
+      stop = false
+      path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.monitor')
+      File.write(path, "#{Time.now}, #{value}")
       loop do
         progress ||= Progress.fetch('first_run')
         next if progress.nil?
         old_value = value
         break if old_value.nonzero? && value.zero?
+        break if stop
 
         value = progress.value
         time = Time.now
-        path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.monitor')
         if value != old_value
           changed_at = time
           # Add a line in file :
           #  "#{time}, #{progress}""
           FileUtils.mkdir_p(path.dirname)
-          File.write(path, "#{time}, #{value}")
+          open(path, 'a') do |f|
+            f << "#{time}, #{value}"
+          end
         end
         if time - (changed_at || time) > TIMEOUT
+          puts 'time error'
+          generate_file_error
           file = File.open(path)
-          SupportMailers.first_run_errors(file.read).deliver_now
+          SupportMailers.first_run_errors(file, time).deliver_now
+          stop = true
         end
         sleep 1
       end
+    end
+
+    def generate_file_error
+      path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
+      FileUtils.mkdir_p(path.dirname)
+      File.write(path, 'generation_of_import_is_to_long')
     end
   end
 end

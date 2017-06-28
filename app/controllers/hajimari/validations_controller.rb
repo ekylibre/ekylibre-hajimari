@@ -31,13 +31,13 @@ class Hajimari::ValidationsController < Hajimari::StepController
   end
 
   def running
-    progress = Progress.fetch('first_run')
-    @value = progress.value if progress
+    fetch_progress
+    @value = @progress.value.round(2) if @progress
     # @value = 10
   end
 
   def run_progress
-    progress = Progress.fetch('first_run')
+    fetch_progress
     path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
     if File.exist?(path)
       file = open(path)
@@ -45,14 +45,18 @@ class Hajimari::ValidationsController < Hajimari::StepController
       render partial: 'import_errors'
       FileUtils.rm_rf path
     else
-      if progress
+      if @progress
         @value = progress.value
-        render partial: 'progress', locals: { value: @value }
+        render partial: 'progress', locals: { value: @value.round(2) }
       elsif Preference.get('first_run.executed').value || false
         render partial: 'import_finish', locals: { value: 100 }
       else
         render partial: 'progress', locals: { value: 0 }
       end
     end
+  end
+
+  def fetch_progress
+    @progress = Progress.fetch('first_run')
   end
 end
