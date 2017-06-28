@@ -1,8 +1,6 @@
 .text-center
-  %h2.title-errors Erreur de configuration
-  %p
-    Un problème de configuration est survenu. Nous nous en excusons.
-    Notre service support a été alerté et vous contactera dans les 24h par le numéro de 	téléphone que vous avez donné à l'inscription ou par email.
-    Vous pouvez également avoir accès au support par chat en vous rendant sur
+  %h2.title-errors= :configuration_error.tl
+  %p.error-message
+    = :configuration_error_text.tl
     = link_to('ekylibre.com', 'http://ekylibre.com', target: :_blank)
-    et en cliquant sur le bouton chat en bas à droite.
+    = :configuration_error_text_2.tl

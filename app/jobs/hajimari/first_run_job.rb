@@ -45,8 +45,6 @@ module Hajimari
         time = Time.now
         if value != old_value
           changed_at = time
-          # Add a line in file :
-          #  "#{time}, #{progress}""
           FileUtils.mkdir_p(path.dirname)
           open(path, 'a') do |f|
             f << "#{time}, #{value}"

@@ -113,6 +113,11 @@ eng:
     zoom_on_map: Zoom on the map.
     welcome_to_your_farm: Welcome to your Ekylibre farm
     start_my_farm: Start my Ekylibre farm
+    configuration_error: Configuration error
+    configuration_error_text: A setup problem rises. We apologize for it.
+      Our support service have been informed. It will contact you within 24 by the phone 	number you give at signup or by  email
+      You can also access the chat support by visiting
+    configuration_error_text_2: and clicking on the chat button at the bottom right.
   notifications:
     messages:
       all_data_import_finished: All of your data was imported
