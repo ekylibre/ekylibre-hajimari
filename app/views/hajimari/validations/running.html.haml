@@ -1,6 +1,8 @@
 .form-fields
   .panel.panel-default
-    .panel-body
-      = :configuration_in_progress.tl
+    .panel-body.text-center
+      %strong= :configuration_in_progress.tl
+      %br
+      = :take_a_few_minute.tl
 
 = render 'hajimari/validations/progress', value: @value

@@ -62,9 +62,13 @@ fra:
     new_activity: Nouvelle activité
     ok: OK
     pacage_number: N° PACAGE
-    congrat_steps_finished: Félicitations. Vous avez terminé les étapes de l’assistant
-      de démarrage. Pour enregistrer vos paramètres cliquez sur “Terminer la configuration”.
-      Vous pouvez encore modifier vos paramètres en cliquant sur “Précédent” ou sur une des étapes de la barre d’avancement en haut.
+    congrat_steps_finished: Félicitations. Vous avez terminé les étapes de l’assistant de démarrage.
+    to_save_parameter: Pour enregistrer vos paramètres cliquez sur
+    finish_the_setup: “Terminer la configuration”.
+    you_can_edit_param: Vous pouvez encore modifier vos paramètres en cliquant sur
+    reset: "Réinitialiser"
+    or_in_step: ou sur une des étapes de la barre d’avancement en haut.
+    take_a_few_minute: Cette opération peut prendre quelques minutes 
     reset_all_data: Effacer et recommencer
     finish_setup: Terminer la configuration
     configuration_in_progress: Configuration de l'application en cours

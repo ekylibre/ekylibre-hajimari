@@ -88,8 +88,13 @@ eng:
     pacage_number: PACAGE number
     reference_cap_clusters: Islets reference CAP
     request_building_levels: Buildings levels
-    congrat_steps_finished: Congratulations. You completed Startup wizard steps. To save your parameters click “Finish setup”.
-      You can yet modify your parameters by clicking “Previous” or by clicking on a step of the progress bar above.
+    congrat_steps_finished: Congratulations. You completed Startup wizard steps.
+    to_save_parameter: To save your parameters click
+    finish_the_setup:  “Finish setup”.
+    you_can_edit_param: You can yet modify your parameters by clicking
+    reset: “Previous”
+    or_in_step: or by clicking on a step of the progress bar above.
+    take_a_few_minute: This may take a few minutes
     reset_all_data: Delete and start over
     finish_setup: Finish setup
     configuration_in_progress: Application setup running...
