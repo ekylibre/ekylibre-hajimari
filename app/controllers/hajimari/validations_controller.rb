@@ -40,13 +40,11 @@ class Hajimari::ValidationsController < Hajimari::StepController
     fetch_progress
     path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
     if File.exist?(path)
-      file = open(path)
-      errors = file.read
       render partial: 'import_errors'
       FileUtils.rm_rf path
     else
       if @progress
-        @value = progress.value
+        @value = @progress.value
         render partial: 'progress', locals: { value: @value.round(2) }
       elsif Preference.get('first_run.executed').value || false
         render partial: 'import_finish', locals: { value: 100 }

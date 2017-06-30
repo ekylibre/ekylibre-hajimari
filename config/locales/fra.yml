@@ -68,10 +68,10 @@ fra:
     you_can_edit_param: Vous pouvez encore modifier vos paramètres en cliquant sur
     reset: "Réinitialiser"
     or_in_step: ou sur une des étapes de la barre d’avancement en haut.
-    take_a_few_minute: Cette opération peut prendre quelques minutes 
+    take_a_few_minute: Cette opération peut prendre quelques minutes
     reset_all_data: Effacer et recommencer
     finish_setup: Terminer la configuration
-    configuration_in_progress: Configuration de l'application en cours
+    configuration_in_progress: Configuration de l'application en cours...
     building_divisions: Zones de bâtiment
     storages: Silos et cuves
     equipments: "Équipements"

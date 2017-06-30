@@ -33,7 +33,7 @@ module Hajimari
       puts "monitor"
       stop = false
       path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.monitor')
-      File.write(path, "#{Time.now}, #{value}")
+      File.write(path, "#{Time.now}, #{value}; ")
       loop do
         progress ||= Progress.fetch('first_run')
         next if progress.nil?
@@ -47,11 +47,11 @@ module Hajimari
           changed_at = time
           FileUtils.mkdir_p(path.dirname)
           open(path, 'a') do |f|
-            f << "#{time}, #{value}"
+            f << "#{time}, #{value}; "
           end
         end
-        if time - (changed_at || time) > TIMEOUT
-          puts 'time error'
+        # if time - (changed_at || time) > TIMEOUT
+        if true
           generate_file_error
           file = File.open(path)
           SupportMailers.first_run_errors(file, time).deliver_now

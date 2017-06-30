@@ -429,3 +429,9 @@
 .reset {
   color: $invalid-color;
 }
+
+.finish-setup {
+  strong {
+    vertical-align: baseline;
+  }
+}
