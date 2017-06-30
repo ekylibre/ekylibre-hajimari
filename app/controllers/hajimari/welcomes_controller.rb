@@ -44,6 +44,7 @@ class Hajimari::WelcomesController < Hajimari::StepController
     manifest.deep_merge!(preferences: params[:preferences])
     manifest.deep_merge!(company: params[:company])
     write_manifest(manifest)
+    current_user.update(language: 'eng')
     if FRANCE_WITH_DOM.include? load_manifest[:preferences][:country].to_sym
       redirect_to_next_step
     else
