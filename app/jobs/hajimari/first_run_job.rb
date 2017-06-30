@@ -50,8 +50,7 @@ module Hajimari
             f << "#{time}, #{value}; "
           end
         end
-        # if time - (changed_at || time) > TIMEOUT
-        if true
+        if time - (changed_at || time) > TIMEOUT
           generate_file_error
           file = File.open(path)
           SupportMailers.first_run_errors(file, time).deliver_now
