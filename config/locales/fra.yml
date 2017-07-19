@@ -15,7 +15,7 @@ fra:
     hajimari/telepac_files:
       edit: Import Déclaration TéléPAC
     hajimari/cap_land_parcel_clusters:
-      edit: "Îlots PAC"
+      edit: Îlots PAC
     hajimari/cap_land_parcels:
       edit: Parcelles PAC
     hajimari/cultivable_zones:
@@ -27,7 +27,7 @@ fra:
     hajimari/storages:
       edit: Silos et cuves
     hajimari/equipments:
-      edit: "Équipements"
+      edit: Équipements
     hajimari/file_imports:
       edit: Import de fichiers
     hajimari/validations:
@@ -45,7 +45,7 @@ fra:
       bâtiment).
     born_at: Date de création
     buildings: Bâtiments
-    cap_land_parcel_clusters: "Îlots PAC"
+    cap_land_parcel_clusters: Îlots PAC
     cap_land_parcels: Parcelles PAC
     company: Société
     cultivable_zones: Zones cultivables
@@ -74,20 +74,20 @@ fra:
     configuration_in_progress: Configuration de l'application en cours...
     building_divisions: Zones de bâtiment
     storages: Silos et cuves
-    equipments: "Équipements"
+    equipments: Équipements
     file_imports: Import de fichiers
     validations: Finalisation
-    confirm_sentence: "Êtes-vous sûr?"
+    confirm_sentence: Êtes-vous sûr?
     building: Bâtiment
     levels: Niveaux
     level: Niveau
     main_zone_of: Zone principale de %{zone}
     unnamed: Sans nom
     delete_shape: Supprimer la forme
-    reference_cap_clusters: "Îlots PAC de référence"
-    cap_clusters: "Îlots PAC"
-    edited_cap_clusters: "Îlots PAC modifiés"
-    cap_cluster_prefix: "Îlot PAC n° "
+    reference_cap_clusters: Îlots PAC de référence
+    cap_clusters: Îlots PAC
+    edited_cap_clusters: Îlots PAC modifiés
+    cap_cluster_prefix: 'Îlot PAC n° '
     cap_parcels: Parcelles PAC
     cap_parcel_prefix: 'Parcelle PAC n° '
     cultivable_zone_prefix: 'Zone cultivable n° '
@@ -117,8 +117,8 @@ fra:
     unzoom_map: Dézoomer la carte.
     uploaded_file: Fichier importé
     increase_map_on_fullscreen: Agrandir la carte en plein écran.
-    edit_an_existing_division: "Éditer une zone existante. Glissez-déposez un point
-      pour le déplacer, Ctrl+clique gauche pour le supprimer."
+    edit_an_existing_division: Éditer une zone existante. Glissez-déposez un point
+      pour le déplacer, Ctrl+clique gauche pour le supprimer.
     import_zones_from_third_party_softwares: Importer des zones à partir d'un logiciel
       tiers, au format GeoJSON, GML ou KML.
     measurement_tools: Outil de mesure, pour des calculs de distances et de surfaces.
