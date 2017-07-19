@@ -2,121 +2,119 @@
 arb:
   access:
     resources:
-      first_run: "مساعد استيراد الأولي"
+      first_run: مساعد استيراد الأولي
   actions:
     hajimari:
-      show: "مساعد استيراد الأولي"
+      show: مساعد استيراد الأولي
     hajimari/activities:
-      edit: "الأنشطة الزراعية"
+      edit: الأنشطة الزراعية
     hajimari/global_settings:
-      edit: "الاعدادات العامة"
+      edit: الاعدادات العامة
     hajimari/validations:
-      show: "الانتهاء"
-      run: "تهيئة"
+      show: الانتهاء
+      run: تهيئة
     hajimari/building_divisions:
-      edit: "بناء المناطق"
+      edit: بناء المناطق
     hajimari/buildings:
-      edit: "البنايات"
+      edit: البنايات
     hajimari/cap_land_parcel_clusters:
-      edit: "الجزر CAP"
+      edit: الجزر CAP
     hajimari/cap_land_parcels:
-      edit: "قطع PAC"
+      edit: قطع PAC
     hajimari/cultivable_zones:
-      edit: "المناطق الصالحة للزراعة"
+      edit: المناطق الصالحة للزراعة
     hajimari/equipments:
-      edit: "وسائل الراحة"
+      edit: وسائل الراحة
     hajimari/file_imports:
-      edit: "استيراد ملفات"
+      edit: استيراد ملفات
     hajimari/storages:
-      edit: "الصوامع والخزانات"
+      edit: الصوامع والخزانات
     hajimari/telepac_files:
-      edit: "استيراد إعلان TELEPAC"
+      edit: استيراد إعلان TELEPAC
     hajimari/welcomes:
-      edit: "مرحبا بك في معالج بدء التشغيل"
+      edit: مرحبا بك في معالج بدء التشغيل
   labels:
-    activity_family: "أسرة النشاط"
-    company: "شركة"
-    missing: "مفقود"
-    new_activity: "نشاط جديد"
-    ok: "حسنا"
-    pacage_number: "عدد PACAGE"
-    reset_all_data: "إعادة تعيين كافة البيانات"
-    retrieve_my_telepac_file: "استرداد ملف telePAC بلدي."
-    uploaded_file: "ملف مرفوع"
-    variety: "تشكيلة"
-    you_will_start_to_add_your_first_data: "وسوف تبدأ لإضافة بيانات الأولى"
-    the_file_is_invalid: "الملف غير صالح!"
-    activities_step: "أنشطة"
-    activity_name: "نشاط"
-    add_equipment: "معدات مضيفا"
-    add_your_activities: "إضافة الأنشطة التي تحتاج إليها. يتم خصم الأنشطة من هاتفك
-      مناسبا TELEPAC الاستيراد."
-    add_your_equipment: "إضافة المعدات الخاصة بك. يمكنك أيضا ربط الموقع الذي كنت قد
-      حددت سابقا (منطقة صالحة للزراعة أو مساحة البناء)."
-    building: "بناء"
-    building_divisions: "بناء المناطق"
-    building_divisions_and_parcels: "بناء المناطق والمؤامرات"
-    buildings: "البنايات"
+    activity_family: أسرة النشاط
+    company: شركة
+    missing: مفقود
+    new_activity: نشاط جديد
+    ok: حسنا
+    pacage_number: عدد PACAGE
+    reset_all_data: إعادة تعيين كافة البيانات
+    retrieve_my_telepac_file: استرداد ملف telePAC بلدي.
+    uploaded_file: ملف مرفوع
+    variety: تشكيلة
+    you_will_start_to_add_your_first_data: وسوف تبدأ لإضافة بيانات الأولى
+    the_file_is_invalid: الملف غير صالح!
+    activities_step: أنشطة
+    activity_name: نشاط
+    add_equipment: معدات مضيفا
+    add_your_activities: إضافة الأنشطة التي تحتاج إليها. يتم خصم الأنشطة من هاتفك
+      مناسبا TELEPAC الاستيراد.
+    add_your_equipment: إضافة المعدات الخاصة بك. يمكنك أيضا ربط الموقع الذي كنت قد
+      حددت سابقا (منطقة صالحة للزراعة أو مساحة البناء).
+    building: بناء
+    building_divisions: بناء المناطق
+    building_divisions_and_parcels: بناء المناطق والمؤامرات
+    buildings: البنايات
     cap_cluster_prefix: CAP الجزيرة رقم
-    cap_clusters: "الجزر CAP"
-    cap_land_parcel_clusters: "الجزر CAP"
-    cap_land_parcels: "قطع الأراضي كاب"
+    cap_clusters: الجزر CAP
+    cap_land_parcel_clusters: الجزر CAP
+    cap_land_parcels: قطع الأراضي كاب
     cap_parcel_prefix: PAC مؤامرة رقم
-    cap_parcels: "قطع PAC"
-    confirm_sentence: "هل أنت واثق؟"
-    create_a_new_division: "إنشاء منطقة جديدة. انقر على الخريطة لإضافة نقطة وأغلق
-      الرسم لإنشاء منطقة."
-    cultivable_zone_prefix: "المساحة القابلة للزراعة رقم"
-    cultivable_zones: "المناطق الصالحة للزراعة"
-    delete_an_existing_division: "حذف منطقة موجودة. انقر فوق مربع لإزالته."
-    delete_shape: "حذف النموذج"
-    draw_your_building_divisions: "رسم المناطق المبنى الخاص بك. افتراضيا، يتم إنشاء
-      منطقة رئيسية لبناء الخاصة بك."
-    draw_your_buildings: "رسم المباني الخاصة بك، والتي انتم تقسيم منطقة في الخطوة
-      التالية."
-    draw_your_cultivable_zones: "رسم المناطق حيث لديك المحاصيل. يتم خصم هذه من استيراد
-      PAC إذا لزم الأمر."
-    edit_an_existing_division: "تحرير منطقة القائم. اسحب نقطة على التحرك، وترك السيطرة
-      + انقر لإزالته."
-    edited_cap_clusters: "جزر تعديل PAC"
-    equipment: "معدات"
-    equipment_name: "اسم معدات"
-    equipment_type: "نوع من المعدات"
-    equipment_zone: "موقع"
-    equipments: "المعدات"
-    file_imports: "استيراد ملفات"
-    import_zones_from_third_party_softwares: "مناطق الاستيراد من طرف ثالث البرمجيات،
-      وشكل GeoJSON أيضا GML وKML."
-    imported_file: "تم استيراد الملف الخاص بك"
-    increase_map_on_fullscreen: "تكبير الخريطة كامل الشاشة."
-    layers_management: "طبقات من الإدارة، لتغيير خريطة الأساس وصقل التمثيل البصري
-      للعرض."
-    level: "مستوى"
-    levels: "مستويات"
-    map_editor_explanation: "السؤال من الخريطة قبضة"
-    max_level: "مستوى الحد الأقصى"
-    measurement_tools: "أداة قياس، لحسابات المسافات والمساحات."
-    min_level: "دقيقة مستوية"
-    missing_buildings: "هل يتم حفظ المبنى في الوقت الراهن. يمكنك العودة إلى الخطوة
-      السابقة لإعلان المباني الخاصة بك أو تجاهل هذه الرسالة عن طريق النقر فوق التالي."
-    new_equipment: "معدات جديدة"
-    reference_cap_clusters: "الجزر CAP المرجعية"
-    request_building_levels: "مستويات المباني"
-    short_level_label: "الوقف."
-    storages: "الصوامع والخزانات"
-    telepac_files: "استيراد TELEPAC"
-    telepac_upload_your_xml_file: "يمكنك استيراد بيانكم في شكل XML التي قمت يصدر الى
-      TELEPAC."
-    unnamed: "مجهول"
-    unzoom_map: "تصغير الخريطة."
-    validations: "الصياغة النهائية"
-    welcome_on_first_run_wizard: "مرحبا بك في معالج بدء التشغيل"
-    you_are_ready_to_start: "سيتم توجيهك خلال الخطوات التالية لتكوين بسهولة التشغيل
+    cap_parcels: قطع PAC
+    confirm_sentence: هل أنت واثق؟
+    create_a_new_division: إنشاء منطقة جديدة. انقر على الخريطة لإضافة نقطة وأغلق الرسم
+      لإنشاء منطقة.
+    cultivable_zone_prefix: المساحة القابلة للزراعة رقم
+    cultivable_zones: المناطق الصالحة للزراعة
+    delete_an_existing_division: حذف منطقة موجودة. انقر فوق مربع لإزالته.
+    delete_shape: حذف النموذج
+    draw_your_building_divisions: رسم المناطق المبنى الخاص بك. افتراضيا، يتم إنشاء
+      منطقة رئيسية لبناء الخاصة بك.
+    draw_your_buildings: رسم المباني الخاصة بك، والتي انتم تقسيم منطقة في الخطوة التالية.
+    draw_your_cultivable_zones: رسم المناطق حيث لديك المحاصيل. يتم خصم هذه من استيراد
+      PAC إذا لزم الأمر.
+    edit_an_existing_division: تحرير منطقة القائم. اسحب نقطة على التحرك، وترك السيطرة
+      + انقر لإزالته.
+    edited_cap_clusters: جزر تعديل PAC
+    equipment: معدات
+    equipment_name: اسم معدات
+    equipment_type: نوع من المعدات
+    equipment_zone: موقع
+    equipments: المعدات
+    file_imports: استيراد ملفات
+    import_zones_from_third_party_softwares: مناطق الاستيراد من طرف ثالث البرمجيات،
+      وشكل GeoJSON أيضا GML وKML.
+    imported_file: تم استيراد الملف الخاص بك
+    increase_map_on_fullscreen: تكبير الخريطة كامل الشاشة.
+    layers_management: طبقات من الإدارة، لتغيير خريطة الأساس وصقل التمثيل البصري للعرض.
+    level: مستوى
+    levels: مستويات
+    map_editor_explanation: السؤال من الخريطة قبضة
+    max_level: مستوى الحد الأقصى
+    measurement_tools: أداة قياس، لحسابات المسافات والمساحات.
+    min_level: دقيقة مستوية
+    missing_buildings: هل يتم حفظ المبنى في الوقت الراهن. يمكنك العودة إلى الخطوة
+      السابقة لإعلان المباني الخاصة بك أو تجاهل هذه الرسالة عن طريق النقر فوق التالي.
+    new_equipment: معدات جديدة
+    reference_cap_clusters: الجزر CAP المرجعية
+    request_building_levels: مستويات المباني
+    short_level_label: الوقف.
+    storages: الصوامع والخزانات
+    telepac_files: استيراد TELEPAC
+    telepac_upload_your_xml_file: يمكنك استيراد بيانكم في شكل XML التي قمت يصدر الى
+      TELEPAC.
+    unnamed: مجهول
+    unzoom_map: تصغير الخريطة.
+    validations: الصياغة النهائية
+    welcome_on_first_run_wizard: مرحبا بك في معالج بدء التشغيل
+    you_are_ready_to_start: سيتم توجيهك خلال الخطوات التالية لتكوين بسهولة التشغيل
       الخاصة بك. يمكنك العودة أو القفز إلى الأمام من خلال شريط التقدم تقع فوق عنوان
-      المرحلة. في النهاية، سوف تكون قادرة على البدء في استخدام البرنامج في ظروف جيدة."
-    zoom_on_map: "التكبير على الخريطة."
-    born_at: "أنشئت في"
+      المرحلة. في النهاية، سوف تكون قادرة على البدء في استخدام البرنامج في ظروف جيدة.
+    zoom_on_map: التكبير على الخريطة.
+    born_at: أنشئت في
   notifications:
     messages:
-      all_data_import_finished: "وقد تم استيراد جميع البيانات"
-      your_data_are_being_imported: "يتم استيراد البيانات الخاصة بك"
+      all_data_import_finished: وقد تم استيراد جميع البيانات
+      your_data_are_being_imported: يتم استيراد البيانات الخاصة بك

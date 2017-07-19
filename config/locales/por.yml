@@ -14,7 +14,7 @@ por:
       show: Finalização
       run: Inicializar
     hajimari/building_divisions:
-      edit: "Áreas de edifícios"
+      edit: Áreas de edifícios
     hajimari/buildings:
       edit: Edifícios
     hajimari/cap_land_parcel_clusters:
@@ -22,7 +22,7 @@ por:
     hajimari/cap_land_parcels:
       edit: Parcelas do PAC
     hajimari/cultivable_zones:
-      edit: "Áreas aráveis"
+      edit: Áreas aráveis
     hajimari/equipments:
       edit: As comodidades
     hajimari/file_imports:
@@ -55,8 +55,8 @@ por:
     add_your_equipment: Adicionar o seu equipamento. Você também pode associar um
       local que você definiu anteriormente (área cultivável ou área de construção).
     building: Prédio
-    building_divisions: "Áreas de edifícios"
-    building_divisions_and_parcels: "Áreas de construção e terrenos"
+    building_divisions: Áreas de edifícios
+    building_divisions_and_parcels: Áreas de construção e terrenos
     buildings: Edifícios
     cap_cluster_prefix: Ilha CAP No.
     cap_clusters: Ilhas da PAC
@@ -67,7 +67,7 @@ por:
     confirm_sentence: Você tem certeza?
     create_a_new_division: Criar uma nova zona. Clique no mapa para adicionar um ponto
       e fechar o desenho para criar a zona.
-    cultivable_zone_prefix: "Área cultivável No."
+    cultivable_zone_prefix: Área cultivável No.
     cultivable_zones: Zonas cultiváveis
     delete_an_existing_division: Excluir uma zona existente. Clique na caixa para
       removê-lo.

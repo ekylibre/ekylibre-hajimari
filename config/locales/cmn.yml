@@ -2,108 +2,108 @@
 cmn:
   access:
     resources:
-      first_run: "初始导入助手"
+      first_run: 初始导入助手
   actions:
     hajimari:
-      show: "初始导入助手"
+      show: 初始导入助手
     hajimari/activities:
-      edit: "农场活动"
+      edit: 农场活动
     hajimari/global_settings:
-      edit: "全局设置"
+      edit: 全局设置
     hajimari/validations:
-      show: "定稿"
-      run: "初始化"
+      show: 定稿
+      run: 初始化
     hajimari/building_divisions:
-      edit: "建筑面积"
+      edit: 建筑面积
     hajimari/buildings:
-      edit: "房屋"
+      edit: 房屋
     hajimari/cap_land_parcel_clusters:
       edit: CAP岛屿
     hajimari/cap_land_parcels:
       edit: PAC地块
     hajimari/cultivable_zones:
-      edit: "耕地面积"
+      edit: 耕地面积
     hajimari/equipments:
-      edit: "设施"
+      edit: 设施
     hajimari/file_imports:
-      edit: "导入文件"
+      edit: 导入文件
     hajimari/storages:
-      edit: "筒仓和坦克"
+      edit: 筒仓和坦克
     hajimari/telepac_files:
-      edit: "进口申报TELEPAC"
+      edit: 进口申报TELEPAC
     hajimari/welcomes:
-      edit: "欢迎启动向导"
+      edit: 欢迎启动向导
   labels:
-    activity_family: "家庭活动"
-    company: "公司"
-    missing: "失踪"
-    new_activity: "新活动"
-    ok: "好"
+    activity_family: 家庭活动
+    company: 公司
+    missing: 失踪
+    new_activity: 新活动
+    ok: 好
     pacage_number: PACAGE号
-    reset_all_data: "重置所有数据"
-    retrieve_my_telepac_file: "找回我telePAC文件。"
-    uploaded_file: "上传的文件"
-    variety: "品种"
-    you_will_start_to_add_your_first_data: "你会开始添加您的第一个数据"
-    the_file_is_invalid: "该文件是无效的！"
-    activities_step: "活动"
-    activity_name: "活动"
-    add_equipment: "添加设备"
-    add_your_activities: "添加你需要的活动。该活动由导入TELEPAC相应扣除。"
-    add_your_equipment: "添加您的设备。您还可以关联您先前定义的位置（可耕面积或建筑面积）。"
-    building: "建造"
-    building_divisions: "建筑面积"
-    building_divisions_and_parcels: "建筑面积与地块"
-    buildings: "房屋"
+    reset_all_data: 重置所有数据
+    retrieve_my_telepac_file: 找回我telePAC文件。
+    uploaded_file: 上传的文件
+    variety: 品种
+    you_will_start_to_add_your_first_data: 你会开始添加您的第一个数据
+    the_file_is_invalid: 该文件是无效的！
+    activities_step: 活动
+    activity_name: 活动
+    add_equipment: 添加设备
+    add_your_activities: 添加你需要的活动。该活动由导入TELEPAC相应扣除。
+    add_your_equipment: 添加您的设备。您还可以关联您先前定义的位置（可耕面积或建筑面积）。
+    building: 建造
+    building_divisions: 建筑面积
+    building_divisions_and_parcels: 建筑面积与地块
+    buildings: 房屋
     cap_cluster_prefix: CAP岛号
     cap_clusters: CAP岛屿
     cap_land_parcel_clusters: CAP岛屿
-    cap_land_parcels: "盖地块"
+    cap_land_parcels: 盖地块
     cap_parcel_prefix: PAC号地块
     cap_parcels: PAC地块
-    confirm_sentence: "你确定？"
-    create_a_new_division: "创建一个新的区域。点击地图上添加点并关闭图形创建区域。"
-    cultivable_zone_prefix: "可耕面积号"
-    cultivable_zones: "可种植区"
-    delete_an_existing_division: "删除现有的区域。单击框将其删除。"
-    delete_shape: "删除表格"
-    draw_your_building_divisions: "画出你的建筑面积。默认情况下，创造了你们的大楼主要区域。"
-    draw_your_buildings: "画出你的建筑，你们要在下一步划分区域。"
-    draw_your_cultivable_zones: "绘制，你有作物的区域。如有必要，这些都是从PAC导入扣除。"
-    edit_an_existing_division: "编辑现有的区域。拖动点移动，按Ctrl +左键点击将其删除。"
-    edited_cap_clusters: "群岛修改PAC"
-    equipment: "设备"
-    equipment_name: "设备名称"
-    equipment_type: "设备类型"
-    equipment_zone: "位置"
-    equipments: "设备"
-    file_imports: "导入文件"
-    import_zones_from_third_party_softwares: "从第三方软件，GeoJSON格式导出GML和KML导入区。"
-    imported_file: "您的文件已导入"
-    increase_map_on_fullscreen: "放大全屏地图。"
-    layers_management: "管理层次，改变底图和完善视觉表现展现。"
-    level: "水平"
-    levels: "水平"
-    map_editor_explanation: "地图上的抓地力问题"
-    max_level: "满级"
-    measurement_tools: "测量工具，对距离和面积的计算。"
-    min_level: "级分"
-    missing_buildings: "您还没有现在保存的建筑物。您可以返回到上一步申报您的建筑物或通过单击下一步忽略此消息。"
-    new_equipment: "新设备"
-    reference_cap_clusters: "胰岛参考CAP"
-    request_building_levels: "建筑等级"
-    short_level_label: "吕。"
-    storages: "筒仓和坦克"
-    telepac_files: "进口TELEPAC"
-    telepac_upload_your_xml_file: "您可以在您之前已经出口到TELEPAC XML格式导入您的语句。"
-    unnamed: "无名"
-    unzoom_map: "缩小地图。"
-    validations: "定稿"
-    welcome_on_first_run_wizard: "欢迎启动向导"
-    you_are_ready_to_start: "您将通过步骤轻松地配置您的操作指导。你可以回去或通过位于舞台的标题上方的进度条跳过。最后，你就可以开始使用情况良好的软件。"
-    zoom_on_map: "缩放地图上。"
-    born_at: "在创建"
+    confirm_sentence: 你确定？
+    create_a_new_division: 创建一个新的区域。点击地图上添加点并关闭图形创建区域。
+    cultivable_zone_prefix: 可耕面积号
+    cultivable_zones: 可种植区
+    delete_an_existing_division: 删除现有的区域。单击框将其删除。
+    delete_shape: 删除表格
+    draw_your_building_divisions: 画出你的建筑面积。默认情况下，创造了你们的大楼主要区域。
+    draw_your_buildings: 画出你的建筑，你们要在下一步划分区域。
+    draw_your_cultivable_zones: 绘制，你有作物的区域。如有必要，这些都是从PAC导入扣除。
+    edit_an_existing_division: 编辑现有的区域。拖动点移动，按Ctrl +左键点击将其删除。
+    edited_cap_clusters: 群岛修改PAC
+    equipment: 设备
+    equipment_name: 设备名称
+    equipment_type: 设备类型
+    equipment_zone: 位置
+    equipments: 设备
+    file_imports: 导入文件
+    import_zones_from_third_party_softwares: 从第三方软件，GeoJSON格式导出GML和KML导入区。
+    imported_file: 您的文件已导入
+    increase_map_on_fullscreen: 放大全屏地图。
+    layers_management: 管理层次，改变底图和完善视觉表现展现。
+    level: 水平
+    levels: 水平
+    map_editor_explanation: 地图上的抓地力问题
+    max_level: 满级
+    measurement_tools: 测量工具，对距离和面积的计算。
+    min_level: 级分
+    missing_buildings: 您还没有现在保存的建筑物。您可以返回到上一步申报您的建筑物或通过单击下一步忽略此消息。
+    new_equipment: 新设备
+    reference_cap_clusters: 胰岛参考CAP
+    request_building_levels: 建筑等级
+    short_level_label: 吕。
+    storages: 筒仓和坦克
+    telepac_files: 进口TELEPAC
+    telepac_upload_your_xml_file: 您可以在您之前已经出口到TELEPAC XML格式导入您的语句。
+    unnamed: 无名
+    unzoom_map: 缩小地图。
+    validations: 定稿
+    welcome_on_first_run_wizard: 欢迎启动向导
+    you_are_ready_to_start: 您将通过步骤轻松地配置您的操作指导。你可以回去或通过位于舞台的标题上方的进度条跳过。最后，你就可以开始使用情况良好的软件。
+    zoom_on_map: 缩放地图上。
+    born_at: 在创建
   notifications:
     messages:
-      all_data_import_finished: "所有的数据已导入"
-      your_data_are_being_imported: "您的数据正在导入"
+      all_data_import_finished: 所有的数据已导入
+      your_data_are_being_imported: 您的数据正在导入

@@ -108,8 +108,8 @@ ita:
     request_building_levels: i livelli di edifici
     storages: Silos e serbatoi
     telepac_files: Importa Telepac
-    telepac_upload_your_xml_file: "È possibile importare la sua dichiarazione in formato
-      XML che avete precedentemente esportato in Telepac."
+    telepac_upload_your_xml_file: È possibile importare la sua dichiarazione in formato
+      XML che avete precedentemente esportato in Telepac.
     unnamed: Senza nome
     unzoom_map: Zoom indietro mappa.
     validations: finalizzazione
