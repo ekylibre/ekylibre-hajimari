@@ -130,5 +130,6 @@ fra:
   hajimari:
     step:
       information_panel:
-        take_advantage_of_your_free_initial_training_html: 'Bénéficiez de notre <strong>formation de prise en main gratuite</strong>.'
-        take_an_appointment_with_an_instructor: 'Prendre rendez-vous avec un formateur'
+        take_advantage_of_your_free_initial_training_html: Bénéficiez de notre <strong>formation
+          de prise en main gratuite</strong>.
+        take_an_appointment_with_an_instructor: Prendre rendez-vous avec un formateur

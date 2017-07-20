@@ -121,3 +121,10 @@ deu:
     messages:
       all_data_import_finished: Alle Daten wurden importiert
       your_data_are_being_imported: Ihre Daten werden importiert
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: Nutzen Sie unsere <strong>kostenlose
+          Erstausbildung</strong> .
+        take_an_appointment_with_an_instructor: Nehmen Sie einen Termin mit einem
+          Lehrer
