@@ -21,6 +21,7 @@
             = hidden_field_tag('preferences[host]', request.host)
 
   = form_actions do
+    = information_panel
     - if @done
       = link_to :cancel.tl, backend_root_url, class: 'btn', data: { no_turbolink: true }
     = button_tag :next.tl, class: 'btn btn-primary'

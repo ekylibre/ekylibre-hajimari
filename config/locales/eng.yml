@@ -106,3 +106,8 @@ eng:
     messages:
       all_data_import_finished: All of your data was imported
       your_data_are_being_imported: Your data is being imported
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: 'Take advantage of our <strong>free initial training</strong>.'
+        take_an_appointment_with_an_instructor: 'Take an appointment with an instructor'
