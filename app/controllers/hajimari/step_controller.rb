@@ -20,7 +20,7 @@ class Hajimari::StepController < Hajimari::BaseController
   # Welcome must be always the first, Validation must be always the last.
   STEPS = %i[welcomes telepac_files activities cultivable_zones
              buildings building_divisions equipments
-             validations].freeze # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
+             validations configurations].freeze # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
 
   FRANCE_WITH_DOM = %i[fr gf gp mq re yt]
 

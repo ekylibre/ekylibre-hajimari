@@ -22,39 +22,11 @@ class Hajimari::ValidationsController < Hajimari::StepController
   def run
     Hajimari::FirstRunJob.perform_later(Hajimari.root.to_s)
     notify_success :your_data_are_being_imported
-    redirect_to action: :running
+    redirect_to controller: 'configurations', action: :show
   end
 
   def destroy
     Hajimari.reset
     redirect_to controller: '/hajimari', action: :show
-  end
-
-  def running
-    fetch_progress
-    @value = @progress.value.round(2) if @progress
-    # @value = 10
-  end
-
-  def run_progress
-    fetch_progress
-    path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
-    if File.exist?(path)
-      render partial: 'import_errors'
-      FileUtils.rm_rf path
-    else
-      if @progress
-        @value = @progress.value
-        render partial: 'progress', locals: { value: @value.round(2) }
-      elsif Preference.get('first_run.executed').value || false
-        render partial: 'import_finish', locals: { value: 100 }
-      else
-        render partial: 'progress', locals: { value: 0 }
-      end
-    end
-  end
-
-  def fetch_progress
-    @progress = Progress.fetch('first_run')
   end
 end

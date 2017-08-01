@@ -13,11 +13,13 @@ fra:
     hajimari/activities:
       edit: Activités de l'exploitation
     hajimari/telepac_files:
-      edit: Import Déclaration TéléPAC
+      edit: Import Déclaration TelePAC
     hajimari/cap_land_parcel_clusters:
       edit: Îlots PAC
     hajimari/cap_land_parcels:
       edit: Parcelles PAC
+    hajimari/configurations:
+      show: Configuration
     hajimari/cultivable_zones:
       edit: Zones cultivables
     hajimari/buildings:
@@ -55,7 +57,7 @@ fra:
       zone principale correspondant à votre bâtiment est créée.
     floors_beta: "Version Béta : les étages peuvent être définis mais ne sont pas encore utilisables."
     draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures
-      (cliquez sur l’étoile pour dessiner votre polygone). Celles-ci sont déjà déduites
+      (cliquez sur l’étoile pour commencer à dessiner). Celles-ci sont déjà déduites
       de votre PAC si vous l’avez importée au préalable.
     imported_file: Votre fichier a été importé
     missing: Manquant
@@ -105,11 +107,12 @@ fra:
       pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer
       ce message en cliquant sur suivant.
     new_equipment: Nouvel équipement
-    retrieve_my_telepac_file: Récupérer mon fichier TéléPAC.
+    retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
     short_level_label: Niv.
-    telepac_files: Import TéléPAC
-    telepac_upload_your_xml_file: Si vous le souhaitez, importez votre parcellaire
-      plus simplement à l’aide de votre fichier TelePAC 2017. Sinon, vous pourrez
+    telepac_files_step: TelePAC
+    telepac_files: Import TelePAC
+    telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant importer plus simplement votre parcellaire
+      à l’aide de votre fichier TelePAC 2017. Sinon, vous pourrez
       importer un fichier cartographique et / ou dessiner votre parcellaire plus tard.
     import_pac_only_for_france: "Attention : Le service TelePAC n’est disponible que
       pour les exploitations situées en France."
@@ -139,6 +142,7 @@ fra:
     welcome_on_first_run_wizard: Bienvenue sur l'assistant de démarrage
     zoom_on_map: Zoomer sur la carte.
     welcome_to_your_farm: Bienvenue dans votre ferme Ekylibre
+    welcomes_step: Bienvenue
     start_my_farm: Démarrer ma ferme Ekylibre
     configuration_error: Erreur de configuration
     configuration_error_text: Un problème de configuration est survenu. Nous nous en excusons.

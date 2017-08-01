@@ -16,6 +16,8 @@ eng:
       edit: CAP islets
     hajimari/cap_land_parcels:
       edit: CAP land parcels
+    hajimari/configurations:
+      show: Setup
     hajimari/cultivable_zones:
       edit: Cultivable zones
     hajimari/equipments:
@@ -61,7 +63,7 @@ eng:
     draw_your_building_divisions: Draw your building areas. By default, a main area for your building is created.
     draw_your_buildings: Draw your buildings, which you shall divide into area in the next step (click the star). 
     floors_beta: "Beta version : floors can be defined but couldn't yet be used."
-    draw_your_cultivable_zones: Draw the areas where you have crops (click the star). These are deducted from your PAC if you imported it.
+    draw_your_cultivable_zones: Draw the areas where you have crops (click the star to start drawing). These are deducted from your PAC if you imported it.
     edit_an_existing_division: Edit an existing zone. Drag a point to move, Ctrl + left click to remove it.
     edited_cap_clusters: Islands modified PAC
     equipment: Equipment
@@ -101,8 +103,9 @@ eng:
     retrieve_my_telepac_file: Retrieve TELEPAC file
     short_level_label: Lv.
     storages: Silos and tanks
+    telepac_files_step: TelePAC
     telepac_files: Import TELEPAC
-    telepac_upload_your_xml_file: If you wish, import more easily your plots thanks
+    telepac_upload_your_xml_file: If you wish, you can now more easily import your plots thanks
       to your 2017 TelePAC file. Otherwise you could import a map file and / or
       draw down your plots later.
     import_pac_only_for_france: 'Warning: TelePAC service is only available for farms located in France.'
@@ -117,6 +120,7 @@ eng:
     you_will_start_to_add_your_first_data: 'The steps will allow you to import the following data:'
     zoom_on_map: Zoom on the map.
     welcome_to_your_farm: Welcome to your Ekylibre farm
+    welcomes_step: Welcome
     start_my_farm: Start my Ekylibre farm
     configuration_error: Configuration error
     configuration_error_text: A setup problem rises. We apologize for it.

@@ -86,6 +86,9 @@ add_routes do
         get :run_progress
       end
     end
+    resource :configurations do
+      get :run_progress
+    end
   end
   resource :hajimari, path: 'first-run', controller: :hajimari, only: [:show]
 end
