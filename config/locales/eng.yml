@@ -32,7 +32,7 @@ eng:
       edit: Import TelePAC file
     hajimari/validations:
       run: Initializing
-      show: Finalisation
+      show: Confirmation
       running: Configuration
     hajimari/welcomes:
       edit: Welcome to Ekylibre Startup Wizard
@@ -60,8 +60,8 @@ eng:
     cultivable_zones: Cultivable zones
     delete_an_existing_division: Delete an existing zone. Click the box to remove it.
     delete_shape: Delete form
-    draw_your_building_divisions: Draw your building areas. By default, a main area for your building is created.
-    draw_your_buildings: Draw your buildings, which you shall divide into area in the next step (click the star). 
+    draw_your_building_divisions: Draw your building areas (click the star to start drawing). By default, a main area for your building is created.
+    draw_your_buildings: Draw your buildings, which you shall divide into areas in the next step (click the star to start drawing). 
     floors_beta: "Beta version : floors can be defined but couldn't yet be used."
     draw_your_cultivable_zones: Draw the areas where you have crops (click the star to start drawing). These are deducted from your PAC if you imported it.
     edit_an_existing_division: Edit an existing zone. Drag a point to move, Ctrl + left click to remove it.
@@ -69,7 +69,7 @@ eng:
     equipment: Equipment
     equipment_name: Name of equipment
     equipment_type: Type of equipment
-    equipment_zone: Location
+    equipment_zone: Place
     file_imports: Import files
     import_zones_from_third_party_softwares: Import zones from third party software, the GeoJSON format GML and KML.
     imported_file: Your file has been imported

@@ -33,7 +33,7 @@ fra:
     hajimari/file_imports:
       edit: Import de fichiers
     hajimari/validations:
-      show: Finalisation
+      show: Confirmation
       run: En cours d'initialisation
       running: Configuration
   labels:
@@ -47,13 +47,14 @@ fra:
       bâtiment).
     born_at: Date de création
     buildings: Bâtiments
+    building_divisions_step: Découpage bâtiment
     cap_land_parcel_clusters: Îlots PAC
     cap_land_parcels: Parcelles PAC
     company: Société
     cultivable_zones: Zones cultivables
-    draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zone lors
-      de la prochaine étape (cliquez sur l’étoile pour dessiner votre polygone).
-    draw_your_building_divisions: Dessinez vos zones de bâtiments. Par défaut, une
+    draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zones lors
+      de la prochaine étape (cliquez sur l’étoile pour commencer à dessiner).
+    draw_your_building_divisions: Dessinez vos zones de bâtiments (cliquez sur l’étoile pour commencer à dessiner). Par défaut, une
       zone principale correspondant à votre bâtiment est créée.
     floors_beta: "Version Béta : les étages peuvent être définis mais ne sont pas encore utilisables."
     draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures
