@@ -91,11 +91,12 @@ eng:
     reference_cap_clusters: Islets reference CAP
     request_building_levels: Buildings levels
     congrat_steps_finished: Congratulations. You completed Startup wizard steps.
-    to_save_parameter: To save your parameters click
-    finish_the_setup:  “Finish setup”.
-    you_can_edit_param: You can yet modify your parameters by clicking
-    reset: “Previous”
-    or_in_step: or by clicking on a step of the progress bar above.
+    to_save_parameters_click_on_finish_setup_html: 'To save your parameters click &laquo;&nbsp;<strong>Finish setup</strong>&nbsp;&raquo;.'
+    to_edit_parameters_click_previous_html: "You can still modify your parameters by clicking &laquo;&nbsp;<strong>Previous</strong>&nbsp;&raquo;
+      or by clicking on a step of the progress bar above."
+    to_reset_parameters_click_reset_data_html: "You can also reset your parameters by clicking
+      &laquo;&nbsp;<strong class='reset'>Delete and start over</strong>&nbsp;&raquo;."
+    reset: Reset
     take_a_few_minute: This may take a few minutes
     reset_all_data: Delete and start over
     finish_setup: Finish setup

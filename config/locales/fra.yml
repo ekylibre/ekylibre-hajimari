@@ -65,14 +65,15 @@ fra:
     new_activity: Nouvelle activité
     ok: OK
     pacage_number: N° PACAGE
+    to_save_parameters_click_on_finish_setup_html: 'Pour enregistrer vos paramètres cliquez sur &laquo;&nbsp;<strong>Terminer la configuration</strong>&nbsp;&raquo;.'
+    to_edit_parameters_click_previous_html: "Vous pouvez encore modifier vos paramètres en cliquant sur &laquo;&nbsp;<strong>Précédent</strong>&nbsp;&raquo;
+      ou sur l'une des étapes de la barre d'avancement ci-dessus."
+    to_reset_parameters_click_reset_data_html: "Vous pouvez aussi réinitialiser vos paramètres en cliquant sur
+      &laquo;&nbsp;<strong class='reset'>Effacer et recommencer l'assistant</strong>&nbsp;&raquo;."
     congrat_steps_finished: Félicitations. Vous avez terminé les étapes de l’assistant de démarrage.
-    to_save_parameter: Pour enregistrer vos paramètres cliquez sur
-    finish_the_setup: “Terminer la configuration”.
-    you_can_edit_param: Vous pouvez encore modifier vos paramètres en cliquant sur
-    reset: "Réinitialiser"
-    or_in_step: ou sur une des étapes de la barre d’avancement en haut.
+    reset: Réinitialiser
     take_a_few_minute: Cette opération peut prendre quelques minutes
-    reset_all_data: Effacer et recommencer
+    reset_all_data: Effacer et recommencer l'assistant
     finish_setup: Terminer la configuration
     configuration_in_progress: Configuration de l'application en cours...
     building_divisions: Zones de bâtiment
