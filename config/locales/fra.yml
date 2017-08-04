@@ -146,11 +146,10 @@ fra:
     welcome_to_your_farm: Bienvenue dans votre ferme Ekylibre
     welcomes_step: Bienvenue
     start_my_farm: Démarrer ma ferme Ekylibre
-    configuration_error: Erreur de configuration
-    configuration_error_text: Un problème de configuration est survenu. Nous nous en excusons.
-      Notre service support a été alerté et vous contactera dans les 24h par le numéro de téléphone que vous avez donné à l'inscription ou par email.
-      Vous pouvez également avoir accès au support par chat en vous rendant sur
-    configuration_error_text_2: et en cliquant sur le bouton chat en bas à droite.
+    configuration_error: Un problème est survenu lors de la configuration !
+    configuration_error_text: Notre service support a été informé. Il prendra contact avec vous
+      par email ou téléphone dans les 24h.
+    configuration_error_text_2: Nous vous prions de nous excuser pour ce désagrément.
   notifications:
     messages:
       all_data_import_finished: Toutes vos données ont été importées

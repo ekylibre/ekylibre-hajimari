@@ -23,7 +23,6 @@ class Hajimari::ConfigurationsController < Hajimari::StepController
   end
 
   def run_progress
-    # render partial: 'import_errors'
     fetch_progress
     path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
     if File.exist?(path)

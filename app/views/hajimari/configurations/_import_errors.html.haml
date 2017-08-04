@@ -2,9 +2,8 @@
   .panel-body.text-center
     %h2.title-errors= :configuration_error.tl
     %p.error-message
-      = :configuration_error_text.tl
-      = link_to('ekylibre.com', 'http://ekylibre.com', target: :_blank)
-      = :configuration_error_text_2.tl
+      %p= :configuration_error_text.tl
+      %p= :configuration_error_text_2.tl
 
 %script
   $('#conf-running').hide()
