@@ -8,6 +8,10 @@ $.ajax({
     $('#map').html(data);
 
     $.loadVisualizations();
+    $("#change-telepac-btn").click(function () {
+      $(this).hide();
+      $("#change-telepac-form").show();
+    });
   },
   error: function(data){
     console.log('err');

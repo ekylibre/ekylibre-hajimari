@@ -153,6 +153,7 @@ fra:
     beware: Attention !
     welcome_to_your_farm_msg_1: "L'accès à votre ferme se fait à l'adresse :"
     welcome_to_your_farm_msg_2: Pensez à l'enregistrer dans vos favoris.
+    replace_telepac_file: Remplacer par un autre fichier
   notifications:
     messages:
       all_data_import_finished: Toutes vos données ont été importées

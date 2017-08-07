@@ -131,6 +131,7 @@ eng:
     beware: Beware !
     welcome_to_your_farm_msg_1: "Use the following address to directly access your farm :"
     welcome_to_your_farm_msg_2: Don't forget to bookmark it.
+    replace_telepac_file: Replace with another file
   notifications:
     messages:
       all_data_import_finished: All of your data was imported

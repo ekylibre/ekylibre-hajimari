@@ -8,6 +8,10 @@
   & > .step-breadcrumbs-step {
     padding: 0;
     position: relative;
+    &:last-child {
+      pointer-events: none;
+      cursor: default;
+    }
     & + .step-breadcrumbs-step {
     }
     .step-breadcrumbs-stepnum {
@@ -468,4 +472,13 @@
   color: $light-success-color;
   padding: 30px;
   font-size: 15px;
+}
+
+#change-telepac-form {
+  display: none;
+}
+
+#change-telepac-btn {
+  font-weight: bold;
+  cursor: pointer;
 }
