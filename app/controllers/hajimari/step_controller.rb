@@ -36,7 +36,7 @@ class Hajimari::StepController < Hajimari::BaseController
   end
 
   def effective_steps
-    steps[0..-2]
+    steps[0..-3]
   end
 
   def current_step

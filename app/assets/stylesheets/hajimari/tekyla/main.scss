@@ -127,6 +127,27 @@
   }
 }
 
+.step-progress-completed > .step-breadcrumbs-step {
+  pointer-events: none;
+  cursor: default;
+  & > .step-breadcrumbs-dot {
+    background: #DDD;
+    &:after {
+      border: none;
+    }
+  }
+  &.active > .step-breadcrumbs-dot {
+    &:after {
+      background: #b9b9b9;
+    }
+  }
+  & > .step-progress {
+    & > .step-progress-bar {
+      background: #DDD;
+    }
+  }
+}
+
 .body-zen {
 
   .no-gutter > div {
