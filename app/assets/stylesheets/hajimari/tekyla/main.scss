@@ -411,9 +411,9 @@
   font-size: 35px;
 }
 
-.title-errors {
+.title-finish {
   font-size: 20px;
-  padding: 10px;
+  padding: 20px;
 }
 
 .error-message {
@@ -434,4 +434,17 @@
   strong {
     vertical-align: baseline;
   }
+}
+
+.begin-farm-btn {
+  box-sizing: border-box;
+  height: 60px;
+  background: none !important;
+  border-bottom: none !important;
+}
+
+.farm-url {
+  color: $light-success-color;
+  padding: 30px;
+  font-size: 15px;
 }
