@@ -133,6 +133,7 @@ eng:
     welcome_to_your_farm_msg_2: Don't forget to bookmark it.
     replace_telepac_file: Replace with another file
     uploading_file: Uploading file...
+    go_back_to_first_step: Get back to first step
   notifications:
     messages:
       all_data_import_finished: All of your data was imported
