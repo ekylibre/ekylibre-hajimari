@@ -122,3 +122,9 @@ spa:
     messages:
       all_data_import_finished: Todos los datos han sido importados
       your_data_are_being_imported: Sus datos se importan
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: Aproveche nuestra <strong>formación
+          inicial gratuita</strong> .
+        take_an_appointment_with_an_instructor: Tomar una cita con un instructor

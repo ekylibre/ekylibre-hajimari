@@ -13,5 +13,6 @@
         = link_to(:reset_all_data.tl, { action: :destroy }, method: :delete, class: 'btn btn-block btn-danger', data: { confirm: :are_you_sure.tl })
 
   = form_actions do
+    = information_panel
     = link_to :previous.tl, previous_step_path, class: 'btn btn-default'
     = button_tag :finish_setup.tl, class: 'btn btn-primary'

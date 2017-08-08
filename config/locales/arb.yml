@@ -118,3 +118,9 @@ arb:
     messages:
       all_data_import_finished: وقد تم استيراد جميع البيانات
       your_data_are_being_imported: يتم استيراد البيانات الخاصة بك
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: الاستفادة من <strong>التدريب
+          الأولي مجانا</strong> .
+        take_an_appointment_with_an_instructor: أخذ موعد مع مدرب

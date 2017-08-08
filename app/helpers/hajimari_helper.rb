@@ -24,4 +24,8 @@ module HajimariHelper
   def file_slice_tag(options = {})
     render partial: 'file_slice', locals: options
   end
+
+  def information_panel
+    render 'information_panel'
+  end
 end
