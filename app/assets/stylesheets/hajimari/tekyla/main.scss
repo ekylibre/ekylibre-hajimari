@@ -486,3 +486,21 @@
 #uploading-msg {
   display: none;
 }
+
+.loader {
+  margin: 0 auto;
+  height: $wheel-size;
+  width: $wheel-size;
+  border: $wheel-thickness solid $wheel-base-color;
+  border: {
+    right-color: $wheel-wheel-color;
+    top-color: $wheel-wheel-color;
+    radius: 100%;
+  }
+  animation: spin $wheel-speed infinite linear;
+}
+
+@keyframes "spin" {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(359deg); }
+}
