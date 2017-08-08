@@ -106,3 +106,8 @@ jpn:
     messages:
       all_data_import_finished: すべてのデータがインポートされました
       your_data_are_being_imported: あなたのデータはインポートされています
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: 私たちの<strong>無料初期トレーニングを</strong>活用してください。
+        take_an_appointment_with_an_instructor: インストラクターとのアポイントメントを取る
