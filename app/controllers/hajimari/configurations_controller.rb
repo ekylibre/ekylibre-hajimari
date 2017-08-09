@@ -18,29 +18,28 @@
 
 class Hajimari::ConfigurationsController < Hajimari::StepController
   def show
-    fetch_progress
-    @value = @progress.value.round(2) if @progress
+    @value = fetch_progress_value
   end
 
   def run_progress
-    fetch_progress
     path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
     if File.exist?(path)
       render partial: 'import_errors'
       FileUtils.rm_rf path
     else
-      if @progress
-        @value = @progress.value
-        render partial: 'progress', locals: { value: @value.round(2) }
-      elsif Preference.get('first_run.executed').value || false
-        render partial: 'import_finish', locals: { value: 100 }
-      else
-        render partial: 'progress', locals: { value: 0 }
-      end
+      value = fetch_progress_value
+      render partial: 'progress', locals: { value: value.round(2) }
     end
   end
 
-  def fetch_progress
+  def fetch_progress_value
     @progress = Progress.fetch('first_run')
+    if @progress
+      @progress.value
+    elsif Preference.get('first_run.executed').value || false
+      100
+    else
+      0
+    end
   end
 end

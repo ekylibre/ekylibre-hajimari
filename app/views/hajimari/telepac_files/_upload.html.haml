@@ -13,7 +13,7 @@
           = render partial: 'map', locals: {onload: onload}
     .panel.panel-default#telepac-upload
       .panel-body
-        %p#change-telepac-btn= :replace_telepac_file.tl
+        %p= link_to(:replace_telepac_file.tl, '#', id: 'change-telepac-btn')
         .control-group#change-telepac-form
           = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
           .controls

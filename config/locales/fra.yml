@@ -156,6 +156,7 @@ fra:
     replace_telepac_file: Remplacer par un autre fichier
     uploading_file: Fichier en cours d'importation...
     go_back_to_first_step: Retourner à la première étape
+    configurations_step: Configuration
   notifications:
     messages:
       all_data_import_finished: Toutes vos données ont été importées

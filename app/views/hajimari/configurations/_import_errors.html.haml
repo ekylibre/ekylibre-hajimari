@@ -1,11 +1,10 @@
 .panel.panel-default
-  .panel-body.text-center
+  .panel-body.finish-setup.padded-body.text-center
     %i.picto.picto-warning
     %h2.title-finish= :configuration_error.tl
     %p.error-message
       %p= :configuration_error_text.tl
       %p= :configuration_error_text_2.tl
-      %p= link_to :go_back_to_first_step.tl, edit_hajimari_welcome_path
 
 %script
   $('#conf-running').hide()

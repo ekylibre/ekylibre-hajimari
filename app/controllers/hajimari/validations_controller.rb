@@ -21,7 +21,6 @@ class Hajimari::ValidationsController < Hajimari::StepController
 
   def run
     Hajimari::FirstRunJob.perform_later(Hajimari.root.to_s)
-    notify_success :your_data_are_being_imported
     redirect_to controller: 'configurations', action: :show
   end
 

@@ -219,6 +219,14 @@
     }
   }
 
+  .padded-body {
+    .info {
+      @include is-icon;
+      @include use-icon(info-circle);
+      color: $base-color;
+    }
+  }
+
   .help-zone {
     margin-bottom: $zen-help-zone-margin;
     margin-top: $zen-help-zone-margin;
@@ -437,14 +445,18 @@
 }
 
 .title-finish {
-  font-size: 20px;
-  padding: 20px;
+  font-size: 30px;
+  padding: 30px 0px;
 }
 
 .error-message {
   a {
     vertical-align: baseline;
   }
+}
+
+.picto-warning {
+  color: $caution-color;
 }
 
 .finish_setup {
@@ -456,6 +468,10 @@
 }
 
 .finish-setup {
+  p, strong {
+    font-size: 20px;
+    line-height: 40px;
+  }
   strong {
     vertical-align: baseline;
   }
@@ -471,20 +487,22 @@
 .farm-url {
   color: $light-success-color;
   padding: 30px;
-  font-size: 15px;
+  font-size: 30px !important;
 }
 
 #change-telepac-form {
   display: none;
 }
 
-#change-telepac-btn {
-  font-weight: bold;
-  cursor: pointer;
-}
-
 #uploading-msg {
   display: none;
+}
+
+.padded-body {
+  p, h2 {
+    margin: 0% 10%;
+  }
+  padding: 50px 15px !important;
 }
 
 .loader {

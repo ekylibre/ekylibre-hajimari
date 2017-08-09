@@ -5,11 +5,14 @@ module Hajimari
     TIMEOUT = 3000
 
     def perform(path)
+      generate_imports_folder
       tenant = Ekylibre::Tenant.current
       @threads = {}
       @threads[:import] = Thread.new { Ekylibre::Tenant.switch(tenant) { import(path) } }
       @threads[:monitor] = Thread.new { Ekylibre::Tenant.switch(tenant) { monitor } }
       @threads.values.each(&:join)
+    ensure
+      @threads.values.each(&:terminate)
     end
 
     private
@@ -64,6 +67,11 @@ module Hajimari
       path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
       FileUtils.mkdir_p(path.dirname)
       File.write(path, 'generation_of_import_is_to_long')
+    end
+
+    def generate_imports_folder
+      path = Ekylibre::Tenant.private_directory.join('tmp', 'imports')
+      FileUtils.mkdir_p(path)
     end
   end
 end

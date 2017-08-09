@@ -1,17 +1,14 @@
-/ .progress
-/   .progress-bar.progress-bar-striped.active{role: "progressbar", 'aria-valuenow': "#{value}", 'aria-valuemin': 0, 'aria-valuemax': 100, style: "width:#{value}%"}
-/     = "#{value}%"
+- main_title(:welcome_to_your_farm.tl)
 
 .panel.panel-default
-  .panel-body.text-center
-    %h2.title-welcome= :welcome_to_your_farm.tl
+  .panel-body.text-center.finish-setup.padded-body
     %h2.title-finish= :beware.tl
     %p= :welcome_to_your_farm_msg_1.tl
     %p.farm-url= "https://#{request.subdomain}.ekylibre.farm"
     %p= :welcome_to_your_farm_msg_2.tl
 
 .begin-farm-btn.form-actions
-  = link_to(:start_my_farm.tl, backend_root_url, class: 'btn btn-primary')
+  = link_to(:start_my_farm.tl, backend_root_url, class: 'btn btn-primary', data: { no_turbolink: true })
 
 %script
   $('#conf-running').hide()
