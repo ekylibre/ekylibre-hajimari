@@ -1,20 +1,4 @@
 - step_breadcrumbs_tag
-
-/ - if @value == 100
-/   - main_title(:welcome_to_your_farm.tl)
-
-/   .panel.panel-default
-/     .panel-body.text-center.finish-setup.padded-body
-/       %h2.title-finish= :beware.tl
-/       %p= :welcome_to_your_farm_msg_1.tl
-/       %p.farm-url= "https://#{request.subdomain}.ekylibre.farm"
-/       %p= :welcome_to_your_farm_msg_2.tl
-
-/   .begin-farm-btn.form-actions
-/     = link_to(:start_my_farm.tl, backend_root_url, class: 'btn btn-primary')
-
-
-/ - else
 .form-fields
   .panel.panel-default#conf-running
     .panel-body.text-center
