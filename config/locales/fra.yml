@@ -56,7 +56,7 @@ fra:
       de la prochaine étape (cliquez sur l’étoile pour commencer à dessiner).
     draw_your_building_divisions: Dessinez vos zones de bâtiments (cliquez sur l’étoile pour commencer à dessiner). Par défaut, une
       zone principale correspondant à votre bâtiment est créée.
-    floors_beta: "Version Béta : les étages peuvent être définis mais ne sont pas encore utilisables."
+    floors_beta: "Version expérimentale : les étages peuvent être définis mais ne sont pas encore utilisables."
     draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures
       (cliquez sur l’étoile pour commencer à dessiner). Celles-ci sont déjà déduites
       de votre PAC si vous l’avez importée au préalable.

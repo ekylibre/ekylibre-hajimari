@@ -62,7 +62,7 @@ eng:
     delete_shape: Delete form
     draw_your_building_divisions: Draw your building areas (click the star to start drawing). By default, a main area for your building is created.
     draw_your_buildings: Draw your buildings, which you shall divide into areas in the next step (click the star to start drawing). 
-    floors_beta: "Beta version : floors can be defined but couldn't yet be used."
+    floors_beta: "Test version : floors can be defined but can't be used yet."
     draw_your_cultivable_zones: Draw the areas where you have crops (click the star to start drawing). These are deducted from your PAC if you imported it.
     edit_an_existing_division: Edit an existing zone. Drag a point to move, Ctrl + left click to remove it.
     edited_cap_clusters: Islands modified PAC
