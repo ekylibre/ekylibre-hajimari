@@ -219,12 +219,22 @@
     }
   }
 
-  .padded-body {
-    .info {
-      @include is-icon;
-      @include use-icon(info-circle);
-      color: $base-color;
-    }
+  // .padded-body {
+  //   .info {
+  //     @include is-icon;
+  //     @include use-icon(info-circle);
+  //     color: $base-color;
+  //   }
+  // }
+
+  .progress {
+    height: 35px;
+    margin: 10% 5% 5% 5%;
+  }
+
+  .progress-bar {
+    font-size: 25px;
+    line-height: 30px;
   }
 
   .help-zone {

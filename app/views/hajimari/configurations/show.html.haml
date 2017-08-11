@@ -1,13 +1,18 @@
 - step_breadcrumbs_tag
-.form-fields
-  .panel.panel-default#conf-running
-    .panel-body.text-center
-      %strong= :configuration_in_progress.tl
-      %br
-      = :take_a_few_minute.tl
 
 - if @value == 100
   = render 'hajimari/configurations/import_finish'
+
 - else
-  = render 'hajimari/configurations/progress', value: @value
+
+  .form-fields
+    .panel.panel-default#conf-running
+      .panel-body.text-center.finish-setup.padded-body
+        %h2.title-finish.strong= :configuration_in_progress.tl
+        %p= :take_a_few_minute.tl
+
+        = render 'hajimari/configurations/progress', value: @value
+
+
+
 

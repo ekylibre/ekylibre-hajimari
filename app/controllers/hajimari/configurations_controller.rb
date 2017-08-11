@@ -28,7 +28,7 @@ class Hajimari::ConfigurationsController < Hajimari::StepController
       FileUtils.rm_rf path
     else
       value = fetch_progress_value
-      render partial: 'progress', locals: { value: value.round(2) }
+      render partial: 'progress', locals: { value: value.round }
     end
   end
 
