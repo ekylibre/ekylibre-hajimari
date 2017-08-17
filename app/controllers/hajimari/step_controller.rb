@@ -22,7 +22,7 @@ class Hajimari::StepController < Hajimari::BaseController
              buildings building_divisions equipments
              validations configurations].freeze # , :storages, :cap_land_parcel_clusters, :cap_land_parcels,
 
-  FRANCE_WITH_DOM = %i[fr gf gp mq re yt]
+  FRANCE_WITH_DOM = %i[fr gf gp mq re yt].freeze
 
   helper_method :first_step_path, :next_step_path, :previous_step_path,
                 :steps, :effective_steps, :current_step_index, :human_step_name

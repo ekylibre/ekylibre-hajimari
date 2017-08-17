@@ -16,30 +16,32 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::ConfigurationsController < Hajimari::StepController
-  def show
-    @value = fetch_progress_value
-  end
-
-  def run_progress
-    path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
-    if File.exist?(path)
-      render partial: 'import_errors'
-      FileUtils.rm_rf path
-    else
-      value = fetch_progress_value
-      render partial: 'progress', locals: { value: value.round }
+module Hajimari
+  class ConfigurationsController < Hajimari::StepController
+    def show
+      @value = fetch_progress_value
     end
-  end
 
-  def fetch_progress_value
-    @progress = Progress.fetch('first_run')
-    if @progress
-      @progress.value
-    elsif Preference.get('first_run.executed').value || false
-      100
-    else
-      0
+    def run_progress
+      path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
+      if File.exist?(path)
+        render partial: 'import_errors'
+        FileUtils.rm_rf path
+      else
+        value = fetch_progress_value
+        render partial: 'progress', locals: { value: value.round }
+      end
+    end
+
+    def fetch_progress_value
+      @progress = Progress.fetch('first_run')
+      if @progress
+        @progress.value
+      elsif Preference.get('first_run.executed').value || false
+        100
+      else
+        0
+      end
     end
   end
 end

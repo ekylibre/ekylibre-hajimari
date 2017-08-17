@@ -33,7 +33,6 @@ module Hajimari
 
     def monitor
       value = 0
-      puts "monitor"
       stop = false
       path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.monitor')
       File.write(path, "#{Time.now}, #{value}; ")
