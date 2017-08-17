@@ -11,14 +11,33 @@
       .panel-body.stuck
         #map
           = render partial: 'map', locals: {onload: onload}
+    .panel.panel-default#telepac-upload
+      .panel-body
+        %p= link_to(:replace_telepac_file.tl, '#', id: 'change-telepac-btn')
+        .control-group#change-telepac-form
+          = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+          .controls
+            = file_field_tag 'telepac_file', accept: 'text/xml'
+
   - else
     .alert.alert-danger
       %span= :the_file_is_invalid.tl
+    .panel.panel-default#telepac-upload
+      .panel-body
+        .control-group
+          = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+          .controls
+            = file_field_tag 'telepac_file', accept: 'text/xml'
 
-.panel.panel-default
+- else
+  .panel.panel-default#telepac-upload
+    .panel-body
+      .control-group
+        = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+        .controls
+          = file_field_tag 'telepac_file', accept: 'text/xml'
+
+.panel.panel-default#uploading-msg
   .panel-body
-    .control-group
-      = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
-      .controls
-        = file_field_tag 'telepac_file', accept: 'text/xml'
-
+    %span= :uploading_file.tl
+    .loader

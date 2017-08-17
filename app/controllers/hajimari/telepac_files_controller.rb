@@ -24,6 +24,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def edit
+    @france_with_dom_array = FRANCE_WITH_DOM
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
   end
 

@@ -7,23 +7,25 @@ fra:
     hajimari:
       show: Assistant import initial
     hajimari/welcomes:
-      edit: Bienvenue dans l'assistant de démarrage
+      edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
     hajimari/global_settings:
       edit: Paramètres généraux
     hajimari/activities:
       edit: Activités de l'exploitation
     hajimari/telepac_files:
-      edit: Import Déclaration TéléPAC
+      edit: Import Déclaration TelePAC
     hajimari/cap_land_parcel_clusters:
       edit: Îlots PAC
     hajimari/cap_land_parcels:
       edit: Parcelles PAC
+    hajimari/configurations:
+      show: Configuration
     hajimari/cultivable_zones:
       edit: Zones cultivables
     hajimari/buildings:
       edit: Bâtiments
     hajimari/building_divisions:
-      edit: Zones de bâtiment
+      edit: Découpage de bâtiment
     hajimari/storages:
       edit: Silos et cuves
     hajimari/equipments:
@@ -31,8 +33,9 @@ fra:
     hajimari/file_imports:
       edit: Import de fichiers
     hajimari/validations:
-      show: Finalisation
+      show: Confirmation
       run: En cours d'initialisation
+      running: Configuration
   labels:
     activity_family: Famille d'activités
     activity_name: Activité
@@ -44,22 +47,35 @@ fra:
       bâtiment).
     born_at: Date de création
     buildings: Bâtiments
+    building_divisions_step: Découpage bâtiment
     cap_land_parcel_clusters: Îlots PAC
     cap_land_parcels: Parcelles PAC
     company: Société
     cultivable_zones: Zones cultivables
-    draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zone lors de
-      la prochaine étape.
-    draw_your_building_divisions: Dessinez vos zones de bâtiments. Par défaut, une
+    draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zones lors
+      de la prochaine étape (cliquez sur l’étoile pour commencer à dessiner).
+    draw_your_building_divisions: Dessinez vos zones de bâtiments (cliquez sur l’étoile pour commencer à dessiner). Par défaut, une
       zone principale correspondant à votre bâtiment est créée.
-    draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures.
-      Celles-ci sont déduites de votre import PAC le cas échéant.
+    floors_beta: "Version expérimentale : les étages peuvent être définis mais ne sont pas encore utilisables."
+    draw_your_cultivable_zones: Dessinez les zones sur lesquelles vous avez des cultures
+      (cliquez sur l’étoile pour commencer à dessiner). Celles-ci sont déjà déduites
+      de votre PAC si vous l’avez importée au préalable.
     imported_file: Votre fichier a été importé
     missing: Manquant
     new_activity: Nouvelle activité
     ok: OK
     pacage_number: N° PACAGE
-    reset_all_data: Effacer et recommencer
+    to_save_parameters_click_on_finish_setup_html: 'Pour enregistrer vos paramètres cliquez sur &laquo;&nbsp;<strong>Terminer la configuration</strong>&nbsp;&raquo;.'
+    to_edit_parameters_click_previous_html: "Vous pouvez encore modifier vos paramètres en cliquant sur &laquo;&nbsp;<strong>Précédent</strong>&nbsp;&raquo;
+      ou sur l'une des étapes de la barre d'avancement ci-dessus."
+    to_reset_parameters_click_reset_data_html: "Vous pouvez aussi réinitialiser vos paramètres en cliquant sur
+      &laquo;&nbsp;<strong class='reset'>Effacer et recommencer l'assistant</strong>&nbsp;&raquo;."
+    congrat_steps_finished: Félicitations. Vous avez terminé les étapes de l’assistant de démarrage.
+    reset: Réinitialiser
+    take_a_few_minute: Cette opération peut prendre quelques minutes
+    reset_all_data: Effacer et recommencer l'assistant
+    finish_setup: Terminer la configuration
+    configuration_in_progress: Configuration de l'application en cours...
     building_divisions: Zones de bâtiment
     storages: Silos et cuves
     equipments: Équipements
@@ -93,11 +109,15 @@ fra:
       pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer
       ce message en cliquant sur suivant.
     new_equipment: Nouvel équipement
-    retrieve_my_telepac_file: Récupérer mon fichier TéléPAC.
+    retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
     short_level_label: Niv.
-    telepac_files: Import TéléPAC
-    telepac_upload_your_xml_file: Vous pouvez importer votre déclaration au format
-      XML que vous aurez préalablement exportée sur TéléPAC.
+    telepac_files_step: TelePAC
+    telepac_files: Import TelePAC
+    telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant importer plus simplement votre parcellaire
+      à l’aide de votre fichier TelePAC 2017. Sinon, vous pourrez
+      importer un fichier cartographique et / ou dessiner votre parcellaire plus tard.
+    import_pac_only_for_france: "Attention : Le service TelePAC n’est disponible que
+      pour les exploitations situées en France."
     the_file_is_invalid: Le fichier n'est pas valide !
     unzoom_map: Dézoomer la carte.
     uploaded_file: Fichier importé
@@ -123,6 +143,20 @@ fra:
       les données suivantes :'
     welcome_on_first_run_wizard: Bienvenue sur l'assistant de démarrage
     zoom_on_map: Zoomer sur la carte.
+    welcome_to_your_farm: Bienvenue dans votre ferme Ekylibre
+    welcomes_step: Bienvenue
+    start_my_farm: Démarrer ma ferme Ekylibre
+    configuration_error: Un problème est survenu lors de la configuration !
+    configuration_error_text: Notre service support a été informé. Il prendra contact avec vous
+      par email ou téléphone dans les 24h.
+    configuration_error_text_2: Nous vous prions de nous excuser pour ce désagrément.
+    beware: Attention !
+    welcome_to_your_farm_msg_1: "L'accès à votre ferme se fait à l'adresse :"
+    welcome_to_your_farm_msg_2: Pensez à l'enregistrer dans vos favoris.
+    replace_telepac_file: Remplacer par un autre fichier
+    uploading_file: Fichier en cours d'importation...
+    go_back_to_first_step: Retourner à la première étape
+    configurations_step: Configuration
   notifications:
     messages:
       all_data_import_finished: Toutes vos données ont été importées
