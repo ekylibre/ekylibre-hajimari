@@ -1,7 +1,7 @@
 author 'Nicolas Procureur <nprocureur@ekylibre.com>, Brice Texier <brice@ekylibre.com>'
 
 name 'hajimari'
-version '0.9.1'
+version '0.10.0'
 app '>= 1.1.0', '< 3.0.0'
 
 add_theme_stylesheet '*', 'hajimari/tekyla/variables'
