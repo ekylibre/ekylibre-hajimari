@@ -33,6 +33,8 @@ module Hajimari
       end
     end
 
+    protected
+
     def fetch_progress_value
       @progress = Progress.fetch('first_run')
       if @progress
