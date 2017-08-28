@@ -13,6 +13,7 @@ cmn:
     hajimari/validations:
       show: 定稿
       run: 初始化
+      running: 组态
     hajimari/building_divisions:
       edit: 建筑面积
     hajimari/buildings:
@@ -33,6 +34,8 @@ cmn:
       edit: 进口申报TELEPAC
     hajimari/welcomes:
       edit: 欢迎启动向导
+    hajimari/configurations:
+      show: 建立
   labels:
     activity_family: 家庭活动
     company: 公司
@@ -103,6 +106,30 @@ cmn:
     you_are_ready_to_start: 您将通过步骤轻松地配置您的操作指导。你可以回去或通过位于舞台的标题上方的进度条跳过。最后，你就可以开始使用情况良好的软件。
     zoom_on_map: 缩放地图上。
     born_at: 在创建
+    floors_beta: 测试版本：楼层可以定义，但不能使用。
+    congrat_steps_finished: 恭喜。您完成了启动向导步骤。
+    to_save_parameters_click_on_finish_setup_html: 要保存参数，请点击« <strong>完成设置</strong>
+      »。
+    to_edit_parameters_click_previous_html: 您仍然可以通过单击« <strong>上一页</strong> »或单击上述进度条的步骤来修改参数。
+    to_reset_parameters_click_reset_data_html: 您还可以通过单击« <strong class='reset'>删除并重新开始</strong>
+      »重置参数。
+    reset: 重启
+    take_a_few_minute: 这可能需要几分钟的时间
+    finish_setup: 完成设置
+    configuration_in_progress: 应用程序设置运行
+    import_pac_only_for_france: 警告：TelePAC服务仅适用于位于法国的农场。
+    welcome_to_your_farm: 欢迎来到您的Ekylibre农场
+    welcomes_step: 欢迎
+    start_my_farm: 开始我的Ekylibre农场
+    configuration_error: 安装过程中发生错误
+    configuration_error_text: 设置问题上升。我们为此道歉。我们的支持服务已通知。它将通过您在注册或电子邮件中提供的电话号码与您联系您也可以访问聊天支持
+    configuration_error_text_2: 并点击右下角的聊天按钮。
+    beware: 谨防 ！
+    welcome_to_your_farm_msg_1: 使用以下地址直接访问您的服务器场：
+    welcome_to_your_farm_msg_2: 别忘了把它加入书签。
+    replace_telepac_file: 替换为另一个文件
+    uploading_file: 正在上传文件...
+    go_back_to_first_step: 回到第一步
   notifications:
     messages:
       all_data_import_finished: 所有的数据已导入

@@ -13,6 +13,7 @@ ita:
     hajimari/validations:
       show: finalizzazione
       run: L’inizializzazione
+      running: Configurazione
     hajimari/building_divisions:
       edit: aree edificabili
     hajimari/buildings:
@@ -33,6 +34,8 @@ ita:
       edit: Importa Dichiarazione Telepac
     hajimari/welcomes:
       edit: Benvenuti nella procedura guidata di avvio
+    hajimari/configurations:
+      show: Impostare
   labels:
     activity_family: famiglia Attività
     company: Società
@@ -120,6 +123,39 @@ ita:
       grado di iniziare a utilizzare il software in buone condizioni.
     zoom_on_map: Zoom sulla mappa.
     born_at: Creato in
+    floors_beta: 'Versione di prova: i pavimenti possono essere definiti ma non possono
+      essere utilizzati ancora.'
+    congrat_steps_finished: Complimenti. Hai completato i passaggi guidati di avvio.
+    to_save_parameters_click_on_finish_setup_html: Per salvare i propri parametri,
+      fare clic su &quot; <strong>Fine della configurazione</strong> &quot;.
+    to_edit_parameters_click_previous_html: È ancora possibile modificare i parametri
+      facendo clic su « <strong>Precedente</strong> » oppure facendo clic su un punto
+      della barra di avanzamento sopra.
+    to_reset_parameters_click_reset_data_html: È anche possibile reimpostare i parametri
+      facendo clic su &quot; <strong class='reset'>Elimina e ricominciare</strong>
+      &quot;.
+    take_a_few_minute: Questo potrebbe richiedere alcuni minuti
+    finish_setup: Impostazione finale
+    configuration_in_progress: Impostazione dell’esecuzione ...
+    telepac_files_step: Telepac
+    import_pac_only_for_france: 'Attenzione: il servizio TelePAC è disponibile solo
+      per aziende agricole situate in Francia.'
+    welcome_to_your_farm: Benvenuti nella tua fattoria Ekylibre
+    welcomes_step: Benvenuto
+    start_my_farm: Inizia la mia fattoria Ekylibre
+    configuration_error: Qualcosa è andato storto durante l’installazione!
+    configuration_error_text: Un problema di installazione aumenta. Ci scusiamo per
+      questo. Il nostro servizio di supporto è stato informato. Ti contatterà entro
+      24 dal numero di telefono che ti dà al momento della registrazione o tramite
+      e-mail È anche possibile accedere al supporto chat visitando
+    configuration_error_text_2: E cliccando sul pulsante chat in basso a destra.
+    beware: Attenzione!
+    welcome_to_your_farm_msg_1: 'Utilizza il seguente indirizzo per accedere direttamente
+      alla tua azienda:'
+    welcome_to_your_farm_msg_2: Non dimenticare di segnalibro.
+    replace_telepac_file: Sostituire con un altro file
+    uploading_file: Caricamento di file ...
+    go_back_to_first_step: Tornate al primo passo
   notifications:
     messages:
       all_data_import_finished: Tutti i dati sono stati importati

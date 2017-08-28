@@ -13,6 +13,7 @@ por:
     hajimari/validations:
       show: Finalização
       run: Inicializar
+      running: Configuração
     hajimari/building_divisions:
       edit: Áreas de edifícios
     hajimari/buildings:
@@ -33,6 +34,8 @@ por:
       edit: Declaração de Importação TELEPAC
     hajimari/welcomes:
       edit: Bem-vindo ao Assistente de Inicialização
+    hajimari/configurations:
+      show: Configuração
   labels:
     activity_family: Família atividade
     company: Companhia
@@ -117,6 +120,39 @@ por:
       em boas condições.
     zoom_on_map: Zoom no mapa.
     born_at: Criado em
+    floors_beta: 'Versão de teste: os pisos podem ser definidos, mas ainda não podem
+      ser usados.'
+    congrat_steps_finished: Parabéns. Você concluiu as etapas do assistente de inicialização.
+    to_save_parameters_click_on_finish_setup_html: Para salvar seus parâmetros, clique
+      em &quot; <strong>Concluir configuração</strong> &quot;.
+    to_edit_parameters_click_previous_html: Você ainda pode modificar seus parâmetros
+      clicando em &quot; <strong>Anterior</strong> &quot; ou clicando em uma etapa
+      da barra de progresso acima.
+    to_reset_parameters_click_reset_data_html: Você também pode redefinir seus parâmetros
+      clicando em &quot; <strong class='reset'>Apagar e começar de novo</strong> &quot;.
+    reset: Restabelecer
+    take_a_few_minute: Isso pode levar alguns minutos
+    finish_setup: Concluir a configuração
+    configuration_in_progress: Configuração de aplicativo executando ...
+    import_pac_only_for_france: 'Aviso: o serviço TelePAC só está disponível para
+      fazendas localizadas na França.'
+    welcome_to_your_farm: Bem-vindo à sua fazenda Ekylibre
+    welcomes_step: Bem vinda
+    start_my_farm: Comece minha fazenda Ekylibre
+    configuration_error: Algo deu errado durante a configuração!
+    configuration_error_text: Ocorre um problema de configuração. Pedimos desculpas
+      por isso. Nosso serviço de suporte foi informado. Ele entrará em contato com
+      você dentro de 24 pelo número de telefone que você dá no momento da inscrição
+      ou por e-mail Você também pode acessar o suporte de bate-papo visitando
+    configuration_error_text_2: E clicando no botão de bate-papo no canto inferior
+      direito.
+    beware: Cuidado!
+    welcome_to_your_farm_msg_1: 'Use o seguinte endereço para acessar diretamente
+      sua fazenda:'
+    welcome_to_your_farm_msg_2: Não se esqueça de marcar.
+    replace_telepac_file: Substitua por outro arquivo
+    uploading_file: Carregando o arquivo ...
+    go_back_to_first_step: Volte para o primeiro passo
   notifications:
     messages:
       all_data_import_finished: Todos os dados foram importados

@@ -13,6 +13,7 @@ arb:
     hajimari/validations:
       show: الانتهاء
       run: تهيئة
+      running: ترتيب
     hajimari/building_divisions:
       edit: بناء المناطق
     hajimari/buildings:
@@ -33,6 +34,8 @@ arb:
       edit: استيراد إعلان TELEPAC
     hajimari/welcomes:
       edit: مرحبا بك في معالج بدء التشغيل
+    hajimari/configurations:
+      show: اقامة
   labels:
     activity_family: أسرة النشاط
     company: شركة
@@ -114,6 +117,35 @@ arb:
       المرحلة. في النهاية، سوف تكون قادرة على البدء في استخدام البرنامج في ظروف جيدة.
     zoom_on_map: التكبير على الخريطة.
     born_at: أنشئت في
+    floors_beta: 'نسخة اختبار: يمكن تعريف الأرضيات ولكن لا يمكن استخدامها حتى الآن.'
+    congrat_steps_finished: تهانينا. لقد أكملت خطوات معالج بدء التشغيل.
+    to_save_parameters_click_on_finish_setup_html: لحفظ المعلمات الخاصة بك انقر فوق
+      &quot; <strong>إنهاء الإعداد</strong> ».
+    to_edit_parameters_click_previous_html: لا يزال بإمكانك تعديل المعلمات الخاصة
+      بك عن طريق النقر « <strong>السابق</strong> » أو عن طريق النقر على خطوة من شريط
+      التقدم أعلاه.
+    to_reset_parameters_click_reset_data_html: يمكنك أيضا إعادة تعيين المعلمات الخاصة
+      بك عن طريق النقر « <strong class='reset'>حذف والبدء من جديد</strong> ».
+    reset: إعادة تعيين
+    take_a_few_minute: قد يستغرق هذا بضع دقائق
+    finish_setup: إنهاء الإعداد
+    configuration_in_progress: جار تشغيل إعداد التطبيق ...
+    import_pac_only_for_france: 'تحذير: خدمة تيليباك متاحة فقط للمزارع الموجودة في
+      فرنسا.'
+    welcome_to_your_farm: مرحبا بكم في مزرعة إكيليبر الخاص بك
+    welcomes_step: أهلا بك
+    start_my_farm: بدء بلدي إكيليبر المزرعة
+    configuration_error: حدث خطأ أثناء الإعداد!
+    configuration_error_text: ترتفع مشكلة الإعداد. نعتذر عن ذلك. وقد تم إبلاغ خدمة
+      الدعم لدينا. وسوف نتصل بك في غضون 24 عن طريق رقم الهاتف الذي تعطيه في الاشتراك
+      أو عن طريق البريد الإلكتروني يمكنك أيضا الوصول إلى دعم الدردشة من خلال زيارة
+    configuration_error_text_2: والنقر على زر الدردشة في أسفل اليمين.
+    beware: حذار!
+    welcome_to_your_farm_msg_1: 'استخدم العنوان التالي للوصول مباشرة إلى مزرعتك:'
+    welcome_to_your_farm_msg_2: لا ننسى أن المرجعية عليه.
+    replace_telepac_file: استبدل بملف آخر
+    uploading_file: جار تحميل الملف ...
+    go_back_to_first_step: ارجع إلى الخطوة الأولى
   notifications:
     messages:
       all_data_import_finished: وقد تم استيراد جميع البيانات

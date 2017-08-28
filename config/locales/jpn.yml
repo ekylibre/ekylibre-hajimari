@@ -13,6 +13,7 @@ jpn:
     hajimari/validations:
       show: ファイナライズ
       run: 初期化
+      running: 構成
     hajimari/building_divisions:
       edit: 建築分野
     hajimari/buildings:
@@ -33,6 +34,8 @@ jpn:
       edit: インポート宣言TELEPAC
     hajimari/welcomes:
       edit: スタートアップウィザードへようこそ
+    hajimari/configurations:
+      show: セットアップ
   labels:
     activity_family: 活動家
     company: 会社
@@ -102,6 +105,31 @@ jpn:
     you_are_ready_to_start: あなたは簡単に自分の動作を設定するための手順を通って案内されます。あなたが戻っやステージのタイトルの上に位置するプログレスバーを介して前方にスキップすることができます。最後に、あなたは良い条件でのソフトウェアの使用を開始することができるようになります。
     zoom_on_map: 地図上で拡大します。
     born_at: で作成されました
+    floors_beta: テストバージョン：フロアは定義できますが、まだ使用することはできません。
+    congrat_steps_finished: おめでとうございます。スタートアップウィザードの手順を完了しました。
+    to_save_parameters_click_on_finish_setup_html: パラメータを保存するには、« <strong>設定終了</strong>
+      »をクリックします。
+    to_edit_parameters_click_previous_html: "« <strong>前</strong> »をクリックするか、上の進捗バーのステップをクリックしてパラメータを変更することができます。"
+    to_reset_parameters_click_reset_data_html: また、« <strong class='reset'>Delete and
+      start over</strong> »をクリックしてパラメータをリセットすることもできます。
+    reset: リセット
+    take_a_few_minute: これには数分かかる場合があります
+    finish_setup: 設定を完了する
+    configuration_in_progress: アプリケーション設定の実行中...
+    import_pac_only_for_france: 警告：TelePACサービスは、フランスにあるファームでのみ利用できます。
+    welcome_to_your_farm: あなたのEkylibreファームへようこそ
+    welcomes_step: ようこそ
+    start_my_farm: 私のEkylibre農場を始める
+    configuration_error: セットアップ中に何か問題が発生しました。
+    configuration_error_text: セットアップの問題が発生します。我々はそれをお詫び申し上げます。私たちのサポートサービスは情報提供を受けています。
+      24時間以内に、お申し込み時またはメールでご連絡させていただきます。チャットサポートにアクセスするには、下記のをご覧ください。
+    configuration_error_text_2: 右下のチャットボタンをクリックします。
+    beware: 注意してください！
+    welcome_to_your_farm_msg_1: ファームに直接アクセスするには、次のアドレスを使用します。
+    welcome_to_your_farm_msg_2: それをブックマークすることを忘れないでください。
+    replace_telepac_file: 別のファイルと置き換える
+    uploading_file: ファイルをアップロード中...
+    go_back_to_first_step: 最初のステップに戻る
   notifications:
     messages:
       all_data_import_finished: すべてのデータがインポートされました
