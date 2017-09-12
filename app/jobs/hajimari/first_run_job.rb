@@ -29,6 +29,7 @@ module Hajimari
         raise e
       end
       User.notify_administrators(:all_data_import_finished, {}, level: :success)
+      @threads[:monitor].exit
     end
 
     def monitor
