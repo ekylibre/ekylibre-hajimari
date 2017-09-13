@@ -25,7 +25,7 @@ fra:
     hajimari/buildings:
       edit: Bâtiments
     hajimari/building_divisions:
-      edit: Découpage de bâtiment
+      edit: Découpage de bâtiments
     hajimari/storages:
       edit: Silos et cuves
     hajimari/equipments:
@@ -47,7 +47,7 @@ fra:
       bâtiment).
     born_at: Date de création
     buildings: Bâtiments
-    building_divisions_step: Découpage bâtiment
+    building_divisions_step: Découpage bâtiments
     cap_land_parcel_clusters: Îlots PAC
     cap_land_parcels: Parcelles PAC
     company: Société
