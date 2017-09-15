@@ -1,7 +1,0 @@
-<% if @import %>
-var html = '<%= j file_slice_tag(@import) %>';
-$el = $(html).hide();
-$('.file-burger').append($el);
-$el.slideDown();
-<% end %>
-$('.file-uploader').find(".spinner-loading").css('visibility', 'hidden');

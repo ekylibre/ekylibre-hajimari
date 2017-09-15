@@ -9,13 +9,15 @@ eng:
     hajimari/activities:
       edit: Activities
     hajimari/building_divisions:
-      edit: Building areas
+      edit: Building rooms
     hajimari/buildings:
       edit: Buildings
     hajimari/cap_land_parcel_clusters:
       edit: CAP islets
     hajimari/cap_land_parcels:
       edit: CAP land parcels
+    hajimari/configurations:
+      show: Setup
     hajimari/cultivable_zones:
       edit: Cultivable zones
     hajimari/equipments:
@@ -30,9 +32,10 @@ eng:
       edit: Import TelePAC file
     hajimari/validations:
       run: Initializing
-      show: Finalisation
+      show: Confirmation
+      running: Configuration
     hajimari/welcomes:
-      edit: Welcome to the Startup Wizard
+      edit: Welcome to Ekylibre Startup Wizard
   labels:
     activities_step: Activities
     activity_family: Family activities
@@ -40,6 +43,7 @@ eng:
     add_equipment: Adding equipment
     add_your_activities: Add the activities you need. The activities are deducted from your import TELEPAC appropriate.
     add_your_equipment: Add Your Equipment. You can also associate a location that you have previously defined (cultivable area or building area).
+    born_at: Creation date
     building: Building
     building_divisions: Building areas
     building_divisions_and_parcels: Building areas and land parcels
@@ -56,15 +60,16 @@ eng:
     cultivable_zones: Cultivable zones
     delete_an_existing_division: Delete an existing zone. Click the box to remove it.
     delete_shape: Delete form
-    draw_your_building_divisions: Draw your building areas. By default, a main area for your building is created.
-    draw_your_buildings: Draw your buildings, which ye shall divide area in the next step.
-    draw_your_cultivable_zones: Draw the areas where you have crops. These are deducted from your PAC import if necessary.
+    draw_your_building_divisions: Draw your building areas (click the star to start drawing). By default, a main area for your building is created.
+    draw_your_buildings: Draw your buildings, which you shall divide into areas in the next step (click the star to start drawing). 
+    floors_beta: "Test version : floors can be defined but can't be used yet."
+    draw_your_cultivable_zones: Draw the areas where you have crops (click the star to start drawing). These are deducted from your PAC if you imported it.
     edit_an_existing_division: Edit an existing zone. Drag a point to move, Ctrl + left click to remove it.
     edited_cap_clusters: Islands modified PAC
     equipment: Equipment
     equipment_name: Name of equipment
     equipment_type: Type of equipment
-    equipment_zone: Location
+    equipment_zone: Place
     file_imports: Import files
     import_zones_from_third_party_softwares: Import zones from third party software, the GeoJSON format GML and KML.
     imported_file: Your file has been imported
@@ -85,12 +90,26 @@ eng:
     pacage_number: PACAGE number
     reference_cap_clusters: Islets reference CAP
     request_building_levels: Buildings levels
+    congrat_steps_finished: Congratulations. You completed Startup wizard steps.
+    to_save_parameters_click_on_finish_setup_html: 'To save your parameters click &laquo;&nbsp;<strong>Finish setup</strong>&nbsp;&raquo;.'
+    to_edit_parameters_click_previous_html: "You can still modify your parameters by clicking &laquo;&nbsp;<strong>Previous</strong>&nbsp;&raquo;
+      or by clicking on a step of the progress bar above."
+    to_reset_parameters_click_reset_data_html: "You can also reset your parameters by clicking
+      &laquo;&nbsp;<strong class='reset'>Delete and start over</strong>&nbsp;&raquo;."
+    reset: Reset
+    take_a_few_minute: This may take a few minutes
     reset_all_data: Delete and start over
+    finish_setup: Finish setup
+    configuration_in_progress: Application setup running...
     retrieve_my_telepac_file: Retrieve TELEPAC file
     short_level_label: Lv.
     storages: Silos and tanks
+    telepac_files_step: TelePAC
     telepac_files: Import TELEPAC
-    telepac_upload_your_xml_file: You can import your statement in XML format that you have previously exported to TELEPAC.
+    telepac_upload_your_xml_file: If you wish, you can now more easily import your plots thanks
+      to your 2017 TelePAC file. Otherwise you could import a map file and / or
+      draw down your plots later.
+    import_pac_only_for_france: 'Warning: TelePAC service is only available for farms located in France.'
     the_file_is_invalid: The file is invalid!
     unnamed: Nameless
     unzoom_map: Zoom out the map.
@@ -101,7 +120,26 @@ eng:
     you_are_ready_to_start: You will be guided through the steps to easily configure your operation. You can go back or skip ahead through the progress bar located above the title of the stage. In the end, you will be able to start using the software in good conditions.
     you_will_start_to_add_your_first_data: 'The steps will allow you to import the following data:'
     zoom_on_map: Zoom on the map.
+    welcome_to_your_farm: Welcome to your Ekylibre farm
+    welcomes_step: Welcome
+    start_my_farm: Start my Ekylibre farm
+    configuration_error: Something went wrong during setup !
+    configuration_error_text: A setup problem rises. We apologize for it.
+      Our support service have been informed. It will contact you within 24 by the phone 	number you give at signup or by  email
+      You can also access the chat support by visiting
+    configuration_error_text_2: and clicking on the chat button at the bottom right.
+    beware: Beware !
+    welcome_to_your_farm_msg_1: "Use the following address to directly access your farm :"
+    welcome_to_your_farm_msg_2: Don't forget to bookmark it.
+    replace_telepac_file: Replace with another file
+    uploading_file: Uploading file...
+    go_back_to_first_step: Get back to first step
   notifications:
     messages:
       all_data_import_finished: All of your data was imported
       your_data_are_being_imported: Your data is being imported
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: 'Take advantage of our <strong>free initial training</strong>.'
+        take_an_appointment_with_an_instructor: 'Take an appointment with an instructor'

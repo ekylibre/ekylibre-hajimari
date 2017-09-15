@@ -1,6 +1,6 @@
 - step_breadcrumbs_tag
 = delete_shape_modal
-= help_zone :draw_your_building_divisions.tl
+= help_zone "#{:draw_your_building_divisions.tl} <br> #{:floors_beta.tl}"
 = form_tag({action: :update}, {method: :put}) do
   - if @buildings_geojson
     .form-map
@@ -12,5 +12,9 @@
         = shape_field_tag(controller_name, nil, {class: :hajimari_step_form, box: {width: '70%'}, data: { 'compute-url': url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, attributes: { current_building: @buildings[:current_building], current_building_internal_id: @buildings[:current_building_internal_id] }, map_editor: { allowAttributesPopup: true, customClass:'responsive-map', overlaySelector: { ghostLayer: :building.tl, editionLayer: :levels.tl },  ghost: @buildings_geojson, defaultLevelLabel: :level.tl, defaultLabel: :unnamed.tl, showStyle: { fillOpacity: 0.7 }, useFeatures: true, multiLevels: { minLevel: -2, maxLevel: 4, levelLabel: :short_level_label.tl, startColor: '#00de00', stopColor: '#de00b9' }, controls:{ measure: { show: true }, importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '30%'},customClass: 'responsive-map', multiLevels: { minLevel: -2, maxLevel: 4, levelLabel: :short_level_label.tl }}}})
   - else
     .form-fields
-      = :missing_buildings.tl
+      .panel.panel-default
+        .panel-body.padded-body
+          %i.info
+          %span#notice= :missing_buildings.tl
+
   = render 'link_actions'

@@ -13,6 +13,7 @@ spa:
     hajimari/validations:
       show: Finalización
       run: La inicialización
+      running: Configuración
     hajimari/building_divisions:
       edit: Zonas de construcción
     hajimari/buildings:
@@ -33,6 +34,8 @@ spa:
       edit: Declaración de Importación Telepac
     hajimari/welcomes:
       edit: Bienvenido al Asistente de inicio
+    hajimari/configurations:
+      show: Preparar
   labels:
     activity_family: Actividad familia
     company: Empresa
@@ -117,7 +120,50 @@ spa:
       por encima del título de la etapa. Al final, usted será capaz de empezar a utilizar
       el software en buenas condiciones.
     zoom_on_map: Zoom en el mapa.
+    born_at: Creado en
+    floors_beta: 'Versión de prueba: los pisos se pueden definir pero todavía no se
+      pueden utilizar.'
+    congrat_steps_finished: Felicitaciones. Ha completado los pasos del asistente
+      de inicio.
+    to_save_parameters_click_on_finish_setup_html: Para guardar los parámetros, haga
+      clic en « <strong>Finalizar configuración</strong> ».
+    to_edit_parameters_click_previous_html: Usted todavía puede modificar sus parámetros
+      haciendo clic en « <strong>Anterior</strong> » o haciendo clic en un paso de
+      la barra de progreso de arriba.
+    to_reset_parameters_click_reset_data_html: También puede restablecer los parámetros
+      haciendo clic en « <strong class='reset'>Eliminar e iniciar de nuevo</strong>
+      ».
+    reset: Reiniciar
+    take_a_few_minute: Esto puede tomar unos pocos minutos
+    finish_setup: Finalizar la configuración
+    configuration_in_progress: Configuración de la aplicación en ejecución ...
+    telepac_files_step: Telepac
+    import_pac_only_for_france: 'Advertencia: el servicio de TelePAC sólo está disponible
+      para las granjas ubicadas en Francia.'
+    welcome_to_your_farm: Bienvenido a su granja Ekylibre
+    welcomes_step: Bienvenido
+    start_my_farm: Comience mi granja de Ekylibre
+    configuration_error: "¡Algo salió mal durante la instalación!"
+    configuration_error_text: Se eleva un problema de configuración. Pedimos disculpas
+      por ello. Nuestro servicio de soporte ha sido informado. Se pondrá en contacto
+      con usted dentro de 24 por el número de teléfono que da en la suscripción o
+      por correo electrónico También puede acceder al soporte de chat visitando
+    configuration_error_text_2: Y haciendo clic en el botón de chat en la parte inferior
+      derecha.
+    beware: "¡Cuidado!"
+    welcome_to_your_farm_msg_1: 'Utilice la siguiente dirección para acceder directamente
+      a su granja de servidores:'
+    welcome_to_your_farm_msg_2: No olvide marcarlo como favorito.
+    replace_telepac_file: Reemplazar con otro archivo
+    uploading_file: Subiendo archivo ...
+    go_back_to_first_step: Volver al primer paso
   notifications:
     messages:
       all_data_import_finished: Todos los datos han sido importados
       your_data_are_being_imported: Sus datos se importan
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: Aproveche nuestra <strong>formación
+          inicial gratuita</strong> .
+        take_an_appointment_with_an_instructor: Tomar una cita con un instructor

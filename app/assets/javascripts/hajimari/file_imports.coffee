@@ -3,9 +3,9 @@
 
   $(document).ready ->
 
-    $(".file-uploader").on 'submit', 'form', (e) ->
-      $el = $(e.delegateTarget).find(".spinner-loading")
-      $el.css 'visibility', 'visible'
+    $(".file-uploader").submit (e) ->
+      $("#telepac-upload").hide()
+      $("#uploading-msg").show()
 
     $(document).on 'ajax:success', '.file-remove', (e) ->
       $(e.currentTarget).closest('.file-slice').slideUp ->
@@ -14,6 +14,10 @@
 
     $(document).on 'change', 'form#telepac.file-uploader input[type="file"]', (event) ->
       $(this).closest('form').submit()
+
+    $("#change-telepac-btn").click ->
+      $(this).hide()
+      $("#change-telepac-form").show()
 
   return false
 

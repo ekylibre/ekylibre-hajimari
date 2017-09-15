@@ -16,35 +16,47 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::CultivableZonesController < Hajimari::StepController
-  def show
-    redirect_to action: :edit
-  end
-
-  def edit
-    @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
-  end
-
-  def compute
-    file_saved = false
-
-    unless params['shape'].blank?
-      import = find_import(:ekylibre_cultivable_zones_json)
-      import.data = params['shape'].to_s
-      file_saved = true
+module Hajimari
+  class CultivableZonesController < Hajimari::StepController
+    def show
+      redirect_to action: :edit
     end
 
-    respond_to do |format|
-      if file_saved
-        format.json { render json: { status: 'OK' }, status: 201 }
+    def edit
+      if read_geojson(:ekylibre_cultivable_zones_json).present?
+        @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
       else
-        format.json { render json: { error: 'Failed to save' }, status: 500 }
+        codes_file = Hajimari.abaci_dir.join('geography', 'country_codes.json')
+        countries_file = Hajimari.abaci_dir.join('geography', 'countries.geojson')
+        codes = JSON.parse(File.read(codes_file))
+        country = load_manifest[:preferences][:country].upcase
+        iso3 = codes.find { |d| d['alpha-2'] == country }['alpha-3']
+        countries = JSON.parse(File.read(countries_file))
+        @country_geo_json = countries['features'].find { |f| f['id'] == iso3 }
       end
     end
-  end
 
-  def report
-    import = find_import(:ekylibre_cultivable_zones_json)
-    import.exist? ? :ok : :missing
+    def compute
+      file_saved = false
+
+      if params['shape'].present?
+        import = find_import(:ekylibre_cultivable_zones_json)
+        import.data = params['shape'].to_s
+        file_saved = true
+      end
+
+      respond_to do |format|
+        if file_saved
+          format.json { render json: { status: 'OK' }, status: 201 }
+        else
+          format.json { render json: { error: 'Failed to save' }, status: 500 }
+        end
+      end
+    end
+
+    def report
+      import = find_import(:ekylibre_cultivable_zones_json)
+      import.exist? ? :ok : :missing
+    end
   end
 end

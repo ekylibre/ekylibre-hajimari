@@ -13,8 +13,9 @@ por:
     hajimari/validations:
       show: Finalização
       run: Inicializar
+      running: Configuração
     hajimari/building_divisions:
-      edit: "Áreas de edifícios"
+      edit: Áreas de edifícios
     hajimari/buildings:
       edit: Edifícios
     hajimari/cap_land_parcel_clusters:
@@ -22,7 +23,7 @@ por:
     hajimari/cap_land_parcels:
       edit: Parcelas do PAC
     hajimari/cultivable_zones:
-      edit: "Áreas aráveis"
+      edit: Áreas aráveis
     hajimari/equipments:
       edit: As comodidades
     hajimari/file_imports:
@@ -33,6 +34,8 @@ por:
       edit: Declaração de Importação TELEPAC
     hajimari/welcomes:
       edit: Bem-vindo ao Assistente de Inicialização
+    hajimari/configurations:
+      show: Configuração
   labels:
     activity_family: Família atividade
     company: Companhia
@@ -55,8 +58,8 @@ por:
     add_your_equipment: Adicionar o seu equipamento. Você também pode associar um
       local que você definiu anteriormente (área cultivável ou área de construção).
     building: Prédio
-    building_divisions: "Áreas de edifícios"
-    building_divisions_and_parcels: "Áreas de construção e terrenos"
+    building_divisions: Áreas de edifícios
+    building_divisions_and_parcels: Áreas de construção e terrenos
     buildings: Edifícios
     cap_cluster_prefix: Ilha CAP No.
     cap_clusters: Ilhas da PAC
@@ -67,7 +70,7 @@ por:
     confirm_sentence: Você tem certeza?
     create_a_new_division: Criar uma nova zona. Clique no mapa para adicionar um ponto
       e fechar o desenho para criar a zona.
-    cultivable_zone_prefix: "Área cultivável No."
+    cultivable_zone_prefix: Área cultivável No.
     cultivable_zones: Zonas cultiváveis
     delete_an_existing_division: Excluir uma zona existente. Clique na caixa para
       removê-lo.
@@ -116,7 +119,47 @@ por:
       acima do título do palco. No final, você será capaz de começar a usar o software
       em boas condições.
     zoom_on_map: Zoom no mapa.
+    born_at: Criado em
+    floors_beta: 'Versão de teste: os pisos podem ser definidos, mas ainda não podem
+      ser usados.'
+    congrat_steps_finished: Parabéns. Você concluiu as etapas do assistente de inicialização.
+    to_save_parameters_click_on_finish_setup_html: Para salvar seus parâmetros, clique
+      em &quot; <strong>Concluir configuração</strong> &quot;.
+    to_edit_parameters_click_previous_html: Você ainda pode modificar seus parâmetros
+      clicando em &quot; <strong>Anterior</strong> &quot; ou clicando em uma etapa
+      da barra de progresso acima.
+    to_reset_parameters_click_reset_data_html: Você também pode redefinir seus parâmetros
+      clicando em &quot; <strong class='reset'>Apagar e começar de novo</strong> &quot;.
+    reset: Restabelecer
+    take_a_few_minute: Isso pode levar alguns minutos
+    finish_setup: Concluir a configuração
+    configuration_in_progress: Configuração de aplicativo executando ...
+    import_pac_only_for_france: 'Aviso: o serviço TelePAC só está disponível para
+      fazendas localizadas na França.'
+    welcome_to_your_farm: Bem-vindo à sua fazenda Ekylibre
+    welcomes_step: Bem vinda
+    start_my_farm: Comece minha fazenda Ekylibre
+    configuration_error: Algo deu errado durante a configuração!
+    configuration_error_text: Ocorre um problema de configuração. Pedimos desculpas
+      por isso. Nosso serviço de suporte foi informado. Ele entrará em contato com
+      você dentro de 24 pelo número de telefone que você dá no momento da inscrição
+      ou por e-mail Você também pode acessar o suporte de bate-papo visitando
+    configuration_error_text_2: E clicando no botão de bate-papo no canto inferior
+      direito.
+    beware: Cuidado!
+    welcome_to_your_farm_msg_1: 'Use o seguinte endereço para acessar diretamente
+      sua fazenda:'
+    welcome_to_your_farm_msg_2: Não se esqueça de marcar.
+    replace_telepac_file: Substitua por outro arquivo
+    uploading_file: Carregando o arquivo ...
+    go_back_to_first_step: Volte para o primeiro passo
   notifications:
     messages:
       all_data_import_finished: Todos os dados foram importados
       your_data_are_being_imported: Seus dados estão sendo importados
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: Aproveite o nosso <strong>treinamento
+          inicial gratuito</strong> .
+        take_an_appointment_with_an_instructor: Faça uma consulta com um instrutor

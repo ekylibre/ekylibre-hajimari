@@ -1,6 +1,6 @@
+- current_index = current_step_index
 .container-fluid
-  .row.step-breadcrumbs
-    - current_index = current_step_index
+  .row.step-breadcrumbs{ class: ('step-progress-completed' if current_index == steps.count - 1) }
     - width = 100.0 / steps.count
     - steps.each_with_index do |step, index|
       .col-xs-1.step-breadcrumbs-step{class: (index == current_index) ? 'active' : (index < current_index) ? 'complete' : 'disabled', style: "width: #{width}%"}

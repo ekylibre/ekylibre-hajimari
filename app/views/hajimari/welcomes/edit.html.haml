@@ -1,5 +1,5 @@
 - step_breadcrumbs_tag
-= form_tag({action: :update}, {method: :put}) do
+= form_tag({ action: :update }, { method: :put }) do
   .form-fields
     .scontent.welcome
       .panel
@@ -7,20 +7,21 @@
         .panel-body
           %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
-            = field "company".tl, {datatype: :string, value: @company[:name], name: "company[name]"}
+            = field "company".tl, { datatype: :string, value: @company[:name], name: "company[name]" }
+            = field "born_at".tl, { datatype: :string, value: @company[:born_at], name: "company[born_at]" }
             - [:mail_line_4, :mail_line_6].each do |c|
-              = field EntityAddress.human_attribute_name(c), {datatype: :string, value: @company[c], name: "company[#{c}]"}
-            = field 'enumerize.entity_address.canal.phone'.t,{datatype: :string, value: @company[:phone], name: "company[phone]"}
+              = field EntityAddress.human_attribute_name(c), { datatype: :string, value: @company[c], name: "company[#{c}]", placeholder: c == :mail_line_4 ? '' : '33130 Bègles'  }
+            = field 'enumerize.entity_address.canal.phone'.t,{ datatype: :string, value: @company[:phone], name: "company[phone]" }
             %hr
             - @settings.each do |setting, value|
               - if setting == :language
-                = field "preferences.#{setting}".t, {name: "preferences[#{setting}]", datatype: :choice, choices: options_for_select(available_languages, value), value: value}
+                = field "preferences.#{setting}".t, { name: "preferences[#{setting}]", datatype: :choice, choices: options_for_select(available_languages, value), value: value }
               - else
-                = field "preferences.#{setting}".t, {datatype: setting, value: value, name: "preferences[#{setting}]"}
+                = field "preferences.#{setting}".t, { datatype: setting, value: value, name: "preferences[#{setting}]" }
             = hidden_field_tag('preferences[host]', request.host)
 
   = form_actions do
+    = information_panel
     - if @done
-      = link_to :cancel.tl, backend_root_url, class: 'btn', data: {no_turbolink: true}
+      = link_to :cancel.tl, backend_root_url, class: 'btn', data: { no_turbolink: true }
     = button_tag :next.tl, class: 'btn btn-primary'
-

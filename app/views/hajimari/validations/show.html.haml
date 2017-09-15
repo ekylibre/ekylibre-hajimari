@@ -2,23 +2,17 @@
 = form_tag({action: :run}, {method: :post}) do
   .form-fields
     .panel.panel-default
-      .panel-body
-        - @reports.each do |step, report|
-          .row{class: report}
-            .col-md-8.col-md-offset-2
-              .col-md-4= human_step_name(step)
-              .col-md-3{ style: 'border-bottom: 1px dotted #333; height: 16px;' }
-              .col-md-3
-                :ruby
-                  label = (report == :ok) ? :success : (report == :undefined) ? :info : (report == :error) ? :error : :warning
-                = link_to({controller: step, action: :show}) do
-                  %span{class: "label label-#{label}"}= report.tl
+      .panel-body.finish-setup.padded-body
+        %p= :congrat_steps_finished.tl
+        %br
+        %p= t('labels.to_save_parameters_click_on_finish_setup_html')
+        %p= t('labels.to_edit_parameters_click_previous_html')
+        %p= t('labels.to_reset_parameters_click_reset_data_html')
     .panel.panel-danger
-      .panel-heading
-        = :reset_all_data.tl
       .panel-body
-        = link_to(:reset.tl, { action: :destroy }, method: :delete, class: 'btn btn-block btn-danger', data: { confirm: :are_you_sure.tl })
+        = link_to(:reset_all_data.tl, { action: :destroy }, method: :delete, class: 'btn btn-block btn-danger', data: { confirm: :are_you_sure.tl })
 
   = form_actions do
+    = information_panel
     = link_to :previous.tl, previous_step_path, class: 'btn btn-default'
-    = button_tag :run.tl, class: 'btn btn-primary'
+    = button_tag :finish_setup.tl, class: 'btn btn-primary'

@@ -24,6 +24,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   end
 
   def edit
+    @france_with_dom_array = FRANCE_WITH_DOM
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
   end
 
@@ -35,7 +36,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
     if remotipart_submitted?
       uploaded = params[:telepac_file]
-      unless uploaded.blank?
+      if uploaded.present?
 
         begin
           file = uploaded.open
@@ -45,9 +46,8 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
           manifest[:company] ||= {}
 
           # Sets company infos
-          if @telepac_file.valid? &&
-              @telepac_file.infos.try(:[], :demandeur).try(:[], :identification_societe).try(:[], :exploitation)
-            manifest[:company][:name] ||= @telepac_file.infos[:demandeur][:identification_societe][:exploitation]
+          if @telepac_file.valid? && @telepac_file.infos[:identity]
+            manifest[:company][:name] = @telepac_file.infos[:identity] if manifest[:company][:name].blank?
           end
 
           # Sets activities
@@ -77,7 +77,7 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
   def map
     @telepac_file = Hajimari::TelepacFile.find_or_initialize
     respond_to do |format|
-      format.html { render(partial: 'map', locals: {onload: true}) }
+      format.html { render(partial: 'map', locals: { onload: true }) }
     end
   end
 

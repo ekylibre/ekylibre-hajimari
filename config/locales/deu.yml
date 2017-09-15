@@ -13,6 +13,7 @@ deu:
     hajimari/validations:
       show: Finalisierung
       run: Initialisieren
+      running: Konfiguration
     hajimari/building_divisions:
       edit: Bauflächen
     hajimari/buildings:
@@ -33,6 +34,8 @@ deu:
       edit: Import Erklärung Telepac
     hajimari/welcomes:
       edit: Willkommen in der Start-Assistent
+    hajimari/configurations:
+      show: Konfiguration
   labels:
     activity_family: Aktivität Familie
     company: Unternehmen
@@ -116,7 +119,49 @@ deu:
       oder zu überspringen über dem Titel der Bühne befindet. Am Ende werden Sie in
       der Lage sein, die Software in einem guten Zustand zu beginnen.
     zoom_on_map: Zoom auf der Karte.
+    born_at: Hergestellt in
+    floors_beta: 'Testversion: Böden können definiert werden, können aber noch nicht
+      genutzt werden.'
+    congrat_steps_finished: Glückwünsche. Sie haben die Schritte des Startup-Assistenten
+      abgeschlossen.
+    to_save_parameters_click_on_finish_setup_html: Um Ihre Parameter zu speichern,
+      klicken Sie auf « <strong>Finish setup</strong> ».
+    to_edit_parameters_click_previous_html: Sie können Ihre Parameter noch ändern,
+      indem Sie auf « <strong>Zurück</strong> » klicken oder indem Sie auf einen Schritt
+      der Fortschrittsleiste klicken.
+    to_reset_parameters_click_reset_data_html: Sie können auch Ihre Parameter zurücksetzen,
+      indem Sie auf &quot; <strong class='reset'>Delete and start over</strong> &quot;
+      klicken.
+    reset: Zurücksetzen
+    take_a_few_minute: Das kann ein paar minuten dauern
+    finish_setup: Finish Setup
+    configuration_in_progress: Anwendungsaufbau läuft ...
+    import_pac_only_for_france: 'Warnung: TelePAC Service ist nur für Bauernhöfe in
+      Frankreich verfügbar.'
+    welcome_to_your_farm: Willkommen in deiner Ekylibre Farm
+    welcomes_step: Herzlich willkommen
+    start_my_farm: Starten Sie meine Ekylibre Farm
+    configuration_error: Etwas ging während des Setups schief!
+    configuration_error_text: Ein Setup-Problem steigt. Wir entschuldigen uns dafür.
+      Unser Support-Service wurde informiert. Es wird Sie innerhalb von 24 mit der
+      Telefonnummer kontaktieren, die Sie bei der Anmeldung oder per E-Mail angeben.
+      Sie können auch auf den Chat-Support zugreifen
+    configuration_error_text_2: Und klicken Sie auf den Chat-Button rechts unten.
+    beware: In acht nehmen !
+    welcome_to_your_farm_msg_1: 'Verwenden Sie die folgende Adresse, um direkt auf
+      Ihre Farm zuzugreifen:'
+    welcome_to_your_farm_msg_2: Vergessen Sie nicht, es zu bookmarken.
+    replace_telepac_file: Ersetzen durch eine andere Datei
+    uploading_file: Datei hochladen ...
+    go_back_to_first_step: Geh zurück zum ersten Schritt
   notifications:
     messages:
       all_data_import_finished: Alle Daten wurden importiert
       your_data_are_being_imported: Ihre Daten werden importiert
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: Nutzen Sie unsere <strong>kostenlose
+          Erstausbildung</strong> .
+        take_an_appointment_with_an_instructor: Nehmen Sie einen Termin mit einem
+          Lehrer

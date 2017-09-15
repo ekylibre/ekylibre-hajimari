@@ -79,7 +79,12 @@ Rails.application.routes.draw do
     resource :validation do
       collection do
         post :run
+        get :running
+        get :run_progress
       end
+    end
+    resource :configurations do
+      get :run_progress
     end
   end
 end

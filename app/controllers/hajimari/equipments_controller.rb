@@ -31,7 +31,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
 
   def compute
     load_settings
-    unless params[:equipment].blank?
+    if params[:equipment].present?
       equipment = ::Hajimari::Equipment.new(params[:equipment])
       if equipment.valid?
         @equipments << equipment
@@ -47,7 +47,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
 
   def destroy
     manifest = load_settings
-    unless params[:id].blank?
+    if params[:id].present?
       @equipments = @equipments.reject { |k| k.id == params[:id] }
       import = find_import(:ekylibre_equipments_json)
       if @equipments.empty?
@@ -107,13 +107,11 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     end
 
     # give equipment from nomenclature of variant = Nomen::ProductNatureVariant
-    @types = [:tractor, :implanter, :sower, :plow, :superficial_plow, :hoe,
-              :spreader, :sprayer, :baler, :mower, :forager, :reaper, :trailer,
-              :spreader_trailer, :silage_distributor].map do |k|
-               [Nomen::ProductNatureVariant[k].human_name, k]
-             end.sort do |a, b|
-      a.first <=> b.first
-    end
+    @types = %i[tractor implanter sower plow superficial_plow hoe
+                spreader sprayer baler mower forager reaper trailer
+                spreader_trailer silage_distributor].map do |k|
+      [Nomen::ProductNatureVariant[k].human_name, k]
+    end.sort_by(&:first)
 
     manifest
   end

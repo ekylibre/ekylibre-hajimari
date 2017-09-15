@@ -1,8 +1,8 @@
 - if @telepac_file.exist?
 
   - if @telepac_file.valid?
-    - producteur = @telepac_file.infos
-    - panel_label = "#{producteur[:demandeur][:identification_societe][:exploitation]} (#{producteur[:numero_pacage]})"
+    - productor = @telepac_file.infos
+    - panel_label = "#{productor[:identity]} (#{productor[:numero_pacage]})"
     - panel_lpc_count = @telepac_file.islets.count
     #telepac-file.panel.panel-info
       .panel-heading
@@ -11,14 +11,33 @@
       .panel-body.stuck
         #map
           = render partial: 'map', locals: {onload: onload}
+    .panel.panel-default#telepac-upload
+      .panel-body
+        %p= link_to(:replace_telepac_file.tl, '#', id: 'change-telepac-btn')
+        .control-group#change-telepac-form
+          = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+          .controls
+            = file_field_tag 'telepac_file', accept: 'text/xml'
+
   - else
     .alert.alert-danger
       %span= :the_file_is_invalid.tl
+    .panel.panel-default#telepac-upload
+      .panel-body
+        .control-group
+          = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+          .controls
+            = file_field_tag 'telepac_file', accept: 'text/xml'
 
-.panel.panel-default
+- else
+  .panel.panel-default#telepac-upload
+    .panel-body
+      .control-group
+        = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
+        .controls
+          = file_field_tag 'telepac_file', accept: 'text/xml'
+
+.panel.panel-default#uploading-msg
   .panel-body
-    .control-group
-      = label_tag :telepac_file, "actions.hajimari/#{controller_name}.edit".t, class: 'control-label'
-      .controls
-        = file_field_tag 'telepac_file', accept: 'text/xml'
-
+    %span= :uploading_file.tl
+    .loader

@@ -8,7 +8,7 @@ module Hajimari
     @@insee_hash = {}
 
     def self.find_or_initialize
-      new('telepac_cap_statement.xml', :cap_telepac_v2016_cap_statements)
+      new('telepac_cap_statement.xml', :telepac_v2017_cap_statements)
     end
 
     def infos
@@ -42,12 +42,20 @@ module Hajimari
       productor_tag = doc.xpath('//xmlns:producteur').first
       @productor = Hash.from_xml(productor_tag.xpath('xmlns:demandeur').to_xml).deep_symbolize_keys
       @productor[:demandeur] ||= {}
+      @productor[:demandeur][:identification_individuelle] ||= {}
       @productor[:demandeur][:identification_societe] ||= {}
       @productor[:demandeur][:identification_societe][:associes] ||= {}
       if @productor[:demandeur][:identification_societe][:associes][:associe]
         @productor[:demandeur][:identification_societe][:associes] =
           @productor[:demandeur][:identification_societe][:associes].delete(:associe)
       end
+
+      @productor[:identity] = if @productor[:demandeur][:identification_individuelle].present?
+                                @productor[:demandeur][:identification_individuelle][:identite].values.join(' ')
+                              elsif @productor[:demandeur][:identification_societe].present?
+                                @productor[:demandeur][:identification_societe][:exploitation]
+                              end
+
       @productor[:numero_pacage] = productor_tag.attr('numero-pacage').to_s
       @productor[:campagne] = productor_tag.attr('campagne').to_s
       @productor[:islets] = []
@@ -60,11 +68,14 @@ module Hajimari
         }
         islet[:numero] = islet_tag.attr('numero-ilot')
         islet[:commune] = islet_tag.xpath('xmlns:commune').text.to_s
+
+        srid = ::CAP::SRS.find_srid(islet[:commune])
+
         islet[:city_name] = city_name(islet[:commune])
         counters[islet[:commune]] ||= 0
         counters[islet[:commune]] += 1
         islet[:name] = "#{islet[:city_name]} ##{counters[islet[:commune]]}" # || islet[:numero]
-        islet[:geometrie] = Charta.from_gml(islet_tag.xpath('xmlns:geometrie').children.to_xml.squish, 2154)
+        islet[:geometrie] = Charta.from_gml(islet_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
         islet_tag.xpath('xmlns:parcelles/xmlns:parcelle').each do |plot_tag|
           plot = {}
           desc = plot_tag.xpath('xmlns:descriptif-parcelle')
@@ -73,7 +84,7 @@ module Hajimari
           if desc.xpath('xmlns:culture-principale/xmlns:precision').any?
             plot[:precision] = desc.xpath('xmlns:culture-principale/xmlns:precision/text()').text
           end
-          plot[:geometrie] = Charta.from_gml(plot_tag.xpath('xmlns:geometrie').children.to_xml.squish, 2154)
+          plot[:geometrie] = Charta.from_gml(plot_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
           islet[:land_parcels] << plot.to_struct
         end
         @productor[:islets] << islet.to_struct
@@ -147,7 +158,7 @@ module Hajimari
         prod = cap_production(code)
         next if prod.nil?
         { name: code, label_fr: prod.label_fr, family: :plant_farming, variety: prod.variety }
-      end
+      end.compact
     end
 
     protected

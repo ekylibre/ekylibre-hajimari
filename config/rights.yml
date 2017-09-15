@@ -20,6 +20,8 @@ first_run:
     - "hajimari/file_imports#show"
     - "hajimari/equipments#show"
     - "hajimari/validations#delete"
+    - "hajimari/validations#running"
+    - "hajimari/validations#run_progress"
   execute:
     dependencies:
     - write-first_run

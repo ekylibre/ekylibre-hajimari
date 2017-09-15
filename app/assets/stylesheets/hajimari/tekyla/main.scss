@@ -8,6 +8,10 @@
   & > .step-breadcrumbs-step {
     padding: 0;
     position: relative;
+    &:last-child {
+      pointer-events: none;
+      cursor: default;
+    }
     & + .step-breadcrumbs-step {
     }
     .step-breadcrumbs-stepnum {
@@ -47,18 +51,18 @@
       }
     }
     & > .step-breadcrumbs-ok {
-      &:after{
-        background: scale-color($light-success-color, $lightness: -10%);
+      &:after {
+        background: white;
       }
     }
     & > .step-breadcrumbs-missing {
-      &:after{
+      &:after {
         background: white;
       }
     }
     & > .step-breadcrumbs-undefined {
       background: $caution-color;
-      &:after{
+      &:after {
         background: $caution-color;
       }
     }
@@ -83,12 +87,16 @@
       }
     }
     &.complete {
-      > .step-progress > .step-progress-bar {width: 100%;}
+      > .step-progress > .step-progress-bar {
+        width: 100%;
+      }
     }
     &.active {
-      > .step-progress > .step-progress-bar {width: 50%;}
+      > .step-progress > .step-progress-bar {
+        width: 50%;
+      }
       > .step-breadcrumbs-dot {
-        &:after{
+        &:after {
           background: ($step-breadcrumbs-color);
         }
       }
@@ -123,13 +131,32 @@
   }
 }
 
+.step-progress-completed > .step-breadcrumbs-step {
+  pointer-events: none;
+  cursor: default;
+  & > .step-breadcrumbs-dot {
+    background: #DDD;
+    &:after {
+      border: none;
+    }
+  }
+  &.active > .step-breadcrumbs-dot {
+    &:after {
+      background: #b9b9b9;
+    }
+  }
+  & > .step-progress {
+    & > .step-progress-bar {
+      background: #DDD;
+    }
+  }
+}
 
 .body-zen {
 
-  .no-gutter > div
-  {
-    padding-left:0;
-    padding-right:0;
+  .no-gutter > div {
+    padding-left: 0;
+    padding-right: 0;
     margin-bottom: 10px;
     float: left;
   }
@@ -192,8 +219,25 @@
     }
   }
 
-  .help-zone{
-    height: $zen-help-zone-height;
+  // .padded-body {
+  //   .info {
+  //     @include is-icon;
+  //     @include use-icon(info-circle);
+  //     color: $base-color;
+  //   }
+  // }
+
+  .progress {
+    height: 35px;
+    margin: 10% 5% 5% 5%;
+  }
+
+  .progress-bar {
+    font-size: 25px;
+    line-height: 30px;
+  }
+
+  .help-zone {
     margin-bottom: $zen-help-zone-margin;
     margin-top: $zen-help-zone-margin;
     overflow: hidden;
@@ -271,7 +315,7 @@
       }
       .file-uploader {
         padding: 2vh 2vw;
-        .controls select, .controls input[type='file']{
+        .controls select, .controls input[type='file'] {
           width: 100%;
           max-width: 100%;
         }
@@ -332,13 +376,13 @@
       }
     }
 
-    #upload{
+    #upload {
       height: inherit;
 
-      #telepac-file{
+      #telepac-file {
         height: inherit;
 
-        .panel-body{
+        .panel-body {
           height: inherit;
 
           .productor {
@@ -349,7 +393,7 @@
           #map {
             height: 100%;
 
-            .form-map{
+            .form-map {
               //height: calc(100% - 15px);
               height: 100%;
             }
@@ -382,9 +426,14 @@
         }
       }
     }
-  .stuck {
-    padding: 0;
-  }
+    .stuck {
+      padding: 0;
+    }
+
+    .full-map {
+      width: 100%;
+      height: 100%;
+    }
   }
 }
 
@@ -394,5 +443,124 @@
   }
   100% {
     @include transform(rotate(359deg));
+  }
+}
+
+#notice {
+  display: inline-block;
+}
+
+.title-welcome {
+  font-size: 35px;
+}
+
+.title-finish {
+  font-size: 30px;
+  padding: 30px 0px;
+}
+
+.error-message {
+  a {
+    vertical-align: baseline;
+  }
+}
+
+.picto-warning {
+  color: $caution-color;
+}
+
+.finish_setup {
+  color: $base-color;
+}
+
+.reset {
+  color: $invalid-color;
+}
+
+.finish-setup {
+  p, strong {
+    font-size: 20px;
+    line-height: 40px;
+  }
+  strong {
+    vertical-align: baseline;
+  }
+}
+
+.begin-farm-btn {
+  box-sizing: border-box;
+  height: 60px;
+  background: none !important;
+  border-bottom: none !important;
+}
+
+.farm-url {
+  color: $light-success-color;
+  padding: 30px;
+  font-size: 30px !important;
+}
+
+#change-telepac-form {
+  display: none;
+}
+
+#uploading-msg {
+  display: none;
+}
+
+.padded-body {
+  p, h2 {
+    margin: 0% 10%;
+  }
+  padding: 50px 15px !important;
+}
+
+.loader {
+  margin: 0 auto;
+  height: $wheel-size;
+  width: $wheel-size;
+  border: $wheel-thickness solid $wheel-base-color;
+  border: {
+    right-color: $wheel-wheel-color;
+    top-color: $wheel-wheel-color;
+    radius: 100%;
+  }
+  animation: spin $wheel-speed infinite linear;
+}
+
+@keyframes "spin" {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(359deg); }
+}
+
+.body-zen #core {
+  > form, > .form {
+    .form-actions {
+      @include text-align(right);
+      .assistance-information-horizontal {
+        float: left;
+        margin-left: -$fs-normal;
+        margin-top: -$fs-normal;
+        display: table-row;
+        .assistance-image {
+          display: table-cell;
+          background: image-url('support.png') center;
+          $image-height: 50px;
+          height: $image-height;
+          width: 3 * $image-height;
+          background-size: auto $image-height;
+        }
+        .assistance-text {
+          display: table-cell;
+          padding: 0 $fs-normal;
+          @include text-align(left);
+          p {
+            &, * {
+              vertical-align: baseline;
+            }
+          }
+        }
+      }
+    }
   }
 }
