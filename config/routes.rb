@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-
   scope module: :hajimari do
     get 'first-run', to: 'application#show'
   end

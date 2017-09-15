@@ -1,4 +1,4 @@
-require "hajimari/engine"
+require 'hajimari/engine'
 
 module Hajimari
   class << self
