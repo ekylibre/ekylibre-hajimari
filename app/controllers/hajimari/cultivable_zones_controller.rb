@@ -29,7 +29,7 @@ module Hajimari
         codes_file = Hajimari.abaci_dir.join('geography', 'country_codes.json')
         countries_file = Hajimari.abaci_dir.join('geography', 'countries.geojson')
         codes = JSON.parse(File.read(codes_file))
-        country = load_manifest[:preferences][:country].upcase
+        country = Maybe(load_manifest[:preferences])[:country].upcase.or_else('FR')
         iso3 = codes.find { |d| d['alpha-2'] == country }['alpha-3']
         countries = JSON.parse(File.read(countries_file))
         @country_geo_json = countries['features'].find { |f| f['id'] == iso3 }
