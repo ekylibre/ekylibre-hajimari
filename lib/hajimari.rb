@@ -1,7 +1,9 @@
+require 'hajimari/engine'
+
 module Hajimari
   class << self
     def root
-      Ekylibre::Tenant.private_directory.join('plugins', 'hajimari')
+      Ekylibre::Tenant.private_directory.join('app')
     end
 
     def manifest_file
@@ -27,7 +29,7 @@ module Hajimari
 
     def after_login_path(_resource)
       return nil if proposed_preference.value || executed_preference.value
-      { controller: '/hajimari', action: :show }
+      { controller: '/hajimari/application', action: :show }
     end
 
     def imports_dir
@@ -35,7 +37,7 @@ module Hajimari
     end
 
     def abaci_dir
-      Ekylibre.root.join('plugins', 'hajimari', 'abaci')
+      Hajimari::Engine.root.join('abaci')
     end
 
     def load_manifest

@@ -16,7 +16,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::StepController < Hajimari::BaseController
+class Hajimari::StepController < Hajimari::ApplicationController
   # Welcome must be always the first, Validation must be always the last.
   STEPS = %i[welcomes telepac_files activities cultivable_zones
              buildings building_divisions equipments
