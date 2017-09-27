@@ -60,6 +60,11 @@ class Hajimari::WelcomesController < Hajimari::StepController
     check_if_done(preferences)
   end
 
+  def go
+    session[:allow_access_backend] = true
+    redirect_to backend_root_path
+  end
+
   private
 
   def check_if_done(preferences)

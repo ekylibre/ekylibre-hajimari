@@ -20,6 +20,7 @@ redirect_after_login
 
 add_routes do
   namespace :hajimari, path: 'first-run' do
+    get :go, to: 'welcomes#go'
     namespace :v1 do
       post :seed, to: 'seedings#create'
     end
