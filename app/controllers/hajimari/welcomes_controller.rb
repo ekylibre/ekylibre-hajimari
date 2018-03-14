@@ -47,6 +47,12 @@ class Hajimari::WelcomesController < Hajimari::StepController
     manifest.deep_merge!(company: params[:company])
     write_manifest(manifest)
     current_user.update(language: params[:preferences][:language])
+    begin
+      born_at = Date.parse(params[:company][:born_at])
+    rescue ArgumentError => e
+      error = notify_error("born_at_invalid".to_sym.tn)
+      return redirect_to action: :edit
+    end
     if FRANCE_WITH_DOM.include? load_manifest[:preferences][:country].to_sym
       redirect_to_next_step
     else
