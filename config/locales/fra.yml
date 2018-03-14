@@ -168,6 +168,7 @@ fra:
     messages:
       all_data_import_finished: Toutes vos données ont été importées
       your_data_are_being_imported: Vos données sont en train d'être importées
+      born_at_invalid: Date de création est invalide
   hajimari:
     step:
       information_panel:
