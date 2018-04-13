@@ -143,8 +143,8 @@ module Hajimari
         {
           name: land_parcel.numero,
           shape: land_parcel.geometrie.transform(:WGS84).to_geojson,
-          shapeColor: Activity.color(:plant_farming, prod.variety),
-          production: prod.label_fr
+          shapeColor: Activity.color(:plant_farming, prod.specie),
+          production: prod.human_name["fra"]
         }
       end
     end
@@ -154,15 +154,17 @@ module Hajimari
         prod = cap_production(code)
         next if prod.nil?
         # add attributes for Lexicon
-        { name: code, label_fr: prod.label_fr, family: :plant_farming, variety: prod.variety }
+        { name: code, label_fr: prod.human_name["fra"], family: :plant_farming, variety: prod.specie }
       end.compact
     end
 
     protected
 
     def cap_production(crop_code)
-      abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
-      abaci.present? ? abaci.first : nil
+      lexicon_production_nature = MasterProductionNature.where(cap_2017_crop_code: crop_code).first
+      lexicon_production_nature ||= MasterProductionNature.where(cap_2018_crop_code: crop_code).first
+      # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
+      lexicon_production_nature.present? ? lexicon_production_nature : nil
     end
 
     def city_name(insee_number)
