@@ -42,7 +42,7 @@ fra:
     activities_step: Activités
     add_your_activities: Ajoutez les activités qui vous correspondent. Les activités
       sont déduites de votre import TéléPAC le cas échéant.
-    add_your_equipment: Ajoutez vos équipments. Vous pouvez également associer un
+    add_your_equipment: Ajoutez vos équipements. Vous pouvez également associer un
       emplacement que vous aurez préalablement défini (zone cultivable ou zone de
       bâtiment).
     born_at: Date de création
@@ -119,10 +119,9 @@ fra:
     short_level_label: Niv.
     telepac_files_step: TelePAC
     telepac_files: Import TelePAC
-    telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
-      importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC
-      2017. Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
-      votre parcellaire plus tard.
+    telepac_upload_your_xml_file: Importez dès maintenant votre parcellaire à l’aide
+    de votre fichier TéléPAC 2018. Sinon, dessinez votre parcellaire à l'étape nommée
+    Zones cultivables
     import_pac_only_for_france: 'Attention : Le service TelePAC n’est disponible que
       pour les exploitations situées en France.'
     the_file_is_invalid: Le fichier n'est pas valide !
