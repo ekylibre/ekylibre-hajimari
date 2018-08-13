@@ -120,8 +120,8 @@ fra:
     telepac_files_step: TelePAC
     telepac_files: Import TelePAC
     telepac_upload_your_xml_file: Importez dès maintenant votre parcellaire à l’aide
-    de votre fichier TéléPAC 2018. Sinon, dessinez votre parcellaire à l'étape nommée
-    Zones cultivables
+      de votre fichier TéléPAC 2018. Sinon, dessinez votre parcellaire à l'étape nommée
+      Zones cultivables
     import_pac_only_for_france: 'Attention : Le service TelePAC n’est disponible que
       pour les exploitations situées en France.'
     the_file_is_invalid: Le fichier n'est pas valide !
