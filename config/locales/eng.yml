@@ -35,7 +35,16 @@ eng:
       show: Confirmation
       running: Configuration
     hajimari/welcomes:
+      address: address
+      city: City
+      company_name: Company name
+      company_creation_date: Company creation date
+      country: Country
+      currency: Currency
       edit: Welcome to Ekylibre Startup Wizard
+      language: Language
+      siret_number: Siret number
+      phone_number: Phone number
   labels:
     activities_step: Activities
     activity_family: Family activities

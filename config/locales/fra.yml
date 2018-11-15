@@ -6,8 +6,6 @@ fra:
   actions:
     hajimari:
       show: Assistant import initial
-    hajimari/welcomes:
-      edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
     hajimari/global_settings:
       edit: Paramètres généraux
     hajimari/activities:
@@ -36,6 +34,17 @@ fra:
       show: Confirmation
       run: En cours d'initialisation
       running: Configuration
+    hajimari/welcomes:
+      address: Adresse
+      city: Ville
+      company_name: Nom de l'entreprise
+      company_creation_date: Date de création de l'entreprise
+      country: Pays
+      currency: Devise
+      edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
+      language: Langue
+      siret_number: Numéro de Siret
+      phone_number: Numéro de téléphone
   labels:
     activity_family: Famille d'activités
     activity_name: Activité
