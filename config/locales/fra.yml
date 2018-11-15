@@ -50,8 +50,15 @@ fra:
       models:
         hajimari/welcome:
           attributes:
+            address:
+              blank: Veuillez compléter ce champ
+            city:
+              blank: Veuillez compléter ce champ
+            phone_number:
+              blank: Veuillez compléter ce champ
             siret_number:
               invalid: Ce numéro de Siret n'est pas valide
+              blank: Veuillez compléter ce champ
   labels:
     activity_family: Famille d'activités
     activity_name: Activité

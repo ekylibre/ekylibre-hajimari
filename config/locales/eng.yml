@@ -50,8 +50,15 @@ eng:
       models:
         hajimari/welcome:
           attributes:
+            address:
+              blank: Please fill in this field
+            city:
+              blank: Please fill in this field
+            phone_number:
+              blank: Please fill in this field
             siret_number:
               invalid: This Siret number is not correct
+              blank: Please fill in this field
   labels:
     activities_step: Activities
     activity_family: Family activities
