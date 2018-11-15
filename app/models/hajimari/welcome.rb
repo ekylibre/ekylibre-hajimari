@@ -4,7 +4,7 @@ module Hajimari
     include ActiveSupport::Callbacks
     include ActiveModel::Validations::Callbacks
 
-    attr_accessor :company_name, :company_creation_date, :siret_number,
+    attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
                   :currency
 
@@ -14,13 +14,13 @@ module Hajimari
 
     def save
       return false unless valid?
-      manifest = load_manifest
+      manifest = Hajimari.load_manifest
 
       manifest.deep_merge!(preferences: to_preferences)
       manifest.deep_merge!(company: to_company)
 
-      manifest_written = write_manifest(manifest)
-      language_set = current_user.update(language: language)
+      manifest_written = Hajimari.write_manifest(manifest)
+      language_set = user.update(language: language)
       manifest_written && language_set
     end
 

@@ -31,7 +31,8 @@ class Hajimari::WelcomesController < Hajimari::StepController
       siret_number: company[:siret_number],
       address: company[:mail_line_4],
       city: company[:mail_line_6],
-      phone_number: company[:phone]
+      phone_number: company[:phone],
+      user: current_user
     }
     preferences = manifest[:preferences] || {}
     preferences = preferences.slice(:country, :language, :currency)
@@ -42,13 +43,13 @@ class Hajimari::WelcomesController < Hajimari::StepController
     pref.value = true
     pref.save!
 
-    @welcome = Welcome.new(**company, **preferences)
+    @welcome = Hajimari::Welcome.new(**company, **preferences)
     write_manifest(manifest)
   end
 
   def update
     @welcome = new_welcome
-    if Welcome.save
+    if @welcome.save
      return redirect_to_step(:activities) if !in_france?
      redirect_to_next_step
     else
@@ -74,11 +75,11 @@ class Hajimari::WelcomesController < Hajimari::StepController
   end
 
   def new_welcome
-    Welcome.new(permitted_params)
+    Hajimari::Welcome.new(permitted_params.merge(user: current_user))
   end
 
   def permitted_params
-    params.require(:welcome).permit!()
+    params.require(:hajimari_welcome).permit!()
   end
 
   def check_if_done(preferences)

@@ -1,5 +1,5 @@
 - step_breadcrumbs_tag
-= simple_form_for @welcome, url: hajimari_welcome_path do |f|
+= simple_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
       .panel
@@ -8,15 +8,15 @@
           %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
             = f.input :company_name
-            = f.input :company_creation_date, as: :date
+            = f.input :company_creation_date, as: :date, class: 'welcome-date'
             = f.input :siret_number
             = f.input :address
             = f.input :city, placeholder: '33130 Bègles'
             = f.input :phone_number
             %hr
-            = f.input :country, as: :select, collection: [:france, :england]
+            = f.input :country, as: :select, collection: Nomen::Country.selection
             = f.input :language, as: :select, collection: available_languages
-            = f.input :country, as: :select, collection: [:eur, :gbp, :usd]
+            = f.input :currency, as: :select, collection: Nomen::Currency.selection
 
   = form_actions do
     = information_panel
