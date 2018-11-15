@@ -45,6 +45,13 @@ eng:
       language: Language
       siret_number: Siret number
       phone_number: Phone number
+  activemodel:
+    errors:
+      models:
+        hajimari/welcome:
+          attributes:
+            siret_number:
+              invalid: This Siret number is not correct
   labels:
     activities_step: Activities
     activity_family: Family activities

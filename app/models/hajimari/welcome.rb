@@ -11,7 +11,7 @@ module Hajimari
     validates :company_name, :company_creation_date, :siret_number,
               :address, :city, :phone_number, :country, :language,
               :currency, presence: true
-    validates :siret_number, length: { allow_nil: true, minimum: 14 }
+    validates :siret_number, siret_format: true
 
     def save
       return false unless valid?
