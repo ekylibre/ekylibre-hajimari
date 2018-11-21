@@ -3,7 +3,7 @@
 
   $(document).ready ->
     $('#company_born_at').datepicker
-      dateFormat: "yy-mm-dd"
+      dateFormat: "dd-mm-yy"
 
 
  ) ekylibre, jQuery
