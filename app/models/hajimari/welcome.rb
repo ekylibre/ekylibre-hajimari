@@ -6,7 +6,7 @@ module Hajimari
 
     attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
-                  :currency
+                  :currency, :company_financial_year_start_at
 
     validates :company_name, :company_creation_date, :siret_number,
               :address, :city, :phone_number, :country, :language,
@@ -42,7 +42,8 @@ module Hajimari
         siret_number: siret_number,
         phone: phone_number,
         mail_line_4: address,
-        mail_line_6: city
+        mail_line_6: city,
+        financial_year_start_at: company_financial_year_start_at
       }
     end
   end

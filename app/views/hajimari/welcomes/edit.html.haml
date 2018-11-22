@@ -9,6 +9,7 @@
           .col-md-10.col-md-offset-1
             = f.input :company_name, label: t('actions.hajimari/welcomes.company_name')
             = f.input :company_creation_date, label: t('actions.hajimari/welcomes.company_creation_date'), as: :date, input_html: { class: 'welcome-date' }
+            = f.input :company_financial_year_start_at, label: t('actions.hajimari/welcomes.company_financial_year_start_at'), as: :date, input_html: { class: 'welcome-date' }
             = f.input :siret_number, label: t('actions.hajimari/welcomes.siret_number')
             = f.input :address, label: t('actions.hajimari/welcomes.address')
             = f.input :city, label: t('actions.hajimari/welcomes.city'), placeholder: '33130 Bègles'
