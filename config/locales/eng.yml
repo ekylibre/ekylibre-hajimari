@@ -39,7 +39,7 @@ eng:
       city: City
       company_name: Company name
       company_creation_date: Company creation date
-      company_financial_year_start_at: Company financial year start date
+      company_first_financial_year_ends_on: Company first financial year end date
       country: Country
       currency: Currency
       edit: Welcome to Ekylibre Startup Wizard
