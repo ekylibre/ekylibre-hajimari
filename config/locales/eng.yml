@@ -39,6 +39,7 @@ eng:
       city: City
       company_name: Company name
       company_creation_date: Company creation date
+      company_first_financial_year_ends_on: Company first financial year end date
       country: Country
       currency: Currency
       edit: Welcome to Ekylibre Startup Wizard
@@ -53,6 +54,8 @@ eng:
             address:
               blank: Please fill in this field
             city:
+              blank: Please fill in this field
+            company_creation_date:
               blank: Please fill in this field
             phone_number:
               blank: Please fill in this field

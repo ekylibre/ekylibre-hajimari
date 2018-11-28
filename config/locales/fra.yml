@@ -39,6 +39,7 @@ fra:
       city: Ville
       company_name: Nom de l'entreprise
       company_creation_date: Date de création de l'entreprise
+      company_first_financial_year_ends_on: Date de clôture du premier exercice comptable de l'entreprise
       country: Pays
       currency: Devise
       edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
@@ -53,6 +54,8 @@ fra:
             address:
               blank: Veuillez compléter ce champ
             city:
+              blank: Veuillez compléter ce champ
+            company_creation_date:
               blank: Veuillez compléter ce champ
             phone_number:
               blank: Veuillez compléter ce champ
