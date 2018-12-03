@@ -13,7 +13,7 @@ module Hajimari
               :currency, presence: true
     validates :siret_number, siret_format: true
 
-    # validate :correct_financial_year_ends_at_format
+    validate :correct_financial_year_ends_at_format
 
     def save
       return false unless valid?
@@ -49,11 +49,11 @@ module Hajimari
       }
     end
 
-    # def correct_financial_year_ends_at_format
-    #   unless company_first_financial_year_ends_on.parse.end_of_month
-    #     errors.add(:company_first_financial_year_ends_on, "Must be first day of a month")
-    #   end
-    # end
+    def correct_financial_year_ends_at_format
+      unless Date.parse(company_first_financial_year_ends_on) == Date.parse(company_first_financial_year_ends_on).end_of_month
+        errors.add(:company_first_financial_year_ends_on, I18n.t('activemodel.errors.models.hajimari/welcome.attributes.company_first_financial_year_ends_on.invalid'))
+      end
+    end
 
   end
 end

@@ -57,6 +57,8 @@ fra:
               blank: Veuillez compléter ce champ
             company_creation_date:
               blank: Veuillez compléter ce champ
+            company_first_financial_year_ends_on:
+              invalid: Le jour de clôture doit être le dernier jour du mois
             phone_number:
               blank: Veuillez compléter ce champ
             siret_number:

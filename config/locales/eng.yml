@@ -57,6 +57,8 @@ eng:
               blank: Please fill in this field
             company_creation_date:
               blank: Please fill in this field
+            company_first_financial_year_ends_on:
+              invalid: Must be the last day of a month
             phone_number:
               blank: Please fill in this field
             siret_number:
