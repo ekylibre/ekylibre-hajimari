@@ -51,7 +51,7 @@ module Hajimari
 
     def correct_financial_year_ends_at_format
       unless Date.parse(company_first_financial_year_ends_on) == Date.parse(company_first_financial_year_ends_on).end_of_month
-        errors.add(:company_first_financial_year_ends_on, I18n.t('activemodel.errors.models.hajimari/welcome.attributes.company_first_financial_year_ends_on.invalid'))
+        errors.add(:company_first_financial_year_ends_on, :invalid)
       end
     end
 
