@@ -14,6 +14,7 @@ module Hajimari
     validates :siret_number, siret_format: true
 
     # validate :correct_financial_year_ends_at_format
+    validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true
 
     def save
       return false unless valid?

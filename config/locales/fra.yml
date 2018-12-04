@@ -57,6 +57,7 @@ fra:
               blank: Veuillez compléter ce champ
             company_creation_date:
               blank: Veuillez compléter ce champ
+              invalid: Veuillez saisir une date au format jj-mm-aaa ou jj/mm/aaa
             phone_number:
               blank: Veuillez compléter ce champ
             siret_number:
