@@ -7,17 +7,17 @@
         .panel-body
           %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
-            = f.input :company_name, label: t('actions.hajimari/welcomes.company_name')
-            = f.input :company_creation_date, label: t('actions.hajimari/welcomes.company_creation_date'), as: :date, input_html: { class: 'text-datepicker' }
-            = f.input :company_first_financial_year_ends_on, label: t('actions.hajimari/welcomes.company_first_financial_year_ends_on'), as: :date, input_html: { class: 'text-datepicker' }
-            = f.input :siret_number, label: t('actions.hajimari/welcomes.siret_number')
-            = f.input :address, label: t('actions.hajimari/welcomes.address')
-            = f.input :city, label: t('actions.hajimari/welcomes.city'), placeholder: '33130 Bègles'
-            = f.input :phone_number, label: t('actions.hajimari/welcomes.phone_number')
+            = f.input :company_name
+            = f.input :company_creation_date, as: :date
+            = f.input :company_first_financial_year_ends_on, as: :date
+            = f.input :siret_number
+            = f.input :address
+            = f.input :city, placeholder: '33130 Bègles'
+            = f.input :phone_number
             %hr
-            = f.input :country, label: t('actions.hajimari/welcomes.country'), as: :select, collection: Nomen::Country.selection, input_html: { class: 'welcome-country' }
-            = f.input :language, as: :select, collection: available_languages, label: t('actions.hajimari/welcomes.language')
-            = f.input :currency, as: :select, collection: Nomen::Currency.selection, input_html: { class: 'welcome-currency' }, label: t('actions.hajimari/welcomes.currency')
+            = f.input :country, as: :select, collection: Nomen::Country.selection, input_html: { class: 'welcome-country' }
+            = f.input :language, as: :select, collection: available_languages
+            = f.input :currency, as: :select, collection: Nomen::Currency.selection, input_html: { class: 'welcome-currency' }
 
   = form_actions do
     = information_panel
