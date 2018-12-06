@@ -35,35 +35,11 @@ eng:
       show: Confirmation
       running: Configuration
     hajimari/welcomes:
-      address: address
-      city: City
-      company_name: Company name
-      company_creation_date: Company creation date
-      company_first_financial_year_ends_on: Company first financial year end date
-      country: Country
-      currency: Currency
       edit: Welcome to Ekylibre Startup Wizard
-      language: Language
-      siret_number: Siret number
-      phone_number: Phone number
   activemodel:
-    errors:
-      models:
+    attributes:
         hajimari/welcome:
-          attributes:
-            address:
-              blank: Please fill in this field
-            city:
-              blank: Please fill in this field
-            company_creation_date:
-              blank: Please fill in this field
-            company_first_financial_year_ends_on:
-              invalid: Must be the last day of a month
-            phone_number:
-              blank: Please fill in this field
-            siret_number:
-              invalid: This Siret number is not correct
-              blank: Please fill in this field
+          company_first_financial_year_ends_on: Company first financial year end date
   labels:
     activities_step: Activities
     activity_family: Family activities
