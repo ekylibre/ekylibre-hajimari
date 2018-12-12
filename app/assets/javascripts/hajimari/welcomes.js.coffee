@@ -1,9 +1,16 @@
- ((E, $) ->
+((E, $) ->
   'use strict'
 
+  handleSiretRequiredVisibility = =>
+    $siretRequired = $('.welcome-siret').closest('.control-group').find('abbr')
+
+    if $('.welcome-country').val() == 'fr'
+      $siretRequired.show()
+    else
+      $siretRequired.hide()
+
   $(document).ready ->
-    $('#company_born_at').datepicker
-      dateFormat: "dd-mm-yy"
+    handleSiretRequiredVisibility()
+    $('.welcome-country').change => handleSiretRequiredVisibility()
 
-
- ) ekylibre, jQuery
+) ekylibre, jQuery

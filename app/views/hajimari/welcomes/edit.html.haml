@@ -10,14 +10,15 @@
             = f.input :company_name
             = f.input :company_creation_date, as: :date
             = f.input :company_first_financial_year_ends_on, as: :date
-            = f.input :siret_number
             = f.input :address
             = f.input :city, placeholder: '33130 Bègles'
             = f.input :phone_number
             %hr
             = f.input :country, input_html: { class: 'welcome-country' }
+            = f.input :siret_number, input_html: { class: 'welcome-siret' }, required: true
             = f.input :language, as: :select, collection: available_languages
-            = f.input :currency, input_html: { class: 'welcome-currency' }
+            = f.input :currency
+            = f.input :accounting_system, input_html: { class: 'welcome-accounting-system' }
 
   = form_actions do
     = information_panel
