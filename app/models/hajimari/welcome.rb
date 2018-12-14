@@ -3,6 +3,10 @@ module Hajimari
     include ActiveModel::Model
     include ActiveSupport::Callbacks
     include ActiveModel::Validations::Callbacks
+    extend Enumerize
+
+    enumerize :country, in: Nomen::Country, i18n_scope: ["nomenclatures.countries.items"]
+    enumerize :currency, in: Nomen::Currency, i18n_scope: ["nomenclatures.currencies.items"]
 
     attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
@@ -13,7 +17,8 @@ module Hajimari
               :currency, presence: true
     validates :siret_number, siret_format: true
 
-    validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true
+    validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true, allow_blank: true
+    validates :company_first_financial_year_ends_on, date_is_end_of_month: true, allow_blank: true
 
     def save
       return false unless valid?

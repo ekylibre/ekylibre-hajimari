@@ -15,9 +15,9 @@
             = f.input :city, placeholder: '33130 Bègles'
             = f.input :phone_number
             %hr
-            = f.input :country, as: :select, collection: Nomen::Country.selection, input_html: { class: 'welcome-country' }
+            = f.input :country, input_html: { class: 'welcome-country' }
             = f.input :language, as: :select, collection: available_languages
-            = f.input :currency, as: :select, collection: Nomen::Currency.selection, input_html: { class: 'welcome-currency' }
+            = f.input :currency, input_html: { class: 'welcome-currency' }
 
   = form_actions do
     = information_panel
