@@ -16,9 +16,10 @@ module Hajimari
 
     validates :company_name, :company_creation_date,
               :address, :city, :phone_number, :country, :language,
-              :currency, :accounting_system, :company_first_financial_year_ends_on, presence: true
+              :currency, :company_first_financial_year_ends_on, presence: true
 
-    validates :siret_number, presence: { if: :in_france? }, siret_format: { if: :in_france? }
+    validates :siret_number, presence: {if: :in_france?}, siret_format: {if: :in_france?}
+    validates :accounting_system, presence: {if: :in_france?}
 
     validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true, allow_blank: true
     validates :company_first_financial_year_ends_on, date_is_end_of_month: true, allow_blank: true

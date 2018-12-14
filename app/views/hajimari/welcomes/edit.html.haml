@@ -1,5 +1,5 @@
 - step_breadcrumbs_tag
-= simple_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
+= backend_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
       .panel
@@ -18,7 +18,7 @@
             = f.input :siret_number, input_html: { class: 'welcome-siret' }, required: true
             = f.input :language, as: :select, collection: available_languages
             = f.input :currency
-            = f.input :accounting_system, input_html: { class: 'welcome-accounting-system' }
+            = f.input :accounting_system, input_html: { class: 'welcome-accounting-system' }, filter: {collection: Nomen::AccountingSystem, on: :country, with: '.welcome-country'}
 
   = form_actions do
     = information_panel
