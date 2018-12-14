@@ -3,6 +3,10 @@ module Hajimari
     include ActiveModel::Model
     include ActiveSupport::Callbacks
     include ActiveModel::Validations::Callbacks
+    extend Enumerize
+
+    enumerize :country, in: Nomen::Country, i18n_scope: ["nomenclatures.countries.items"]
+    enumerize :currency, in: Nomen::Currency, i18n_scope: ["nomenclatures.currencies.items"]
 
     attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
