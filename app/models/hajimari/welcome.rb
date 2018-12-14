@@ -13,7 +13,8 @@ module Hajimari
               :currency, presence: true
     validates :siret_number, siret_format: true
 
-    validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true
+    validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true, allow_blank: true
+    validates :company_first_financial_year_ends_on, date_is_end_of_month: true, allow_blank: true
 
     def save
       return false unless valid?
