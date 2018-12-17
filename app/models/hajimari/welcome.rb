@@ -6,13 +6,14 @@ module Hajimari
     extend Enumerize
 
     enumerize :accounting_system, in: Nomen::AccountingSystem, i18n_scope: ["nomenclatures.accounting_systems.items"]
+    enumerize :fiscal_position, in: Nomen::FiscalPosition, i18n_scope: ["nomenclatures.fiscal_positions.items"]
     enumerize :country, in: Nomen::Country, i18n_scope: ["nomenclatures.countries.items"]
     enumerize :currency, in: Nomen::Currency, i18n_scope: ["nomenclatures.currencies.items"]
 
     attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
                   :currency, :company_first_financial_year_ends_on,
-                  :accounting_system
+                  :accounting_system, :fiscal_position
 
     validates :company_name, :company_creation_date,
               :address, :city, :phone_number, :country, :language,
@@ -47,7 +48,8 @@ module Hajimari
         country: country,
         language: language,
         currency: currency,
-        accounting_system: accounting_system
+        accounting_system: accounting_system,
+        fiscal_position: fiscal_position
       }
     end
 

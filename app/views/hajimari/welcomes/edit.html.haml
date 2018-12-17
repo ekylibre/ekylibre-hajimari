@@ -19,6 +19,7 @@
             = f.input :language, as: :select, collection: available_languages
             = f.input :currency
             = f.input :accounting_system, filter: {collection: Nomen::AccountingSystem, on: :country, with: '.welcome-country'}
+            = f.input :fiscal_position, filter: {collection: Nomen::FiscalPosition, on: :country, with: '.welcome-country'}
 
   = form_actions do
     = information_panel
