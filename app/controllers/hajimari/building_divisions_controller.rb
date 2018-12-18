@@ -24,7 +24,21 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
   end
 
   def edit
-    load_settings(params['current_building'])
+    current_building_name = params['current_building']
+    buildings = load_buildings
+    current_building = buildings.fetch('features', []).first
+    if current_building_name
+      current_building = buildings.fetch('features', []).find do |b| b.fetch('properties', {}).fetch('name', nil) == current_building_name end
+    else
+      current_building_name = current_building.fetch('properties', {}).fetch('name', nil)
+    end
+
+    @buildings = {}
+    @buildings[:current_building] = current_building_name
+    @buildings[:current_building_internal_id] = current_building.fetch('properties', {}).fetch('internal_id', nil)
+    @buildings_geojson = current_building
+    @firstrun_geojson = get_divisions current_building
+
   end
 
   def switch_building
@@ -70,6 +84,43 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
 
   protected
 
+  class GeoJSON
+    class << self
+      def feat_collection(features)
+        {'type' => "FeatureCollection", 'features' => features}
+      end
+
+      def feat(properties, geometry)
+        {'type' => "Feature", 'properties' => properties, 'geometry' => geometry}
+      end
+
+      def poly(coordinates)
+        {'type' => "Polygon", 'coordinates' => coordinates}
+      end
+    end
+  end
+
+
+  def default_division(building)
+    building_properties = building.fetch('properties', {})
+    division_properties = building_properties.except('internal_id').merge('name' => I18n.t(:main_zone_of, zone: building_properties.fetch('name', ''), scope: 'labels'))
+    building_polygon = building.fetch('geometry', {})
+    GeoJSON.feat_collection([GeoJSON.feat(division_properties, building_polygon)])
+  end
+
+  def ensure_building_has_division(building)
+    return with_default_division(building) unless get_divisions(building)
+    building
+  end
+
+  def get_divisions(building)
+    building.fetch('properties', {}).fetch('divisions', nil)
+  end
+
+  def with_default_division(building)
+    building.merge('properties' => building.fetch('properties', {}).merge('divisions' => default_division(building)))
+  end
+
   def buildings_steps
     buildings_geojson = []
     import = find_import(:ekylibre_buildings_json)
@@ -88,6 +139,19 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
       building = buildings_steps.at(index)
       redirect_to action: :edit, current_building: building
     end
+  end
+
+  def load_buildings
+    file = find_import(:ekylibre_buildings_json)
+    return {} unless file.exist? # Fail fast if file does not exist
+
+    buildings_json = file.read_geojson
+    unless buildings_json.fetch('features', []).all?(&method(:get_divisions))
+      buildings_json = buildings_json.fetch('features', []).map &method(:ensure_building_has_division)
+      file.data = GeoJSON.feat_collection(buildings_json).to_json
+    end
+
+    buildings_json
   end
 
   def load_settings(building = nil)
