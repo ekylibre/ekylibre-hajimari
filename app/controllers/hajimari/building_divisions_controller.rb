@@ -24,20 +24,20 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
   end
 
   def edit
-    current_building_name = params['current_building']
-    buildings = load_buildings
-    current_building = buildings.fetch('features', []).first
-    if current_building_name
-      current_building = buildings.fetch('features', []).find do |b| b.fetch('properties', {}).fetch('name', nil) == current_building_name end
-    else
-      current_building_name = current_building.fetch('properties', {}).fetch('name', nil)
-    end
+    # current_building_name = params['current_building']
+    buildings_json = load_buildings
+    buildings = Hajimari::Building.from_geojson_collection buildings_json
+    current_building = if params['current_building'] then buildings.find {|b| b.name == params['current_building']} else buildings.first end
+
+
 
     @buildings = {}
-    @buildings[:current_building] = current_building_name
-    @buildings[:current_building_internal_id] = current_building.fetch('properties', {}).fetch('internal_id', nil)
-    @buildings_geojson = current_building
-    @firstrun_geojson = get_divisions current_building
+    if current_building
+      @buildings[:current_building] = current_building.name
+      @buildings[:current_building_internal_id] = current_building.internal_id
+      @buildings_geojson = current_building.as_json
+      @firstrun_geojson = current_building.divisions
+    end
 
   end
 
@@ -70,9 +70,9 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
 
     respond_to do |format|
       if file_saved
-        format.json { render json: { status: 'OK' }, status: 201 }
+        format.json {render json: {status: 'OK'}, status: 201}
       else
-        format.json { render json: { error: 'Failed to save' }, status: 500 }
+        format.json {render json: {error: 'Failed to save'}, status: 500}
       end
     end
   end
@@ -86,7 +86,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
 
   class GeoJSON
     class << self
-      def feat_collection(features)
+      def feat_collection(features = [])
         {'type' => "FeatureCollection", 'features' => features}
       end
 
@@ -127,7 +127,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
     if import.exist?
       buildings = import.read_geojson
       if buildings
-        buildings_geojson = buildings.fetch('features', {}).collect { |k| k.fetch('properties', {}).fetch('name', {}) }
+        buildings_geojson = buildings.fetch('features', {}).collect {|k| k.fetch('properties', {}).fetch('name', {})}
       end
     end
     buildings_geojson
@@ -145,13 +145,7 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
     file = find_import(:ekylibre_buildings_json)
     return {} unless file.exist? # Fail fast if file does not exist
 
-    buildings_json = file.read_geojson
-    unless buildings_json.fetch('features', []).all?(&method(:get_divisions))
-      buildings_json = buildings_json.fetch('features', []).map &method(:ensure_building_has_division)
-      file.data = GeoJSON.feat_collection(buildings_json).to_json
-    end
-
-    buildings_json
+    file.read_geojson || GeoJSON.feat_collection
   end
 
   def load_settings(building = nil)
@@ -163,15 +157,15 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
       building = buildings_steps[0] if building.nil?
 
       if building && buildings_steps.find_index(building)
-        buildings_geojson['features'].select! { |k| k['properties']['name'] == building }
+        buildings_geojson['features'].select! {|k| k['properties']['name'] == building}
       end
 
       @buildings_geojson = buildings_geojson
 
       @buildings[:current_building] = building
-      @buildings[:current_building_internal_id] = @buildings_geojson.try(:[], 'features').collect { |k| k.try(:[], 'properties').try(:[], 'internal_id') }.first if @buildings_geojson.try(:[], 'features')
+      @buildings[:current_building_internal_id] = @buildings_geojson.try(:[], 'features').collect {|k| k.try(:[], 'properties').try(:[], 'internal_id')}.first if @buildings_geojson.try(:[], 'features')
 
-      building_divisions = @buildings_geojson['features'].collect { |k| k.fetch('properties', {}).fetch('divisions', {}) } if @buildings_geojson.try(:[], 'features')
+      building_divisions = @buildings_geojson['features'].collect {|k| k.fetch('properties', {}).fetch('divisions', {})} if @buildings_geojson.try(:[], 'features')
 
       unless building_divisions.nil?
         if building_divisions.length.nonzero? && ::Charta::GeoJSON.valid?(building_divisions.first)
