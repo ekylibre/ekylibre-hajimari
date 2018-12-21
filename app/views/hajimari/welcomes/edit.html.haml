@@ -18,8 +18,8 @@
             = f.input :siret_number, input_html: { class: 'welcome-siret' }, required: true
             = f.input :language, as: :select, collection: available_languages
             = f.input :currency
-            = f.input :fiscal_position, required: true, filter: {on_empty: :hide, rules: [{collection: Nomen::FiscalPosition, key: :country, watch: '.welcome-country'}]}, input_html: { class: 'welcome-fiscal-position' }
-            = f.input :accounting_system, filter: {rules: [{collection: Nomen::AccountingSystem, key: :country, watch: '.welcome-country', empty_behavior: 'all'}, {watch: '.welcome-fiscal-position', elements: Nomen::FiscalPosition.items.values.group_by(&:name).map {|category, items| [category, items.map(&:accounting_system)] }.to_h, empty_behavior: 'all'}]}
+            = f.input :fiscal_position, required: true, filter: {on_empty: :hide, rules: [{collection: Nomen::FiscalPosition.items.values, key: :country, watch: '.welcome-country'}]}, input_html: { class: 'welcome-fiscal-position' }
+            = f.input :accounting_system, filter: {rules: [{collection: Nomen::AccountingSystem.with_fiscal_position, key: :country, watch: '.welcome-country', empty_behavior: 'all'}, {watch: '.welcome-fiscal-position', elements: Nomen::FiscalPosition.items.values.group_by(&:name).map {|category, items| [category, items.map(&:accounting_system)] }.to_h, empty_behavior: 'all'}]}
 
   = form_actions do
     = information_panel

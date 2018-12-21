@@ -5,7 +5,7 @@ module Hajimari
     include ActiveModel::Validations::Callbacks
     extend Enumerize
 
-    enumerize :accounting_system, in: Nomen::AccountingSystem, i18n_scope: ["nomenclatures.accounting_systems.items"]
+    enumerize :accounting_system, in: Nomen::AccountingSystem.with_fiscal_position.map {|i| i.name.to_s}, i18n_scope: ["nomenclatures.accounting_systems.items"]
     enumerize :fiscal_position, in: Nomen::FiscalPosition, i18n_scope: ["nomenclatures.fiscal_positions.items"]
     enumerize :country, in: Nomen::Country, i18n_scope: ["nomenclatures.countries.items"]
     enumerize :currency, in: Nomen::Currency, i18n_scope: ["nomenclatures.currencies.items"]
