@@ -58,7 +58,7 @@ fra:
     cultivable_zones: Zones cultivables
     draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zones lors
       de la prochaine étape (cliquez sur l’étoile pour commencer à dessiner).
-    draw_your_building_divisions: Dessinez vos zones de bâtiments (cliquez sur l’étoile
+    draw_your_building_divisions: Dessinez vos découpes de bâtiments (cliquez sur l’étoile
       pour commencer à dessiner). Par défaut, une zone principale correspondant à
       votre bâtiment est créée.
     floors_beta: 'Version expérimentale : les étages peuvent être définis mais ne
@@ -86,7 +86,7 @@ fra:
     reset_all_data: Effacer et recommencer l'assistant
     finish_setup: Terminer la configuration
     configuration_in_progress: Configuration de l'application en cours...
-    building_divisions: Zones de bâtiment
+    building_divisions: Découpes de bâtiment
     storages: Silos et cuves
     equipments: Équipements
     file_imports: Import de fichiers
@@ -107,7 +107,7 @@ fra:
     cultivable_zone_prefix: 'Zone cultivable n° '
     add_equipment: Ajouter un équipement
     equipment: Equipement
-    building_divisions_and_parcels: Zones de bâtiment et parcelles
+    building_divisions_and_parcels: Découpes de bâtiment et parcelles
     request_building_levels: Niveaux des batiments
     min_level: Niveau min
     max_level: Niveau max
