@@ -61,7 +61,7 @@ class Hajimari::BuildingsController < Hajimari::StepController
     # load user-defined shapes
     @firstrun_geojson = read_geojson(:ekylibre_buildings_json)
 
-    @cultivable_zones_geojson = read_geojson(:ekylibre_cultivable_zones_json)
+    @cultivable_zones_geojson = read_geojson(:ekylibre_cultivable_zones_json) || Hajimari.country_shape_geo_json
 
     manifest
   end

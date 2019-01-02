@@ -26,13 +26,7 @@ module Hajimari
       if read_geojson(:ekylibre_cultivable_zones_json).present?
         @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
       else
-        codes_file = Hajimari.abaci_dir.join('geography', 'country_codes.json')
-        countries_file = Hajimari.abaci_dir.join('geography', 'countries.geojson')
-        codes = JSON.parse(File.read(codes_file))
-        country = load_manifest[:preferences][:country].upcase
-        iso3 = codes.find { |d| d['alpha-2'] == country }['alpha-3']
-        countries = JSON.parse(File.read(countries_file))
-        @country_geo_json = countries['features'].find { |f| f['id'] == iso3 }
+        @country_geo_json = Hajimari.country_shape_geo_json
       end
     end
 
