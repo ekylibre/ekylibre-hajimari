@@ -1,5 +1,5 @@
 - step_breadcrumbs_tag
-= simple_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
+= backend_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
       .panel
@@ -10,14 +10,16 @@
             = f.input :company_name
             = f.input :company_creation_date, as: :date
             = f.input :company_first_financial_year_ends_on, as: :date
-            = f.input :siret_number
             = f.input :address
             = f.input :city, placeholder: '33130 Bègles'
             = f.input :phone_number
             %hr
             = f.input :country, input_html: { class: 'welcome-country' }
+            = f.input :siret_number, input_html: { class: 'welcome-siret' }, required: true
             = f.input :language, as: :select, collection: available_languages
-            = f.input :currency, input_html: { class: 'welcome-currency' }
+            = f.input :currency
+            = f.input :fiscal_position, required: true, filter: {on_empty: :hide, rules: [{collection: Nomen::FiscalPosition.items.values, key: :country, watch: '.welcome-country'}]}, input_html: { class: 'welcome-fiscal-position' }
+            = f.input :accounting_system, filter: {rules: [{collection: Nomen::AccountingSystem.with_fiscal_position, key: :country, watch: '.welcome-country', empty_behavior: 'all'}, {watch: '.welcome-fiscal-position', elements: Nomen::FiscalPosition.items.values.group_by(&:name).map {|category, items| [category, items.map(&:accounting_system)] }.to_h, empty_behavior: 'all'}]}
 
   = form_actions do
     = information_panel

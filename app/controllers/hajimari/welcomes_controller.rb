@@ -22,7 +22,7 @@ class Hajimari::WelcomesController < Hajimari::StepController
   end
 
   def edit
-    manifest = { preferences: { country: 'fr', language: 'fra', currency: 'EUR' } }.deep_merge(load_manifest)
+    manifest = { preferences: { country: 'fr', language: 'fra', currency: 'EUR', accounting_system: 'fr_pcga' } }.deep_merge(load_manifest)
     company = manifest[:company] || {}
     company[:name] ||= request.host.split(/\./).first.humanize
     company = {
@@ -33,10 +33,10 @@ class Hajimari::WelcomesController < Hajimari::StepController
       city: company[:mail_line_6],
       phone_number: company[:phone],
       user: current_user,
-      company_first_financial_year_ends_on: company[:first_financial_year_ends_on]
+      company_first_financial_year_ends_on: company[:first_financial_year_ends_on],
     }
     preferences = manifest[:preferences] || {}
-    preferences = preferences.slice(:country, :language, :currency)
+    preferences = preferences.slice(:country, :language, :currency, :accounting_system)
 
     @done = check_if_done(preferences) == :ok
 

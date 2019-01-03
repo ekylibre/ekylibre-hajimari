@@ -5,17 +5,22 @@ module Hajimari
     include ActiveModel::Validations::Callbacks
     extend Enumerize
 
+    enumerize :accounting_system, in: Nomen::AccountingSystem.with_fiscal_position.map {|i| i.name.to_s}, i18n_scope: ["nomenclatures.accounting_systems.items"]
+    enumerize :fiscal_position, in: Nomen::FiscalPosition, i18n_scope: ["nomenclatures.fiscal_positions.items"]
     enumerize :country, in: Nomen::Country, i18n_scope: ["nomenclatures.countries.items"]
     enumerize :currency, in: Nomen::Currency, i18n_scope: ["nomenclatures.currencies.items"]
 
     attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
-                  :currency, :company_first_financial_year_ends_on
+                  :currency, :company_first_financial_year_ends_on,
+                  :accounting_system, :fiscal_position
 
-    validates :company_name, :company_creation_date, :siret_number,
+    validates :company_name, :company_creation_date,
               :address, :city, :phone_number, :country, :language,
-              :currency, presence: true
-    validates :siret_number, siret_format: true
+              :currency, :company_first_financial_year_ends_on, :accounting_system, presence: true
+
+    validates :siret_number, presence: {if: :in_france?}, siret_format: {if: :in_france?}
+    validates :fiscal_position, presence: {if: :in_france?}
 
     validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true, allow_blank: true
     validates :company_first_financial_year_ends_on, date_is_end_of_month: true, allow_blank: true
@@ -32,13 +37,19 @@ module Hajimari
       manifest_written && language_set
     end
 
+    def in_france?
+      Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
+    end
+
     private
 
     def to_preferences
       {
         country: country,
         language: language,
-        currency: currency
+        currency: currency,
+        accounting_system: accounting_system,
+        fiscal_position: fiscal_position
       }
     end
 
@@ -54,11 +65,6 @@ module Hajimari
       }
     end
 
-    def correct_financial_year_ends_at_format
-      unless Date.parse(company_first_financial_year_ends_on) == Date.parse(company_first_financial_year_ends_on).end_of_month
-        errors.add(:company_first_financial_year_ends_on, :invalid)
-      end
-    end
 
   end
 end
