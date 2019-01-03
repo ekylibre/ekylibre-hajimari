@@ -27,12 +27,12 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
     # current_building_name = params['current_building']
     buildings_json = load_buildings
     buildings = Hajimari::Building.from_geojson_collection buildings_json
-    current_building = if params['current_building'] then
-                         buildings.find { |b| b.name == params['current_building'] }
-                       else
-                         buildings.first
-                       end
 
+    if params['current_building']
+      current_building = buildings.find { |b| b.name == params['current_building'] }
+    else
+      current_building = buildings.first
+    end
 
     @buildings = {}
     if current_building
