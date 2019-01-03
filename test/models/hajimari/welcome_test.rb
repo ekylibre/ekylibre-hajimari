@@ -23,7 +23,7 @@
 
 require 'test_helper'
 
-class DateIsEndOfMonthValidatorTest < ActiveSupport::TestCase
+class WelcomeTest < ActiveSupport::TestCase
 
   test 'siret validation should be ignored if the country is not france' do
     welcome = Hajimari::Welcome.new
