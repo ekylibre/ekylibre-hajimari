@@ -45,9 +45,9 @@ class Hajimari::BuildingsController < Hajimari::StepController
 
     respond_to do |format|
       if file_saved
-        format.json {render json: {status: 'OK'}, status: 201}
+        format.json { render json: { status: 'OK' }, status: 201 }
       else
-        format.json {render json: {error: 'Failed to save'}, status: 500}
+        format.json { render json: { error: 'Failed to save' }, status: 500 }
       end
     end
   end
