@@ -22,7 +22,7 @@ module Hajimari
       end
 
       def from_geojson(json)
-        Building.new(
+        Hajimari::Building.new(
             id: property(json, 'internal_id'),
             name: property(json, 'name'),
             removable: property(json, 'removable'),
