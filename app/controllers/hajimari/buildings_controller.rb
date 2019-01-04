@@ -34,8 +34,13 @@ class Hajimari::BuildingsController < Hajimari::StepController
 
     if params['shape'].present?
       import = find_import(:ekylibre_buildings_json)
-      import.data = params['shape'].to_s
-      file_saved = true
+      buildings = Hajimari::Building.from_geojson_collection JSON.parse(params['shape'].to_s)
+      buildings.select {|b| b.divisions.empty?}.each(&:add_default_division)
+
+      if buildings.all? &:valid?
+        import.data = params['shape'].to_s
+        file_saved = true
+      end
     end
 
     respond_to do |format|
