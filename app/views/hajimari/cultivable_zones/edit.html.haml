@@ -3,32 +3,6 @@
 = help_zone :draw_your_cultivable_zones.tl
 = form_tag({action: :update}, {method: :put}) do
   .form-map
-    :ruby
-      tag = shape_field_tag(controller_name, nil, {
-        class: :hajimari_step_form,
-        box: {width: '70%'},
-        data: {
-          'compute-url': url_for(:action => 'compute'),
-          'firstrun-geojson': @firstrun_geojson,
-          map_editor: {
-            allowAttributesPopup: true,
-            customClass:'responsive-map',
-            overlaySelector: {ghostLayer: :cap_parcels.tl, editionLayer: :cultivable_zones.tl},
-            ghost: @country_geo_json,
-            defaultLabel: :unnamed.tl,
-            defaultEditionFeaturePrefix: :cultivable_zone_prefix.tl,
-            showStyle: {fillOpacity: 0.7},
-            useFeatures: true,
-            controls:{
-              measure: { show: true, localization: 'i18n.iso2'.t },
-              importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}
-            }
-          },
-          actionmenu: {
-            box: {width: '30%'},
-            customClass:'responsive-map'
-          }
-        }
-      })
-    = tag
+    = shape_field_tag(controller_name, nil, {class: :hajimari_step_form, box: {width: '70%'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, map_editor: { allowAttributesPopup: true, customClass:'responsive-map', overlaySelector: {ghostLayer: :cap_parcels.tl, editionLayer: :cultivable_zones.tl}, ghost: @country_geo_json, defaultLabel: :unnamed.tl,  defaultEditionFeaturePrefix: :cultivable_zone_prefix.tl,showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true, localization: 'i18n.iso2'.t }, importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '30%'},customClass:'responsive-map'}}})
+
   = render 'link_actions'

@@ -34,13 +34,8 @@ class Hajimari::BuildingsController < Hajimari::StepController
 
     if params['shape'].present?
       import = find_import(:ekylibre_buildings_json)
-      buildings = Hajimari::Building.from_geojson_collection JSON.parse(params['shape'].to_s)
-      buildings.select {|b| b.divisions.empty?}.each(&:add_default_division)
-
-      if buildings.all? &:valid?
-        import.data = params['shape'].to_s
-        file_saved = true
-      end
+      import.data = params['shape'].to_s
+      file_saved = true
     end
 
     respond_to do |format|
@@ -66,7 +61,7 @@ class Hajimari::BuildingsController < Hajimari::StepController
     # load user-defined shapes
     @firstrun_geojson = read_geojson(:ekylibre_buildings_json)
 
-    @cultivable_zones_geojson = read_geojson(:ekylibre_cultivable_zones_json) || Hajimari.country_shape_geo_json
+    @cultivable_zones_geojson = read_geojson(:ekylibre_cultivable_zones_json)
 
     manifest
   end

@@ -5,32 +5,5 @@
   .form-map
     = hidden_field_tag :min_level
     = hidden_field_tag :max_level
-    :ruby
-      tag = shape_field_tag(controller_name, nil, {
-        class: :hajimari_step_form,
-        box: {width: '70%'},
-        data: {
-          'compute-url': url_for(:action => 'compute'),
-          'firstrun-geojson': @firstrun_geojson,
-          map_editor: {
-            allowAttributesPopup: true,
-            customClass:'responsive-map',
-            overlaySelector: { ghostLayer: :cultivable_zones.tl, editionLayer: :buildings.tl},
-            ghost: @cultivable_zones_geojson,
-            defaultLevelLabel: :level.tl,
-            defaultLabel: :unnamed.tl,
-            showStyle: {fillOpacity: 0.7},
-            useFeatures: true,
-            controls:{
-              measure: { show: true },
-              importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}
-            }
-          },
-          actionmenu: {
-            box: {width: '30%'},
-            customClass: 'responsive-map'
-          }
-        }
-      })
-    = tag
+    = shape_field_tag(controller_name, nil, {class: :hajimari_step_form, box: {width: '70%'}, data: { 'compute-url':url_for(:action => 'compute'), 'firstrun-geojson': @firstrun_geojson, map_editor: { allowAttributesPopup: true, customClass:'responsive-map', overlaySelector: { ghostLayer: :cultivable_zones.tl, editionLayer: :buildings.tl}, ghost: @cultivable_zones_geojson, defaultLevelLabel: :level.tl, defaultLabel: :unnamed.tl, showStyle: {fillOpacity: 0.7}, useFeatures: true, controls:{ measure: { show: true }, importers: {formats: [:gml, :geojson, :kml], title: :import.tl, okText: :import.tl, cancelText: :close.tl}}}, actionmenu: { box: {width: '30%'}, customClass: 'responsive-map'}}})
   = render 'link_actions'

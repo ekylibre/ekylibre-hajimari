@@ -25,7 +25,7 @@ module Hajimari
     def run_progress
       path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
       if File.exist?(path)
-        render 'display_errors.js.erb'
+        render partial: 'import_errors'
         FileUtils.rm_rf path
       else
         value = fetch_progress_value

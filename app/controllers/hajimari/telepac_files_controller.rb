@@ -57,8 +57,11 @@ class Hajimari::TelepacFilesController < Hajimari::StepController
           manifest[:preferences][:create_activities_from_telepac] = true
 
           # Sets cultivable_zones
-          @telepac_file.sort_islets!
-          write_geojson(:ekylibre_cultivable_zones_json, @telepac_file.islets_geojson.to_json)
+          cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)
+          unless cultivable_zones
+            @telepac_file.sort_islets!
+            write_geojson(:ekylibre_cultivable_zones_json, @telepac_file.islets_geojson.to_json)
+          end
 
           write_manifest(manifest)
         rescue
