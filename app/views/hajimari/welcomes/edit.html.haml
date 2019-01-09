@@ -1,5 +1,5 @@
 - step_breadcrumbs_tag
-= form_tag({ action: :update }, { method: :put }) do
+= backend_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
       .panel
@@ -7,21 +7,22 @@
         .panel-body
           %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
-            = field "company".tl, { datatype: :string, value: @company[:name], name: "company[name]" }
-            = field "born_at".tl, { datatype: :string, value: @company[:born_at], name: "company[born_at]" }
-            - [:mail_line_4, :mail_line_6].each do |c|
-              = field EntityAddress.human_attribute_name(c), { datatype: :string, value: @company[c], name: "company[#{c}]", placeholder: c == :mail_line_4 ? '' : '33130 Bègles'  }
-            = field 'enumerize.entity_address.canal.phone'.t,{ datatype: :string, value: @company[:phone], name: "company[phone]" }
+            = f.input :company_name
+            = f.input :company_creation_date, as: :date
+            = f.input :company_first_financial_year_ends_on, as: :date
+            = f.input :address
+            = f.input :city, placeholder: '33130 Bègles'
+            = f.input :phone_number
             %hr
-            - @settings.each do |setting, value|
-              - if setting == :language
-                = field "preferences.#{setting}".t, { name: "preferences[#{setting}]", datatype: :choice, choices: options_for_select(available_languages, value), value: value }
-              - else
-                = field "preferences.#{setting}".t, { datatype: setting, value: value, name: "preferences[#{setting}]" }
-            = hidden_field_tag('preferences[host]', request.host)
+            = f.input :country, input_html: { class: 'welcome-country' }
+            = f.input :siret_number, input_html: { class: 'welcome-siret' }, required: true
+            = f.input :language, as: :select, collection: available_languages
+            = f.input :currency
+            = f.input :fiscal_position, required: true, filter: {on_empty: :hide, rules: [{collection: Nomen::FiscalPosition.items.values, key: :country, watch: '.welcome-country'}]}, input_html: { class: 'welcome-fiscal-position' }
+            = f.input :accounting_system, filter: {rules: [{collection: Nomen::AccountingSystem.with_fiscal_position, key: :country, watch: '.welcome-country', empty_behavior: 'all'}, {watch: '.welcome-fiscal-position', elements: Nomen::FiscalPosition.items.values.group_by(&:name).map {|category, items| [category, items.map(&:accounting_system)] }.to_h, empty_behavior: 'all'}]}
 
   = form_actions do
     = information_panel
     - if @done
       = link_to :cancel.tl, backend_root_url, class: 'btn', data: { no_turbolink: true }
-    = button_tag :next.tl, class: 'btn btn-primary'
+    = f.submit :next.tl, class: 'btn btn-primary'

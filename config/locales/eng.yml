@@ -36,6 +36,10 @@ eng:
       running: Configuration
     hajimari/welcomes:
       edit: Welcome to Ekylibre Startup Wizard
+  activemodel:
+    attributes:
+        hajimari/welcome:
+          company_first_financial_year_ends_on: Company first financial year end date
   labels:
     activities_step: Activities
     activity_family: Family activities

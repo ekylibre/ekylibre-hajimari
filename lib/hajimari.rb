@@ -59,5 +59,16 @@ module Hajimari
       yield manifest
       write_manifest manifest
     end
+
+    def country_shape_geo_json
+      codes_file = abaci_dir.join('geography', 'country_codes.json')
+      countries_file = abaci_dir.join('geography', 'countries.geojson')
+      codes = JSON.parse(File.read(codes_file))
+      country = load_manifest[:preferences][:country].upcase
+      iso3 = codes.find { |d| d['alpha-2'] == country }['alpha-3']
+      countries = JSON.parse(File.read(countries_file))
+
+      countries['features'].find { |f| f['id'] == iso3 }
+    end
   end
 end

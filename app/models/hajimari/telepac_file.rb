@@ -4,7 +4,7 @@ module Hajimari
   class TelepacFile < Hajimari::Import
 
     def self.find_or_initialize
-      new('telepac_cap_statement.xml', :telepac_v2017_cap_statements)
+      new('telepac_cap_statement.xml', :telepac_v2018_cap_statements)
     end
 
     def infos

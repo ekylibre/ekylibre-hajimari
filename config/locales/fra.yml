@@ -6,8 +6,6 @@ fra:
   actions:
     hajimari:
       show: Assistant import initial
-    hajimari/welcomes:
-      edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
     hajimari/global_settings:
       edit: Paramètres généraux
     hajimari/activities:
@@ -36,13 +34,19 @@ fra:
       show: Confirmation
       run: En cours d'initialisation
       running: Configuration
+    hajimari/welcomes:
+      edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
+  activemodel:
+    attributes:
+      hajimari/welcome:
+        company_first_financial_year_ends_on: "Date de clôture du premier exercice comptable"
   labels:
     activity_family: Famille d'activités
     activity_name: Activité
     activities_step: Activités
     add_your_activities: Ajoutez les activités qui vous correspondent. Les activités
       sont déduites de votre import TéléPAC le cas échéant.
-    add_your_equipment: Ajoutez vos équipments. Vous pouvez également associer un
+    add_your_equipment: Ajoutez vos équipements. Vous pouvez également associer un
       emplacement que vous aurez préalablement défini (zone cultivable ou zone de
       bâtiment).
     born_at: Date de création
@@ -54,7 +58,7 @@ fra:
     cultivable_zones: Zones cultivables
     draw_your_buildings: Dessinez vos bâtiments, que vous diviserez en zones lors
       de la prochaine étape (cliquez sur l’étoile pour commencer à dessiner).
-    draw_your_building_divisions: Dessinez vos zones de bâtiments (cliquez sur l’étoile
+    draw_your_building_divisions: Dessinez vos découpes de bâtiments (cliquez sur l’étoile
       pour commencer à dessiner). Par défaut, une zone principale correspondant à
       votre bâtiment est créée.
     floors_beta: 'Version expérimentale : les étages peuvent être définis mais ne
@@ -82,7 +86,7 @@ fra:
     reset_all_data: Effacer et recommencer l'assistant
     finish_setup: Terminer la configuration
     configuration_in_progress: Configuration de l'application en cours...
-    building_divisions: Zones de bâtiment
+    building_divisions: Découpes de bâtiment
     storages: Silos et cuves
     equipments: Équipements
     file_imports: Import de fichiers
@@ -103,7 +107,7 @@ fra:
     cultivable_zone_prefix: 'Zone cultivable n° '
     add_equipment: Ajouter un équipement
     equipment: Equipement
-    building_divisions_and_parcels: Zones de bâtiment et parcelles
+    building_divisions_and_parcels: Découpes de bâtiment et parcelles
     request_building_levels: Niveaux des batiments
     min_level: Niveau min
     max_level: Niveau max
@@ -119,10 +123,9 @@ fra:
     short_level_label: Niv.
     telepac_files_step: TelePAC
     telepac_files: Import TelePAC
-    telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
-      importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC
-      2017. Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
-      votre parcellaire plus tard.
+    telepac_upload_your_xml_file: Importez dès maintenant votre parcellaire à l’aide
+      de votre fichier TéléPAC 2018. Sinon, dessinez votre parcellaire à l'étape nommée
+      Zones cultivables
     import_pac_only_for_france: 'Attention : Le service TelePAC n’est disponible que
       pour les exploitations situées en France.'
     the_file_is_invalid: Le fichier n'est pas valide !
