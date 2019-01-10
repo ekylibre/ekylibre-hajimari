@@ -128,7 +128,7 @@ eng:
     welcomes_step: Welcome
     start_my_farm: Start my Ekylibre farm
     configuration_error: Something went wrong during setup !
-    configuration_error_text_html: "Please contact our support team by email at <a href='mailto:support@ekylibre.com'>support@ekylibre.com</a> or by chat using the link in the lower right corner."
+    configuration_error_text_html: "Please contact our support team by email at <a href='mailto:support@ekylibre.com'>support@ekylibre.com</a> or by chat."
     configuration_error_text_2: We apologize for the inconvenience.
     beware: Beware !
     welcome_to_your_farm_msg_1: "Use the following address to directly access your farm :"
