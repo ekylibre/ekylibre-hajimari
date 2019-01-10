@@ -142,7 +142,7 @@ deu:
     welcomes_step: Herzlich willkommen
     start_my_farm: Starten Sie meine Ekylibre Farm
     configuration_error: Etwas ging während des Setups schief!
-    configuration_error_text: Ein Setup-Problem steigt. Wir entschuldigen uns dafür.
+    configuration_error_text_html: Ein Setup-Problem steigt. Wir entschuldigen uns dafür.
       Unser Support-Service wurde informiert. Es wird Sie innerhalb von 24 mit der
       Telefonnummer kontaktieren, die Sie bei der Anmeldung oder per E-Mail angeben.
       Sie können auch auf den Chat-Support zugreifen

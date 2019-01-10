@@ -140,7 +140,7 @@ por:
     welcomes_step: Bem vinda
     start_my_farm: Comece minha fazenda Ekylibre
     configuration_error: Algo deu errado durante a configuração!
-    configuration_error_text: Ocorre um problema de configuração. Pedimos desculpas
+    configuration_error_text_html: Ocorre um problema de configuração. Pedimos desculpas
       por isso. Nosso serviço de suporte foi informado. Ele entrará em contato com
       você dentro de 24 pelo número de telefone que você dá no momento da inscrição
       ou por e-mail Você também pode acessar o suporte de bate-papo visitando

@@ -2,6 +2,6 @@
   .panel-body.finish-setup.padded-body.text-center
     %i.picto.picto-warning
     %h2.title-finish= :configuration_error.tl
-    %p.error-message
-      %p= :configuration_error_text.tl
+    .error-message
+      %p= t('hajimari.configuration_error_text_html', default: t('labels.configuration_error_text_html'))
       %p= :configuration_error_text_2.tl

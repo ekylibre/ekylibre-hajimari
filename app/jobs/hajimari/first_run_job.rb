@@ -24,7 +24,7 @@ module Hajimari
       rescue RuntimeError => e
         Rails.logger.error $!
         Rails.logger.error $!.backtrace.join("\n")
-        ExceptionNotifier.notify_exception($!, data: { message: e })
+        ExceptionNotifier.notify_exception($!, { data: { message: e }, email_prefix: '[First-Run Error]' })
         path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
         FileUtils.mkdir_p(path.dirname)
         File.write(path, "#{e.class} : #{e.message}")

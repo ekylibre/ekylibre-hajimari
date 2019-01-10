@@ -144,7 +144,7 @@ ita:
     welcomes_step: Benvenuto
     start_my_farm: Inizia la mia fattoria Ekylibre
     configuration_error: Qualcosa è andato storto durante l’installazione!
-    configuration_error_text: Un problema di installazione aumenta. Ci scusiamo per
+    configuration_error_text_html: Un problema di installazione aumenta. Ci scusiamo per
       questo. Il nostro servizio di supporto è stato informato. Ti contatterà entro
       24 dal numero di telefono che ti dà al momento della registrazione o tramite
       e-mail È anche possibile accedere al supporto chat visitando
