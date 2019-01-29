@@ -6,14 +6,14 @@ module Hajimari
 
     attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
-                  :currency, :company_first_financial_year_ends_on
+                  :currency
 
     validates :company_name, :company_creation_date, :siret_number,
               :address, :city, :phone_number, :country, :language,
               :currency, presence: true
     validates :siret_number, siret_format: true
 
-    validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true
+    validates :company_creation_date, date_format: true
 
     def save
       return false unless valid?
@@ -44,16 +44,8 @@ module Hajimari
         siret_number: siret_number,
         phone: phone_number,
         mail_line_4: address,
-        mail_line_6: city,
-        first_financial_year_ends_on: company_first_financial_year_ends_on
+        mail_line_6: city
       }
     end
-
-    def correct_financial_year_ends_at_format
-      unless Date.parse(company_first_financial_year_ends_on) == Date.parse(company_first_financial_year_ends_on).end_of_month
-        errors.add(:company_first_financial_year_ends_on, :invalid)
-      end
-    end
-
   end
 end
