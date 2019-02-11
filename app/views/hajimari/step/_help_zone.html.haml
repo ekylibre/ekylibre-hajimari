@@ -2,8 +2,10 @@
   .panel.panel-info
     .panel-body
       .row
-        .col-md-10
+        #notice-container{ class: map_present ? 'col-md-10' : 'col-md-11' }
           %i.info
           %span#notice= notice.html_safe
-        .col-md-1.help-link= button_tag :help.tl, data: { toggle: 'modal', target: '#map-editor-explanation' }, type: :button, class: 'btn'
-= map_editor_explanation_modal
+        - if map_present
+          .col-md-1.help-link= button_tag :help.tl, data: { toggle: 'modal', target: '#map-editor-explanation' }, type: :button, class: 'btn'
+- if map_present
+  = map_editor_explanation_modal

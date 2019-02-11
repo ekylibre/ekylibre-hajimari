@@ -15,9 +15,9 @@ module HajimariHelper
     render partial: 'map_editor_explanation_modal'
   end
 
-  def help_zone(n = nil)
+  def help_zone(n = nil, map_present = true)
     content_for(:help_zone) do
-      render partial: 'help_zone', locals: { notice: n }
+      render partial: 'help_zone', locals: { notice: n, map_present: map_present }
     end
   end
 

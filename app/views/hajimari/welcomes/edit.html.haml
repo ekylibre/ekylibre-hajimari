@@ -1,11 +1,10 @@
 - step_breadcrumbs_tag
+= help_zone :you_are_ready_to_start.tl, false
 = backend_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
       .panel
-        -# .panel-heading= :welcome_on_first_run_wizard.tl
         .panel-body
-          %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
             = f.input :company_name
             = f.input :company_creation_date, as: :date
@@ -20,6 +19,7 @@
             = f.input :currency
             = f.input :fiscal_position, required: true, filter: {on_empty: :hide, rules: [{collection: Nomen::FiscalPosition.items.values, key: :country, watch: '.welcome-country'}]}, input_html: { class: 'welcome-fiscal-position' }
             = f.input :accounting_system, filter: {rules: [{collection: Nomen::AccountingSystem.with_fiscal_position, key: :country, watch: '.welcome-country', empty_behavior: 'all'}, {watch: '.welcome-fiscal-position', elements: Nomen::FiscalPosition.items.values.group_by(&:name).map {|category, items| [category, items.map(&:accounting_system)] }.to_h, empty_behavior: 'all'}]}
+            = f.input :account_number_digits, selected: 1
 
   = form_actions do
     = information_panel
