@@ -243,10 +243,17 @@
     margin-top: $zen-help-zone-margin;
     overflow: hidden;
 
-    .info {
-      @include is-icon;
-      @include use-icon(info-circle);
-      color: $base-color;
+    #notice-container {
+      display: flex;
+      align-items: flex-start;
+
+      .info {
+        flex: 0 0 2%;
+        @include is-icon;
+        @include use-icon(info-circle);
+        color: $base-color;
+        line-height: 24px;
+      }
     }
 
     .help-link {

@@ -33,10 +33,10 @@ class Hajimari::WelcomesController < Hajimari::StepController
       city: company[:mail_line_6],
       phone_number: company[:phone],
       user: current_user,
-      company_first_financial_year_ends_on: company[:first_financial_year_ends_on],
+      company_first_financial_year_ends_on: company[:first_financial_year_ends_on]
     }
     preferences = manifest[:preferences] || {}
-    preferences = preferences.slice(:country, :language, :currency, :accounting_system)
+    preferences = preferences.slice(:country, :language, :currency, :accounting_system, :account_number_digits)
 
     @done = check_if_done(preferences) == :ok
 
