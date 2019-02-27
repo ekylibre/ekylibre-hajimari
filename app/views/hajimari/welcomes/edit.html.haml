@@ -9,7 +9,7 @@
           .col-md-10.col-md-offset-1
             = f.input :company_name
             = f.input :company_creation_date, as: :date
-            = f.input :siret_number
+            = f.input :siret_number, required: true
             = f.input :address
             = f.input :city, placeholder: '33130 Bègles'
             = f.input :phone_number
