@@ -11,9 +11,13 @@ module Hajimari
     validates :company_name, :company_creation_date, :siret_number,
               :address, :city, :phone_number, :country, :language,
               :currency, presence: true
-    validates :siret_number, siret_format: true
+    validates :siret_number, presence: { if: :in_france? }, siret_format: { if: :in_france? }
 
     validates :company_creation_date, date_format: true
+
+    def in_france?
+      Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
+    end
 
     def save
       return false unless valid?
