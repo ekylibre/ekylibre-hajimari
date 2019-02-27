@@ -8,7 +8,7 @@ module Hajimari
                   :address, :city, :phone_number, :country, :language,
                   :currency
 
-    validates :company_name, :company_creation_date, :siret_number,
+    validates :company_name, :company_creation_date,
               :address, :city, :phone_number, :country, :language,
               :currency, presence: true
     validates :siret_number, presence: { if: :in_france? }, siret_format: { if: :in_france? }
