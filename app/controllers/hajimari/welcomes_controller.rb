@@ -45,6 +45,7 @@ class Hajimari::WelcomesController < Hajimari::StepController
 
     @welcome = Hajimari::Welcome.new(**company, **preferences)
     write_manifest(manifest)
+
   end
 
   def update

@@ -3,7 +3,7 @@
 
   $(document).ready ->
     $('#company_born_at').datepicker
-      dateFormat: "dd-mm-yy"
+      dateFormat: "yy-mm-dd"
 
   handleSiretRequiredVisibility = =>
     $siretRequired = $('.control-group.hajimari_welcome_siret_number').find('abbr')

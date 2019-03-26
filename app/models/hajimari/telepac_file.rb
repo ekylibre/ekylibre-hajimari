@@ -2,10 +2,6 @@ require 'nokogiri'
 
 module Hajimari
   class TelepacFile < Hajimari::Import
-    cattr_reader :insee_communes, :insee_hash
-
-    @@insee_communes = Abaci.read(Hajimari.abaci_dir.join('comsimp2015.csv'))
-    @@insee_hash = {}
 
     def self.find_or_initialize
       new('telepac_cap_statement.xml', :telepac_v2018_cap_statements)
@@ -147,8 +143,8 @@ module Hajimari
         {
           name: land_parcel.numero,
           shape: land_parcel.geometrie.transform(:WGS84).to_geojson,
-          shapeColor: Activity.color(:plant_farming, prod.variety),
-          production: prod.label_fr
+          shapeColor: Activity.color(:plant_farming, prod.specie),
+          production: prod.human_name["fra"]
         }
       end
     end
@@ -157,27 +153,23 @@ module Hajimari
       land_parcels.map(&:code_culture).uniq.map do |code|
         prod = cap_production(code)
         next if prod.nil?
-        { name: code, label_fr: prod.label_fr, family: :plant_farming, variety: prod.variety }
+        # add attributes for Lexicon
+        { name: code, label_fr: prod.human_name["fra"], family: :plant_farming, variety: prod.specie }
       end.compact
     end
 
     protected
 
     def cap_production(crop_code)
-      abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
-      abaci.present? ? abaci.first : nil
+      lexicon_production_nature = MasterProductionNature.where(cap_2018_crop_code: crop_code).first
+      lexicon_production_nature ||= MasterProductionNature.where(cap_2017_crop_code: crop_code).first
+      # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
+      lexicon_production_nature.present? ? lexicon_production_nature : nil
     end
 
     def city_name(insee_number)
-      name = Hajimari::TelepacFile.insee_hash[insee_number]
-      if name.blank?
-        row = Hajimari::TelepacFile.insee_communes.where(DEP: insee_number[0..1], COM: insee_number[2..4].to_i.to_s)
-        if row.size == 1
-          name = row.first.NCCENR
-          Hajimari::TelepacFile.insee_hash[insee_number] = name
-        end
-      end
-      name
+      name = RegisteredPostalZone.find_by(code: insee_number)
+      return name.city_name if name
     end
   end
 end
