@@ -23,10 +23,21 @@ class Hajimari::WelcomesController < Hajimari::StepController
 
   def edit
     manifest = { preferences: { country: 'fr', language: 'fra', currency: 'EUR' } }.deep_merge(load_manifest)
-    @company = manifest[:company] || {}
-    @preferences = manifest[:preferences] || {}
-    @company[:name] ||= request.host.split(/\./).first.humanize
-    @done = check_if_done(@preferences) == :ok
+    company = manifest[:company] || {}
+    company[:name] ||= request.host.split(/\./).first.humanize
+    company = {
+      company_name: company[:name],
+      company_creation_date: company[:born_at],
+      siret_number: company[:siret_number],
+      address: company[:mail_line_4],
+      city: company[:mail_line_6],
+      phone_number: company[:phone],
+      user: current_user,
+    }
+    preferences = manifest[:preferences] || {}
+    preferences = preferences.slice(:country, :language, :currency)
+
+    @done = check_if_done(preferences) == :ok
 
     pref = Hajimari.proposed_preference
     pref.value = true

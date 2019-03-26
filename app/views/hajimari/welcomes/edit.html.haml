@@ -7,11 +7,12 @@
         .panel-body
           %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
-            = field "company".tl, { datatype: :string, value: @company[:name], name: "company[name]" }
-            = field "born_at".tl, { datatype: :string, value: @company[:born_at], name: "company[born_at]" }
-            - [:mail_line_4, :mail_line_6].each do |c|
-              = field EntityAddress.human_attribute_name(c), { datatype: :string, value: @company[c], name: "company[#{c}]", placeholder: c == :mail_line_4 ? '' : '33130 Bègles'  }
-            = field 'enumerize.entity_address.canal.phone'.t,{ datatype: :string, value: @company[:phone], name: "company[phone]" }
+            = f.input :company_name
+            = f.input :company_creation_date, as: :date
+            = f.input :siret_number, required: true
+            = f.input :address
+            = f.input :city, placeholder: '33130 Bègles'
+            = f.input :phone_number
             %hr
             - @settings.each do |setting, value|
               - if setting == :language
