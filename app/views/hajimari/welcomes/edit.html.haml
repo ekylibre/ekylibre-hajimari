@@ -1,5 +1,5 @@
 - step_breadcrumbs_tag
-= form_tag({ action: :update }, { method: :put }) do
+= simple_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
       .panel
@@ -14,15 +14,12 @@
             = f.input :city, placeholder: '33130 Bègles'
             = f.input :phone_number
             %hr
-            - @settings.each do |setting, value|
-              - if setting == :language
-                = field "preferences.#{setting}".t, { name: "preferences[#{setting}]", datatype: :choice, choices: options_for_select(available_languages, value), value: value }
-              - else
-                = field "preferences.#{setting}".t, { datatype: setting, value: value, name: "preferences[#{setting}]" }
-            = hidden_field_tag('preferences[host]', request.host)
+            = f.input :country, as: :select, collection: Nomen::Country.selection, input_html: { class: 'welcome-country' }
+            = f.input :language, as: :select, collection: available_languages
+            = f.input :currency, as: :select, collection: Nomen::Currency.selection, input_html: { class: 'welcome-currency' }
 
   = form_actions do
     = information_panel
     - if @done
       = link_to :cancel.tl, backend_root_url, class: 'btn', data: { no_turbolink: true }
-    = button_tag :next.tl, class: 'btn btn-primary'
+    = f.submit :next.tl, class: 'btn btn-primary'

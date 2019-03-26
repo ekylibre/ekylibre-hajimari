@@ -43,31 +43,18 @@ class Hajimari::WelcomesController < Hajimari::StepController
     pref.value = true
     pref.save!
 
-    @settings = @preferences.slice(:country, :language, :currency)
-    # Enhance with browser detection
-    @settings[:country] ||= 'fr'
-    @settings[:language] ||= 'fra'
-    @settings[:currency] ||= 'EUR'
-
+    @welcome = Hajimari::Welcome.new(**company, **preferences)
     write_manifest(manifest)
+
   end
 
   def update
-    manifest = load_manifest
-    manifest.deep_merge!(preferences: params[:preferences])
-    manifest.deep_merge!(company: params[:company])
-    write_manifest(manifest)
-    current_user.update(language: params[:preferences][:language])
-    begin
-      born_at = Date.parse(params[:company][:born_at])
-    rescue ArgumentError => e
-      error = notify_error("born_at_invalid".to_sym.tn)
-      return redirect_to action: :edit
-    end
-    if FRANCE_WITH_DOM.include? load_manifest[:preferences][:country].to_sym
-      redirect_to_next_step
+    @welcome = new_welcome
+    if @welcome.save
+     return redirect_to_step(:activities) if !in_france?
+     redirect_to_next_step
     else
-      redirect_to_step(:activities)
+      render :edit
     end
   end
 
@@ -83,6 +70,18 @@ class Hajimari::WelcomesController < Hajimari::StepController
   end
 
   private
+
+  def in_france?
+    FRANCE_WITH_DOM.include? load_manifest[:preferences][:country].to_sym
+  end
+
+  def new_welcome
+    Hajimari::Welcome.new(permitted_params.merge(user: current_user))
+  end
+
+  def permitted_params
+    params.require(:hajimari_welcome).permit!()
+  end
 
   def check_if_done(preferences)
     missings = %i[host country language currency].select { |info| preferences[info].blank? }

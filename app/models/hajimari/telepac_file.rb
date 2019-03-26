@@ -4,7 +4,7 @@ module Hajimari
   class TelepacFile < Hajimari::Import
 
     def self.find_or_initialize
-      new('telepac_cap_statement.xml', :telepac_v2017_cap_statements)
+      new('telepac_cap_statement.xml', :telepac_v2018_cap_statements)
     end
 
     def infos
@@ -161,8 +161,8 @@ module Hajimari
     protected
 
     def cap_production(crop_code)
-      lexicon_production_nature = MasterProductionNature.where(cap_2017_crop_code: crop_code).first
-      lexicon_production_nature ||= MasterProductionNature.where(cap_2018_crop_code: crop_code).first
+      lexicon_production_nature = MasterProductionNature.where(cap_2018_crop_code: crop_code).first
+      lexicon_production_nature ||= MasterProductionNature.where(cap_2017_crop_code: crop_code).first
       # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
       lexicon_production_nature.present? ? lexicon_production_nature : nil
     end
