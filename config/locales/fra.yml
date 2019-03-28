@@ -121,7 +121,7 @@ fra:
     telepac_files: Import TelePAC
     telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
       importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC
-      2017. Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
+      2018. Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
       votre parcellaire plus tard.
     import_pac_only_for_france: 'Attention : Le service TelePAC n’est disponible que
       pour les exploitations situées en France.'
