@@ -25,9 +25,9 @@ module Hajimari
     end
 
     def productor
-      puts 'Parse TelePAC file'.green
       return @productor if @productor
       begin
+        puts 'Parse TelePAC file'.green
         doc ||= Nokogiri::XML(File.read(path)) do |config|
           config.strict.nonet.noblanks
         end
