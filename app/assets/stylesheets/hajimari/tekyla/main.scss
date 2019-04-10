@@ -153,6 +153,8 @@
 }
 
 .body-zen {
+  box-sizing: border-box;
+  height: 100%;
 
   .no-gutter > div {
     padding-left: 0;
@@ -258,7 +260,7 @@
     @include calc(height, "#{$zen-height} - #{$step-breadcrumbs-height} - #{$zen-header-line-height} - #{$zen-help-zone-height + 2 * $zen-help-zone-margin}");
     @include box-sizing(border-box);
     > form, > .form {
-      height: 100%;
+      //height: 100%;
       .form-fields, .form-map {
         @include calc(height, "100% - #{$zen-form-actions-height}");
         @include box-sizing(border-box);
@@ -376,31 +378,12 @@
       }
     }
 
-    #upload {
-      height: inherit;
+    #map {
+      height: 100%;
 
-      #telepac-file {
-        height: inherit;
-
-        .panel-body {
-          height: inherit;
-
-          .productor {
-            padding: 0;
-            height: 40%;
-          }
-
-          #map {
-            height: 100%;
-
-            .form-map {
-              //height: calc(100% - 15px);
-              height: 100%;
-            }
-          }
-
-
-        }
+      .form-map {
+        //height: calc(100% - 15px);
+        height: 100%;
       }
     }
 

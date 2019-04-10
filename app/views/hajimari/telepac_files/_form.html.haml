@@ -1,0 +1,9 @@
+- method = telepac_upload.has_file? ? :delete : :patch
+
+= simple_form_for telepac_upload, url: hajimari_telepac_file_path, method: method, remote: true, html: {class: 'telepac_upload_form'} do |f|
+  - if telepac_upload.has_file?
+    = render 'telepac_content', file: telepac_upload.telepac_file
+    = f.button :submit, stl(:change_telepac_file), class: 'btn-danger'
+  - else
+    = f.input :campaign, as: :select, collection: available_telepac_exchangers
+    = f.input :upload_file, as: :file, input_html: { accept: '.xml' }

@@ -1,11 +1,10 @@
-- step_breadcrumbs_tag
-- if country_is_in_france?
-  = help_zone :telepac_upload_your_xml_file.tl + ' ' + link_to(:retrieve_my_telepac_file.tl, 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank').html_safe
-  = form_tag({action: :upload}, {remote: true, class: "file-uploader", id: "telepac"}) do
-    .form-fields
-      #upload
-        = render partial: 'upload', locals: {onload: true}
+.panel
+  .panel-body
+    - if country_is_in_france?
+      = help_zone :telepac_upload_your_xml_file.tl + ' ' + link_to(:retrieve_my_telepac_file.tl, 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank').html_safe
+      = render 'form', telepac_upload: @telepac_upload, available_telepac_exchangers: (2014..2018).to_a
+
+    - else
+      = :import_pac_only_for_france.tl
+
     = render 'link_actions'
-- else
-  = :import_pac_only_for_france.tl
-  = render 'link_actions'

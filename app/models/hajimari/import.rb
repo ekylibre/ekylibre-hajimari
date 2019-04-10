@@ -30,6 +30,15 @@ module Hajimari
     def write(content)
       FileUtils.mkdir_p(path.dirname)
       File.write(path, content)
+      update_manifest
+    end
+
+    def data=(content)
+      ActiveSupport::Deprecation.warn('For semantic purposes: hides the fact that data= actually WRITES data to disk. Use Import::write() instead.')
+      write content
+    end
+
+    def update_manifest
       if @runnable
         manifest = Hajimari.load_manifest
         manifest[:imports] ||= {}
@@ -40,7 +49,6 @@ module Hajimari
         Hajimari.write_manifest(manifest)
       end
     end
-    alias data= write
 
     def destroy
       manifest = Hajimari.load_manifest

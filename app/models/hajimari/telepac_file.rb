@@ -1,125 +1,120 @@
-require 'nokogiri'
-
 module Hajimari
-  class TelepacFile < Hajimari::Import
+  class TelepacFile
+    attr_accessor :productor
 
-    def self.find_or_initialize
-      new('telepac_cap_statement.xml', :telepac_v2018_cap_statements)
-    end
-
-    def infos
-      productor
-    end
-
-    def valid?
-      productor.present?
-    # i = infos
-    # as_geojson(of: [:land_parcel_clusters], only: [:geometries]) && !i.nil? && i.try(:[], :producteurs) && i.try(:[], :producteurs).try(:fetch, :producteur)
-    rescue
-      return false
-    end
-
-    def write(content)
-      super(content)
-      @productor = nil
-    end
-
-    def productor
-      return @productor if @productor
-      begin
-        puts 'Parse TelePAC file'.green
-        doc ||= Nokogiri::XML(File.read(path)) do |config|
-          config.strict.nonet.noblanks
+    class << self
+      def from_string(string)
+        begin
+          from_xml parse_xml(string)
+        rescue
+          raise Exception.new 'Unable to handle provided telepac data'
         end
-      rescue
-        return nil
-      end
-      return if doc.nil?
-      productor_tag = doc.xpath('//xmlns:producteur').first
-      @productor = Hash.from_xml(productor_tag.xpath('xmlns:demandeur').to_xml).deep_symbolize_keys
-      @productor[:demandeur] ||= {}
-      @productor[:demandeur][:identification_individuelle] ||= {}
-      @productor[:demandeur][:identification_societe] ||= {}
-      @productor[:demandeur][:identification_societe][:associes] ||= {}
-      if @productor[:demandeur][:identification_societe][:associes][:associe]
-        @productor[:demandeur][:identification_societe][:associes] =
-          @productor[:demandeur][:identification_societe][:associes].delete(:associe)
       end
 
-      @productor[:identity] = if @productor[:demandeur][:identification_individuelle].present?
-                                @productor[:demandeur][:identification_individuelle][:identite].values.join(' ')
-                              elsif @productor[:demandeur][:identification_societe].present?
-                                @productor[:demandeur][:identification_societe][:exploitation]
-                              end
-
-      @productor[:numero_pacage] = productor_tag.attr('numero-pacage').to_s
-      @productor[:campagne] = productor_tag.attr('campagne').to_s
-      @productor[:islets] = []
-      counters = {}
-      productor_tag.xpath('xmlns:rpg/xmlns:ilot').each do |islet_tag|
-        islet = {
-          # internal_id: (Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(1000).to_s(36)),
-          internal_id: (Time.now.to_i.to_s + Time.now.usec.to_s),
-          land_parcels: []
-        }
-        islet[:numero] = islet_tag.attr('numero-ilot')
-        islet[:commune] = islet_tag.xpath('xmlns:commune').text.to_s
-
-        srid = ::CAP::SRS.find_srid(islet[:commune])
-
-        islet[:city_name] = city_name(islet[:commune])
-        counters[islet[:commune]] ||= 0
-        counters[islet[:commune]] += 1
-        islet[:name] = "#{islet[:city_name]} ##{counters[islet[:commune]]}" # || islet[:numero]
-        islet[:geometrie] = Charta.from_gml(islet_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
-        islet_tag.xpath('xmlns:parcelles/xmlns:parcelle').each do |plot_tag|
-          plot = {}
-          desc = plot_tag.xpath('xmlns:descriptif-parcelle')
-          plot[:numero] = desc.attr('numero-parcelle').text
-          plot[:code_culture] = desc.xpath('xmlns:culture-principale/xmlns:code-culture/text()').text
-          if desc.xpath('xmlns:culture-principale/xmlns:precision').any?
-            plot[:precision] = desc.xpath('xmlns:culture-principale/xmlns:precision/text()').text
+      def from_xml(xml)
+        begin
+          productor_tag = xml.xpath('//xmlns:producteur').first
+          productor = Hash.from_xml(productor_tag.xpath('xmlns:demandeur').to_xml).deep_symbolize_keys
+          productor[:demandeur] ||= {}
+          productor[:demandeur][:identification_individuelle] ||= {}
+          productor[:demandeur][:identification_societe] ||= {}
+          productor[:demandeur][:identification_societe][:associes] ||= {}
+          if productor[:demandeur][:identification_societe][:associes][:associe]
+            productor[:demandeur][:identification_societe][:associes] =
+              productor[:demandeur][:identification_societe][:associes].delete(:associe)
           end
-          plot[:geometrie] = Charta.from_gml(plot_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
-          islet[:land_parcels] << plot.to_struct
+
+          productor[:identity] = if productor[:demandeur][:identification_individuelle].present?
+                                   productor[:demandeur][:identification_individuelle][:identite].values.join(' ')
+                                 elsif productor[:demandeur][:identification_societe].present?
+                                   productor[:demandeur][:identification_societe][:exploitation]
+                                 end
+
+          productor[:numero_pacage] = productor_tag.attr('numero-pacage').to_s
+          productor[:campagne] = productor_tag.attr('campagne').to_s
+
+          productor[:islets] = read_islets(productor_tag)
+
+          new productor
+        rescue
+          raise Exception.new 'Unable to load Telepac data: malformed XML document'
         end
-        @productor[:islets] << islet.to_struct
       end
-      @productor
+
+      protected
+
+        def read_islets(productor_tag)
+          islets = []
+
+          counters = {}
+          productor_tag.xpath('xmlns:rpg/xmlns:ilot').each do |islet_tag|
+            islet = {
+              # internal_id: (Time.now.to_i.to_s(36) + Time.now.usec.to_s(36) + rand(1000).to_s(36)),
+              internal_id: (Time.now.to_i.to_s + Time.now.usec.to_s),
+              land_parcels: []
+            }
+            islet[:numero] = islet_tag.attr('numero-ilot')
+            islet[:commune] = islet_tag.xpath('xmlns:commune').text.to_s
+
+            srid = ::CAP::SRS.find_srid(islet[:commune])
+
+            islet[:city_name] = city_name(islet[:commune])
+            counters[islet[:commune]] ||= 0
+            counters[islet[:commune]] += 1
+            islet[:name] = "#{islet[:city_name]} ##{counters[islet[:commune]]}" # || islet[:numero]
+            islet[:geometrie] = Charta.from_gml(islet_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
+            islet_tag.xpath('xmlns:parcelles/xmlns:parcelle').each do |plot_tag|
+              plot = {}
+              desc = plot_tag.xpath('xmlns:descriptif-parcelle')
+              plot[:numero] = desc.attr('numero-parcelle').text
+              plot[:code_culture] = desc.xpath('xmlns:culture-principale/xmlns:code-culture/text()').text
+              if desc.xpath('xmlns:culture-principale/xmlns:precision').any?
+                plot[:precision] = desc.xpath('xmlns:culture-principale/xmlns:precision/text()').text
+              end
+              plot[:geometrie] = Charta.from_gml(plot_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
+              islet[:land_parcels] << plot.to_struct
+            end
+            islets << islet.to_struct
+          end
+
+          # TODO: rewrite this ugly thing with a group_by
+          towns = {}
+          islets.each do |i|
+            counter = towns.key?(i.commune) ? towns[i.commune] + 1 : 1
+            i.name = "#{i.city_name} ##{counter}"
+            towns[i.commune] = counter
+          end
+
+          islets.sort { |a, b| a.city_name <=> b.city_name }
+        end
+
+        def parse_xml(string)
+          Rails.logger.info "Parsing telepac"
+
+          Nokogiri::XML(string) do |config|
+            config.strict.nonet.noblanks
+          end
+        end
+
+        def city_name(insee_number)
+          name = RegisteredPostalZone.find_by(code: insee_number)
+          name.city_name if name
+        end
     end
 
-    # Returns islets of document
+    def initialize(productor)
+      @productor = productor
+    end
+
     def islets
       productor[:islets]
     end
 
     # Returns land parcels of document
     def land_parcels
-      l = []
-      islets.each do |i|
-        l += i.land_parcels
-      end
-      l
+      islets.flat_map &:land_parcels
     end
 
-    # Sorts and rename islets
-    def sort_islets!
-      islets.sort! do |a, b|
-        a_centroid = a.geometrie.centroid
-        b_centroid = b.geometrie.centroid
-        a_centroid[0] <=> b_centroid[0] && a_centroid[1] <=> b_centroid[1]
-      end.sort! do |a, b|
-        a.city_name <=> b.city_name
-      end
-      towns = {}
-      islets.each do |i|
-        counter = towns.key?(i.commune) ? towns[i.commune] + 1 : 1
-        i.name = "#{i.city_name} ##{counter}"
-        towns[i.commune] = counter
-      end
-    end
-
-    # Export Islets as GeoJSON hash
     def islets_geojson
       features = islets.map do |islet|
         { type: 'Feature',
@@ -159,17 +154,13 @@ module Hajimari
     end
 
     protected
+      # TODO: Rewrite this!
+      def cap_production(crop_code)
+        lexicon_production_nature = MasterProductionNature.where(cap_2018_crop_code: crop_code).first
+        lexicon_production_nature ||= MasterProductionNature.where(cap_2017_crop_code: crop_code).first
+        # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
+        lexicon_production_nature.present? ? lexicon_production_nature : nil
+      end
 
-    def cap_production(crop_code)
-      lexicon_production_nature = MasterProductionNature.where(cap_2018_crop_code: crop_code).first
-      lexicon_production_nature ||= MasterProductionNature.where(cap_2017_crop_code: crop_code).first
-      # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
-      lexicon_production_nature.present? ? lexicon_production_nature : nil
-    end
-
-    def city_name(insee_number)
-      name = RegisteredPostalZone.find_by(code: insee_number)
-      return name.city_name if name
-    end
   end
 end

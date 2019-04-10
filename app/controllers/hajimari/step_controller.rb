@@ -132,17 +132,20 @@ class Hajimari::StepController < Hajimari::BaseController
   end
 
   def load_manifest
+    ActiveSupport::Deprecation.warn('Use Manifest.load')
     Hajimari.load_manifest
   end
 
   def write_manifest(hash = {})
+    ActiveSupport::Deprecation.warn('Use Manifest::write')
     Hajimari.write_manifest(hash)
   end
 
   def get_validation_reports
-    @reports = effective_steps.each_with_object({}) do |step, hash|
-      hash[step] = "hajimari/#{step}_controller".camelize.constantize.new.report
-      hash
-    end
+    @reports = {}
+    #   effective_steps.each_with_object({}) do |step, hash|
+    #   hash[step] = "hajimari/#{step}_controller".camelize.constantize.new.report
+    #   hash
+    # end
   end
 end

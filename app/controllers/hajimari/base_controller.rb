@@ -17,5 +17,9 @@
 #
 
 class Hajimari::BaseController < Backend::BaseController
-  layout 'zen'
+  layout 'hajimari'
+
+  before_action do
+    helpers.i18n_scope_set :hajimari, controller_name
+  end
 end
