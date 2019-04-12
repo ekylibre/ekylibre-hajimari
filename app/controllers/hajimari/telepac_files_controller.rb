@@ -21,22 +21,21 @@ module Hajimari
 
     DEFAULT_YEAR = 2018
 
+    before_action do
+      @manifest = Manifest.load
+
+      @telepac_upload = init_upload @manifest
+    end
+
     def show
       redirect_to action: :edit
     end
 
     def edit
-      @manifest = Manifest.load
 
-      @france_with_dom_array = FRANCE_WITH_DOM
-
-      @telepac_upload = init_upload @manifest
     end
 
     def update
-      @manifest = Manifest.load
-
-      @telepac_upload = init_upload @manifest
       @telepac_upload.attributes = permitted_params
 
       if @telepac_upload.valid?
@@ -70,9 +69,6 @@ module Hajimari
     end
 
     def destroy
-      @manifest = Manifest.load
-      @telepac_upload = init_upload @manifest
-
       destroy_telepac_file @manifest
 
       @manifest.write
@@ -82,7 +78,6 @@ module Hajimari
           render :update, locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: (2014..2018).to_a } }
         end
       end
-
     end
 
     private
@@ -98,7 +93,7 @@ module Hajimari
         telepac = Hajimari.read_telepac_import
         begin
           attributes[:telepac_file] = TelepacFile.from_string telepac if telepac
-        rescue Exception
+        rescue StandardError
           destroy_telepac_file manifest
         end
 

@@ -2,10 +2,6 @@ module Hajimari
   class Manifest
     class << self
       def load
-        read
-      end
-
-      def read
         manifest = {}
         if manifest_file.exist?
           manifest = YAML.load_file(manifest_file).deep_symbolize_keys
@@ -15,11 +11,6 @@ module Hajimari
         new manifest_file, manifest
       end
 
-      def write (hash = {}, partial = nil)
-        ActiveSupport::Deprecation.warn('Use Manifest::write')
-        File.write(manifest_file(partial), hash.deep_stringify_keys.merge('version' => 2).to_yaml)
-      end
-
       def open
         raise 'Need block' unless block_given?
         manifest = load
@@ -27,9 +18,8 @@ module Hajimari
         manifest.write
       end
 
-      def manifest_file(partial = nil)
-        partial = "_#{partial}" if partial
-        Hajimari.root.join("manifest#{partial}.yml")
+      def manifest_file
+        Hajimari.root.join("manifest.yml")
       end
     end
 

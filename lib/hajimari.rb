@@ -6,8 +6,8 @@ module Hajimari
       Ekylibre::Tenant.private_directory.join('plugins', 'hajimari')
     end
 
-    def manifest_file(partial = nil)
-      Manifest.manifest_file partial
+    def manifest_file
+      Manifest.manifest_file
     end
 
     def proposed_preference
@@ -41,11 +41,15 @@ module Hajimari
     end
 
     def load_manifest
+      ActiveSupport::Deprecation.warn('Use Manifest::load')
       Hajimari::Manifest.load.data
     end
 
-    def write_manifest(hash = {}, partial = nil)
-      Hajimari::Manifest.write hash, partial
+    def write_manifest(hash = {})
+      ActiveSupport::Deprecation.warn('Use Manifest::write')
+      manifest = Hajimari::Manifest.load
+      manifest.data = hash
+      manifest.write
     end
 
     # Load manifest in write mode

@@ -25,7 +25,7 @@ module Hajimari
       begin
         @uploaded_data = file.open.read.force_encoding('ISO-8859-1')
         @telepac_file = TelepacFile.from_string @uploaded_data
-      rescue Exception
+      rescue StandardError
         Rails.logger.info "Invalid file uploaded."
       end
 

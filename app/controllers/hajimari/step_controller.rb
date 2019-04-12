@@ -143,9 +143,9 @@ class Hajimari::StepController < Hajimari::BaseController
 
   def get_validation_reports
     @reports = {}
-    #   effective_steps.each_with_object({}) do |step, hash|
-    #   hash[step] = "hajimari/#{step}_controller".camelize.constantize.new.report
-    #   hash
-    # end
+    effective_steps.each_with_object({}) do |step, hash|
+      hash[step] = "hajimari/#{step}_controller".camelize.constantize.new.report
+      hash
+    end
   end
 end
