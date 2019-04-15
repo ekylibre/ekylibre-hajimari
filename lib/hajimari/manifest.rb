@@ -50,11 +50,12 @@ module Hajimari
     end
 
     def respond_to_missing?(name, include_private = false)
-      @data.respond_to?(name, include_private)
+      @data.respond_to?(name, include_private) || super
     end
 
     def method_missing(method, *args, &block)
-      @data.public_send(method, *args, &block)
+      return @data.public_send(method, *args, &block) if @data.respond_to?(method, false)
+      super
     end
 
     def deep_merge(**hash)

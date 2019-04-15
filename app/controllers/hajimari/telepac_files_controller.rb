@@ -92,7 +92,7 @@ module Hajimari
         attributes = { campaign: manifest.fetch(:telepac_campaign, DEFAULT_YEAR) }
         telepac = Hajimari.read_telepac_import
         begin
-          attributes[:telepac_file] = TelepacFile.from_string telepac if telepac
+          attributes[:telepac_file] = TelepacFile.from_string telepac if telepac.present?
         rescue StandardError
           destroy_telepac_file manifest
         end
