@@ -30,7 +30,8 @@ class Hajimari::ActivitiesController < Hajimari::StepController
 
     type = types[activity_family.to_sym]
 
-    @varieties = Nomen::Variety.all(type).select { |v| v.count('_') == 1 }.collect { |v| [Nomen::Variety[v].human_name, v] }.sort_by { |a| a[0] }
+    non_root_varieties = Nomen::Variety.all(type).select { |v| v.count('_') == 1 }
+    @varieties = non_root_varieties.map { |v| [Nomen::Variety[v].human_name, v] }.sort_by { |(name, _value)| name.parameterize }
 
     if params[:q].present?
       @varieties.select! { |human_name, _name| human_name =~ /#{params[:q]}/i }
