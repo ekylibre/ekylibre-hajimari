@@ -1,0 +1,3 @@
+= simple_form_for telepac_upload, url: hajimari_telepac_file_path, method: :delete, remote: true, html: {class: 'telepac_upload_form'} do |f|
+  = render 'telepac_content', file: telepac_upload.telepac_file
+  = f.button :submit, stl(:cancel_telepac_upload), class: 'btn-danger'
