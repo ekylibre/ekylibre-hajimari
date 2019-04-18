@@ -1,6 +1,6 @@
 module Hajimari
   class TelepacUpload
-    include ActiveModel::Model
+    include Ekylibre::Model
 
     attr_accessor :campaign, :upload_file, :telepac_file, :uploaded_data
 
@@ -10,12 +10,6 @@ module Hajimari
     validate do
       if upload_file.present? && telepac_file.nil?
         errors.add(:upload_file, :invalid_file)
-      end
-    end
-
-    def attributes=(**attrs)
-      attrs.each do |k, v|
-        self.public_send :"#{k}=", v
       end
     end
 
