@@ -6,8 +6,8 @@ module Hajimari
       def from_string(string)
         begin
           from_xml parse_xml(string)
-        rescue
-          raise Exception.new 'Unable to handle provided telepac data'
+        rescue StandardError
+          raise StandardError.new 'Unable to handle provided telepac data'
         end
       end
 
@@ -36,8 +36,8 @@ module Hajimari
           productor[:islets] = read_islets(productor_tag)
 
           new productor
-        rescue
-          raise Exception.new 'Unable to load Telepac data: malformed XML document'
+        rescue StandardError
+          raise StandardError.new 'Unable to load Telepac data: malformed XML document'
         end
       end
 

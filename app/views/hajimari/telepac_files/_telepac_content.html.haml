@@ -6,7 +6,7 @@
   .panel-heading
     = panel_label || :uploaded_file.tl
     .land_parcel_cluster_count= "#{panel_lpc_count} #{:cap_land_parcel_clusters.tl}"
-  .panel-body.stuck.flex.flex-grow
+  .panel-body.stuck.flex.flex-grow-1
     = visualization({ box: {height: "100%"} }, { class: 'full-map' }) do |v|
       - v.serie :main, file.as_visualization
       -#- v.choropleth :interventions_count, :main
@@ -15,15 +15,3 @@
       - v.control :scale
       - v.control :fullscreen
       - v.control :layer_selector
-
-
-:css
-  .flex {
-    display: flex;
-  }
-  .flex-column {
-    flex-direction: column;
-  }
-  .flex-grow {
-    flex-grow: 1;
-  }

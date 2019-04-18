@@ -19,7 +19,9 @@
 class Hajimari::BaseController < Backend::BaseController
   layout 'hajimari'
 
-  before_action do
-    helpers.i18n_scope_set :hajimari, controller_name
+  around_action :with_i18n_scope
+
+  def with_i18n_scope(&block)
+    ScopedTranslationHelper.with_i18n_scope :hajimari, controller_name, replace: true, &block
   end
 end

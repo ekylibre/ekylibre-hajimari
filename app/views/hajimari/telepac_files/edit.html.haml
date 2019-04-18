@@ -1,10 +1,10 @@
 .panel
   .panel-body
     - if country_is_in_france?
-      = help_zone :telepac_upload_your_xml_file.tl + ' ' + link_to(:retrieve_my_telepac_file.tl, 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank').html_safe
+      = help_zone stl(:telepac_upload_your_xml_file) + ' ' + link_to(stl(:retrieve_my_telepac_file), 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank').html_safe
       = render 'form', telepac_upload: @telepac_upload, available_telepac_exchangers: (2014..2018).to_a
 
     - else
-      = :import_pac_only_for_france.tl
+      = stl :import_pac_only_for_france
 
     = render 'link_actions'
