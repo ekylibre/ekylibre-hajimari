@@ -53,10 +53,5 @@ module Hajimari
         end
       end
     end
-
-    def report
-      import = find_import(:ekylibre_cultivable_zones_json)
-      import.exist? ? :ok : :missing
-    end
   end
 end

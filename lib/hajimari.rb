@@ -1,11 +1,13 @@
 module Hajimari
+  TELEPAC_FILE_NAME = 'telepac_cap_statement.xml'
+
   class << self
     def root
       Ekylibre::Tenant.private_directory.join('plugins', 'hajimari')
     end
 
     def manifest_file
-      root.join('manifest.yml')
+      Manifest.manifest_file
     end
 
     def proposed_preference
@@ -39,25 +41,41 @@ module Hajimari
     end
 
     def load_manifest
-      manifest = {}
-      if Hajimari.manifest_file.exist?
-        manifest = YAML.load_file(Hajimari.manifest_file).deep_symbolize_keys
-      else
-        FileUtils.mkdir_p Hajimari.manifest_file.dirname
-      end
-      manifest
+      ActiveSupport::Deprecation.warn('Use Manifest::load')
+      Hajimari::Manifest.load.data
     end
 
     def write_manifest(hash = {})
-      File.write(Hajimari.manifest_file, hash.deep_stringify_keys.merge('version' => 2).to_yaml)
+      ActiveSupport::Deprecation.warn('Use Manifest::write')
+      manifest = Hajimari::Manifest.load
+      manifest.data = hash
+      manifest.write
     end
 
     # Load manifest in write mode
     def open_manifest
       raise 'Need block' unless block_given?
-      manifest = load_manifest
-      yield manifest
-      write_manifest manifest
+      Hajimari::Manifest.open do |m|
+        yield m.data
+      end
+    end
+
+    def read_telepac_import
+      file_name = Hajimari.imports_dir.join Hajimari::TELEPAC_FILE_NAME
+
+      File.read file_name if File.exist? file_name
+    end
+
+    def write_telepac_import(data)
+      FileUtils.mkdir_p Hajimari.imports_dir
+
+      File.write(Hajimari.imports_dir.join(Hajimari::TELEPAC_FILE_NAME), data)
+    end
+
+    def delete_telepac_file
+      path = Hajimari.imports_dir.join Hajimari::TELEPAC_FILE_NAME
+
+      FileUtils.rm_rf(path) if path.exist?
     end
   end
 end

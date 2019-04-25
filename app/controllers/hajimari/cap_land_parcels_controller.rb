@@ -43,11 +43,6 @@ class Hajimari::CapLandParcelsController < Hajimari::StepController
     end
   end
 
-  def report
-    import = find_import(:ekylibre_cap_land_parcels_json)
-    import.exist? ? :ok : :missing
-  end
-
   protected
 
   def load_settings

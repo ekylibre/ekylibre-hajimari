@@ -15,74 +15,95 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
+module Hajimari
+  class TelepacFilesController < StepController
+    has_import :telepac_statement
 
-class Hajimari::TelepacFilesController < Hajimari::StepController
-  has_import :telepac_statement
+    DEFAULT_YEAR = 2018
 
-  def show
-    redirect_to action: :edit
-  end
+    before_action do
+      @manifest = Manifest.load
 
-  def edit
-    @france_with_dom_array = FRANCE_WITH_DOM
-    @telepac_file = Hajimari::TelepacFile.find_or_initialize
-  end
+      @telepac_upload = init_upload @manifest
+    end
 
-  def update
-    redirect_to_next_step
-  end
+    def show
+      redirect_to action: :edit
+    end
 
-  def upload
-    @telepac_file = Hajimari::TelepacFile.find_or_initialize
-    if remotipart_submitted?
-      uploaded = params[:telepac_file]
-      if uploaded.present?
+    def edit
 
-        begin
-          file = uploaded.open
-          @telepac_file.data = file.read.force_encoding('ISO-8859-1')
+    end
 
-          manifest = load_manifest
-          manifest[:company] ||= {}
+    def update
+      @telepac_upload.attributes = permitted_params
 
-          # Sets company infos
-          if @telepac_file.valid? && @telepac_file.infos[:identity]
-            manifest[:company][:name] = @telepac_file.infos[:identity] if manifest[:company][:name].blank?
-          end
+      if @telepac_upload.valid?
+        Hajimari.write_telepac_import @telepac_upload.uploaded_data
+        telepac_file = @telepac_upload.telepac_file
 
-          # Sets activities
-          manifest[:company][:activities] ||= []
-          manifest[:company][:activities] = @telepac_file.activities
-          manifest[:preferences] ||= {}
-          manifest[:preferences][:create_activities_from_telepac] = true
+        additions = {
+          company: {
+            activities: telepac_file.activities
+          },
+          preferences: { create_activities_from_telepac: true }
+        }
+        additions[:company][:name] = telepac_file.infos[:identity] if @manifest[:company][:name].blank?
 
-          # Sets cultivable_zones
-          cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)
-          unless cultivable_zones
-            @telepac_file.sort_islets!
-            write_geojson(:ekylibre_cultivable_zones_json, @telepac_file.islets_geojson.to_json)
-          end
+        @manifest.deep_merge additions
+        @manifest.add_import @telepac_upload.nature, Hajimari.imports_dir.join(Hajimari::TELEPAC_FILE_NAME)
 
-          write_manifest(manifest)
-        rescue
-          nil
+        @manifest.write
+
+        cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)
+        unless cultivable_zones
+          write_geojson(:ekylibre_cultivable_zones_json, telepac_file.islets_geojson.to_json)
+        end
+      end
+
+      respond_to do |format|
+        format.js do
+          render :update, locals: { pass: { telepac_upload: @telepac_upload, available_telepac_exchangers: (2014..2018).to_a } }
         end
       end
     end
-    respond_to do |format|
-      format.js
-    end
-  end
 
-  def map
-    @telepac_file = Hajimari::TelepacFile.find_or_initialize
-    respond_to do |format|
-      format.html { render(partial: 'map', locals: { onload: true }) }
-    end
-  end
+    def destroy
+      destroy_telepac_file @manifest
 
-  def report
-    import = Hajimari::TelepacFile.find_or_initialize
-    import.exist? ? :ok : :missing
+      @manifest.write
+
+      respond_to do |format|
+        format.js do
+          render :update, locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: (2014..2018).to_a } }
+        end
+      end
+    end
+
+    private
+
+      def destroy_telepac_file(manifest)
+        Hajimari.delete_telepac_file
+
+        manifest.remove_import Hajimari.imports_dir.join(Hajimari::TELEPAC_FILE_NAME)
+      end
+
+      def init_upload(manifest)
+        attributes = { campaign: manifest.fetch(:telepac_campaign, DEFAULT_YEAR) }
+        telepac = Hajimari.read_telepac_import
+        begin
+          attributes[:telepac_file] = TelepacFile.from_string telepac if telepac.present?
+        rescue StandardError
+          destroy_telepac_file manifest
+        end
+
+        TelepacUpload.new attributes
+      end
+
+      def permitted_params
+        params.require('hajimari_telepac_upload')
+          .permit(:campaign, :upload_file)
+          .to_h.symbolize_keys
+      end
   end
 end

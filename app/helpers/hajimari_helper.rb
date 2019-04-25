@@ -1,10 +1,7 @@
 # TIPS: restart server on update
 module HajimariHelper
-  # Show steps in before_title content place
   def step_breadcrumbs_tag
-    content_for(:before_title) do
-      render partial: 'breadcrumbs'
-    end
+    ActiveSupport::Deprecation.warn 'Does nothing, breadcrumbs already in the layout!'
   end
 
   def delete_shape_modal
@@ -16,9 +13,7 @@ module HajimariHelper
   end
 
   def help_zone(n = nil)
-    content_for(:help_zone) do
-      render partial: 'help_zone', locals: { notice: n }
-    end
+    render partial: 'help_zone', locals: { notice: n }
   end
 
   def file_slice_tag(options = {})

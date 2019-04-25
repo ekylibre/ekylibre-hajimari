@@ -1,0 +1,4 @@
+- if telepac_upload.has_file?
+  = render 'delete_form', telepac_upload: telepac_upload
+- else
+  = render 'edit_form', telepac_upload: telepac_upload, available_telepac_exchangers: available_telepac_exchangers

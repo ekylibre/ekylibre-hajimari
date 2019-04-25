@@ -25,18 +25,13 @@ class Hajimari::StepController < Hajimari::BaseController
   FRANCE_WITH_DOM = %i[fr gf gp mq re yt].freeze
 
   helper_method :first_step_path, :next_step_path, :previous_step_path,
-                :steps, :effective_steps, :current_step_index, :human_step_name
+                :steps, :current_step_index, :human_step_name
 
   before_action :save_current_step, on: %i[edit show index]
-  before_action :get_validation_reports, on: %i[edit show index]
 
-  hide_action :steps, :effective_steps, :current_step, :current_step_index, :human_step_name
+  hide_action :steps, :current_step, :current_step_index, :human_step_name
   def steps
     STEPS
-  end
-
-  def effective_steps
-    steps[0..-3]
   end
 
   def current_step
@@ -60,11 +55,6 @@ class Hajimari::StepController < Hajimari::BaseController
       step.to_s.humanize
     ]
     "labels.#{step}_step".t(default: default)
-  end
-
-  hide_action :report
-  def report
-    :undefined
   end
 
   class << self
@@ -128,21 +118,16 @@ class Hajimari::StepController < Hajimari::BaseController
   end
 
   def redirect_to_step(step)
-    redirect_to ({ controller: step.to_sym, action: :show })
+    redirect_to({ controller: step.to_sym, action: :show })
   end
 
   def load_manifest
+    ActiveSupport::Deprecation.warn('Use Manifest.load')
     Hajimari.load_manifest
   end
 
   def write_manifest(hash = {})
+    ActiveSupport::Deprecation.warn('Use Manifest::write')
     Hajimari.write_manifest(hash)
-  end
-
-  def get_validation_reports
-    @reports = effective_steps.each_with_object({}) do |step, hash|
-      hash[step] = "hajimari/#{step}_controller".camelize.constantize.new.report
-      hash
-    end
   end
 end

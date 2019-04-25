@@ -36,6 +36,25 @@ fra:
       show: Confirmation
       run: En cours d'initialisation
       running: Configuration
+  activemodel:
+    errors:
+      messages:
+        invalid_file: Fichier invalide
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: Bénéficiez de notre <strong>formation
+          de prise en main gratuite</strong>.
+        take_an_appointment_with_an_instructor: Prendre rendez-vous avec un formateur
+    telepac_files:
+      cancel_telepac_upload: Annuler l'import TéléPAC
+      import_pac_only_for_france: "Attention\_: Le service TelePAC n’est disponible que pour les exploitations situées en France."
+      retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
+      telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
+        importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC.
+        Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
+        votre parcellaire plus tard.
+
   labels:
     activity_family: Famille d'activités
     activity_name: Activité
@@ -115,14 +134,9 @@ fra:
       pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer
       ce message en cliquant sur suivant.
     new_equipment: Nouvel équipement
-    retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
     short_level_label: Niv.
     telepac_files_step: TelePAC
     telepac_files: Import TelePAC
-    telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
-      importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC
-      2018. Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
-      votre parcellaire plus tard.
     import_pac_only_for_france: 'Attention : Le service TelePAC n’est disponible que
       pour les exploitations situées en France.'
     the_file_is_invalid: Le fichier n'est pas valide !
@@ -169,9 +183,3 @@ fra:
       all_data_import_finished: Toutes vos données ont été importées
       your_data_are_being_imported: Vos données sont en train d'être importées
       born_at_invalid: Date de création est invalide
-  hajimari:
-    step:
-      information_panel:
-        take_advantage_of_your_free_initial_training_html: Bénéficiez de notre <strong>formation
-          de prise en main gratuite</strong>.
-        take_an_appointment_with_an_instructor: Prendre rendez-vous avec un formateur

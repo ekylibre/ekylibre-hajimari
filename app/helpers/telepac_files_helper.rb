@@ -1,6 +1,9 @@
 module TelepacFilesHelper
   def country_is_in_france?
-    return nil unless Hajimari.load_manifest[:preferences] && Hajimari.load_manifest[:preferences][:country].to_sym
-    @france_with_dom_array.include? Hajimari.load_manifest[:preferences][:country].to_sym
+    manifest = Hajimari::Manifest.load
+    country = manifest.fetch(:preferences, {}).fetch(:country, nil)
+    return nil unless country
+
+    Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
   end
 end

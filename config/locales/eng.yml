@@ -36,6 +36,24 @@ eng:
       running: Configuration
     hajimari/welcomes:
       edit: Welcome to Ekylibre Startup Wizard
+  activemodel:
+    errors:
+      messages:
+        invalid_file: Invalid file
+  hajimari:
+    step:
+      information_panel:
+        take_advantage_of_your_free_initial_training_html: 'Take advantage of our <strong>free initial training</strong>.'
+        take_an_appointment_with_an_instructor: 'Take an appointment with an instructor'
+    telepac_files:
+      cancel_telepac_upload: Cancel TelePAC import
+      import_pac_only_for_france: 'Warning: TelePAC service is only available for farms located in France.'
+      retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
+      telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
+        importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC.
+        Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
+        votre parcellaire plus tard.
+
   labels:
     activities_step: Activities
     activity_family: Family activities
@@ -109,7 +127,6 @@ eng:
     telepac_upload_your_xml_file: If you wish, you can now more easily import your plots thanks
       to your 2017 TelePAC file. Otherwise you could import a map file and / or
       draw down your plots later.
-    import_pac_only_for_france: 'Warning: TelePAC service is only available for farms located in France.'
     the_file_is_invalid: The file is invalid!
     unnamed: Nameless
     unzoom_map: Zoom out the map.
@@ -139,8 +156,3 @@ eng:
       all_data_import_finished: All of your data was imported
       your_data_are_being_imported: Your data is being imported
       born_at_invalid: Creation date is invalid
-  hajimari:
-    step:
-      information_panel:
-        take_advantage_of_your_free_initial_training_html: 'Take advantage of our <strong>free initial training</strong>.'
-        take_an_appointment_with_an_instructor: 'Take an appointment with an instructor'
