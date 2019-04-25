@@ -36,8 +36,10 @@ module Hajimari
           productor[:islets] = read_islets(productor_tag)
 
           new productor
-        rescue StandardError
-          raise StandardError.new 'Unable to load Telepac data: malformed XML document'
+        rescue StandardError => error
+          exception = StandardError.new('Unable to load Telepac data: malformed XML document')
+          exception.set_backtrace error
+          raise exception
         end
       end
 
@@ -153,14 +155,13 @@ module Hajimari
       end.compact
     end
 
-    protected
-      # TODO: Rewrite this!
-      def cap_production(crop_code)
-        lexicon_production_nature = MasterProductionNature.where(cap_2018_crop_code: crop_code).first
-        lexicon_production_nature ||= MasterProductionNature.where(cap_2017_crop_code: crop_code).first
-        # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
-        lexicon_production_nature.present? ? lexicon_production_nature : nil
-      end
+    # TODO: Rewrite this!
+    def cap_production(crop_code)
+      lexicon_production_nature = MasterProductionNature.where(cap_2018_crop_code: crop_code).first
+      lexicon_production_nature ||= MasterProductionNature.where(cap_2017_crop_code: crop_code).first
+      # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
+      lexicon_production_nature.present? ? lexicon_production_nature : nil
+    end
 
   end
 end

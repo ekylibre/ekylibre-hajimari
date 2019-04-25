@@ -28,7 +28,6 @@ class Hajimari::StepController < Hajimari::BaseController
                 :steps, :effective_steps, :current_step_index, :human_step_name
 
   before_action :save_current_step, on: %i[edit show index]
-  before_action :get_validation_reports, on: %i[edit show index]
 
   hide_action :steps, :effective_steps, :current_step, :current_step_index, :human_step_name
   def steps
@@ -128,7 +127,7 @@ class Hajimari::StepController < Hajimari::BaseController
   end
 
   def redirect_to_step(step)
-    redirect_to ({ controller: step.to_sym, action: :show })
+    redirect_to({ controller: step.to_sym, action: :show })
   end
 
   def load_manifest
@@ -139,13 +138,5 @@ class Hajimari::StepController < Hajimari::BaseController
   def write_manifest(hash = {})
     ActiveSupport::Deprecation.warn('Use Manifest::write')
     Hajimari.write_manifest(hash)
-  end
-
-  def get_validation_reports
-    @reports = {}
-    effective_steps.each_with_object({}) do |step, hash|
-      hash[step] = "hajimari/#{step}_controller".camelize.constantize.new.report
-      hash
-    end
   end
 end
