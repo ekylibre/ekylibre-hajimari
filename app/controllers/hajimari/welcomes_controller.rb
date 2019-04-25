@@ -58,12 +58,6 @@ class Hajimari::WelcomesController < Hajimari::StepController
     end
   end
 
-  def report
-    manifest = load_manifest
-    preferences = manifest[:preferences] || {}
-    check_if_done(preferences)
-  end
-
   def go
     session[:allow_access_backend] = true
     redirect_to backend_root_path

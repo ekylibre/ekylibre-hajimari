@@ -48,11 +48,6 @@ class Hajimari::StoragesController < Hajimari::StepController
     end
   end
 
-  def report
-    import = find_import(:ekylibre_storages_json)
-    import.exist? ? :ok : :missing
-  end
-
   protected
 
   def load_settings

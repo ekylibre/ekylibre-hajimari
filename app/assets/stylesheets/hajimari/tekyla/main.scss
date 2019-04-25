@@ -12,8 +12,6 @@
       pointer-events: none;
       cursor: default;
     }
-    & + .step-breadcrumbs-step {
-    }
     .step-breadcrumbs-stepnum {
       color: $neutral-color;
       font-size: $step-breadcrumbs-font-size;
@@ -48,22 +46,6 @@
         height: $step-breadcrumbs-size - 2 * $step-breadcrumbs-thickness;
         background: white;
         border-radius: 50%;
-      }
-    }
-    & > .step-breadcrumbs-ok {
-      &:after {
-        background: white;
-      }
-    }
-    & > .step-breadcrumbs-missing {
-      &:after {
-        background: white;
-      }
-    }
-    & > .step-breadcrumbs-undefined {
-      background: $caution-color;
-      &:after {
-        background: $caution-color;
       }
     }
     & > .step-progress {
@@ -106,8 +88,6 @@
       &:hover {
         background: lighten($step-breadcrumbs-color, 17%);
         pointer-events: auto;
-      }
-      &:after {
       }
     }
     &.first-child {
