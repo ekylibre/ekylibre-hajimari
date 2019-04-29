@@ -37,6 +37,9 @@ fra:
       run: En cours d'initialisation
       running: Configuration
   activemodel:
+    attributes:
+      hajimari/telepac_upload:
+        upload_file: "Fichier TéléPAC"
     errors:
       messages:
         invalid_file: Fichier invalide

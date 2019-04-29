@@ -15,7 +15,7 @@
           = render 'hajimari/step/breadcrumbs'
           - with_i18n_scope :actions, replace: true do
             -# TODO: scope this correctly in _hajimari_ namespace
-            %h1#title= stl "hajimari/#{controller_name}.edit".to_sym
+            %h1#title= stl "hajimari/#{controller_name}.#{action_name}".to_sym
 
           -#= yield :help_zone if content_for? :help_zone # DEPRECATED
         #content

@@ -55,10 +55,7 @@ module Hajimari
 
         @manifest.write
 
-        cultivable_zones = read_geojson(:ekylibre_cultivable_zones_json)
-        unless cultivable_zones
-          write_geojson(:ekylibre_cultivable_zones_json, telepac_file.islets_geojson.to_json)
-        end
+        write_geojson(:ekylibre_cultivable_zones_json, telepac_file.islets_geojson.to_json)
       end
 
       respond_to do |format|

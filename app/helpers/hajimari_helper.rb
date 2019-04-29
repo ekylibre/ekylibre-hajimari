@@ -1,9 +1,5 @@
 # TIPS: restart server on update
 module HajimariHelper
-  def step_breadcrumbs_tag
-    ActiveSupport::Deprecation.warn 'Does nothing, breadcrumbs already in the layout!'
-  end
-
   def delete_shape_modal
     render partial: 'shape_deletion_modal'
   end
