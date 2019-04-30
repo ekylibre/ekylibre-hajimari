@@ -488,38 +488,29 @@
   animation: spin $wheel-speed infinite linear;
 }
 
-@keyframes "spin" {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(359deg); }
-}
+.assistance-information-horizontal {
+  float: left;
+  margin-left: -$fs-normal;
+  margin-top: -$fs-normal;
+  display: table-row;
 
-.body-zen #core {
-  > form, > .form {
-    .form-actions {
-      @include text-align(right);
-      .assistance-information-horizontal {
-        float: left;
-        margin-left: -$fs-normal;
-        margin-top: -$fs-normal;
-        display: table-row;
-        .assistance-image {
-          display: table-cell;
-          background: image-url('support.png') center;
-          $image-height: 50px;
-          height: $image-height;
-          width: 3 * $image-height;
-          background-size: auto $image-height;
-        }
-        .assistance-text {
-          display: table-cell;
-          padding: 0 $fs-normal;
-          @include text-align(left);
-          p {
-            &, * {
-              vertical-align: baseline;
-            }
-          }
-        }
+  .assistance-image {
+    display: table-cell;
+    background: image-url('support.png') center;
+    $image-height: 50px;
+    height: $image-height;
+    width: 3 * $image-height;
+    background-size: auto $image-height;
+  }
+
+  .assistance-text {
+    display: table-cell;
+    padding: 0 $fs-normal;
+    @include text-align(left);
+
+    p {
+      &, * {
+        vertical-align: baseline;
       }
     }
   }
