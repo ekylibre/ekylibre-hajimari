@@ -112,7 +112,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
                 spreader sprayer baler mower forager reaper trailer
                 spreader_trailer silage_distributor].map do |k|
       [Nomen::ProductNatureVariant[k].human_name, k]
-    end.sort_by {|name| name[0].parameterize}
+    end.sort_by { |(name, _)| name.parameterize }
 
     manifest
   end
