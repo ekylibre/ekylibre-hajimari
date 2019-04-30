@@ -29,34 +29,6 @@ class Hajimari::StepController < Hajimari::BaseController
 
   before_action :save_current_step, on: %i[edit show index]
 
-  hide_action :steps, :current_step, :current_step_index, :human_step_name
-  def steps
-    STEPS
-  end
-
-  def current_step
-    controller_name.to_sym
-  end
-
-  def current_step_index
-    step = current_step
-    index = steps.find_index(step)
-    raise "Unable to determine next step from #{step}" unless index
-    index
-  end
-
-  def human_step_name(step = nil)
-    step ||= current_step
-    default = [
-      "actions.hajimari/#{step}.edit".to_sym,
-      "actions.hajimari/#{step}.show".to_sym,
-      "actions.hajimari/#{step}.index".to_sym,
-      "labels.#{step}".to_sym,
-      step.to_s.humanize
-    ]
-    "labels.#{step}_step".t(default: default)
-  end
-
   class << self
     def imports
       @imports ||= {}
@@ -75,59 +47,86 @@ class Hajimari::StepController < Hajimari::BaseController
 
   protected
 
-  def save_current_step
-    preference = Hajimari.current_step_preference
-    preference.value = current_step
-    preference.save!
-  end
+    def steps
+      STEPS
+    end
 
-  # nature is assumed to be the default name
-  def find_import(nature = :ekylibre_backup, name = nil)
-    name ||= nature
-    Hajimari::Import.find_or_initialize(name.to_s.gsub(/[^\w\/\.]+/, '_'), nature, name: name)
-  end
+    def current_step
+      controller_name.to_sym
+    end
 
-  def read_geojson(nature)
-    import = find_import(nature)
-    import.read_geojson
-  end
+    def current_step_index
+      step = current_step
+      index = steps.find_index(step)
+      raise "Unable to determine next step from #{step}" unless index
+      index
+    end
 
-  def write_geojson(nature, data)
-    import = find_import(nature)
-    import.data = data
-  end
+    def human_step_name(step = nil)
+      step ||= current_step
+      default = [
+          "actions.hajimari/#{step}.edit".to_sym,
+          "actions.hajimari/#{step}.show".to_sym,
+          "actions.hajimari/#{step}.index".to_sym,
+          "labels.#{step}".to_sym,
+          step.to_s.humanize
+      ]
+      "labels.#{step}_step".t(default: default)
+    end
 
-  def first_step_path
-    { controller: steps.first, action: :show }
-  end
+    def save_current_step
+      preference = Hajimari.current_step_preference
+      preference.value = current_step
+      preference.save!
+    end
 
-  def next_step_path
-    { controller: steps[current_step_index + 1], action: :show }
-  end
+    # nature is assumed to be the default name
+    def find_import(nature = :ekylibre_backup, name = nil)
+      name ||= nature
+      Hajimari::Import.find_or_initialize(name.to_s.gsub(/[^\w\/\.]+/, '_'), nature, name: name)
+    end
 
-  def redirect_to_next_step
-    redirect_to next_step_path
-  end
+    def read_geojson(nature)
+      import = find_import(nature)
+      import.read_geojson
+    end
 
-  def previous_step_path
-    { controller: steps[current_step_index - 1], action: :show }
-  end
+    def write_geojson(nature, data)
+      import = find_import(nature)
+      import.data = data
+    end
 
-  def redirect_to_previous_step
-    redirect_to previous_step_path
-  end
+    def first_step_path
+      { controller: steps.first, action: :show }
+    end
 
-  def redirect_to_step(step)
-    redirect_to({ controller: step.to_sym, action: :show })
-  end
+    def next_step_path
+      { controller: steps[current_step_index + 1], action: :show }
+    end
 
-  def load_manifest
-    ActiveSupport::Deprecation.warn('Use Manifest.load')
-    Hajimari.load_manifest
-  end
+    def redirect_to_next_step
+      redirect_to next_step_path
+    end
 
-  def write_manifest(hash = {})
-    ActiveSupport::Deprecation.warn('Use Manifest::write')
-    Hajimari.write_manifest(hash)
-  end
+    def previous_step_path
+      { controller: steps[current_step_index - 1], action: :show }
+    end
+
+    def redirect_to_previous_step
+      redirect_to previous_step_path
+    end
+
+    def redirect_to_step(step)
+      redirect_to({ controller: step.to_sym, action: :show })
+    end
+
+    def load_manifest
+      ActiveSupport::Deprecation.warn('Use Manifest.load')
+      Hajimari.load_manifest
+    end
+
+    def write_manifest(hash = {})
+      ActiveSupport::Deprecation.warn('Use Manifest::write')
+      Hajimari.write_manifest(hash)
+    end
 end
