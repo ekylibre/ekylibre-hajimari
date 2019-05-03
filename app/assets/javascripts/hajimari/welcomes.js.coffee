@@ -1,20 +1,20 @@
 ((E, $) ->
   'use strict'
 
+  handleSiretVisibility = =>
+    $siretField = $('.control-group.hajimari_welcome_siret_number')
+
+    if $('.welcome-country').val() in ["fr", "gf", "gp", "mq", "re", "yt"]
+      $siretField.show()
+    else
+      $siretField.hide()
+
   $(document).ready ->
     $('#company_born_at').datepicker
       dateFormat: "yy-mm-dd"
 
-  handleSiretRequiredVisibility = =>
-    $siretRequired = $('.control-group.hajimari_welcome_siret_number').find('abbr')
+    handleSiretVisibility()
+    $('.welcome-country').change => handleSiretVisibility()
 
-    if $('.welcome-country').val() in ["fr", "gf", "gp", "mq", "re", "yt"]
-      $siretRequired.show()
-    else
-      $siretRequired.hide()
-
-  $(document).ready ->
-    handleSiretRequiredVisibility()
-    $('.welcome-country').change => handleSiretRequiredVisibility()
 
 ) ekylibre, jQuery
