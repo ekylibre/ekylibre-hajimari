@@ -1,3 +1,5 @@
-$('#new_hajimari_telepac_upload').replaceWith($('<%= j(render partial: 'form', locals: pass)%>'));
+$('#telepac-content').html($('<%= j(render partial: 'form', locals: pass)%>'));
 
 $.loadVisualizations();
+
+$("#uploading-msg").hide();

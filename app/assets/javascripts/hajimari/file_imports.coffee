@@ -2,8 +2,7 @@
   'use strict'
 
   $(document).ready ->
-    $(".file-uploader").submit (e) ->
-      $("#telepac-upload").hide()
+    $(document).on 'submit', '#new_hajimari_telepac_upload', (e) ->
       $("#uploading-msg").show()
 
     $(document).on 'ajax:success', '.file-remove', (e) ->

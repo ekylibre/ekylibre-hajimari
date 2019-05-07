@@ -42,7 +42,11 @@ module Hajimari
     end
 
     def remove_import(file)
-      @data[:imports] = @data.fetch(:imports, {}).except(name_from_file file)
+      @data[:imports] = @data.fetch(:imports, {}).except(name_from_file(file).to_sym)
+    end
+
+    def remove_activities(activities)
+      @data[:company][:activities] = @data[:company][:activities] - activities
     end
 
     def write

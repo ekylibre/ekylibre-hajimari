@@ -1,23 +1,22 @@
+= help_zone :you_are_ready_to_start.tl, false
 = simple_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
       .panel
-        -# .panel-heading= :welcome_on_first_run_wizard.tl
         .panel-body
-          %p.start= :you_are_ready_to_start.tl
           .col-md-10.col-md-offset-1
-            = f.input :country, as: :select, collection: Nomen::Country.selection, input_html: { class: 'welcome-country' }
-            = f.input :language, as: :select, collection: available_languages
-            = f.input :currency, as: :select, collection: Nomen::Currency.selection, input_html: { class: 'welcome-currency' }
-            %hr
             = f.input :company_name
             = f.input :company_creation_date, as: :date
-            = f.input :siret_number, required: true
             = f.input :address
             = f.input :city, placeholder: '33130 Bègles'
             = f.input :phone_number
+            %hr
+            = f.input :country, as: :select, collection: Nomen::Country.selection, input_html: { class: 'welcome-country' }
+            = f.input :siret_number, required: true
+            = f.input :language, as: :select, collection: available_languages
+            = f.input :currency, as: :select, collection: Nomen::Currency.selection, input_html: { class: 'welcome-currency' }
 
-  = form_actions do
+  = form_actions(class: 'form-actions--first-run') do
     = information_panel
     - if @done
       = link_to :cancel.tl, backend_root_url, class: 'btn', data: { no_turbolink: true }

@@ -17,8 +17,7 @@
             -# TODO: scope this correctly in _hajimari_ namespace
             %h1#title= stl "hajimari/#{controller_name}.#{action_name}".to_sym
 
-          -#= yield :help_zone if content_for? :help_zone # DEPRECATED
         #content
           #core
             = yield
-    -#= yield :popover
+    = yield :popover
