@@ -32,7 +32,7 @@ module Hajimari
     end
 
     def edit
-
+      @available_exchangers = available_exchangers
     end
 
     def update
@@ -60,7 +60,7 @@ module Hajimari
 
       respond_to do |format|
         format.js do
-          render :update, locals: { pass: { telepac_upload: @telepac_upload, available_telepac_exchangers: (2014..2018).to_a } }
+          render :update, locals: { pass: { telepac_upload: @telepac_upload, available_telepac_exchangers: available_exchangers } }
         end
       end
     end
@@ -72,12 +72,16 @@ module Hajimari
 
       respond_to do |format|
         format.js do
-          render :update, locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: (2014..2018).to_a } }
+          render :update, locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: available_exchangers } }
         end
       end
     end
 
     private
+
+      def available_exchangers
+        Telepac.exchangers.keys
+      end
 
       def destroy_telepac_file(manifest)
         Hajimari.delete_telepac_file
