@@ -19,7 +19,7 @@ module Hajimari
   class TelepacFilesController < StepController
     has_import :telepac_statement
 
-    DEFAULT_YEAR = 2018
+    DEFAULT_YEAR = 2019
 
     before_action do
       @manifest = Manifest.load
