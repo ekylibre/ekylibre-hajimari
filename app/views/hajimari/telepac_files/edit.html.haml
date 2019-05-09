@@ -2,7 +2,7 @@
   = help_zone stl(:telepac_upload_your_xml_file) + ' ' + link_to(stl(:retrieve_my_telepac_file), 'https://www3.telepac.agriculture.gouv.fr/telepac/auth/accueil.action', target: '_blank').html_safe
 
   #telepac-content
-    = render 'form', telepac_upload: @telepac_upload, available_telepac_exchangers: (2014..2018).to_a
+    = render 'form', telepac_upload: @telepac_upload, available_telepac_exchangers: @available_exchangers
 
 - else
   .panel
