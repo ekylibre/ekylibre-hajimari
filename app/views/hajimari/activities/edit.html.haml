@@ -1,23 +1,19 @@
-= help_zone :add_your_activities.tl
-= form_tag({action: :compute}, {method: :post, remote: true}) do
-  .form-fields
-
-    .fieldset
+= help_zone :add_your_activities.tl, false
+= form_tag({action: :compute}, {method: :post, remote: true, class: 'form--first-run'}) do
+  .form-fields.form__fields--first-run
+    .fieldset.form__inputs--first-run
       .fieldset-legend= :new_activity.tl
-
       = field :activity_family.tl, {datatype: :choice, choices: @families, name: 'activity[family]'}
-
       .control-group
         = label_tag :activity_variety, :variety.tl, class:'control-label'
         .controls
           = text_field_tag(:activity_variety, nil, name: 'activity[variety]', data: { selector: varieties_hajimari_activities_path, with: '#activity_family' })
 
       = field :activity_name.tl, {datatype: :string, name: 'activity[name]'}
-
       = form_actions do
-        = submit_tag :add.tl
+        = submit_tag :add.tl, class: 'btn btn-primary'
 
-    .fieldset
+    .fieldset.form__list-container--first-run
       %table#activities_table= render 'list'
 
   = render 'link_actions'

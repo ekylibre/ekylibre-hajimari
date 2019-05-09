@@ -34,7 +34,7 @@ class Hajimari::EquipmentsController < Hajimari::StepController
     if params[:equipment].present?
       equipment = ::Hajimari::Equipment.new(params[:equipment])
       if equipment.valid?
-        @equipments << equipment
+        @equipments.unshift(equipment)
         import = find_import(:ekylibre_equipments_json)
         import.data = @equipments.to_json
       end

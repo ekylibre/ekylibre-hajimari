@@ -70,7 +70,7 @@ class Hajimari::ActivitiesController < Hajimari::StepController
       activity[:id] = id
       activity[:label_fr] = params[:activity][:name]
 
-      @activities << activity
+      @activities.unshift(activity)
       manifest[:company][:activities] = @activities
 
       write_manifest(manifest)

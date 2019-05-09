@@ -13,7 +13,7 @@ fra:
     hajimari/activities:
       edit: Activités de l'exploitation
     hajimari/telepac_files:
-      edit: Import Déclaration TelePAC
+      edit: Import déclaration telepac
     hajimari/cap_land_parcel_clusters:
       edit: Îlots PAC
     hajimari/cap_land_parcels:
@@ -39,7 +39,7 @@ fra:
   activemodel:
     attributes:
       hajimari/telepac_upload:
-        upload_file: "Fichier TéléPAC"
+        upload_file: "Fichier telepac"
     errors:
       messages:
         invalid_file: Fichier invalide
@@ -50,11 +50,11 @@ fra:
           de prise en main gratuite</strong>.
         take_an_appointment_with_an_instructor: Prendre rendez-vous avec un formateur
     telepac_files:
-      cancel_telepac_upload: Annuler l'import TéléPAC
-      import_pac_only_for_france: "Attention\_: Le service TelePAC n’est disponible que pour les exploitations situées en France."
-      retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
+      cancel_telepac_upload: Annuler l'import telepac
+      import_pac_only_for_france: "Attention\_: Le service telepac n’est disponible que pour les exploitations situées en France."
+      retrieve_my_telepac_file: Récupérer mon fichier telepac.
       telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
-        importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC.
+        importer plus simplement votre parcellaire à l’aide de votre fichier telepac.
         Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
         votre parcellaire plus tard.
 
@@ -138,9 +138,9 @@ fra:
       ce message en cliquant sur suivant.
     new_equipment: Nouvel équipement
     short_level_label: Niv.
-    telepac_files_step: TelePAC
-    telepac_files: Import TelePAC
-    import_pac_only_for_france: 'Attention : Le service TelePAC n’est disponible que
+    telepac_files_step: Telepac
+    telepac_files: Import telepac
+    import_pac_only_for_france: 'Attention : Le service telepac n’est disponible que
       pour les exploitations situées en France.'
     the_file_is_invalid: Le fichier n'est pas valide !
     unzoom_map: Dézoomer la carte.

@@ -66,8 +66,9 @@ module Hajimari
     end
 
     def destroy
+      remove_cap_cultivable_zones
+      remove_cap_activities @manifest
       destroy_telepac_file @manifest
-
       @manifest.write
 
       respond_to do |format|
@@ -79,6 +80,15 @@ module Hajimari
 
     private
 
+      def remove_cap_cultivable_zones
+        remaining_zones = read_geojson(:ekylibre_cultivable_zones_json)['features'].reject { |f| f['properties']['type'] == "cap_land_parcel_cluster" }
+        write_geojson(:ekylibre_cultivable_zones_json, { type: 'FeatureCollection', features: remaining_zones }.to_json)
+      end
+
+      def remove_cap_activities(manifest)
+        manifest.remove_activities @telepac_upload.telepac_file.activities
+      end
+
       def available_exchangers
         Telepac.exchangers.keys
       end
@@ -86,7 +96,7 @@ module Hajimari
       def destroy_telepac_file(manifest)
         Hajimari.delete_telepac_file
 
-        manifest.remove_import Hajimari.imports_dir.join(Hajimari::TELEPAC_FILE_NAME)
+        manifest.remove_import Hajimari::TELEPAC_FILE_NAME
       end
 
       def init_upload(manifest)

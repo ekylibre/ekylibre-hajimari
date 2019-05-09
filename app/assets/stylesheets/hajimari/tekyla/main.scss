@@ -224,10 +224,17 @@
     margin-top: $zen-help-zone-margin;
     overflow: hidden;
 
-    .info {
-      @include is-icon;
-      @include use-icon(info-circle);
-      color: $base-color;
+    #notice-container {
+      display: flex;
+      align-items: flex-start;
+
+      .info {
+        flex: 0 0 2%;
+        @include is-icon;
+        @include use-icon(info-circle);
+        color: $base-color;
+        line-height: 24px;
+      }
     }
 
     .help-link {
@@ -466,6 +473,11 @@
 
 #uploading-msg {
   display: none;
+  margin: 10px 0px;
+}
+
+#telepac-content {
+  margin-bottom: 20px;
 }
 
 .padded-body {
@@ -486,6 +498,11 @@
     radius: 100%;
   }
   animation: spin $wheel-speed infinite linear;
+}
+
+@keyframes "spin" {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(359deg); }
 }
 
 .assistance-information-horizontal {

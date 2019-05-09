@@ -8,8 +8,8 @@ module HajimariHelper
     render partial: 'map_editor_explanation_modal'
   end
 
-  def help_zone(n = nil)
-    render partial: 'help_zone', locals: { notice: n }
+  def help_zone(n = nil, map_present = true)
+    render partial: 'help_zone', locals: { notice: n, map_present: map_present }
   end
 
   def file_slice_tag(options = {})
