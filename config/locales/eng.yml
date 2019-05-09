@@ -29,7 +29,7 @@ eng:
     hajimari/storages:
       edit: Silos and tanks
     hajimari/telepac_files:
-      edit: Import TelePAC file
+      edit: Import telepac file
     hajimari/validations:
       run: Initializing
       show: Confirmation
@@ -46,13 +46,11 @@ eng:
         take_advantage_of_your_free_initial_training_html: 'Take advantage of our <strong>free initial training</strong>.'
         take_an_appointment_with_an_instructor: 'Take an appointment with an instructor'
     telepac_files:
-      cancel_telepac_upload: Cancel TelePAC import
-      import_pac_only_for_france: 'Warning: TelePAC service is only available for farms located in France.'
-      retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
-      telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
-        importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC.
-        Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
-        votre parcellaire plus tard.
+      cancel_telepac_upload: Cancel telepac import
+      import_pac_only_for_france: 'Warning: telepac service is only available for farms located in France.'
+      retrieve_my_telepac_file: Retrieve my telepac file.
+      telepac_upload_your_xml_file: You can easily import your whole plot setup by providing your telepac file.
+        Otherwise, you will still be able to import geographic files and / or draw your plots if you chose to do it later.
 
   labels:
     activities_step: Activities
@@ -119,13 +117,13 @@ eng:
     reset_all_data: Delete and start over
     finish_setup: Finish setup
     configuration_in_progress: Application setup running...
-    retrieve_my_telepac_file: Retrieve TELEPAC file
+    retrieve_my_telepac_file: Retrieve telepac file
     short_level_label: Lv.
     storages: Silos and tanks
-    telepac_files_step: TelePAC
-    telepac_files: Import TELEPAC
+    telepac_files_step: Telepac
+    telepac_files: Import telepac
     telepac_upload_your_xml_file: If you wish, you can now more easily import your plots thanks
-      to your 2017 TelePAC file. Otherwise you could import a map file and / or
+      to your 2017 telepac file. Otherwise you could import a map file and / or
       draw down your plots later.
     the_file_is_invalid: The file is invalid!
     unnamed: Nameless
