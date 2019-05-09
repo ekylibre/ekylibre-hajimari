@@ -1,7 +1,7 @@
-= help_zone :add_your_equipment.tl
-= form_tag({action: :compute}, {remote: true}) do
-  .form-fields
-    .fieldset
+= help_zone :add_your_equipment.tl, false
+= form_tag({action: :compute}, {remote: true, class: 'form--first-run'}) do
+  .form-fields.form__fields--first-run
+    .fieldset.form__inputs--first-run
       .fieldset-legend= :new_equipment.tl
       = field :equipment_name.tl, {datatype: :string, name: 'equipment[name]'}
       = field :equipment_type.tl, {datatype: :choice, choices: @types, name: 'equipment[type]'}
@@ -9,9 +9,11 @@
         = label_tag 'equipment[zone]', :equipment_zone.tl, class: 'control-label'
         .controls
           = select_tag 'equipment[zone]', grouped_options_for_select(@zones), include_blank: true
-      = form_actions do
-        = submit_tag :add.tl
 
-    %table#equipments_table= render 'list'
+      = form_actions do
+        = submit_tag :add.tl, class: 'btn btn-primary'
+
+    .fieldset.form__list-container--first-run
+      %table#equipments_table= render 'list'
 
   = render 'link_actions'

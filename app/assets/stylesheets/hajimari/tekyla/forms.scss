@@ -1,0 +1,24 @@
+.form-actions--first-run {
+  border: 0 !important;
+  background: initial !important;
+}
+
+.form--first-run {
+  height: 100%;
+}
+
+.form__fields--first-run {
+  overflow: initial !important;
+}
+
+.form__inputs--first-run {
+  height: 212px;
+  margin: 10px 0 !important;
+}
+
+.form__list-container--first-run {
+  max-height: calc(100% - 212px - 20px);
+  overflow: auto;
+  margin: 10px 0 !important;
+  display: none;
+}

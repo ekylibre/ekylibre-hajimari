@@ -9,6 +9,7 @@ add_theme_stylesheet 'tekyla', 'hajimari/tekyla/main'
 add_theme_stylesheet 'tekyla', 'hajimari/tekyla/activities'
 add_theme_stylesheet 'tekyla', 'hajimari/tekyla/actionmenu'
 add_theme_stylesheet 'tekyla', 'hajimari/tekyla/flex-tools'
+add_theme_stylesheet 'tekyla', 'hajimari/tekyla/forms'
 
 require_javascript 'hajimari/activities'
 require_javascript 'hajimari/draw'
