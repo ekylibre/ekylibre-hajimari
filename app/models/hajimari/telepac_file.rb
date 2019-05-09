@@ -155,13 +155,17 @@ module Hajimari
       end.compact
     end
 
-    # TODO: Rewrite this!
+    # TODO: Rewrite this! => I've try but need to pass campaign year in parameter for more accurate
     def cap_production(crop_code)
-      lexicon_production_nature = MasterProductionNature.where(cap_2018_crop_code: crop_code).first
-      lexicon_production_nature ||= MasterProductionNature.where(cap_2017_crop_code: crop_code).first
-      # abaci = CAP::TelepacFile.find({ main_crop_code: crop_code }.to_struct)
+      for year in [2019, 2018, 2017]
+        # get from lexicon if >= 2017
+        if year >= 2017
+          year_col = "cap_#{year}_crop_code"
+          lexicon_production_nature = MasterProductionNature.where("#{year_col} = ?", crop_code).first
+        end
+        break if lexicon_production_nature.present?
+      end
       lexicon_production_nature.present? ? lexicon_production_nature : nil
     end
-
   end
 end

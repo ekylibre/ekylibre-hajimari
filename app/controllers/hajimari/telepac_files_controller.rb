@@ -19,7 +19,7 @@ module Hajimari
   class TelepacFilesController < StepController
     has_import :telepac_statement
 
-    DEFAULT_YEAR = 2018
+    DEFAULT_YEAR = 2019
 
     before_action do
       @manifest = Manifest.load
@@ -32,7 +32,7 @@ module Hajimari
     end
 
     def edit
-
+      @available_exchangers = available_exchangers
     end
 
     def update
@@ -60,7 +60,7 @@ module Hajimari
 
       respond_to do |format|
         format.js do
-          render :update, locals: { pass: { telepac_upload: @telepac_upload, available_telepac_exchangers: (2014..2018).to_a } }
+          render :update, locals: { pass: { telepac_upload: @telepac_upload, available_telepac_exchangers: available_exchangers } }
         end
       end
     end
@@ -73,7 +73,7 @@ module Hajimari
 
       respond_to do |format|
         format.js do
-          render :update, locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: (2014..2018).to_a } }
+          render :update, locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: available_exchangers } }
         end
       end
     end
@@ -87,6 +87,10 @@ module Hajimari
 
       def remove_cap_activities(manifest)
         manifest.remove_activities @telepac_upload.telepac_file.activities
+      end
+
+      def available_exchangers
+        Telepac.exchangers.keys
       end
 
       def destroy_telepac_file(manifest)
