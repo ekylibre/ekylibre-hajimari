@@ -24,7 +24,24 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
   end
 
   def edit
-    load_settings(params['current_building'])
+    # current_building_name = params['current_building']
+    buildings_json = load_buildings
+    buildings = Hajimari::Building.from_geojson_collection buildings_json
+
+    if params['current_building']
+      current_building = buildings.find { |b| b.name == params['current_building'] }
+    else
+      current_building = buildings.first
+    end
+
+    @buildings = {}
+    if current_building
+      @buildings[:current_building] = current_building.name
+      @buildings[:current_building_internal_id] = current_building.internal_id
+      @buildings_geojson = current_building.as_json
+      @firstrun_geojson = current_building.divisions
+    end
+
   end
 
   def switch_building
@@ -83,6 +100,13 @@ class Hajimari::BuildingDivisionsController < Hajimari::StepController
       building = buildings_steps.at(index)
       redirect_to action: :edit, current_building: building
     end
+  end
+
+  def load_buildings
+    file = find_import(:ekylibre_buildings_json)
+    return {} unless file.exist? # Fail fast if file does not exist
+
+    file.read_geojson || GeoJSON.feat_collection
   end
 
   def load_settings(building = nil)
