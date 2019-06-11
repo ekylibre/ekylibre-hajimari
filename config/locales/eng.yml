@@ -139,10 +139,8 @@ eng:
     welcomes_step: Welcome
     start_my_farm: Start my Ekylibre farm
     configuration_error: Something went wrong during setup !
-    configuration_error_text: A setup problem rises. We apologize for it.
-      Our support service have been informed. It will contact you within 24 by the phone 	number you give at signup or by  email
-      You can also access the chat support by visiting
-    configuration_error_text_2: and clicking on the chat button at the bottom right.
+    configuration_error_text_html: "Please contact our support team by email at <a href='mailto:support@ekylibre.com'>support@ekylibre.com</a> or by chat."
+    configuration_error_text_2: We apologize for the inconvenience.
     beware: Beware !
     welcome_to_your_farm_msg_1: "Use the following address to directly access your farm :"
     welcome_to_your_farm_msg_2: Don't forget to bookmark it.

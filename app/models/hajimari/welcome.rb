@@ -4,19 +4,35 @@ module Hajimari
     include ActiveSupport::Callbacks
     include ActiveModel::Validations::Callbacks
 
+    extend Enumerize
+
+    enumerize :accounting_system, in: Nomen::AccountingSystem.with_fiscal_position.map {|i| i.name.to_s}, i18n_scope: ["nomenclatures.accounting_systems.items"]
+    enumerize :fiscal_position, in: Nomen::FiscalPosition, i18n_scope: ["nomenclatures.fiscal_positions.items"]
+    enumerize :country, in: Nomen::Country, i18n_scope: ["nomenclatures.countries.items"]
+    enumerize :currency, in: Nomen::Currency, i18n_scope: ["nomenclatures.currencies.items"]
+    enumerize :account_number_digits, in: [8, 10]
+
     attr_accessor :user, :company_name, :company_creation_date, :siret_number,
                   :address, :city, :phone_number, :country, :language,
-                  :currency
+                  :currency, :company_first_financial_year_ends_on,
+                  :accounting_system, :fiscal_position, :account_number_digits
 
-    validates :company_name, :company_creation_date,
+    validates :company_name, :company_creation_date, :account_number_digits,
               :address, :city, :phone_number, :country, :language,
               :currency, presence: true
     validates :siret_number, presence: { if: :in_france? }, siret_format: { if: :in_france? }
 
     validates :company_creation_date, date_format: true
+    validates :siret_number, length: { allow_nil: true, maximum: 14 }
+    validates :siret_number, presence: {if: :in_france?}, siret_format: {if: :in_france?}
+    validates :fiscal_position, presence: {if: :in_france?}
 
     def in_france?
       Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
+    end
+
+    before_validation do
+      self.siret_number = siret_number.gsub(/\D/, '')
     end
 
     def save
@@ -37,7 +53,10 @@ module Hajimari
       {
         country: country,
         language: language,
-        currency: currency
+        currency: currency,
+        accounting_system: accounting_system,
+        fiscal_position: fiscal_position,
+        account_number_digits: account_number_digits
       }
     end
 

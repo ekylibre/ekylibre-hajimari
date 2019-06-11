@@ -121,7 +121,7 @@ jpn:
     welcomes_step: ようこそ
     start_my_farm: 私のEkylibre農場を始める
     configuration_error: セットアップ中に何か問題が発生しました。
-    configuration_error_text: セットアップの問題が発生します。我々はそれをお詫び申し上げます。私たちのサポートサービスは情報提供を受けています。
+    configuration_error_text_html: セットアップの問題が発生します。我々はそれをお詫び申し上げます。私たちのサポートサービスは情報提供を受けています。
       24時間以内に、お申し込み時またはメールでご連絡させていただきます。チャットサポートにアクセスするには、下記のをご覧ください。
     configuration_error_text_2: 右下のチャットボタンをクリックします。
     beware: 注意してください！

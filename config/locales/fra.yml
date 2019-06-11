@@ -171,8 +171,7 @@ fra:
     welcomes_step: Bienvenue
     start_my_farm: Démarrer ma ferme Ekylibre
     configuration_error: Un problème est survenu lors de la configuration !
-    configuration_error_text: Notre service support a été informé. Il prendra contact
-      avec vous par email ou téléphone dans les 24h.
+    configuration_error_text_html: "Vous pouvez contacter notre support client à l'adresse <a href='mailto:support@ekylibre.com'>support@ekylibre.com</a> ou directement par chat."
     configuration_error_text_2: Nous vous prions de nous excuser pour ce désagrément.
     beware: Attention !
     welcome_to_your_farm_msg_1: 'L''accès à votre ferme se fait à l''adresse :'
