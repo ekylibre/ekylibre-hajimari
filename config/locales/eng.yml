@@ -37,6 +37,9 @@ eng:
     hajimari/welcomes:
       edit: Welcome to Ekylibre Startup Wizard
   activemodel:
+    attributes:
+      hajimari/welcome:
+        company_first_financial_year_ends_on: Company first financial year end date
     errors:
       messages:
         invalid_file: Invalid file

@@ -19,20 +19,21 @@ module Hajimari
 
     validates :company_name, :company_creation_date, :account_number_digits,
               :address, :city, :phone_number, :country, :language,
-              :currency, presence: true
-    validates :siret_number, presence: { if: :in_france? }, siret_format: { if: :in_france? }
+              :currency, :company_first_financial_year_ends_on, :accounting_system, presence: true
 
-    validates :company_creation_date, date_format: true
     validates :siret_number, length: { allow_nil: true, maximum: 14 }
-    validates :siret_number, presence: {if: :in_france?}, siret_format: {if: :in_france?}
-    validates :fiscal_position, presence: {if: :in_france?}
+    validates :siret_number, presence: { if: :in_france? }, siret_format: { if: :in_france? }
+    validates :fiscal_position, presence: { if: :in_france? }
 
-    def in_france?
-      Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
-    end
+    validates :company_creation_date, :company_first_financial_year_ends_on, date_format: true, allow_blank: true
+    validates :company_first_financial_year_ends_on, date_is_end_of_month: true, allow_blank: true
 
     before_validation do
       self.siret_number = siret_number.gsub(/\D/, '')
+    end
+
+    def in_france?
+      Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
     end
 
     def save
@@ -67,7 +68,8 @@ module Hajimari
         siret_number: siret_number,
         phone: phone_number,
         mail_line_4: address,
-        mail_line_6: city
+        mail_line_6: city,
+        first_financial_year_ends_on: company_first_financial_year_ends_on
       }
     end
   end

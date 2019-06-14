@@ -40,6 +40,8 @@ fra:
     attributes:
       hajimari/telepac_upload:
         upload_file: "Fichier telepac"
+      hajimari/welcome:
+        company_first_financial_year_ends_on: "Date de clôture du premier exercice comptable"
     errors:
       messages:
         invalid_file: Fichier invalide
