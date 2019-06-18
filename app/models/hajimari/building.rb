@@ -22,7 +22,7 @@ module Hajimari
       end
 
       def from_geojson(json)
-        Building.new(
+        Hajimari::Building.new(
             id: property(json, 'internal_id'),
             name: property(json, 'name'),
             removable: property(json, 'removable'),
@@ -45,7 +45,7 @@ module Hajimari
     end
 
     def add_default_division
-      divisions << BuildingDivision.new(
+      divisions << Hajimari::BuildingDivision.new(
           name: I18n.t(:main_zone_of, zone: name, scope: 'labels'),
           geometry: geometry,
           removable: removable,
