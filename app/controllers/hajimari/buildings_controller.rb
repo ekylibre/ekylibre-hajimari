@@ -38,7 +38,7 @@ class Hajimari::BuildingsController < Hajimari::StepController
       buildings.select {|b| b.divisions.empty?}.each(&:add_default_division)
 
       if buildings.all? &:valid?
-        import.data = params['shape'].to_s
+        import.data = GeoJSON.feat_collection(*buildings).to_json
         file_saved = true
       end
     end

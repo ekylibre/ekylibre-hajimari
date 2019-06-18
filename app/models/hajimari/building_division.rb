@@ -11,7 +11,7 @@ module Hajimari
 
     class << self
       def from_geojson(json)
-        BuildingDivision.new(
+        Hajimari::BuildingDivision.new(
             id: property(json, 'internal_id'),
             name: property(json, 'name'),
             level: property(json, 'level', 0),
