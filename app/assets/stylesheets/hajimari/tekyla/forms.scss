@@ -3,22 +3,100 @@
   background: initial !important;
 }
 
-.form--first-run {
-  height: 100%;
-}
-
 .form__fields--first-run {
   overflow: initial !important;
 }
 
 .form__inputs--first-run {
-  height: 212px;
+  margin: 10px 0 !important;
+}
+
+.form__inputs--first-run.workers {
+  height: 250px;
   margin: 10px 0 !important;
 }
 
 .form__list-container--first-run {
-  max-height: calc(100% - 212px - 20px);
+  max-height: calc(100% - 285px - 20px);
   overflow: auto;
   margin: 10px 0 !important;
   display: none;
+}
+
+.activity-cards--first-run {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 30px 0px;
+  a {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  img {
+    box-shadow: rgba(100,100,111,0.2) 0px 7px 29px 0px;
+    border-radius: 0;
+  }
+  span {
+    font-size: 10px;
+    color: #333333;
+    font-weight: 700;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    background: rgba(255,255,255,0.8);
+    padding: 0px 4px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .separated-line {
+    border: 1px solid #333333;
+    height: 130px;
+    margin: 0px 10px;
+  }
+}
+
+.production-cards--first-run {
+  padding: 15px 40px;
+  a {
+    display: -webkit-inline-box;
+    position: relative;
+    margin: 0 3px;
+  }
+  img {
+    border-radius: 1px;
+    box-shadow: rgba(100,100,111,0.2) 0px 7px 29px 0px;
+  }
+  span {
+    font-size: 10px;
+    color: #333333;
+    font-weight: 700;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border: 0;
+    background: rgba(255,255,255,0.8);
+    padding: 0px 4px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    line-height: 12px;
+    right: 0;    
+  }
+}
+
+[data-toggle="vine_farming"], [data-toggle="plant_farming"] {
+  pointer-events: none;
+  img {
+    opacity: 0.4;
+  }
+}
+
+.activity-selected {
+  border-radius: 1px;
+  box-shadow: 0 0 0 6px #5c85d5;
+  margin: 0 5px;  
 }

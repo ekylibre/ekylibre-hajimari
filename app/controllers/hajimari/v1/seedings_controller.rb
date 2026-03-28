@@ -1,6 +1,5 @@
 module Hajimari
   module V1
-    #
     class SeedingsController < Api::V1::BaseController
       skip_before_action :authenticate_api_user!
 

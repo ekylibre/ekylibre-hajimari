@@ -1,0 +1,59 @@
+#split-modal,
+#draw-editing-modal,
+#drawing-modal,
+#change-mode-modal,
+.modal-backdrop {
+  @include calc(height, "92vh - #{$topbar-height}");
+  width: calc(#{$map-panel-width} + 2px);
+  bottom: 0;
+  right: 0px;
+  top: auto;
+  left: auto;
+  padding-right: 0px !important;
+}
+
+#split-modal,
+#draw-editing-modal,
+#drawing-modal,
+#change-mode-modal {
+  overflow-y: hidden;
+  .modal-dialog {
+    width: 90%;
+    .modal-content {
+      .modal-header {
+        border-bottom: 1px solid $neutral-color;
+        i {
+          color: $dismiss-cross-color;
+          font-size: 18px;
+        }
+        .modal-title {
+          text-align: center;
+          font-weight: bold;
+          font-size: 20px;
+          margin-left: 14px;
+        }
+      }
+      .modal-body {
+        overflow-y: auto;
+        max-height: calc(100vh - 400px);
+        padding: 10px 15px 0px 5px;
+        #new-plot-form {
+          margin-top: 3px;
+          input {
+            width: 345px;
+          }
+        }
+        .animated-helper {
+          width: 350px !important;
+        }
+      }
+      .modal-footer {
+        border-top: 1px solid $neutral-color;
+        text-align: center;
+        .btn {
+          margin: 0 8px;
+        }
+      }
+    }
+  }
+}

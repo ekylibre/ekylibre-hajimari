@@ -1,0 +1,29 @@
+#drawing-modal.modal.fade{ tabindex: '-1', role: 'dialog', 'aria-labelledby': 'drawingModal', 'aria-hidden': 'true' }
+  .modal-dialog{ role: 'document' }
+    .modal-content
+      .modal-header
+        %button.close{ data: { dismiss: 'modal' }, 'arial-label': 'close' }
+          %span &times
+        .modal-title= :shape_creation.tl
+      .modal-body
+        .wizard-step
+          .wizard-step-body
+            .wizard-step-image-guide= image_tag("plots/#{I18n.locale.to_s}/draw-guide.svg")
+        .wizard-step
+          .wizard-step-body
+            .wizard-step
+              .wizard-step-body
+                .wizard-step
+                  .wizard-step-header
+                    .wizard-step-number i
+                    %h4.wizard-step-title= :click_the_first_point_to_close_the_shape.tl
+          .error-message
+        .measures{data: {js_measure_card: true}}
+          .surface
+            %span.name= "#{:surface_area.tl} : "
+            %span.value= "0 ha"
+          .perimeter
+            %span.name= "#{:perimeter.tl} : "
+            %span.value= "0 km"
+      .modal-footer
+        =link_to :cancel.tl, '#', class: 'btn btn-default',id: '#cancel-plot',  data: { dismiss: 'modal' }

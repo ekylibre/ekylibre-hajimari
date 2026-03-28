@@ -122,7 +122,7 @@ cmn:
     welcomes_step: 欢迎
     start_my_farm: 开始我的Ekylibre农场
     configuration_error: 安装过程中发生错误
-    configuration_error_text: 设置问题上升。我们为此道歉。我们的支持服务已通知。它将通过您在注册或电子邮件中提供的电话号码与您联系您也可以访问聊天支持
+    configuration_error_text_html: 设置问题上升。我们为此道歉。我们的支持服务已通知。它将通过您在注册或电子邮件中提供的电话号码与您联系您也可以访问聊天支持
     configuration_error_text_2: 并点击右下角的聊天按钮。
     beware: 谨防 ！
     welcome_to_your_farm_msg_1: 使用以下地址直接访问您的服务器场：

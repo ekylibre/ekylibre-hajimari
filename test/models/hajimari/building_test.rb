@@ -4,8 +4,9 @@ module Hajimari
   class BuildingTest < ActionController::TestCase
 
     setup do
-      @djson = GeoJSON.feat({'internal_id' => 4242, 'removable' => false, 'name' => 'name_division'}, GeoJSON.poly([[[42, 13]]]))
-      @json = GeoJSON.feat({'internal_id' => 42, 'removable' => false, 'name' => 'name', 'divisions' => GeoJSON.feat_collection(@djson)}, GeoJSON.poly([[[42, 13]]]))
+      @djson = GeoJSON.feat({ 'internal_id' => 4242, 'removable' => false, 'name' => 'name_division' }, GeoJSON.poly([[[42, 13]]]))
+      @json = GeoJSON.feat({ 'internal_id' => 42, 'removable' => false, 'name' => 'name', 'divisions' => GeoJSON.feat_collection(@djson) },
+                           GeoJSON.poly([[[42, 13]]]))
     end
 
     test 'from_json should initialize tree' do
@@ -32,12 +33,12 @@ module Hajimari
 
     test 'as_json' do
       building = Building.new(
-          name: 'name',
-          geometry: [[[42, 13]]],
-          divisions: [BuildingDivision.new(
-              name: 'div_name',
-              geometry: [[[43, 13]]]
-          )]
+        name: 'name',
+        geometry: [[[42, 13]]],
+        divisions: [BuildingDivision.new(
+          name: 'div_name',
+          geometry: [[[43, 13]]]
+        )]
       )
       assert building.valid?
       jstr = building.to_json

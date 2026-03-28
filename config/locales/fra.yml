@@ -8,12 +8,17 @@ fra:
       show: Assistant import initial
     hajimari/welcomes:
       edit: Bienvenue dans l'assistant de démarrage d'Ekylibre
+    hajimari/company_informations:
+      edit: Société
     hajimari/global_settings:
       edit: Paramètres généraux
     hajimari/activities:
       edit: Activités de l'exploitation
+    hajimari/vegetal_activities:
+      show: Activités végétales de l'exploitation
+      new: Ajouter des zones cultivables
     hajimari/telepac_files:
-      edit: Import déclaration telepac
+      edit: Import déclaration TelePAC
     hajimari/cap_land_parcel_clusters:
       edit: Îlots PAC
     hajimari/cap_land_parcels:
@@ -21,13 +26,17 @@ fra:
     hajimari/configurations:
       show: Configuration
     hajimari/cultivable_zones:
-      edit: Zones cultivables
+      show: Zones cultivables
+      new: Ajouter des zones cultivables
     hajimari/buildings:
-      edit: Bâtiments
+      show: Bâtiments
+      new: Ajouter des bâtiment
     hajimari/building_divisions:
       edit: Découpage de bâtiments
     hajimari/storages:
       edit: Silos et cuves
+    hajimari/workers:
+      edit: Équipiers
     hajimari/equipments:
       edit: Équipements
     hajimari/file_imports:
@@ -37,12 +46,35 @@ fra:
       run: En cours d'initialisation
       running: Configuration
   activemodel:
+    models:
+      hajimari/cultivable_zone:
+        zero: Aucune zone cultivable
+        one: Zone cultivable
+        other: Zones cultivables
+      hajimari/vegetal_activity:
+        zero: Aucune activités végétale
+        one: Activité végétale
+        other: Activités végétales
+      hajimari/building:
+        zero: Aucun bâtiment
+        one: Bâtiment
+        other: Bâtiments
     attributes:
       hajimari/telepac_upload:
-        upload_file: "Fichier telepac"
+        upload_file: "Fichier TelePAC"
+      hajimari/welcome:
+        siren_number: N° de SIREN (9 chiffres)
+      hajimari/company_information:
+        city: "Code postal et ville"
+        company_first_financial_year_ends_on: "Date de clôture du premier exercice comptable"
+      hajimari/vegetal_activity:
+        production_cycle: "Cycle de production"
     errors:
       messages:
+        error_name_vegetal_activity: "Vous ne pouvez pas créer 2 activités végétales similaires"         
+        start_date_before_end_date: "La date de début doit être avant la date de fin"
         invalid_file: Fichier invalide
+        already_taken: "%{attribute} a déjà été pris (%{value})"
   hajimari:
     step:
       information_panel:
@@ -50,21 +82,74 @@ fra:
           de prise en main gratuite</strong>.
         take_an_appointment_with_an_instructor: Prendre rendez-vous avec un formateur
     telepac_files:
-      cancel_telepac_upload: Annuler l'import telepac
-      import_pac_only_for_france: "Attention\_: Le service telepac n’est disponible que pour les exploitations situées en France."
-      retrieve_my_telepac_file: Récupérer mon fichier telepac.
+      cancel_telepac_upload: Annuler l'import TelePAC
+      import_pac_only_for_france: "Attention\_: Le service TelePAC n’est disponible que pour les exploitations situées en France."
+      retrieve_my_telepac_file: Récupérer mon fichier TelePAC.
       telepac_upload_your_xml_file: Si vous le souhaitez, vous pouvez dès maintenant
-        importer plus simplement votre parcellaire à l’aide de votre fichier telepac.
-        Sinon, vous pourrez importer un fichier cartographique et / ou dessiner
+        importer plus simplement votre parcellaire à l’aide de votre fichier TelePAC.
+        Sinon, vous pourrez importer un fichier cartographique et/ou dessiner
         votre parcellaire plus tard.
+    validation:
+      the_x_form_is_invalid: "Le formulaire de l'étape: %{step} est invalide ou incomplet"
 
   labels:
+    are_you_sure_change_mode_html: '<br/>La saisie en cours sera perdue si vous quittez cette page.<br/>Êtes-vous sûr de vouloir quitter sans enregistrer ?'
+    your_changes_are_not_saved: Vos modifications ne sont pas enregistrées
+    click_on_the_map_to_start_drawing: "Cliquer sur la carte pour commencer à dessiner"
+    shape_creation: "Création du contour"
+    click_the_first_point_to_close_the_shape: "Cliquez sur le premier point pour fermer le contour."
+    adjust_shape: "Ajuster le contour"
+    submit_creation: "Valider la création"
+    draw: "Dessiner à la main"
+    perimeter: "Périmètre"
+    surface_area: "Surface"
+    split_the_land_parcel: "Découper la parcelle"
+    save_the_cutting: "Valider la découpe"
+    adjust_the_line: "Ajuster la découpe"
+    draw_the_line: "Tracer la découpe"
+    click_outside_the_land_parcel_to_begin: "Cliquer à l'extérieur de la parcelle pour poser le premier point du trait de découpe"
+    draw_the_cutting_line: "Dessiner le trait de découpe"
+    cutting_for_land_parcel: "Découper une parcelle"
+    fill_mandatory_fields: "Renseignez les champs obligatoires (avec un point rouge) pour passer à l'étape suivante."
+    set_activity: "Définir l'activité"
+    select_land_parcel: "Selectionner les parcelles"
+    planned_surface_area: "Surface assolée"
+    total_surface_area: "Surface totale"
+    remove_all: "Tout supprimer"
+    no_cultivable_zone_added: Aucune zone cultivable ajoutée
+    no_land_parcel_added: Aucune parcelle ajoutée
+    no_building: Aucun bâtiment
+    draw_buildings: "Dessiner les bâtiments"
+    adjust_recently_added_cultivable_zones: "Ajuster les zones cultivables"
+    adjust_recently_added_buildings: "Ajuster les bâtiments"
+    added_cultivable_zone: "Zones cultivables ajoutées"
+    added_building: "Bâtiments ajoutés"
+    added_land_parcel: "Parcelles ajoutées"
+    adjust_zoom_level: "Zoomez davantage sur la carte afin d'afficher les parcelles."
+    save_added_land_parcels: "Enregistrer les parcelles ajoutées"
+    save_added_buildings: "Enregistrer les bâtiments ajoutés"
+    add_parcels_from_rpg: "Ajouter des parcelles du registre"
+    add_buildings_from_rcb: "Ajouter des bâtiments du cadastre"
+    building: bâtiment
+    center_address: "Centrer sur une adresse ou un code postal"
+    rpg: "Registre parcellaire"
+    rcb: "Cadastre"
+    select_tool_for: "Sélectionner l'outil pour définir des %{resource}"
     activity_family: Famille d'activités
     activity_name: Activité
-    activities_step: Activités
+    activities_step: Autres activités
+    vegetal_activities_step: Activités végétales
+    company_informations_step: Société
+    vegetal_activities: Activités végetales
+    add_cultivable_zones: "Ajouter des zones cultivables"
+    add_buildings: "Ajouter des bâtiments"
+    add_vegetal_activity: "Ajouter une activité végétale"
     add_your_activities: Ajoutez les activités qui vous correspondent. Les activités
-      sont déduites de votre import TéléPAC le cas échéant.
-    add_your_equipment: Ajoutez vos équipments. Vous pouvez également associer un
+      sont déduites de votre import TelePAC le cas échéant.
+    add_your_equipment: Ajoutez vos équipements. Vous pouvez également associer un
+      emplacement que vous aurez préalablement défini (zone cultivable ou zone de
+      bâtiment).
+    add_your_worker: Ajoutez vos équipiers. Vous pouvez également associer un
       emplacement que vous aurez préalablement défini (zone cultivable ou zone de
       bâtiment).
     born_at: Date de création
@@ -107,6 +192,7 @@ fra:
     building_divisions: Zones de bâtiment
     storages: Silos et cuves
     equipments: Équipements
+    workers: Équipiers
     file_imports: Import de fichiers
     validations: Finalisation
     confirm_sentence: Êtes-vous sûr?
@@ -124,7 +210,9 @@ fra:
     cap_parcel_prefix: 'Parcelle PAC n° '
     cultivable_zone_prefix: 'Zone cultivable n° '
     add_equipment: Ajouter un équipement
+    add_worker: Ajouter un équipier
     equipment: Equipement
+    worker: Équipier
     building_divisions_and_parcels: Zones de bâtiment et parcelles
     request_building_levels: Niveaux des batiments
     min_level: Niveau min
@@ -132,22 +220,27 @@ fra:
     equipment_zone: Emplacement
     equipment_type: Type d'équipement
     equipment_name: Nom de l'équipement
+    worker_type: Type d'équipier *
+    worker_first_name: Prénom de l'équipier
+    worker_last_name: Nom de l'équipier *
+    worker_contract: Contrat de l'équipier *
     map_editor_explanation: Aide à la prise en main de la carte
     missing_buildings: Vous n'avez pas enregistré de bâtiment pour l'instant. Vous
       pouvez retourner à l'étape précédente pour déclarer vos bâtiments ou ignorer
       ce message en cliquant sur suivant.
     new_equipment: Nouvel équipement
+    new_worker: Nouvel équipier
     short_level_label: Niv.
     telepac_files_step: Telepac
-    telepac_files: Import telepac
-    import_pac_only_for_france: 'Attention : Le service telepac n’est disponible que
+    telepac_files: Import TelePAC
+    import_pac_only_for_france: 'Attention : Le service TelePAC n’est disponible que
       pour les exploitations situées en France.'
     the_file_is_invalid: Le fichier n'est pas valide !
     unzoom_map: Dézoomer la carte.
     uploaded_file: Fichier importé
     increase_map_on_fullscreen: Agrandir la carte en plein écran.
     edit_an_existing_division: Éditer une zone existante. Glissez-déposez un point
-      pour le déplacer, Ctrl+clique gauche pour le supprimer.
+      pour le déplacer, Ctrlclique gauche pour le supprimer.
     import_zones_from_third_party_softwares: Importer des zones à partir d'un logiciel
       tiers, au format GeoJSON, GML ou KML.
     measurement_tools: Outil de mesure, pour des calculs de distances et de surfaces.
@@ -169,12 +262,14 @@ fra:
     zoom_on_map: Zoomer sur la carte.
     welcome_to_your_farm: Bienvenue dans votre ferme Ekylibre
     welcomes_step: Bienvenue
+    start_my_ekyviti_domain: Accéder au domaine
     start_my_farm: Démarrer ma ferme Ekylibre
+    uniq_activity_name: "Vous ne pouvez pas créer une activité avec un nom existant"
     configuration_error: Un problème est survenu lors de la configuration !
-    configuration_error_text: Notre service support a été informé. Il prendra contact
-      avec vous par email ou téléphone dans les 24h.
+    configuration_error_text_html: "Vous pouvez contacter notre support client à l'adresse <a href='mailto:support@ekylibre.com'>support@ekylibre.com</a> ou directement par chat."
     configuration_error_text_2: Nous vous prions de nous excuser pour ce désagrément.
     beware: Attention !
+    welcome_to_your_ekyviti_domain_msg_1: 'L''accès à votre domaine se fait à l''adresse :'
     welcome_to_your_farm_msg_1: 'L''accès à votre ferme se fait à l''adresse :'
     welcome_to_your_farm_msg_2: Pensez à l'enregistrer dans vos favoris.
     replace_telepac_file: Remplacer par un autre fichier

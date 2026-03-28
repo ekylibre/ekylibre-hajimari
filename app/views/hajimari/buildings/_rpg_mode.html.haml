@@ -1,0 +1,30 @@
+- language = I18n.locale.to_s
+%div{ style: "display:none", data: { mode: 'rpg' } } 
+  .wizard-step.no-margin
+    .wizard-step-header
+      .wizard-step-number 2
+      %h3.wizard-step-title= :center_address.tl
+    .wizard-step-body
+      = hajimari_geocoding_input(country: @country)
+  .wizard-step.no-margin
+    .wizard-step-header
+      .wizard-step-number 3
+      %h3.wizard-step-title= :add_buildings_from_rcb.tl
+    .wizard-step-body
+      .wizard-step
+        .wizard-step-header
+          .wizard-step-number A
+          %h4.wizard-step-title
+            = :add.tl
+            %i.icon.icon-plus-circle
+            = "#{:or.tl.downcase} #{:remove.tl}"
+            %i.icon.icon-minus-circle
+
+        .wizard-step-body
+          .zoom-notice{style: "display:none"}= :adjust_zoom_level.tl
+
+      = render 'new_buildings_form', mode: 'rpg'
+
+    .wizard-step-header
+      .wizard-step-number 3
+      %h3.wizard-step-title= :save_added_buildings.tl

@@ -1,0 +1,12 @@
+%ul.zones-list{ data: { js: { init_form_list: 'vegetal-activity', reference_prop: 'uuid' } } }
+  %li.header
+    .target
+    .name= :added_land_parcel.tl
+    .surface= ActiveRecord::Base.human_attribute_name(:net_surface_area)
+    .edit
+    .delete
+  .placeholder{style: "display:block;"}= :no_land_parcel_added.tl
+  %li.footer
+    .action.delete-all
+      = :remove_all.tl
+      %i.picto{class: "picto-remove"}

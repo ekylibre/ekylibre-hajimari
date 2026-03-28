@@ -16,65 +16,67 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::CapLandParcelsController < Hajimari::StepController
-  def show
-    redirect_to action: :edit
-  end
-
-  def edit
-    load_settings
-  end
-
-  def compute
-    file_saved = false
-
-    if params['shape'].present?
-      import = find_import(:ekylibre_cap_land_parcels_json)
-      import.data = params['shape'].to_s
-      file_saved = true
+module Hajimari
+  class CapLandParcelsController < Hajimari::StepController
+    def show
+      redirect_to action: :edit
     end
 
-    respond_to do |format|
-      if file_saved
-        format.json { render json: { status: 'OK' }, status: 201 }
-      else
-        format.json { render json: { error: 'Failed to save' }, status: 500 }
+    def edit
+      load_settings
+    end
+
+    def compute
+      file_saved = false
+
+      if params['shape'].present?
+        import = find_import(:ekylibre_cap_land_parcels_json)
+        import.data = params['shape'].to_s
+        file_saved = true
       end
-    end
-  end
 
-  protected
-
-  def load_settings
-    manifest = Hajimari.load_manifest
-
-    # load user-defined shapes
-    @clusters_geojson = read_geojson(:ekylibre_cap_land_parcel_clusters_json) || {}
-
-    # load user-defined shapes
-    @firstrun_geojson = read_geojson(:ekylibre_cap_land_parcels_json) || {}
-
-    # if user hasn't his own shapes.
-    if @firstrun_geojson.empty?
-      telepac_file = TelepacFile.find_or_initialize
-      if telepac_file.exist?
-        cap_geojson = telepac_file.as_geojson(of: :land_parcels)
-        @firstrun_geojson = cap_geojson
-      else
-        @firstrun_geojson = read_geojson(:ekylibre_cap_land_parcel_clusters_json) || {}
-        if @firstrun_geojson['features'].present?
-          @firstrun_geojson['features'].each_with_index do |feature, index|
-            feature['properties'] ||= {}
-            name = feature['properties']['name']
-            feature['properties']['name'] = if name.blank?
-                                              "##{index + 1}"
-                                            else
-                                              "#{name} (##{index + 1})"
-                                            end
-          end
+      respond_to do |format|
+        if file_saved
+          format.json { render json: { status: 'OK' }, status: 201 }
+        else
+          format.json { render json: { error: 'Failed to save' }, status: 500 }
         end
       end
     end
-    manifest
+
+    protected
+
+      def load_settings
+        manifest = Hajimari.load_manifest
+
+        # load user-defined shapes
+        @clusters_geojson = read_geojson(:ekylibre_cap_land_parcel_clusters_json) || {}
+
+        # load user-defined shapes
+        @firstrun_geojson = read_geojson(:ekylibre_cap_land_parcels_json) || {}
+
+        # if user hasn't his own shapes.
+        if @firstrun_geojson.empty?
+          telepac_file = TelepacFile.find_or_initialize
+          if telepac_file.exist?
+            cap_geojson = telepac_file.as_geojson(of: :land_parcels)
+            @firstrun_geojson = cap_geojson
+          else
+            @firstrun_geojson = read_geojson(:ekylibre_cap_land_parcel_clusters_json) || {}
+            if @firstrun_geojson['features'].present?
+              @firstrun_geojson['features'].each_with_index do |feature, index|
+                feature['properties'] ||= {}
+                name = feature['properties']['name']
+                feature['properties']['name'] = if name.blank?
+                                                  "##{index + 1}"
+                                                else
+                                                  "#{name} (##{index + 1})"
+                                                end
+              end
+            end
+          end
+        end
+        manifest
+      end
   end
 end

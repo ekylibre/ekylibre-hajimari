@@ -7,15 +7,20 @@
     = icon_tags
     -#= plugins_link_tag
     = theme_link_tag
-    = javascript_include_tag :application, "data-turbolinks-track" => true
-  %body.body-zen
+    = javascript_pack_tag :legacy
+    = javascript_pack_tag :application
+    = javascript_include_tag :application, "data-turbolinks-track" => "reload"
+    %script{ type: "text/javascript", src: "https://maps.googleapis.com/maps/api/js?libraries=places&key=#{ENV['GOOGLE_MAPS_API_KEY']}" }
+
+  %body.hajimari.body-zen{"data-turbolinks" => "false"}
     #wrap
       #main
         %header.header
           = render 'hajimari/step/breadcrumbs'
-          - with_i18n_scope :actions, replace: true do
-            -# TODO: scope this correctly in _hajimari_ namespace
-            %h1#title= stl "hajimari/#{controller_name}.#{action_name}".to_sym
+          - if !%w[cultivable_zones vegetal_activities buildings].include?(controller_name)
+            - with_i18n_scope :actions, replace: true do
+              -# TODO: scope this correctly in _hajimari_ namespace
+              %h1#title= stl "hajimari/#{controller_name}.#{action_name}".to_sym
 
         #content
           #core

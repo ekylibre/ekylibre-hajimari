@@ -33,8 +33,14 @@ module Hajimari
       update_manifest
     end
 
+    def create_file
+      FileUtils.mkdir_p(path.dirname)
+      FileUtils.touch(path)
+    end
+
     def data=(content)
-      ActiveSupport::Deprecation.warn('For semantic purposes: hides the fact that data= actually WRITES data to disk. Use Import::write() instead.')
+      text_warn = 'For semantic purposes: hides the fact that data= actually WRITES data to disk. Use Import::write() instead.'
+      ActiveSupport::Deprecation.warn(text_warn)
       write content
     end
 
@@ -62,6 +68,7 @@ module Hajimari
 
     def read
       raise 'No file' unless exist?
+
       File.read(path)
     end
 
@@ -72,6 +79,7 @@ module Hajimari
       if json && ::Charta::GeoJSON.valid?(json) && json['features'].any?
         return json
       end
+
       nil
     end
 

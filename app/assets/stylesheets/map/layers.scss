@@ -1,0 +1,25 @@
+.leaflet-layer-selected {
+  fill: #44b51b;
+  fill-opacity: 0.35;
+  stroke: #44b51b;
+  stroke-opacity: 1;
+  stroke-width: 2px;
+  stroke-dasharray: 0;
+}
+
+.leaflet-layer-editable {
+  fill: #1195f5;
+  fill-opacity: 0.35;
+  stroke: #1195f5;
+  stroke-opacity: 1;
+  stroke-width: 2px;
+  stroke-dasharray: 0;
+}
+
+.leaflet-polygon-slice {
+  fill-opacity: 0.35;
+  stroke-opacity: 1;
+  stroke-width: 1px;
+
+  @include colorize-slice($polygon-slice-collection);
+}

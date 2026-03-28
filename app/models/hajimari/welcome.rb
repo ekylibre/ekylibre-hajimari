@@ -3,17 +3,27 @@ module Hajimari
     include ActiveModel::Model
     include ActiveSupport::Callbacks
     include ActiveModel::Validations::Callbacks
+    extend Enumerize
 
-    attr_accessor :user, :company_name, :company_creation_date, :siret_number,
-                  :address, :city, :phone_number, :country, :language,
-                  :currency
+    class << self
+      # @return [Hajimari::Welcome]
+      def from_manifest(manifest, current_user)
+        siren = manifest.fetch(:company, {})[:siren_number]
+        preferences = manifest[:preferences] || {}
+        preferences = preferences.slice(:country, :language)
 
-    validates :company_name, :company_creation_date,
-              :address, :city, :phone_number, :country, :language,
-              :currency, presence: true
-    validates :siret_number, presence: { if: :in_france? }, siret_format: { if: :in_france? }
+        new(siren_number: siren, **preferences)
+      end
+    end
 
-    validates :company_creation_date, date_format: true
+    enumerize :country, in: Onoma::Country, i18n_scope: ['nomenclatures.countries.items']
+    enumerize :language, in: %i[eng fra], default: :fra
+
+    attr_accessor :user, :siren_number, :country, :language
+
+    validates :country, :language, presence: true
+    validates :siren_number, length: { allow_nil: true, maximum: 9 }
+    validates :siren_number, presence: { if: :in_france? }
 
     def in_france?
       Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
@@ -21,35 +31,22 @@ module Hajimari
 
     def save
       return false unless valid?
-      manifest = Hajimari.load_manifest
+
+      manifest = Manifest.load
 
       manifest.deep_merge!(preferences: to_preferences)
-      manifest.deep_merge!(company: to_company)
 
-      manifest_written = Hajimari.write_manifest(manifest)
+      manifest_written = manifest.write
       language_set = user.update(language: language)
       manifest_written && language_set
     end
 
     private
 
-    def to_preferences
-      {
-        country: country,
-        language: language,
-        currency: currency
-      }
-    end
-
-    def to_company
-      {
-        name: company_name,
-        born_at: company_creation_date,
-        siret_number: siret_number,
-        phone: phone_number,
-        mail_line_4: address,
-        mail_line_6: city
-      }
-    end
+      def to_preferences
+        {
+          country: country
+        }
+      end
   end
 end

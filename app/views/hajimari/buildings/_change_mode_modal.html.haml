@@ -1,0 +1,13 @@
+#change-mode-modal.modal.fade
+  .modal-dialog
+    .modal-content
+      .modal-header
+        %button.close{ data: { dismiss: 'modal' } }
+          %span &times
+        .modal-title= :your_changes_are_not_saved.tl
+      .modal-body
+        .wizard-step
+          %p= :are_you_sure_change_mode_html.tl.html_safe
+      .modal-footer
+        %a.btn.btn-default{href: '#', data: { dismiss: 'modal' } }= :n.tl
+        %a.btn.btn-primary{href: '#', data: { validate: true } }= :y.tl

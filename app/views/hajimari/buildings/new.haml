@@ -1,0 +1,53 @@
+.map-panel-editor{"data-js"=> "init-map-panel-editor"}
+  .map
+    :ruby
+      options = hajimari_map_options.merge(
+        {
+          type: 'SelectableRegisteredLayer',
+          registeredLayer:
+            {
+              zoomLevel: 19,
+              name: "registered_buildings",
+              label: "RCB",
+              url: "/first-run/map/registered_cadastral_buildings"
+            }
+        }
+      )
+      if @company_centroid.present?
+        options[:defaultCenter] =  @company_centroid
+        options[:map] = { zoom: 16 }
+      else
+        options[:map] = { zoom: 7 }
+      end
+    = cartography(map_config(options)) do |c|
+      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.simple :buildings, :main, index: true, style: { weight: 2, color: '#33A', fillOpacity: 0.7 }
+
+  .map-panel{data: { js: { init_map_panel: 'building'}}}
+    .panel-header
+      .title= :buildings.tl
+    .panel-body
+      .wizard-step
+        .wizard-step-header
+          .wizard-step-number 1
+          %h3.wizard-step-title= :select_tool_for.tl(resource: :buildings.tl.downcase)
+      #plot-setup-options
+        .plot-setup-option{ data: { js: { setup_mode: 'draw' } } }
+          .plot-setup-option-logo= image_tag("draw.svg")
+          .plot-setup-option-title
+            .plot-setup-option-text= :draw.tl
+        .plot-setup-option{ data: { js: { setup_mode: 'rpg' } } }
+          .plot-setup-option-logo= image_tag("rpg.svg")
+          .plot-setup-option-title
+            .plot-setup-option-text= :rcb.tl
+
+      = render partial: 'rpg_mode'
+      = render partial: 'draw_mode'
+    .panel-footer
+      = link_to :cancel.tl, hajimari_buildings_path, class: "btn btn-primary"
+      = button_tag :add_buildings.tl, name: nil,  form:"building-form-list",  type:'submit', class: "btn btn-primary", disabled: true
+    
+  = render partial: 'drawing_modal'
+  = render partial: 'draw_editing_modal'
+  = render partial: 'change_mode_modal'
+

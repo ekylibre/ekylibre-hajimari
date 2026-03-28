@@ -16,12 +16,14 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::BaseController < Backend::BaseController
-  layout 'hajimari'
+module Hajimari
+  class BaseController < Backend::BaseController
+    layout 'hajimari'
 
-  around_action :with_i18n_scope
+    around_action :with_i18n_scope
 
-  def with_i18n_scope(&block)
-    ScopedTranslationHelper.with_i18n_scope :hajimari, controller_name, replace: true, &block
+    def with_i18n_scope(&block)
+      ScopedTranslationHelper.with_i18n_scope :hajimari, controller_name, replace: true, &block
+    end
   end
 end

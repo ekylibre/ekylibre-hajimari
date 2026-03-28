@@ -1,0 +1,17 @@
+= help_zone :add_your_worker.tl, false
+= form_tag({action: :compute}, {remote: true, class: 'form--first-run'}) do
+  .form-fields.form__fields--first-run
+    .fieldset.form__inputs--first-run.workers
+      .fieldset-legend= :new_worker.tl
+      = field :worker_first_name.tl, {datatype: :string, name: 'worker[first_name]'}
+      = field :worker_last_name.tl, {datatype: :string, name: 'worker[last_name]'}
+      = field :worker_type.tl, {datatype: :choice, choices: @types, name: 'worker[type]'}
+      = field :worker_contract.tl, {datatype: :choice, choices: @contracts, name: 'worker[contract]'}
+
+      = form_actions do
+        = submit_tag :add.tl, class: 'btn btn-primary'
+
+    .fieldset.form__list-container--first-run
+      %table#workers_table= render 'list'
+
+  = render 'link_actions'

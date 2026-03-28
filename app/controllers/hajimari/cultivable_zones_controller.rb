@@ -18,40 +18,94 @@
 
 module Hajimari
   class CultivableZonesController < Hajimari::StepController
+    include HajimariHelper
+
     def show
-      redirect_to action: :edit
+      manifest = Manifest.load
+      manifest.fetch(:company, {})[:name] ||= request.host.split(/\./).first.humanize
+      company = Hajimari::CompanyInformation.from_manifest(manifest, current_user)
+      @company_centroid = company.centroid
+      @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
+      @cultivable_zones = Hajimari::CultivableZone.from_geojson_collection(@firstrun_geojson)
     end
 
-    def edit
-      if read_geojson(:ekylibre_cultivable_zones_json).present?
-        @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
-      else
-        codes_file = Hajimari.abaci_dir.join('geography', 'country_codes.json')
-        countries_file = Hajimari.abaci_dir.join('geography', 'countries.geojson')
-        codes = JSON.parse(File.read(codes_file))
-        country = load_manifest[:preferences][:country].upcase
-        iso3 = codes.find { |d| d['alpha-2'] == country }['alpha-3']
-        countries = JSON.parse(File.read(countries_file))
-        @country_geo_json = countries['features'].find { |f| f['id'] == iso3 }
-      end
+    def new
+      manifest = Manifest.load
+      manifest.fetch(:company, {})[:name] ||= request.host.split(/\./).first.humanize
+      company = Hajimari::CompanyInformation.from_manifest(manifest, current_user)
+      @company_centroid = company.centroid
+      welcome = Hajimari::Welcome.from_manifest(manifest, current_user)
+      @country = welcome.country if welcome.country.present?
+      create_import_files
+      @firstrun_geojson = read_geojson(:ekylibre_cultivable_zones_json) || {}
+      @cultivable_zones = Hajimari::CultivableZone.from_geojson_collection(@firstrun_geojson) || []
     end
 
-    def compute
-      file_saved = false
+    def destroy
+      cultivable_zone = Hajimari::CultivableZone.get(params[:id])
+      if Hajimari::CultivableZone.remove(params[:id])
+        land_parcel_ids = Hajimari::LandParcel.all.select{ |land_parcel|
+ land_parcel.cultivable_zone_id == cultivable_zone.internal_id }.map(&:internal_id)
+        land_parcel_ids.each do |id|
+          Hajimari::LandParcel.remove(id)
+        end
+        cultivable_zones = Hajimari::CultivableZone.all
 
-      if params['shape'].present?
-        import = find_import(:ekylibre_cultivable_zones_json)
-        import.data = params['shape'].to_s
-        file_saved = true
-      end
-
-      respond_to do |format|
-        if file_saved
-          format.json { render json: { status: 'OK' }, status: 201 }
-        else
-          format.json { render json: { error: 'Failed to save' }, status: 500 }
+        respond_to do |format|
+          format.json { render json: {
+              counter: hajimari_resources_counter(cultivable_zones, Hajimari::CultivableZone)
+            }
+          }
         end
       end
     end
+
+    def create_many
+      if permitted_params.keys.any?
+        cultivable_zones = permitted_params.values.map do |param|
+          Hajimari::CultivableZone.new(param.to_unsafe_h.symbolize_keys)
+        end
+        if (valid = cultivable_zones.map(&:valid?).all?)
+          cultivable_zones.each do |cultivable_zone|
+            Hajimari::CultivableZone.add(cultivable_zone.as_json)
+            # if no land parcel have cultivable_zone_id = current cultivable zone - internal id
+            # then create it from cultivable zone attributes
+            if Hajimari::LandParcel.all.none?{ |land_parcel| land_parcel.cultivable_zone_id == cultivable_zone.internal_id }
+              land_parcel = Hajimari::LandParcel.new(
+                cultivable_zone.attributes.merge(
+                  { cultivable_zone_id: cultivable_zone.internal_id }
+                )
+              )
+              Hajimari::LandParcel.add(land_parcel.as_json)
+            end
+          end
+        end
+      end
+
+      respond_to do |format|
+        if valid
+          format.js { render js: "window.location = '#{hajimari_cultivable_zones_path}'" }
+        else
+          format.json {
+            render json: { errors: cultivable_zones.map(&:errors).map(&:full_messages).flatten.compact }, status: :unprocessable_entity
+          }
+        end
+      end
+    end
+
+    private
+
+      def permitted_params
+        params.permit(cultivable_zones: %i[internal_id name nature geojson_shape area registered_crop_zone_id]).require(:cultivable_zones)
+      end
+
+      def create_import_files
+        %i[ekylibre_cultivable_zones_json ekylibre_land_parcels_json].each do |import_name|
+          import = Hajimari::Import.find_or_initialize(import_name.to_s, import_name, name: import_name)
+          next if import.exist?
+
+          import.create_file
+        end
+      end
   end
 end

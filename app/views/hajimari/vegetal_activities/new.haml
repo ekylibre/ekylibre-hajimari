@@ -1,0 +1,52 @@
+.map-panel-editor{"data-js"=> "init-map-panel-editor"}
+  .map
+    :ruby
+      options = hajimari_map_options.merge(
+        {
+          type: 'VegetalActivities',
+          controls:
+            {
+              home: false,
+              selection: true,
+              cut: false
+            },
+          cut: { cycling: 12 },
+        }
+      )
+      if @company_centroid.present?
+        options[:defaultCenter] =  @company_centroid
+        options[:map] = { zoom: 16 }
+      else
+        options[:map] = { zoom: 7 }
+      end
+    = cartography(map_config(options)) do |c|
+      - c.serie :cultivable_zones, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.simple :cultivable_zones, :cultivable_zones, index: true, style: { weight: 2, color: 'white', fillOpacity: 0 }
+      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.simple :land_parcels, :main, index: true, style: { weight: 2, color: '#FAEBD7', fillOpacity: 0.7 }
+
+  .map-panel{data: { js: { init_map_panel: 'vegetal-activities'}}}
+    .panel-header
+      .title= :vegetal_activities.tl
+    .panel-body
+      .wizard 
+        .wizard-step
+          .wizard-step-header
+            .wizard-step-number 1
+            %h3.wizard-step-title= :set_activity.tl
+          .wizard-step-body
+            %h4= :fill_mandatory_fields.tl
+            = render partial: 'form', locals: { activity: @activity }
+        .wizard-step
+          .wizard-step-header
+            .wizard-step-number 2
+            %h3.wizard-step-title= :select_land_parcel.tl
+          .wizard-step-body
+            = render 'new_production_form' 
+
+    .panel-footer
+      = link_to :cancel.tl, hajimari_vegetal_activities_path, class: "btn btn-primary", data: { turbolinks: false }
+      = button_tag :add_vegetal_activity.tl, form:"new-vegetal-acitvity-form",  type:'submit', class: "btn btn-primary", disabled: true
+
+  = render partial: 'split_modal'
+

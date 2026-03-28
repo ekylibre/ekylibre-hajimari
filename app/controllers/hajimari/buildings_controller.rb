@@ -16,53 +16,82 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::BuildingsController < Hajimari::StepController
-  def show
-    redirect_to action: :edit
-  end
+module Hajimari
+  class BuildingsController < Hajimari::StepController
+    include HajimariHelper
 
-  def edit
-    load_settings
-  end
+    def show
+      manifest = load_manifest_with_defaults
+      manifest.fetch(:company, {})[:name] ||= request.host.split(/\./).first.humanize
+      company = Hajimari::CompanyInformation.from_manifest(manifest, current_user)
+      @company_centroid = company.centroid
+      @firstrun_geojson = read_geojson(:ekylibre_buildings_json) || {}
+      @buildings = Hajimari::Building.from_geojson_collection(@firstrun_geojson)
+    end
 
-  def update
-    redirect_to_next_step
-  end
+    def new
+      manifest = load_manifest_with_defaults
+      manifest.fetch(:company, {})[:name] ||= request.host.split(/\./).first.humanize
+      company = Hajimari::CompanyInformation.from_manifest(manifest, current_user)
+      @company_centroid = company.centroid
+      welcome = Hajimari::Welcome.from_manifest(manifest, current_user)
+      @country = welcome.country if welcome.country.present?
+      create_import_files
+      @firstrun_geojson = read_geojson(:ekylibre_buildings_json) || {}
+      @buildings = Hajimari::Building.from_geojson_collection(@firstrun_geojson)
+    end
 
-  def compute
-    file_saved = false
+    def destroy
+      if Hajimari::Building.remove(params[:id])
+        buildings = Hajimari::Building.all
 
-    if params['shape'].present?
-      import = find_import(:ekylibre_buildings_json)
-      buildings = Hajimari::Building.from_geojson_collection JSON.parse(params['shape'].to_s)
-      buildings.select {|b| b.divisions.empty?}.each(&:add_default_division)
-
-      if buildings.all? &:valid?
-        import.data = GeoJSON.feat_collection(*buildings).to_json
-        file_saved = true
+        respond_to do |format|
+          format.json { render json: {
+              counter: hajimari_resources_counter(buildings, Hajimari::Building)
+            }
+          }
+        end
       end
     end
 
-    respond_to do |format|
-      if file_saved
-        format.json { render json: { status: 'OK' }, status: 201 }
-      else
-        format.json { render json: { error: 'Failed to save' }, status: 500 }
+    def create_many
+      if permitted_params.keys.any?
+        buildings = permitted_params.values.map do |param|
+          building = Hajimari::Building.new(param.to_unsafe_h.symbolize_keys)
+          building.add_default_division
+          building
+        end
+        if (valid = buildings.map(&:valid?).all?)
+          buildings.each do |building|
+            Hajimari::Building.add(building.as_json)
+          end
+        end
+      end
+
+      respond_to do |format|
+        if valid
+          format.js { render js: "window.location = '#{hajimari_buildings_path}'" }
+        else
+          format.json {
+            render json: { errors: buildings.map(&:errors).map(&:full_messages).flatten.compact }, status: :unprocessable_entity
+          }
+        end
       end
     end
-  end
 
-  protected
+    private
 
-  def load_settings
-    manifest = Hajimari.load_manifest
-    @buildings = manifest[:buildings] || {}
+      def permitted_params
+        params.permit(buildings: %i[internal_id name geojson_shape area registered_building_id]).require(:buildings)
+      end
 
-    # load user-defined shapes
-    @firstrun_geojson = read_geojson(:ekylibre_buildings_json)
+      def create_import_files
+        %i[ekylibre_buildings_json].each do |import_name|
+          import = Hajimari::Import.find_or_initialize(import_name.to_s, import_name, name: import_name)
+          next if import.exist?
 
-    @cultivable_zones_geojson = read_geojson(:ekylibre_cultivable_zones_json)
-
-    manifest
+          import.create_file
+        end
+      end
   end
 end

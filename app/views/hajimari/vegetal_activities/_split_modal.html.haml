@@ -1,0 +1,44 @@
+#split-modal.modal.fade{ tabindex: '-1', role: 'dialog', 'aria-labelledby': 'plotSplitModal', 'aria-hidden': 'true' }
+  .modal-dialog{ role: 'document' }
+    .modal-content
+      .modal-header
+        %button.close{ data: { dismiss: 'modal' }, 'arial-label': 'close' }
+          %span &times
+        .modal-title= :cutting_for_land_parcel.tl
+      .modal-body
+        .wizard{data: {options: {disableStep: false}.to_json} }
+          .wizard-step
+            .wizard-step-header
+              .wizard-step-number 1
+              %h3.wizard-step-title= :draw_the_cutting_line.tl
+            .wizard-step-body
+              .wizard-step-modal-image-guide= image_tag("crops/#{I18n.locale.to_s}/cut-guide.svg")
+              .wizard{data: {options: {disableStep: false}.to_json} }
+                .wizard-step  
+                  .wizard-step-header
+                    .wizard-step-number A
+                    %h4.wizard-step-title= :click_outside_the_land_parcel_to_begin.tl
+                .wizard-step
+                  .wizard-step-header
+                    .wizard-step-number B
+                    %h4.wizard-step-title= :draw_the_line.tl
+                .wizard-step
+                .wizard-step
+                  .wizard-step-header
+                    .wizard-step-number C
+                    %h4.wizard-step-title= :adjust_the_line.tl
+                  .wizard-step-body
+                    .msg-container
+                    %ul#split-list{ data: { js: { init_split_form_list: true } } }
+                      %li.header
+                        .number Nº
+                        .name= :name.tl
+                        .surface= :surface_area.tl
+                        .perimeter= :perimeter.tl
+          .wizard-step
+            .wizard-step-header
+              .wizard-step-number 2
+              %h3.wizard-step-title= :save_the_cutting.tl
+      .modal-footer
+        =link_to :cancel.tl, '#', class: 'btn btn-default', id: 'cancel-plot-split', data: { dismiss: 'modal' }
+        =button_tag :split_the_land_parcel.tl, type: :submit, form: "split-form", class: 'btn btn-primary', id: 'validate-plot-split', disabled: true

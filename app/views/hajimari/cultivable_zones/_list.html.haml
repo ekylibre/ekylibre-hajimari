@@ -1,0 +1,20 @@
+%ul{ data: { js: { hajimari_list: {init:true, mode: 'cultivable-zones', actions: %w[center delete]} } } }
+  %li.header
+    .target
+    .name= :cultivable_zone.tl
+    .surface= ActiveRecord::Base.human_attribute_name(:net_surface_area)
+    .edit
+    .delete
+  - cultivable_zones.each do |cultivable_zone|
+    %li{ data: { list_item_id: cultivable_zone.internal_id, layer_ids: [cultivable_zone.internal_id] } }
+      .target.action
+        %i.picto{class: "picto-crosshairs"}
+      .name
+        = cultivable_zone.name
+      .surface
+        = cultivable_zone.area.l(precision: 2)
+      .edit.action.disable
+        =#%i.picto{class: "picto-edit"}
+      .delete.action
+        = link_to hajimari_cultivable_zone_path(cultivable_zone.internal_id), method: :delete, remote: true do
+          %i.picto{class: "picto-remove"}

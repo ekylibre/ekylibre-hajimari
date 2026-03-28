@@ -1,22 +1,22 @@
 module Hajimari
-  class BuildingDivision
+  class BuildingDivision < GeoJSONModel
     include ActiveModel::Validations
 
-    attr_accessor :internal_id, :name, :geometry, :level, :removable
+    attr_accessor :internal_id, :name, :level, :removable, :shape
 
-    validates :name, :geometry, :level, presence: true
+    validates :name, :shape, :level, presence: true
     validates :removable, boolean: true
-    validates :level, numericality: {only_integer: true}
-    validates :internal_id, numericality: {only_integer: true}, allow_blank: true
+    validates :level, numericality: { only_integer: true }
+    validates :internal_id, numericality: { only_integer: true }, allow_blank: true
 
     class << self
       def from_geojson(json)
         Hajimari::BuildingDivision.new(
-            id: property(json, 'internal_id'),
-            name: property(json, 'name'),
-            level: property(json, 'level', 0),
-            removable: property(json, 'removable', true),
-            geometry: json.fetch('geometry', {}).fetch('coordinates', [])
+          id: property(json, 'internal_id'),
+          name: property(json, 'name'),
+          level: property(json, 'level', 0),
+          removable: property(json, 'removable', true),
+          geojson_shape: json,
         )
       end
 
@@ -25,29 +25,29 @@ module Hajimari
       end
     end
 
-    def initialize(id: nil, name:, geometry:, level: 0, removable: true)
+    def initialize(id: nil, name:, level: 0, removable: true, geojson_shape:)
       @internal_id = id
       @name = name
-      @geometry = geometry
       @level = level
+      @shape = Charta.from_geojson(geojson_shape)
       @removable = removable
     end
 
     def as_json(options = {})
-      GeoJSON.feat(properties_as_json, GeoJSON.poly(geometry))
+      GeoJSON.feat(properties_as_json, shape.to_json_object)
     end
 
     private
 
-    def properties_as_json
-      json = {
-          'name' => name,
-          'level' => level,
-          'removable' => removable
-      }
-      json['internal_id'] = internal_id if internal_id
-      json
-    end
+      def properties_as_json
+        json = {
+            'name' => name,
+            'level' => level,
+            'removable' => removable
+        }
+        json['internal_id'] = internal_id if internal_id
+        json
+      end
 
   end
 end

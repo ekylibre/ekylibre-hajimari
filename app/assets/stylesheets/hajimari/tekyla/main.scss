@@ -429,6 +429,7 @@
 .error-message {
   a {
     vertical-align: baseline;
+    font-size: 20px;
   }
 }
 
@@ -513,7 +514,7 @@
 
   .assistance-image {
     display: table-cell;
-    background: image-url('support.png') center;
+    background: image-url('training-min.png') center;
     $image-height: 50px;
     height: $image-height;
     width: 3 * $image-height;

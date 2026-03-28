@@ -1,0 +1,76 @@
+---
+preferences:
+  country: fr
+  language: fra
+  currency: EUR
+  accounting_system: fr_pcga
+  fiscal_position: fr_ba_ir
+  account_number_digits: '8'
+version: 2
+company:
+  name: EKYLIBRE
+  activity_code: 62.01Z
+  vat_number: FR103808534283
+  born_at: '2014-11-20'
+  siret_number: '80853428300037'
+  siren_number: '808534283'
+  mail_line_4: 4 RUE CHARLES DOMERCQ
+  mail_line_6: 33130 BEGLES
+  phone: '0123456789'
+  first_financial_year_ends_on: '2021-10-31'
+  vegetal_activities:
+  - id: 2ca214cb-a17c-41a4-9f2f-fe839817975d
+    family: plant_farming
+    variety: pimpinella_anisum
+    label_fr: Anis conservation
+    production_reference_name: anise
+    production_system_name: conservation_agriculture
+    production_started_on: '2000-04-01'
+    production_stopped_on: '2000-09-30'
+    production_cycle: annual
+    production_started_on_year: '0'
+    production_stopped_on_year: '0'
+    start_state_of_production_year:
+    life_duration: 
+  - id: 108e4132-8fe3-41d9-b312-cf5036be786b
+    family: plant_farming
+    variety: ananas_comosus
+    label_fr: Ananas conventionnelle
+    production_reference_name: pineapple
+    production_system_name: intensive_farming
+    production_started_on: '2000-11-01'
+    production_stopped_on: '2001-08-31'
+    production_cycle: perennial
+    production_started_on_year: "-1"
+    production_stopped_on_year: '0'
+    start_state_of_production_year: 1
+    life_duration: 5
+  - id: 9bc278d3-1553-4ffc-9652-46525d6d7c4c
+    family: vine_farming
+    variety: vitis
+    label_fr: Vigne biologique
+    production_reference_name: vine
+    production_system_name: organic_farming
+    production_started_on: '2000-11-01'
+    production_stopped_on: '2001-10-31'
+    production_cycle: perennial
+    production_started_on_year: "-1"
+    production_stopped_on_year: '0'
+    start_state_of_production_year: 1
+    life_duration: 50
+  activities:
+  - family: animal_farming
+    variety: struthio_camelus
+    name: Autruche
+    id: '1633679847266505'
+    label_fr: Autruche
+imports:
+  ekylibre_cultivable_zones_json:
+    file: ekylibre_cultivable_zones.json
+    nature: ekylibre_cultivable_zones_json
+  ekylibre_land_parcels_json:
+    file: ekylibre_land_parcels.json
+    nature: ekylibre_land_parcels_json
+  ekylibre_buildings_json:
+    file: ekylibre_buildings.json
+    nature: ekylibre_buildings_json

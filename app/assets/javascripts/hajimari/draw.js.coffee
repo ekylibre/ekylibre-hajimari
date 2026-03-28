@@ -30,10 +30,17 @@
       cap_geojson = $el.data('cap-geojson')
       geojson = $el.data('firstrun-geojson')
 
+      companyCentroid = $el.data('default-center')
+
       $el.mapeditor 'show', cap_geojson if cap_geojson? and Object.keys(cap_geojson).length
       $el.mapeditor 'edit', geojson if geojson? and Object.keys(geojson).length
       $el.mapeditor 'view', 'show' if cap_geojson? and Object.keys(cap_geojson).length
       $el.mapeditor 'view', 'edit' if geojson? and Object.keys(geojson).length
+
+
+      if companyCentroid?
+        $el.mapeditor 'view', { center: companyCentroid }
+
 
       updateMap()
 

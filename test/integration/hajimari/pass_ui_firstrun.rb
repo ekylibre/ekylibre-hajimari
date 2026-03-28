@@ -47,8 +47,11 @@ class PassUiFirstRun < CapybaraIntegrationTest
     producteurs = [infos[:producteurs][:producteur]] unless producteurs.is_a?(Array)
 
     producteurs.each_with_index do |producteur, index|
-      assert_equal producteur[:numero_pacage], find(:xpath, "//*[@id='upload']//*[@class='productor'][#{index + 1}]/dl[1]/dd[1]").text, 'No matching between cap file and displayed infos'
-      assert_equal producteur[:rpg][:ilot].count, find(:xpath, "//*[@id='upload']//*[@class='productor'][#{index + 1}]/dl[4]/dd[1]").text.to_i, 'No matching between islets count and displayed infos'
+      assert_equal producteur[:numero_pacage], find(:xpath, "//*[@id='upload']//*[@class='productor'][#{index + 1}]/dl[1]/dd[1]").text,
+                   'No matching between cap file and displayed infos'
+      assert_equal producteur[:rpg][:ilot].count,
+                   find(:xpath, "//*[@id='upload']//*[@class='productor'][#{index + 1}]/dl[4]/dd[1]").text.to_i,
+                   'No matching between islets count and displayed infos'
     end
 
     assert_not_nil first('div', '#map'), 'No map seems to be found'
@@ -69,9 +72,9 @@ class PassUiFirstRun < CapybaraIntegrationTest
     address = FFaker::AddressFR.street_address
     city = FFaker::AddressFR.postal_code + ' ' + FFaker::AddressFR.city
     phone = FFaker::PhoneNumberFR.phone_number
-    country = Nomen::Country[:fr].human_name
-    language = Nomen::Language[:fra].human_name
-    currency = Nomen::Currency[:EUR].human_name
+    country = Onoma::Country[:fr].human_name
+    language = Onoma::Language[:fra].human_name
+    currency = Onoma::Currency[:EUR].human_name
 
     fill_in 'company[name]', with: name
     fill_in 'company[mail_line_4]', with: address

@@ -1,0 +1,19 @@
+.wizard-step.no-margin
+  .wizard-step-header
+    .wizard-step-number C
+    %h4.wizard-step-title= :adjust_recently_added_cultivable_zones.tl
+  .wizard-step-body
+    %ul.zones-list{ data: { js: { init_form_list: 'cultivable-zone', mode: mode, resources_count: @firstrun_geojson&.[]('features')&.length || 0, reference_prop: mode == 'rpg' ? 'referenceId' : 'uuid'} } }
+      %li.header
+        .target
+        .name= :added_cultivable_zone.tl
+        .surface= ActiveRecord::Base.human_attribute_name(:net_surface_area)
+        .edit
+        .delete
+      .placeholder{style: "display:block;"}= :no_cultivable_zone_added.tl
+      %ul.errors
+      %li.footer
+        .action.delete-all
+          = :remove_all.tl
+          %i.picto{class: "picto-remove"}
+

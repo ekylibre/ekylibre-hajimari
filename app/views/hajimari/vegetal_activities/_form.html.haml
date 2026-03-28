@@ -1,0 +1,17 @@
+#errors
+= a =  simple_form_for [activity], remote: true, method: :post, url: hajimari_vegetal_activities_path, html: { id: 'new-vegetal-acitvity-form' }, wrapper: :vertical do |f|
+  = f.input :family, input_html: { data: { display: 'onInput' } }, required: true
+  = f.input :production_system_name, include_blank: true, input_html: { data: { display: 'onInput' } }, class: 'large', required: true
+  = f.input :production_reference_name, input_html: { data: { display: 'onInput', selector: unroll_backend_master_productions_path } }, label: :production.tl, required: true
+  = f.input :production_cycle, as: :hidden, input_html: { data: { display: 'onInput' } }, required: true
+  = f.input :production_cycle_period, label: :period.tl, input_html: { data: { display: 'onInput' } },required: true do
+    .input-append
+      %span.add-on= :start.tl
+      = f.input_field :production_started_on, type: :date, data: { flatpickr_alt_format: 'd-F',flatpickr_calendar_class: 'day-names-hidden year-hidden', display: 'onInput', when_item: 'started_on', when_set_value: 'RECORD_VALUE' }
+      %span.add-on= :year_long.tl
+      = f.input :production_started_on_year, input_html: { data: { display: 'onInput' } }, collection: [["N-1", -1 ],["N", 0]], wrapper: :simplest
+      %br
+      %span.add-on= :to.tl
+      = f.input_field :production_stopped_on, type: :date, data: { flatpickr_alt_format: 'd-F',flatpickr_calendar_class: 'day-names-hidden year-hidden', display: 'onInput', when_item: 'stopped_on', when_set_value: 'RECORD_VALUE' }
+      %span.add-on= :year_long.tl
+      = f.input :production_stopped_on_year, input_html: { data: { display: 'onInput' } }, collection: [["N", 0],["N+1", 1]], wrapper: :simplest

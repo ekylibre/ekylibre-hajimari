@@ -6,7 +6,8 @@ module Hajimari
       def from_string(string)
         begin
           from_xml parse_xml(string)
-        rescue StandardError
+        rescue StandardError => e
+          Rails.logger.warn e
           raise StandardError.new 'Unable to handle provided telepac data'
         end
       end
@@ -37,13 +38,26 @@ module Hajimari
 
           new productor
         rescue StandardError => error
+          Rails.logger.warn error
           exception = StandardError.new('Unable to load Telepac data: malformed XML document')
-          exception.set_backtrace error
+          exception.set_backtrace error.backtrace
           raise exception
         end
       end
 
       protected
+
+        # @param [String] insee_code
+        # @return [Numeric]
+        def find_srid(insee_code)
+          dep = insee_code[0..2].to_s
+
+          if dep == '976'
+            2980
+          else
+            2154
+          end
+        end
 
         def read_islets(productor_tag)
           islets = []
@@ -58,7 +72,7 @@ module Hajimari
             islet[:numero] = islet_tag.attr('numero-ilot')
             islet[:commune] = islet_tag.xpath('xmlns:commune').text.to_s
 
-            srid = ::CAP::SRS.find_srid(islet[:commune])
+            srid = find_srid(islet[:commune])
 
             islet[:city_name] = city_name(islet[:commune])
             counters[islet[:commune]] ||= 0
@@ -69,6 +83,9 @@ module Hajimari
               plot = {}
               desc = plot_tag.xpath('xmlns:descriptif-parcelle')
               plot[:numero] = desc.attr('numero-parcelle').text
+              plot[:numero_ilot] = islet[:numero]
+              plot[:numero_unique] = plot[:numero_ilot] + '-' + plot[:numero]
+              plot[:internal_id] = Time.now.to_i.to_s + Time.now.usec.to_s
               plot[:code_culture] = desc.xpath('xmlns:culture-principale/xmlns:code-culture/text()').text
               if desc.xpath('xmlns:culture-principale/xmlns:precision').any?
                 plot[:precision] = desc.xpath('xmlns:culture-principale/xmlns:precision/text()').text
@@ -91,16 +108,20 @@ module Hajimari
         end
 
         def parse_xml(string)
-          Rails.logger.info "Parsing telepac"
+          Rails.logger.info 'Parsing telepac'
 
-          Nokogiri::XML(string) do |config|
+          Nokogiri::XML(string.encode('utf-8')) do |config|
             config.strict.nonet.noblanks
           end
         end
 
         def city_name(insee_number)
-          name = RegisteredPostalZone.find_by(code: insee_number)
-          name.city_name if name
+          name = RegisteredPostalCode.find_by(code: insee_number)
+          if name
+            name.city_name
+          else
+            insee_number.to_s
+          end
         end
     end
 
@@ -114,7 +135,27 @@ module Hajimari
 
     # Returns land parcels of document
     def land_parcels
-      islets.flat_map &:land_parcels
+      islets.flat_map(&:land_parcels)
+    end
+
+    def land_parcels_geojson
+      features = []
+      islets.each do |islet|
+        islet.land_parcels.each do |land_parcel|
+          prod = cap_production(land_parcel.code_culture)
+          features << { type: 'Feature',
+            properties: {
+              name: land_parcel.numero_unique,
+              nature: :cap_land_parcel_cluster,
+              area: land_parcel.geometrie.transform(:WGS84).area,
+              cultivable_zone_id: islet.internal_id,
+              activity_id: prod.reference_name,
+              uuid: land_parcel.internal_id
+            }.reject { |_, v| v.nil? },
+            geometry: land_parcel.geometrie.transform(:WGS84).to_json_object }
+        end
+      end
+      { type: 'FeatureCollection', features: features }
     end
 
     def islets_geojson
@@ -122,9 +163,11 @@ module Hajimari
         { type: 'Feature',
           properties: {
             internal_id: islet.internal_id,
+            uuid: islet.internal_id,
             # id: islet.numero,
             name: islet.name,
-            type: :cap_land_parcel_cluster,
+            area: islet.geometrie.transform(:WGS84).area,
+            nature: :cap_land_parcel_cluster,
             zipcode: islet.commune,
             removable: true
           }.reject { |_, v| v.nil? },
@@ -137,35 +180,65 @@ module Hajimari
       land_parcels.map do |land_parcel|
         prod = cap_production(land_parcel.code_culture)
         next if prod.nil?
+
         {
-          name: land_parcel.numero,
+          name: land_parcel.numero_unique + ' | ' + in_ha(land_parcel.geometrie),
           shape: land_parcel.geometrie.transform(:WGS84).to_geojson,
           shapeColor: Activity.color(:plant_farming, prod.specie),
-          production: prod.human_name["fra"]
+          production: prod.translation.send(Preference[:language])
         }
       end
+    end
+
+    def in_ha(geom)
+      geom.transform(:WGS84).area.round(2).in(:square_meter).convert(:hectare).round(2).l(precision: 2)
     end
 
     def activities
       land_parcels.map(&:code_culture).uniq.map do |code|
         prod = cap_production(code)
         next if prod.nil?
+
+        if prod.life_duration.present? && prod.life_duration.parts[:years].to_d > 1.0
+          production_cycle = :perennial
+        else
+          production_cycle = :annual
+        end
+
         # add attributes for Lexicon
-        { name: code, label_fr: prod.human_name["fra"], family: :plant_farming, variety: prod.specie }
+        # { name: code, label_fr: prod.translation.fra, family: :plant_farming, variety: prod.specie }
+        {
+          id: prod.reference_name,
+          family: Activity.find_best_family(prod.specie)&.name,
+          label_fr: prod.translation.fra,
+          variety: prod.specie,
+          production_reference_name: prod.reference_name,
+          production_system_name: 'intensive_farming',
+          production_started_on: prod.started_on.change(year: 2000).to_s,
+          production_stopped_on: prod.stopped_on.change(year: 2000).to_s,
+          production_cycle: production_cycle,
+          production_started_on_year: prod.started_on_year.to_i,
+          production_stopped_on_year: prod.stopped_on_year.to_i,
+          start_state_of_production_year: (production_cycle == :perennial ? 2 : nil),
+          life_duration: prod.life_duration&.parts&.fetch(:years)
+        }
       end.compact
     end
 
     # TODO: Rewrite this! => I've try but need to pass campaign year in parameter for more accurate
     def cap_production(crop_code)
-      for year in [2019, 2018, 2017]
-        # get from lexicon if >= 2017
-        if year >= 2017
-          year_col = "cap_#{year}_crop_code"
-          lexicon_production_nature = MasterProductionNature.where("#{year_col} = ?", crop_code).first
-        end
+      lexicon_production_nature = nil
+      [2023, 2022, 2021, 2020, 2019, 2018, 2017].each do |year|
+        lexicon_production_nature = MasterProduction.joins(:cap_codes)
+          .where('master_crop_production_cap_codes.cap_code = ? AND master_crop_production_cap_codes.year = ?', crop_code, year)
+          .first
         break if lexicon_production_nature.present?
       end
-      lexicon_production_nature.present? ? lexicon_production_nature : nil
+      if lexicon_production_nature.present?
+        lexicon_production_nature
+      else
+        nil
+      end
     end
   end
 end

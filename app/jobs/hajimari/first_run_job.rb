@@ -2,76 +2,43 @@ module Hajimari
   class FirstRunJob < ActiveJob::Base
     queue_as :critical
 
-    TIMEOUT = 3000
-
     def perform(path)
       generate_imports_folder
       tenant = Ekylibre::Tenant.current
-      @threads = {}
-      @threads[:import] = Thread.new { Ekylibre::Tenant.switch(tenant) { import(path) } }
-      @threads[:monitor] = Thread.new { Ekylibre::Tenant.switch(tenant) { monitor } }
-      @threads.values.each(&:join)
-    ensure
-      @threads.values.each(&:terminate)
+
+      Ekylibre::Tenant.switch(tenant) do
+        import(path)
+      end
     end
 
     private
 
-    def import(path)
-      folder = Ekylibre::FirstRun::Folder.new(path)
-      begin
-        folder.run
-      rescue RuntimeError => e
+      def import(path)
+        folder = Ekylibre::FirstRun::Folder.new(path)
+        begin
+          folder.run
+
+          User.notify_administrators(:all_data_import_finished, {}, level: :success)
+        rescue StandardError => e
+          Rails.logger.error e
+          Rails.logger.error e.backtrace.join("\n")
+          ExceptionNotifier.notify_exception(e, { data: { message: e }, email_prefix: "[First-Run Error] #{Ekylibre::Tenant.current} " })
+          ElasticAPM.report(e)
+          write_error_file(e)
+
+          raise e
+        end
+      end
+
+      # @param [StandardError] error
+      def write_error_file(error)
         path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
-        FileUtils.mkdir_p(path.dirname)
-        File.write(path, "#{e.class} : #{e.message}")
-        @threads[:monitor].exit
-        raise e
+        File.write(path, "#{error.class} : #{error.message}")
       end
-      User.notify_administrators(:all_data_import_finished, {}, level: :success)
-      @threads[:monitor].exit
-    end
 
-    def monitor
-      value = 0
-      stop = false
-      path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.monitor')
-      File.write(path, "#{Time.now}, #{value}; ")
-      loop do
-        progress ||= Progress.fetch('first_run')
-        next if progress.nil?
-        old_value = value
-        break if old_value.nonzero? && value.zero?
-        break if stop
-
-        value = progress.value
-        time = Time.now
-        if value != old_value
-          changed_at = time
-          FileUtils.mkdir_p(path.dirname)
-          open(path, 'a') do |f|
-            f << "#{time}, #{value}; "
-          end
-        end
-        if time - (changed_at || time) > TIMEOUT
-          generate_file_error
-          file = File.open(path)
-          SupportMailers.first_run_errors(file, time).deliver_now
-          stop = true
-        end
-        sleep 1
+      def generate_imports_folder
+        path = Ekylibre::Tenant.private_directory.join('tmp', 'imports')
+        FileUtils.mkdir_p(path)
       end
-    end
-
-    def generate_file_error
-      path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
-      FileUtils.mkdir_p(path.dirname)
-      File.write(path, 'generation_of_import_is_to_long')
-    end
-
-    def generate_imports_folder
-      path = Ekylibre::Tenant.private_directory.join('tmp', 'imports')
-      FileUtils.mkdir_p(path)
-    end
   end
 end

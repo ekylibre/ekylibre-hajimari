@@ -1,0 +1,26 @@
+@mixin define-right-property($base-name, $value) {
+    html[dir="ltr"] & { #{$base-name}-right: $value; }
+    html[dir="rtl"] & { #{$base-name}-left: $value; }
+  }
+  
+  @mixin define-left-property($base-name, $value) {
+    html[dir="ltr"] & { #{$base-name}-left: $value; }
+    html[dir="rtl"] & { #{$base-name}-right: $value; }
+  }
+  
+  @mixin padding-right($value) { @include define-right-property(padding, $value); }
+  @mixin padding-left($value)  { @include define-left-property(padding, $value); }
+  @mixin margin-right($value) { @include define-right-property(margin, $value); }
+  @mixin margin-left($value)  { @include define-left-property(margin, $value); }
+  @mixin border-right($value) { @include define-right-property(border, $value); }
+  @mixin border-left($value)  { @include define-left-property(border, $value); }
+
+  @mixin colorize-slice($colors) {
+    @for $i from 0 to length($colors) {
+      &.c-#{$i} {
+        fill: nth($colors, $i + 1);
+        stroke: nth($colors, $i + 1);
+        background: rgba(nth($colors, $i + 1), 0.4);
+      }
+    }
+  }

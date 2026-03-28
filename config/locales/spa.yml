@@ -144,7 +144,7 @@ spa:
     welcomes_step: Bienvenido
     start_my_farm: Comience mi granja de Ekylibre
     configuration_error: "¡Algo salió mal durante la instalación!"
-    configuration_error_text: Se eleva un problema de configuración. Pedimos disculpas
+    configuration_error_text_html: Se eleva un problema de configuración. Pedimos disculpas
       por ello. Nuestro servicio de soporte ha sido informado. Se pondrá en contacto
       con usted dentro de 24 por el número de teléfono que da en la suscripción o
       por correo electrónico También puede acceder al soporte de chat visitando

@@ -8,10 +8,16 @@ eng:
       show: Initial import wizard
     hajimari/activities:
       edit: Activities
+    hajimari/company_informations:
+      edit: Society
+    hajimari/vegetal_activities:
+      show: Vegetal activities
+      new: Add vegetal activities
     hajimari/building_divisions:
       edit: Building rooms
     hajimari/buildings:
-      edit: Buildings
+      show: Buildings
+      new: Add buildings
     hajimari/cap_land_parcel_clusters:
       edit: CAP islets
     hajimari/cap_land_parcels:
@@ -19,7 +25,8 @@ eng:
     hajimari/configurations:
       show: Setup
     hajimari/cultivable_zones:
-      edit: Cultivable zones
+      show: Cultivable zones
+      new: Add cultivable zones
     hajimari/equipments:
       edit: Equipment
     hajimari/file_imports:
@@ -37,8 +44,29 @@ eng:
     hajimari/welcomes:
       edit: Welcome to Ekylibre Startup Wizard
   activemodel:
+    models:
+      hajimari/cultivable_zone:
+        zero: No cultivable zone
+        one: Cultivable zone
+        other: Cultivable zones
+      hajimari/vegetal_activity:
+        zero: No vegetal activity
+        one: Activité végétale
+        other: Activités végétales
+      hajimari/building:
+        zero: No building
+        one: Building
+        other: Buildings
+    attributes:
+      hajimari/welcome:
+        city: "Postal code and city"
+        company_first_financial_year_ends_on: Company first financial year end date
+      hajimari/vegetal_activity:
+        production_cycle: "Production cycle"
     errors:
       messages:
+        error_name_vegetal_activity: "You cannot create 2 similar plant activities"
+        start_date_before_end_date: "Start date must be before end date"
         invalid_file: Invalid file
   hajimari:
     step:
@@ -51,12 +79,61 @@ eng:
       retrieve_my_telepac_file: Retrieve my telepac file.
       telepac_upload_your_xml_file: You can easily import your whole plot setup by providing your telepac file.
         Otherwise, you will still be able to import geographic files and / or draw your plots if you chose to do it later.
+    validation:
+      the_x_form_is_invalid: "The form of the step: %{step} is invalid or is missing information."
 
   labels:
+    are_you_sure_change_mode_html: '<br/>Your current inputs will be lost if you leave this page.<br/>Are you sure you want to leave without saving ?'
+    your_changes_are_not_saved: Your changes are not saved
+    click_on_the_map_to_start_drawing: "Click on the map to start drawing"
+    shape_creation: "Shape creation"
+    click_the_first_point_to_close_the_shape: "Click the first point to close the shape."
+    adjust_shape: "Adjust the shape"
+    submit_creation: "Submit the creation"
+    draw: "Dessiner à la main"
+    perimeter: "Perimeter"
+    surface_area: "Surface area"
+    split_the_land_parcel: "Split the land parcel"
+    save_the_cutting: "Save the cutting"
+    adjust_the_line: "Adjust the cutting line"
+    draw_the_line: "Draw the cutting line"
+    click_outside_the_land_parcel_to_begin: "Click outside the land parcel to put the first point of the cutting line"
+    draw_the_cutting_line: "Draw the cutting line"
+    cutting_for_land_parcel: "Cutting for land parcel"
+    fill_mandatory_fields: "Fill the mandatory fields (with a red dot) to proceed to the next step."
+    added_cultivable_zone: "Added cultivable zone"
+    added_land_parcels: "Added land parcels"
+    added_buildings: "Added buildings"
+    no_cultivable_zone_added: "No cultivable zone added"
+    no_land_parcel_added: "No land parcel added"
+    no_building: No building
+    draw_buildings: "Draw buildings"
+    adjust_recently_added_cultivable_zones: "Adjust added cultivable zones"
+    adjust_recently_added_buildings: "Adjust added buildings"
+    set_activity: "Set activity"
+    select_land_parcel: "Select land parcels"
+    planned_surface_area: "Planned surface area"
+    total_surface_area: "Total surface area"
+    adjust_zoom_level: "Zoom in the map to display the land parcels."
+    save_added_land_parcels: "Save added land parcels"
+    save_added_buildings: "Save added buildings"
+    center_address: "Center on an address or a postal code"
+    add_parcels_from_rpg: "Add land parcels from register"
+    add_buildings_from_rcb: "Add land parcels from cadastre"
+    rpg: "Parcel register"
+    rcb: "Cadastre"
+    select_tool_for: "Select the tool to define %{resource}"
     activities_step: Activities
+    vegetal_activities_step: Other activities
+    company_informations_step: Society
     activity_family: Family activities
     activity_name: Activity
+    vegetal_activities_step: Vegetal activities
+    vegetal_activities: Vegetal activities
+    add_cultivable_zones: "Add cultivable zones"
+    add_buildings: "Add buildings"
     add_equipment: Adding equipment
+    add_vegetal_activities: "Add vegetal activities"
     add_your_activities: Add the activities you need. The activities are deducted from your import TELEPAC appropriate.
     add_your_equipment: Add Your Equipment. You can also associate a location that you have previously defined (cultivable area or building area).
     born_at: Creation date
@@ -102,6 +179,7 @@ eng:
     missing_buildings: You have not saved building for now. You can return to the previous step to declare your buildings or ignore this message by clicking Next.
     new_activity: new activity
     new_equipment: new equipment
+    one_or_many_cultivable_zones: "Cultivable zone(s)"
     ok: OK
     pacage_number: PACAGE number
     reference_cap_clusters: Islets reference CAP
@@ -138,12 +216,13 @@ eng:
     welcome_to_your_farm: Welcome to your Ekylibre farm
     welcomes_step: Welcome
     start_my_farm: Start my Ekylibre farm
+    start_my_ekyviti_domain: Start my domain 
+    uniq_activity_name: You cannot create an activity with an existing name
     configuration_error: Something went wrong during setup !
-    configuration_error_text: A setup problem rises. We apologize for it.
-      Our support service have been informed. It will contact you within 24 by the phone 	number you give at signup or by  email
-      You can also access the chat support by visiting
-    configuration_error_text_2: and clicking on the chat button at the bottom right.
+    configuration_error_text_html: "Please contact our support team by email at <a href='mailto:support@ekylibre.com'>support@ekylibre.com</a> or by chat."
+    configuration_error_text_2: We apologize for the inconvenience.
     beware: Beware !
+    welcome_to_your_ekyviti_domain_msg_1: "Use the following address to directly access your domain :"
     welcome_to_your_farm_msg_1: "Use the following address to directly access your farm :"
     welcome_to_your_farm_msg_2: Don't forget to bookmark it.
     replace_telepac_file: Replace with another file

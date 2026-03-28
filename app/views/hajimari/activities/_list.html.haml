@@ -1,3 +1,7 @@
+- if flash[:alert].present?
+  .alert.alert-danger.alert-message.alert-message-common{:role => "alert"}
+    = flash[:alert].html_safe
+
 %thead
   %th= :activity.tl
   %th= :activity_family.tl
@@ -6,5 +10,5 @@
   - @activities.each do |activity|
     %tr
       %td= activity[:label_fr]
-      %td= Nomen::ActivityFamily[activity[:family]].human_name
+      %td= Onoma::ActivityFamily[activity[:family]].human_name
       %td= link_to '', { action: :destroy, id: activity[:id] }, method: :delete, remote: true, class: 'close' unless activity[:id].nil?

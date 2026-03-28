@@ -2,7 +2,8 @@ module Hajimari
   class TelepacUpload
     include Ekylibre::Model
 
-    attr_accessor :campaign, :upload_file, :telepac_file, :uploaded_data
+    attr_accessor :campaign, :telepac_file, :uploaded_data
+    attr_reader :upload_file
 
     validates :campaign, exchanger: { transform: ->(obj, value) { obj.exchanger_name value } }
     validates :upload_file, presence: true
@@ -19,8 +20,9 @@ module Hajimari
       begin
         @uploaded_data = file.open.read.force_encoding('ISO-8859-1')
         @telepac_file = TelepacFile.from_string @uploaded_data
-      rescue StandardError
-        Rails.logger.info "Invalid file uploaded."
+      rescue StandardError => e
+        Rails.logger.warn e.message
+        Rails.logger.info 'Invalid file uploaded.'
       end
 
     end

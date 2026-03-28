@@ -1,0 +1,42 @@
+.map-panel-editor
+  .map
+    :ruby
+      land_parcels = Hajimari::VegetalActivity.all.flat_map do |activity|
+        features = activity.land_parcels.as_json
+        features.each do |feature|
+          feature['properties']['color'] = activity.color
+        end
+      end
+      options = hajimari_map_options
+      if @company_centroid.present?
+        options[:defaultCenter] =  @company_centroid
+        options[:map] = { zoom: 16 }
+      else
+        options[:map] = { zoom: 7 }
+      end
+    = cartography(map_config(options)) do |c|
+      - c.serie :main, land_parcels.any? ? GeoJSON.feat_collection(land_parcels) : Charta.empty_geometry.to_json_feature_collection
+      - c.simple :edition, :main, index: true
+
+  .map-panel{data: { js: { init_map_panel: 'vegetal-activities'}}}
+    .panel-header
+      .title= :vegetal_activities.tl
+      .sub-title
+        = hajimari_resources_counter(@activities, Hajimari::VegetalActivity, area: false)
+      .sub-title
+        = hajimari_current_campaign
+
+    .panel-body
+      %ul.activities-summary
+        %li.separator
+        %li#total-surface-area
+          .name= :total_surface_area.tl
+          .surface= @total_surface_area
+        %li#planned-surface-area
+          .name= :planned_surface_area.tl
+          .surface= @planned_surface_area
+      = render partial: 'list', locals: { activities: @activities }
+
+    .panel-footer
+      = link_to :add_vegetal_activity.tl, new_hajimari_vegetal_activities_path, class: "btn btn-primary"
+      = link_to :next.tl, next_step_path, class: "btn btn-primary"

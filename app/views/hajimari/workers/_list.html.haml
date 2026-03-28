@@ -1,0 +1,14 @@
+%thead
+  %th= Worker.human_attribute_name(:first_name)
+  %th= Worker.human_attribute_name(:last_name)
+  %th= Worker.human_attribute_name(:variant)
+  %th= Worker.human_attribute_name(:contract)
+  %th
+%tbody
+  - @workers.each do |worker|
+    %tr
+      %td= worker.first_name
+      %td= worker.last_name
+      %td= worker.type_human_name
+      %td= worker.contract_human_name
+      %td= link_to '', { action: :destroy, id: worker.id }, method: :delete, remote: true, class: 'close'

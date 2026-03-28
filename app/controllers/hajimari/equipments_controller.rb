@@ -16,99 +16,96 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::EquipmentsController < Hajimari::StepController
-  def show
-    redirect_to action: :edit
-  end
+module Hajimari
+  class EquipmentsController < Hajimari::StepController
+    def show
+      redirect_to action: :edit
+    end
 
-  def edit
-    load_settings
-  end
+    def edit
+      load_settings
+    end
 
-  def update
-    redirect_to_next_step
-  end
+    def update
+      redirect_to_next_step
+    end
 
-  def compute
-    load_settings
-    if params[:equipment].present?
-      equipment = ::Hajimari::Equipment.new(params[:equipment])
-      if equipment.valid?
-        @equipments.unshift(equipment)
+    def compute
+      load_settings
+      if params[:equipment].present?
+        equipment = ::Hajimari::Equipment.new(params[:equipment])
+        if equipment.valid?
+          @equipments.unshift(equipment)
+          import = find_import(:ekylibre_equipments_json)
+          import.data = @equipments.to_json
+        end
+      end
+
+      respond_to do |format|
+        format.js
+      end
+    end
+
+    def destroy
+      manifest = load_settings
+      if params[:id].present?
+        @equipments = @equipments.reject { |k| k.id == params[:id] }
         import = find_import(:ekylibre_equipments_json)
-        import.data = @equipments.to_json
+        if @equipments.empty?
+          import.destroy
+        else
+          import.data = @equipments.to_json
+        end
+      end
+      respond_to do |format|
+        format.js { render 'compute' }
       end
     end
 
-    respond_to do |format|
-      format.js
-    end
-  end
+    protected
 
-  def destroy
-    manifest = load_settings
-    if params[:id].present?
-      @equipments = @equipments.reject { |k| k.id == params[:id] }
-      import = find_import(:ekylibre_equipments_json)
-      if @equipments.empty?
-        import.destroy
-      else
-        import.data = @equipments.to_json
-      end
-    end
-    respond_to do |format|
-      format.js { render 'compute' }
-    end
-  end
+      def load_settings
+        manifest = Hajimari.load_manifest
 
-  protected
+        zones = []
 
-  def load_settings
-    manifest = Hajimari.load_manifest
+        import = find_import(:ekylibre_buildings_json)
+        if import.exist?
+          zones_geojson = import.read_geojson
+          if zones_geojson
+            zones_geojson.fetch('features', {}).each do |building|
+              building_divisions = building.fetch('properties', {}).fetch('divisions', {}).fetch('features', {}).compact
+              if !building_divisions.empty? && ::Charta::GeoJSON.valid?(building_divisions.first)
+                building_divisions.collect! { |b| b.fetch('properties', {}).fetch('name', {}) }.flatten!
+                zones << [building.fetch('properties', {}).fetch('name', {}), building_divisions]
+              end
+            end
 
-    zones = []
-
-    import = find_import(:ekylibre_buildings_json)
-    if import.exist?
-      zones_geojson = import.read_geojson
-      if zones_geojson
-        zones_geojson.fetch('features', {}).each do |building|
-          building_divisions = building.fetch('properties', {}).fetch('divisions', {}).fetch('features', {}).compact
-          if !building_divisions.empty? && ::Charta::GeoJSON.valid?(building_divisions.first)
-            building_divisions.collect! { |b| b.fetch('properties', {}).fetch('name', {}) }.flatten!
-            zones << [building.fetch('properties', {}).fetch('name', {}), building_divisions]
           end
         end
 
+        import = find_import(:ekylibre_cultivable_zones_json)
+        if import.exist?
+          json = import.read_geojson
+          if json.present? && json.key?('features') && json['features'].is_a?(Array)
+            zones << [:cultivable_zones.tl, json['features'].collect { |k|
+   k.fetch('properties', {}).fetch('name', {}) }.flatten]
+          end
+        end
+
+        @zones = []
+        @zones = zones unless zones.empty?
+
+        @equipments = []
+        import = find_import(:ekylibre_equipments_json)
+        if import.exist?
+          @equipments = import.read_json.collect do |equipment|
+            equipment.delete(:zone) unless @zones.include? equipment[:zone]
+            ::Hajimari::Equipment.new(equipment)
+          end
+        end
+
+        manifest
       end
-    end
-
-    import = find_import(:ekylibre_cultivable_zones_json)
-    if import.exist?
-      json = import.read_geojson
-      zones << [:cultivable_zones.tl, json['features'].collect { |k| k.fetch('properties', {}).fetch('name', {}) }.flatten] if json.present? && json.key?('features') && json['features'].is_a?(Array)
-    end
-
-    @zones = []
-    @zones = zones unless zones.empty?
-
-    @equipments = []
-    import = find_import(:ekylibre_equipments_json)
-    if import.exist?
-      @equipments = import.read_json.collect do |equipment|
-        equipment.delete(:zone) unless @zones.include? equipment[:zone]
-        ::Hajimari::Equipment.new(equipment)
-      end
-    end
-
-    # give equipment from nomenclature of variant = Nomen::ProductNatureVariant
-
-    @types = %i[tractor implanter sower plow superficial_plow hoe
-                spreader sprayer baler mower forager reaper trailer
-                spreader_trailer silage_distributor].map do |k|
-      [Nomen::ProductNatureVariant[k].human_name, k]
-    end.sort_by { |(name, _)| name.parameterize }
-
-    manifest
   end
 end

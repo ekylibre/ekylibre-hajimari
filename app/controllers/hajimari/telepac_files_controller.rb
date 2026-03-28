@@ -19,7 +19,7 @@ module Hajimari
   class TelepacFilesController < StepController
     has_import :telepac_statement
 
-    DEFAULT_YEAR = 2019
+    DEFAULT_YEAR = 2023
 
     before_action do
       @manifest = Manifest.load
@@ -44,9 +44,8 @@ module Hajimari
 
         additions = {
           company: {
-            activities: telepac_file.activities
-          },
-          preferences: { create_activities_from_telepac: true }
+            vegetal_activities: telepac_file.activities
+          }
         }
         additions[:company][:name] = telepac_file.infos[:identity] if @manifest[:company][:name].blank?
 
@@ -56,6 +55,8 @@ module Hajimari
         @manifest.write
 
         write_geojson(:ekylibre_cultivable_zones_json, telepac_file.islets_geojson.to_json)
+
+        write_geojson(:ekylibre_land_parcels_json, telepac_file.land_parcels_geojson.to_json)
       end
 
       respond_to do |format|
@@ -66,6 +67,7 @@ module Hajimari
     end
 
     def destroy
+      remove_cap_land_parcel_zones
       remove_cap_cultivable_zones
       remove_cap_activities @manifest
       destroy_telepac_file @manifest
@@ -73,7 +75,8 @@ module Hajimari
 
       respond_to do |format|
         format.js do
-          render :update, locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: available_exchangers } }
+          render :update,
+                 locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: available_exchangers } }
         end
       end
     end
@@ -81,16 +84,28 @@ module Hajimari
     private
 
       def remove_cap_cultivable_zones
-        remaining_zones = read_geojson(:ekylibre_cultivable_zones_json)['features'].reject { |f| f['properties']['type'] == "cap_land_parcel_cluster" }
+        remaining_zones = read_geojson(:ekylibre_cultivable_zones_json)['features'].reject { |f|
+ f['properties']['nature'] == 'cap_land_parcel_cluster' }
         write_geojson(:ekylibre_cultivable_zones_json, { type: 'FeatureCollection', features: remaining_zones }.to_json)
       end
 
+      def remove_cap_land_parcel_zones
+        remaining_zones = read_geojson(:ekylibre_land_parcels_json)['features'].reject { |f|
+ f['properties']['nature'] == 'cap_land_parcel_cluster' }
+        write_geojson(:ekylibre_land_parcels_json, { type: 'FeatureCollection', features: remaining_zones }.to_json)
+      end
+
       def remove_cap_activities(manifest)
-        manifest.remove_activities @telepac_upload.telepac_file.activities
+        manifest.remove_vegetal_activities @telepac_upload.telepac_file.activities
       end
 
       def available_exchangers
-        Telepac.exchangers.keys
+        ActiveExchanger::Base.exchangers
+                             .values
+                             .reject(&:deprecated)
+                             .select { |e| e.vendor == :telepac }
+                             .map(&:campaign)
+                             .sort
       end
 
       def destroy_telepac_file(manifest)
@@ -113,8 +128,8 @@ module Hajimari
 
       def permitted_params
         params.require('hajimari_telepac_upload')
-          .permit(:campaign, :upload_file)
-          .to_h.symbolize_keys
+              .permit(:campaign, :upload_file)
+              .to_h.symbolize_keys
       end
   end
 end

@@ -1,0 +1,45 @@
+#draw-editing-modal.modal.fade{ tabindex: '-1', role: 'dialog', 'aria-labelledby': 'newPlotModal', 'aria-hidden': 'true' }
+  .modal-dialog{ role: 'document' }
+    .modal-content
+      .modal-header
+        %button.close{ data: { dismiss: 'modal' }, 'arial-label': 'close' }
+          %span &times
+        .modal-title= :shape_creation.tl
+      .modal-body
+        .wizard-step
+          .wizard-step-header
+            .wizard-step-number 1
+            %h3.wizard-step-title= :adjust_shape.tl
+            %h3.wizard-step-title.alternative= :edit_shape.tl
+          .wizard-step-body
+            .wizard-step-modal-image-guide= image_tag("plots/#{I18n.locale.to_s}/draw-edit-guide.svg")
+            .measures{data: {js_measure_card: true}}
+              .surface
+                %span.name= "#{:surface_area.tl} : "
+                %span.value= "0 ha"
+              .perimeter
+                %span.name= "#{:perimeter.tl} : "
+                %span.value= "0 km"
+
+        -# .wizard-step
+        -#   .wizard-step-header
+        -#     .wizard-step-number 2
+        -#     %h3.wizard-step-title= :define_name.tl
+        -#     %h3.wizard-step-title.alternative= :edit_name.tl
+        -#   .wizard-step-body
+        -#     = :name_of_the_land_parcel.tl
+        -#     = form_for :land_parcel, html: { id: "new-plot-form" } do |f|
+        -#       = f.text_field :name, placeholder: :name.tl
+
+        .wizard-step
+          .wizard-step-header
+            .wizard-step-number 3
+            %h3.wizard-step-title= :submit_creation.tl
+            %h3.wizard-step-title.alternative= :submit_changes.tl
+
+      .modal-footer
+        =link_to :cancel.tl, '#', class: 'btn btn-default', id: 'cancel-plot-split', data: { dismiss: 'modal' }
+        =button_tag :validate.tl , class: 'btn btn-primary', id: 'validate'
+        -# .btn.btn-default#cancel-plot= :cancel.tl
+        -# .btn.btn-default#cancel-plot-edition= :cancel.tl
+        -# .btn.btn-primary#validate-plot= :validate.tl

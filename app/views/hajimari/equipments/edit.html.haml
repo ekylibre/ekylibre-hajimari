@@ -4,7 +4,11 @@
     .fieldset.form__inputs--first-run
       .fieldset-legend= :new_equipment.tl
       = field :equipment_name.tl, {datatype: :string, name: 'equipment[name]'}
-      = field :equipment_type.tl, {datatype: :choice, choices: @types, name: 'equipment[type]'}
+      .control-group
+        = label_tag :equipment_type, :equipment_type.tl, class:'control-label'
+        .controls
+          = text_field_tag(:equipment_type, nil, name: 'equipment[type]', data: { selector: url_for(controller: '/backend/master_variants', action: :unroll, scope: { of_families: :equipment}) })
+
       .control-group
         = label_tag 'equipment[zone]', :equipment_zone.tl, class: 'control-label'
         .controls

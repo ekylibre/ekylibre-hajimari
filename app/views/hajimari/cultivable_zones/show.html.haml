@@ -1,0 +1,26 @@
+.map-panel-editor{"data-js"=> "init-map-panel-editor"}
+  .map
+    :ruby
+      options = hajimari_map_options
+      if @company_centroid.present?
+        options[:defaultCenter] =  @company_centroid
+        options[:map] = { zoom: 16 }
+      else
+        options[:map] = { zoom: 7 }
+      end
+    = cartography(map_config(options)) do |c|
+      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.simple :edition, :main, index: true, style: { weight: 2, color: '#33A', fillOpacity: 0.7 }
+
+  .map-panel{data: { js: { init_map_panel: 'building'}}}
+    .panel-header
+      .title= :cultivable_zones.tl
+      .sub-title
+        = hajimari_resources_counter(@cultivable_zones, Hajimari::CultivableZone)
+
+    .panel-body
+      = render partial: 'list', locals: { cultivable_zones: @cultivable_zones }
+
+    .panel-footer
+      = link_to :add_cultivable_zones.tl, new_hajimari_cultivable_zones_path, class: "btn btn-primary"
+      = link_to :next.tl, next_step_path, class: "btn btn-primary"

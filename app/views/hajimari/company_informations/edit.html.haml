@@ -1,0 +1,27 @@
+= help_zone :you_are_ready_to_start.tl, false
+= backend_form_for @company_information, url: hajimari_company_informations_path, method: :patch do |f|
+  .form-fields
+    .scontent.welcome
+      .panel
+        .panel-body
+          .col-md-10.col-md-offset-1
+            = f.input :company_name
+            = f.input :company_creation_date, as: :date
+            = f.input :company_first_financial_year_ends_on, as: :date
+            = f.input :address
+            = f.input :city
+            = f.input :phone_number
+            %hr
+            = f.input :siret_number, required: f.object.in_france?, wrapper_html: { style: "display: #{ f.object.in_france? ? 'block' : 'none'}" }
+            = f.input :activity_code
+            = f.input :vat_number
+            %hr
+            = f.input :country, input_html: { class: 'welcome-country' }
+            = f.input :language, as: :select, collection: available_languages, include_blank: false
+            = f.input :currency, as: :select, collection: Onoma::Currency.selection, input_html: { class: 'welcome-currency' }
+            = f.input :fiscal_position, required: true, filter: {on_empty: :hide, rules: [{collection: Onoma::FiscalPosition.items.values, key: :country, watch: '.welcome-country'}]}, input_html: { class: 'welcome-fiscal-position' }
+            = f.input :accounting_system, filter: {rules: [{collection: Onoma::AccountingSystem.with_fiscal_position, key: :country, watch: '.welcome-country', empty_behavior: 'all'}, {watch: '.welcome-fiscal-position', elements: Onoma::FiscalPosition.items.values.group_by(&:name).map {|category, items| [category, items.map(&:accounting_system)] }.to_h, empty_behavior: 'all'}]}
+            = f.input :account_number_digits, selected: 1
+
+  = form_actions(class: 'form-actions--first-run') do
+    = f.submit :next.tl, class: 'btn btn-primary'

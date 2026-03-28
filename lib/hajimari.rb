@@ -1,9 +1,22 @@
+# frozen_string_literal: true
+
+require_relative 'hajimari/version'
+require_relative 'hajimari/manifest'
+require_relative 'hajimari/saassy'
+require_relative 'hajimari/ekyviti'
+require_relative 'hajimari/ekyagri'
+require_relative 'hajimari/engine' if defined?(::Rails)
+
 module Hajimari
   TELEPAC_FILE_NAME = 'telepac_cap_statement.xml'
 
   class << self
     def root
-      Ekylibre::Tenant.private_directory.join('plugins', 'hajimari')
+      if Rails.env == 'test'
+        Engine.root.join('test', 'fixtures')
+      else
+        Ekylibre::Tenant.private_directory.join('plugins', 'hajimari')
+      end
     end
 
     def manifest_file
@@ -27,8 +40,19 @@ module Hajimari
       FileUtils.rm_rf Hajimari.root
     end
 
+    # Allow user to edit and rerun first run : remove tmp files (progress + errors) and destroy current step
+    def reset_after_support
+      error_file_path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
+      FileUtils.rm_rf(error_file_path)
+      progress = Progress.fetch('first_run')
+      progress_file = progress.progress_file
+      FileUtils.rm_rf(progress_file)
+      Preference.destroy current_step_preference.id
+    end
+
     def after_login_path(_resource)
       return nil if proposed_preference.value || executed_preference.value
+
       { controller: '/hajimari', action: :show }
     end
 
@@ -37,7 +61,11 @@ module Hajimari
     end
 
     def abaci_dir
-      Ekylibre.root.join('plugins', 'hajimari', 'abaci')
+      Hajimari::Engine.root.join('abaci')
+    end
+
+    def defaults_catalog_dir
+      Hajimari::Engine.root.join('defaults')
     end
 
     def load_manifest
@@ -55,6 +83,7 @@ module Hajimari
     # Load manifest in write mode
     def open_manifest
       raise 'Need block' unless block_given?
+
       Hajimari::Manifest.open do |m|
         yield m.data
       end

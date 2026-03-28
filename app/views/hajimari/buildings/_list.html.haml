@@ -1,0 +1,20 @@
+%ul{ data: { js: { hajimari_list: {init:true, mode: 'buildings', actions: %w[center delete]} } } }
+  %li.header
+    .target
+    .name= :name.tl
+    -# .surface= ActiveRecord::Base.human_attribute_name(:net_surface_area)
+    .edit
+    .delete
+  - buildings.each do |building|
+    %li{ data: { list_item_id: building.internal_id, layer_ids: [building.internal_id] } }
+      .target.action
+        %i.picto{class: "picto-crosshairs"}
+      .name
+        = building.name
+      .surface
+        = building.area.l(precision: 2)
+      .edit.action.disable
+        =#%i.picto{class: "picto-edit"}
+      .delete.action
+        = link_to hajimari_building_path(building.internal_id), method: :delete, remote: true do
+          %i.picto{class: "picto-remove"}

@@ -1,0 +1,50 @@
+.ghost-icon {
+  text-align: center;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(black, 0.28);
+  border-radius: 50%;
+  line-height: 37px;
+  &.warning {
+    color: #ff8a65;
+    border-color: #ff8a65;
+  }
+}
+
+.insertion-ghost-icon {
+  @include is-icon(20px);
+  @include use-icon(plus);
+  color: #1195f5;
+  border: 3px solid #1195f5;
+}
+
+.deletion-ghost-icon {
+  @include is-icon(20px);
+  @include use-icon(minus);
+  color: #44b51b;
+  border: 3px solid #44b51b;
+  box-shadow: 0 0 4px rgba(black, 0.16);
+}
+
+.edit-ghost-icon {
+  @include is-icon(20px);
+  @include use-icon(pencil);
+  color: #1195F5;
+  border: 3px solid #1195F5;
+}
+
+.cut-ghost-icon {
+  @include is-icon(20px);
+  @include use-icon(scissors);
+  color: #1195F5;
+  border: 3px solid #1195F5;
+}
+
+.leaflet-polygon-slice-icon{
+  font-family: $font-family-sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  background-color: black;
+  border-radius: 50%;
+  text-align: center;
+}

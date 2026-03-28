@@ -16,69 +16,69 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::WelcomesController < Hajimari::StepController
-  def show
-    redirect_to action: :edit
-  end
-
-  def edit
-    manifest = { preferences: { country: 'fr', language: 'fra', currency: 'EUR' } }.deep_merge(load_manifest)
-    company = manifest[:company] || {}
-    company[:name] ||= request.host.split(/\./).first.humanize
-    company = {
-      company_name: company[:name],
-      company_creation_date: company[:born_at],
-      siret_number: company[:siret_number],
-      address: company[:mail_line_4],
-      city: company[:mail_line_6],
-      phone_number: company[:phone],
-      user: current_user,
-    }
-    preferences = manifest[:preferences] || {}
-    preferences = preferences.slice(:country, :language, :currency)
-
-    @done = check_if_done(preferences) == :ok
-
-    pref = Hajimari.proposed_preference
-    pref.value = true
-    pref.save!
-
-    @welcome = Hajimari::Welcome.new(**company, **preferences)
-    write_manifest(manifest)
-
-  end
-
-  def update
-    @welcome = new_welcome
-    if @welcome.save
-     return redirect_to_step(:activities) if !in_france?
-     redirect_to_next_step
-    else
-      render :edit
+module Hajimari
+  class WelcomesController < Hajimari::StepController
+    def show
+      redirect_to action: :edit
     end
-  end
 
-  def go
-    session[:allow_access_backend] = true
-    redirect_to backend_root_path
-  end
+    def edit
+      manifest = Manifest.load_with_defaults
+      manifest.fetch(:company, {})[:name] ||= request.host.split(/\./).first.humanize
+      @welcome = Hajimari::Welcome.from_manifest(manifest, current_user)
+      manifest.write
+    end
 
-  private
+    def update
+      manifest = Manifest.load
+      @welcome = new_welcome
+      if @welcome.save
+        company = CompanyInformation.from_manifest(manifest, current_user)
+        if @welcome.siren_number.present? && (company_informations = CompanyInformationsService.call(siren: @welcome.siren_number)).any?
+          company.assign_attributes(
+            company_name: company_informations[:company_name],
+            activity_code: company_informations[:activity_code],
+            vat_number: company_informations[:vat_number],
+            company_creation_date: company_informations[:company_creation_date],
+            siret_number: company_informations[:siret_number],
+            siren_number: @welcome.siren_number,
+            address: company_informations[:address],
+            city: company_informations[:city],
+            centroid: {
+              lat: company_informations[:lat]&.to_f,
+              lng: company_informations[:lng]&.to_f,
+            }
+          )
+        else
+          company.assign_attributes(siren_number: @welcome.siren_number)
+        end
+        company.save(validate: false)
+        redirect_to_next_step
+      else
+        render :edit
+      end
+    end
 
-  def in_france?
-    FRANCE_WITH_DOM.include? load_manifest[:preferences][:country].to_sym
-  end
+    def go
+      session[:allow_access_backend] = true
+      redirect_to backend_root_path
+    end
 
-  def new_welcome
-    Hajimari::Welcome.new(permitted_params.merge(user: current_user))
-  end
+    private
 
-  def permitted_params
-    params.require(:hajimari_welcome).permit!()
-  end
+      def new_welcome
+        Hajimari::Welcome.new(permitted_params.merge(user: current_user))
+      end
 
-  def check_if_done(preferences)
-    missings = %i[host country language currency].select { |info| preferences[info].blank? }
-    missings.any? ? :missing : :ok
+      def permitted_params
+        params.require(:hajimari_welcome)
+              .permit(
+                # Company
+                :siren_number,
+                # Preferences
+                :country,
+                :language,
+              )
+      end
   end
 end

@@ -18,6 +18,7 @@ first_run:
     - "hajimari/building_divisions#show"
     - "hajimari/storages#show"
     - "hajimari/file_imports#show"
+    - "hajimari/workers#show"
     - "hajimari/equipments#show"
     - "hajimari/validations#delete"
     - "hajimari/validations#running"

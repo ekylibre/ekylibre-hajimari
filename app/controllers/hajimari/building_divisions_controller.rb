@@ -16,133 +16,149 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::BuildingDivisionsController < Hajimari::StepController
-  helper_method :buildings_steps
+module Hajimari
+  class BuildingDivisionsController < Hajimari::StepController
+    helper_method :buildings_steps
 
-  def show
-    redirect_to action: :edit
-  end
-
-  def edit
-    # current_building_name = params['current_building']
-    buildings_json = load_buildings
-    buildings = Hajimari::Building.from_geojson_collection buildings_json
-
-    if params['current_building']
-      current_building = buildings.find { |b| b.name == params['current_building'] }
-    else
-      current_building = buildings.first
+    def show
+      redirect_to action: :edit
     end
 
-    @buildings = {}
-    if current_building
-      @buildings[:current_building] = current_building.name
-      @buildings[:current_building_internal_id] = current_building.internal_id
-      @buildings_geojson = current_building.as_json
-      @firstrun_geojson = current_building.divisions
-    end
+    def edit
+      # current_building_name = params['current_building']
+      buildings_json = load_buildings
+      buildings = Hajimari::Building.from_geojson_collection buildings_json
 
-  end
-
-  def switch_building
-    redirect_to_building params[:building]
-  end
-
-  def update
-    redirect_to_next_step
-  end
-
-  def compute
-    file_saved = false
-
-    unless params[:shape].blank? || params[:attributes][:current_building].blank? || !buildings_steps.find_index(params[:attributes][:current_building]) || !::Charta::GeoJSON.valid?(params[:shape]) || params[:attributes][:current_building_internal_id].blank?
-
-      load_settings(params[:attributes][:current_building])
-
-      if @buildings_geojson['features'].present? && @buildings_geojson['features'].length == 1
-        import = find_import(:ekylibre_buildings_json)
-        json = JSON.parse(import.read)
-
-        json.fetch('features', {}).each do |k|
-          k['properties']['divisions'] = JSON.parse(params[:shape]) if k['properties']['internal_id'] == params[:attributes][:current_building_internal_id].to_i
-        end
-        import.data = json.to_json
-        file_saved = true
-      end
-    end
-
-    respond_to do |format|
-      if file_saved
-        format.json { render json: { status: 'OK' }, status: 201 }
+      if params['current_building']
+        current_building = buildings.find { |b| b.name == params['current_building'] }
       else
-        format.json { render json: { error: 'Failed to save' }, status: 500 }
-      end
-    end
-  end
-
-  protected
-
-  def buildings_steps
-    buildings_geojson = []
-    import = find_import(:ekylibre_buildings_json)
-    if import.exist?
-      buildings = import.read_geojson
-      if buildings
-        buildings_geojson = buildings.fetch('features', {}).collect { |k| k.fetch('properties', {}).fetch('name', {}) }
-      end
-    end
-    buildings_geojson
-  end
-
-  def redirect_to_building(building)
-    index = buildings_steps.find_index(building)
-    unless index.nil?
-      building = buildings_steps.at(index)
-      redirect_to action: :edit, current_building: building
-    end
-  end
-
-  def load_buildings
-    file = find_import(:ekylibre_buildings_json)
-    return {} unless file.exist? # Fail fast if file does not exist
-
-    file.read_geojson || GeoJSON.feat_collection
-  end
-
-  def load_settings(building = nil)
-    manifest = Hajimari.load_manifest
-    @buildings = manifest[:buildings] || {}
-    import = find_import(:ekylibre_buildings_json)
-    if import.exist?
-      buildings_geojson = import.read_geojson
-      building = buildings_steps[0] if building.nil?
-
-      if building && buildings_steps.find_index(building)
-        buildings_geojson['features'].select! { |k| k['properties']['name'] == building }
+        current_building = buildings.first
       end
 
-      @buildings_geojson = buildings_geojson
+      @buildings = {}
+      if current_building
+        @buildings[:current_building] = current_building.name
+        @buildings[:current_building_internal_id] = current_building.internal_id
+        @buildings_geojson = current_building.as_json
+        @firstrun_geojson = current_building.divisions
+      end
 
-      @buildings[:current_building] = building
-      @buildings[:current_building_internal_id] = @buildings_geojson.try(:[], 'features').collect { |k| k.try(:[], 'properties').try(:[], 'internal_id') }.first if @buildings_geojson.try(:[], 'features')
+    end
 
-      building_divisions = @buildings_geojson['features'].collect { |k| k.fetch('properties', {}).fetch('divisions', {}) } if @buildings_geojson.try(:[], 'features')
+    def switch_building
+      redirect_to_building params[:building]
+    end
 
-      unless building_divisions.nil?
-        if building_divisions.length.nonzero? && ::Charta::GeoJSON.valid?(building_divisions.first)
-          @firstrun_geojson = building_divisions.first
+    def update
+      redirect_to_next_step
+    end
+
+    def compute
+      file_saved = false
+
+      unless params[:shape].blank? ||
+             params[:attributes][:current_building].blank? ||
+             !buildings_steps.find_index(params[:attributes][:current_building]) ||
+             !::Charta::GeoJSON.valid?(params[:shape]) ||
+             params[:attributes][:current_building_internal_id].blank?
+
+        load_settings(params[:attributes][:current_building])
+
+        if @buildings_geojson['features'].present? && @buildings_geojson['features'].length == 1
+          import = find_import(:ekylibre_buildings_json)
+          json = JSON.parse(import.read)
+
+          json.fetch('features', {}).each do |k|
+            if k['properties']['uuid'] == params[:attributes][:current_building_internal_id]
+              k['properties']['divisions'] = JSON.parse(params[:shape])
+            end
+          end
+          import.data = json.to_json
+          file_saved = true
+        end
+      end
+
+      respond_to do |format|
+        if file_saved
+          format.json { render json: { status: 'OK' }, status: 201 }
         else
-          @firstrun_geojson = @buildings_geojson
+          format.json { render json: { error: 'Failed to save' }, status: 500 }
+        end
+      end
+    end
 
-          if @firstrun_geojson.try(:[], 'features')
-            @firstrun_geojson['features'].each_with_index do |k, v|
-              @firstrun_geojson['features'][v]['properties'] = k['properties'].except('internal_id', 'name').deep_stringify_keys.merge('name': I18n.t(:main_zone_of, zone: k['properties']['name'], scope: 'labels'))
+    protected
+
+      def buildings_steps
+        buildings_geojson = []
+        import = find_import(:ekylibre_buildings_json)
+        if import.exist?
+          buildings = import.read_geojson
+          if buildings
+            buildings_geojson = buildings.fetch('features', {}).collect { |k| k.fetch('properties', {}).fetch('name', {}) }
+          end
+        end
+        buildings_geojson
+      end
+
+      def redirect_to_building(building)
+        index = buildings_steps.find_index(building)
+        unless index.nil?
+          building = buildings_steps.at(index)
+          redirect_to action: :edit, current_building: building
+        end
+      end
+
+      def load_buildings
+        file = find_import(:ekylibre_buildings_json)
+        return {} unless file.exist? # Fail fast if file does not exist
+
+        file.read_geojson || GeoJSON.feat_collection
+      end
+
+      def load_settings(building = nil)
+        manifest = Hajimari.load_manifest
+        @buildings = manifest[:buildings] || {}
+        import = find_import(:ekylibre_buildings_json)
+        if import.exist?
+          buildings_geojson = import.read_geojson
+          building = buildings_steps[0] if building.nil?
+
+          if building && buildings_steps.find_index(building)
+            buildings_geojson['features'].select! { |k| k['properties']['name'] == building }
+          end
+
+          @buildings_geojson = buildings_geojson
+
+          @buildings[:current_building] = building
+          if @buildings_geojson.try(:[], 'features')
+            @buildings[:current_building_internal_id] = @buildings_geojson.try(:[], 'features').collect { |k|
+     k.try(:[], 'properties').try(:[], 'internal_id') }.first
+          end
+
+          if @buildings_geojson.try(:[], 'features')
+            building_divisions = @buildings_geojson['features'].collect { |k|
+     k.fetch('properties', {}).fetch('divisions', {}) }
+          end
+
+          unless building_divisions.nil?
+            if building_divisions.length.nonzero? && ::Charta::GeoJSON.valid?(building_divisions.first)
+              @firstrun_geojson = building_divisions.first
+            else
+              @firstrun_geojson = @buildings_geojson
+
+              if @firstrun_geojson.try(:[], 'features')
+                @firstrun_geojson['features'].each_with_index do |k, v|
+                  @firstrun_geojson['features'][v]['properties'] =
+    k['properties'].except('internal_id',
+                           'name').deep_stringify_keys.merge(name: I18n.t(:main_zone_of, zone: k['properties']['name'], scope: 'labels'))
+                end
+              end
             end
           end
         end
-      end
-    end
 
-    manifest
+        manifest
+      end
   end
 end

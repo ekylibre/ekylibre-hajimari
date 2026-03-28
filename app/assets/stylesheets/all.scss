@@ -1,0 +1,30 @@
+@import "mixins";
+@import "variables";
+@import "map-panel-editor";
+@import "wizard";
+@import "buttons";
+@import "map/ghost_icons";
+@import "map/layers";
+
+.hajimari {
+  @import "modal";
+
+  .measures {
+    width: 100%;
+    margin-top: 10px;
+    height: 40px;
+    background-color: #ededed;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    .value {
+      font-weight: bold;
+    }
+  }
+
+  //HACK: Hide olverlays in leaflet layers control
+  .leaflet-control-layers-separator,
+  .leaflet-control-layers-overlays {
+    display: none!important;
+  }
+}

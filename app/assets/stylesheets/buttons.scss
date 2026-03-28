@@ -1,0 +1,58 @@
+#plot-setup-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 85%;
+    margin: -20px auto 0px auto;
+
+    .plot-setup-option {
+      flex: 1 1 25%;
+      height: 125px;
+      text-align: center;
+      margin: 0 $default-gap;
+
+      &.active {
+        .plot-setup-option-logo {
+          border-width: 3px;
+          border-color: $neutral-color;
+          background: $active-radio-button-background;
+          &:hover {
+            opacity: 1;
+          }
+        }
+
+        .plot-setup-option-text {
+          font-weight: bold;
+        }
+      }
+
+      .plot-setup-option-logo {
+        border: 1px solid $neutral-color;
+        border-radius: 5px;
+        line-height: 80px;
+        cursor: pointer;
+        box-sizing: border-box;
+        color: $neutral-color;
+        height: 80px;
+
+        &:hover {
+          opacity: 0.8;
+        }
+
+        img {
+          width: 60px;
+        }
+      }
+
+      .plot-setup-option-title {
+        height: 45px;
+        display: flex;
+        align-items: center;
+        color: $neutral-color;
+
+        .plot-setup-option-text {
+          width: 100%;
+        }
+      }
+    }
+  }

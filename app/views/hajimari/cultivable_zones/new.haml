@@ -1,0 +1,74 @@
+.map-panel-editor{"data-js"=> "init-map-panel-editor"}
+  .map
+    :ruby
+      options = hajimari_map_options.merge(
+        {
+          type: 'SelectableRegisteredLayer',
+          registeredLayer:
+            {
+              zoomLevel: 16,
+              name: 'crop_zones',
+              label: 'RPG',
+              url: '/first-run/map/registered_graphic_parcels'
+            }
+        }
+      )
+      if @company_centroid.present?
+        options[:defaultCenter] =  @company_centroid
+        options[:map] = { zoom: 16 }
+      else
+        options[:map] = { zoom: 7 }
+      end
+    = cartography(map_config(options)) do |c|
+      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.simple :cultivable_zones, :main, index: true, style: { weight: 2, color: '#33A', fillOpacity: 0.7 }
+
+  .map-panel{data: { js: { init_map_panel: 'cultivable-zone'}}}
+    .panel-header
+      .title= :cultivable_zones.tl
+    .panel-body
+      .wizard-step
+        .wizard-step-header
+          .wizard-step-number 1
+          %h3.wizard-step-title= :select_tool_for.tl(resource: :cultivable_zones.tl.downcase )
+      #plot-setup-options
+        .plot-setup-option{ data: { js: { setup_mode: 'rpg' } } }
+          .plot-setup-option-logo= image_tag("rpg.svg")
+          .plot-setup-option-title
+            .plot-setup-option-text= :rpg.tl
+
+      - language = I18n.locale.to_s
+      %div{ style: "display:none", data: { mode: 'rpg' } } 
+        .wizard-step.no-margin
+          .wizard-step-header
+            .wizard-step-number 2
+            %h3.wizard-step-title= :add_parcels_from_rpg.tl
+          .wizard-step-body
+            .wizard-step
+              .wizard-step-header
+                .wizard-step-image-guide= image_tag("plots/#{language}/rpg-guide.svg")
+                .wizard-step-number A
+                %h4.wizard-step-title= :center_address.tl
+              .wizard-step-body
+                = hajimari_geocoding_input(country: @country)
+            .wizard-step
+              .wizard-step-header
+                .wizard-step-number B
+                %h4.wizard-step-title
+                  = :add.tl
+                  %i.icon.icon-plus-circle
+                  = "#{:or.tl.downcase} #{:remove.tl}"
+                  %i.icon.icon-minus-circle
+                  = :land_parcels.tl.downcase
+              .wizard-step-body
+                .zoom-notice{style: "display:none"}= :adjust_zoom_level.tl
+
+            = render 'new_cultivable_zones_form', mode: 'rpg'
+
+          .wizard-step-header.disabled
+            .wizard-step-number 3
+            %h3.wizard-step-title= :save_added_land_parcels.tl
+
+    .panel-footer
+      = link_to :cancel.tl, hajimari_cultivable_zones_path, class: "btn btn-primary"
+      = button_tag :add_cultivable_zones.tl, name: nil, form:"cultivable-zone-form-list",  type:'submit', class: "btn btn-primary", disabled: true

@@ -1,0 +1,12 @@
+$neutral-color: mix($black, $white, 45%);
+$default-gap: round($fs-normal * 0.55);
+$active-radio-button-background: #eee;
+
+$white: #ffffff !default;
+$black: #000000 !default;
+$map-panel-width: 30%;
+$topbar-height: 84px;
+$neutral-color: mix($black, $white, 45%);
+$base-color:          #1195F5;
+$dismiss-cross-color: $base-color;
+$polygon-slice-collection: (#FFDA6A, #1195F5, #E6007E, #EB5D0B, #009BA4, #B14191, #8CC63F, #0071BC, #FF7BAC, #F7931E, #3F51B5, #ED1C24);

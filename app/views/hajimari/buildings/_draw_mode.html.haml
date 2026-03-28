@@ -1,0 +1,23 @@
+- language = I18n.locale.to_s
+%div{ style: "display:none", data: { mode: 'draw' } } 
+  .wizard-step.no-margin
+    .wizard-step-header
+      .wizard-step-number 2
+      %h3.wizard-step-title= :center_address.tl
+    .wizard-step-body
+      = hajimari_geocoding_input(country: @country)
+
+  .wizard-step.no-margin
+    .wizard-step-header
+      .wizard-step-number 3
+      %h3.wizard-step-title= :draw_buildings.tl
+    .wizard-step-body
+      .wizard-step
+        .wizard-step-header
+          .wizard-step-number A
+          %h4.wizard-step-title= :click_on_the_map_to_start_drawing.tl
+      = render 'new_buildings_form', mode: 'draw'
+
+    .wizard-step-header
+      .wizard-step-number 3
+      %h3.wizard-step-title= :save_added_buildings.tl

@@ -26,7 +26,6 @@ module Hajimari
       path = Ekylibre::Tenant.private_directory.join('tmp', 'imports', 'first_run.errors')
       if File.exist?(path)
         render partial: 'import_errors'
-        FileUtils.rm_rf path
       else
         value = fetch_progress_value
         render partial: 'progress', locals: { value: value.round }
@@ -35,15 +34,15 @@ module Hajimari
 
     protected
 
-    def fetch_progress_value
-      @progress = Progress.fetch('first_run')
-      if @progress
-        @progress.value
-      elsif Preference.get('first_run.executed').value || false
-        100
-      else
-        0
+      def fetch_progress_value
+        @progress = Progress.fetch('first_run')
+        if @progress
+          @progress.value
+        elsif Preference.get('first_run.executed').value
+          100
+        else
+          0
+        end
       end
-    end
   end
 end

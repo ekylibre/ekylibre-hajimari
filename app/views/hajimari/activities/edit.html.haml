@@ -3,15 +3,39 @@
   .form-fields.form__fields--first-run
     .fieldset.form__inputs--first-run
       .fieldset-legend= :new_activity.tl
-      = field :activity_family.tl, {datatype: :choice, choices: @families, name: 'activity[family]'}
-      .control-group
+
+      %div.activity-cards--first-run
+        - @families.each_with_index do |family, index|
+          %a.hajimari.activity-collapse{"data-toggle" => "#{family.last}", :href => "#", :role => "button"}
+            = image_tag "activity_families/#{family.last}.jpg", height: '130', width: '130'
+            %span
+              = family.first
+          - if [2, 5].include?(index)
+            %div.separated-line
+
+      %div.production-cards--first-run
+        - @families.reject { |k| %i[plant_farming vine_farming].include? k.last.to_sym }.each do |family|
+          .hide{:id => "#{family.last}"}
+            - MasterProduction.where(activity_family: family.last).each do |production|
+              - image_path = production.activity_family == 'animal_farming' ? 'varieties' : 'productions'
+              %a{ class: "#{family.last}", id: production.reference_name, "data-translation-name" => "#{production.translation.fra if production.translation.present?}"}
+                = image_tag "#{image_path}/#{production.reference_name}.jpg", height: '100', width: '100'
+                %span
+                  = production.translation.fra if production.translation.present?
+
+      .control-group.hide
+        = field :activity_family.tl, {datatype: :choice, choices: @families, name: 'activity[family]'}, class: 'hide'
+      .control-group.hide
         = label_tag :activity_variety, :variety.tl, class:'control-label'
         .controls
           = text_field_tag(:activity_variety, nil, name: 'activity[variety]', data: { selector: varieties_hajimari_activities_path, with: '#activity_family' })
 
-      = field :activity_name.tl, {datatype: :string, name: 'activity[name]'}
+      .display-input.hide
+        = field :activity_name.tl, {datatype: :string, name: 'activity[name]'}
+        = text_field_tag(:production_reference_name, nil, name: 'activity[production_reference_name]', class: 'hide')
+
       = form_actions do
-        = submit_tag :add.tl, class: 'btn btn-primary'
+        = submit_tag :add.tl, class: 'btn btn-primary', id: 'submit-other-activities'
 
     .fieldset.form__list-container--first-run
       %table#activities_table= render 'list'

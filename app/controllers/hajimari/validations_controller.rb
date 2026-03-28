@@ -16,16 +16,26 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-class Hajimari::ValidationsController < Hajimari::StepController
-  def show; end
+module Hajimari
+  class ValidationsController < Hajimari::StepController
+    def show
+      @manifest = Hajimari::Manifest.load
+    end
 
-  def run
-    Hajimari::FirstRunJob.perform_later(Hajimari.root.to_s)
-    redirect_to controller: 'configurations', action: :show
-  end
+    def run
+      if Hajimari::Saassy.ekyviti?
+        Hajimari::Ekyviti.override_manifest
+      else
+        Hajimari::Ekyagri.override_manifest
+      end
 
-  def destroy
-    Hajimari.reset
-    redirect_to controller: '/hajimari', action: :show
+      Hajimari::FirstRunJob.perform_later(Hajimari.root.to_s)
+      redirect_to controller: 'configurations', action: :show
+    end
+
+    def destroy
+      Hajimari.reset
+      redirect_to controller: '/hajimari', action: :show
+    end
   end
 end

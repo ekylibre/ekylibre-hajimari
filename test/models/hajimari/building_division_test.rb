@@ -4,7 +4,7 @@ module Hajimari
   class BuildingDivisionTest < ActionController::TestCase
 
     test 'from_geojson' do
-      json = GeoJSON.feat({'name' => 'name', 'internal_id' => 42, 'level' => 13, 'removable' => false}, GeoJSON.poly([[[42, 0]]]))
+      json = GeoJSON.feat({ 'name' => 'name', 'internal_id' => 42, 'level' => 13, 'removable' => false }, GeoJSON.poly([[[42, 0]]]))
       assert ::Charta::GeoJSON.valid?(json)
       division = BuildingDivision.from_geojson json
 
@@ -17,8 +17,8 @@ module Hajimari
 
     test 'as_json' do
       division = BuildingDivision.new(
-          name: 'name',
-          geometry: [[[42, 13]]]
+        name: 'name',
+        geometry: [[[42, 13]]]
       )
 
       jstr = division.to_json

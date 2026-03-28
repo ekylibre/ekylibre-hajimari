@@ -3,7 +3,6 @@ module Hajimari
     include ActiveModel::Validations
 
     attr_accessor :name
-    attr_reader :type_human_name
     attr_accessor :type
     attr_accessor :zone
     attr_accessor :id
@@ -24,7 +23,7 @@ module Hajimari
     end
 
     def type_human_name
-      @type_human_name = Nomen::ProductNatureVariant.find(@type).human_name if @name.present?
+      @type_human_name = MasterVariant.of_families(:equipment).find(@type).translation.send(I18n.locale) if @type.present?
     end
 
     def as_json(*_args)

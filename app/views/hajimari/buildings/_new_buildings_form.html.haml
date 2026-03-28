@@ -1,0 +1,18 @@
+.wizard-step.no-margin
+  .wizard-step-header
+    .wizard-step-number= 'B'
+    %h4.wizard-step-title= :adjust_recently_added_buildings.tl
+  .wizard-step-body
+    %ul.zones-list{ data: { js: { init_form_list: 'building', mode: mode, resources_count: @firstrun_geojson&.[]('features')&.length || 0, reference_prop: mode == 'rpg' ? 'referenceId' : 'uuid' } } }
+      %li.header
+        .target
+        .name= :building.tl
+        .edit
+        .delete
+      .placeholder{style: "display:block;"}= :no_building.tl
+      %ul.errors
+      %li.footer
+        .action.delete-all
+          = :remove_all.tl
+          %i.picto{class: "picto-remove"}
+
