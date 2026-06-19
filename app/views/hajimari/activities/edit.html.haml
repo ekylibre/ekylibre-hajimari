@@ -7,7 +7,7 @@
       %div.activity-cards--first-run
         - @families.each_with_index do |family, index|
           %a.hajimari.activity-collapse{"data-toggle" => "#{family.last}", :href => "#", :role => "button"}
-            = image_tag "activity_families/#{family.last}.jpg", height: '130', width: '130'
+            = lexicon_image_tag('activity_families', family.last, fallback: "activity_families/#{family.last}.jpg", height: '130', width: '130')
             %span
               = family.first
           - if [2, 5].include?(index)
@@ -19,7 +19,7 @@
             - MasterProduction.where(activity_family: family.last).each do |production|
               - image_path = production.activity_family == 'animal_farming' ? 'varieties' : 'productions'
               %a{ class: "#{family.last}", id: production.reference_name, "data-translation-name" => "#{production.translation.fra if production.translation.present?}"}
-                = image_tag "#{image_path}/#{production.reference_name}.jpg", height: '100', width: '100'
+                = lexicon_image_tag(image_path, production.reference_name, fallback: "#{image_path}/#{production.reference_name}.jpg", height: '100', width: '100')
                 %span
                   = production.translation.fra if production.translation.present?
 
