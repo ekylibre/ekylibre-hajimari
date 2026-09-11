@@ -20,6 +20,12 @@ module Hajimari
           redirect_to hajimari_path
         end
       end
+      # `define_method` pose une méthode *publique* sur `Backend::BaseController`,
+      # donc une action héritée par les quelque deux cents contrôleurs du
+      # backend : `action_methods` la renvoie partout, la génération des droits
+      # et des tests RESTful l'y voit, et aucune route ne lui correspond.
+      # Un filtre n'a pas besoin d'être public.
+      Backend::BaseController.send(:private, :first_run_or_backend)
     end
 
     initializer 'ekylibre_ekyviti.assets' do |_app|
