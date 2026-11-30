@@ -36,11 +36,11 @@ class VegetalActivitiesMapPanel {
     }
 
     enableLayerSelection() {
-        if (state.map) state.map.landParcelsFeatureGroup.addTo(state.map.getMap());
+        if (state.map) state.map.showLandParcels(true);
     }
 
     disableLayerSelection() {
-        if (state.map) state.map.landParcelsFeatureGroup.remove();
+        if (state.map) state.map.showLandParcels(false);
     }
 
     get isFormFilled() {

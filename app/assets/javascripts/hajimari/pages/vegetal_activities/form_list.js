@@ -8,12 +8,12 @@ import { landParcelInput } from 'hajimari/templates';
 class VegetalActivityFormList extends FormList {
     init() {
         listen(MapEvents.select.select, (selected) => {
-            const { feature } = state.map.select(selected.uuid, false, 'land_parcels', false);
+            const { feature } = state.map.findLayer(selected.uuid, 'land_parcels');
             this.addToForm(this.resourceModel.fromGeojson(feature));
         });
 
         listen(MapEvents.select.unselect, (unselected) => {
-            const { feature } = state.map.select(unselected.uuid, false, 'land_parcels', false);
+            const { feature } = state.map.findLayer(unselected.uuid, 'land_parcels');
             this.removeFromForm(this.resourceModel.fromGeojson(feature));
         });
     }
@@ -25,7 +25,7 @@ class VegetalActivityFormList extends FormList {
         });
 
         itemElement.querySelector('.delete').addEventListener('click', () => {
-            state.map.unselect(resource.uuid, 'cultivable_zones');
+            state.map.unselect(resource.uuid);
         });
     }
 

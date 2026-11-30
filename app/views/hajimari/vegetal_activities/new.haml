@@ -19,7 +19,7 @@
       else
         options[:map] = { zoom: 7 }
       end
-    = cartography(map_config(options)) do |c|
+    = hajimari_map(map_config(options)) do |c|
       - c.serie :cultivable_zones, @firstrun_geojson.any? ? @firstrun_geojson : GeoJSON.feat_collection
       - c.simple :cultivable_zones, :cultivable_zones, index: true, style: { weight: 2, color: 'white', fillOpacity: 0 }
       - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : GeoJSON.feat_collection

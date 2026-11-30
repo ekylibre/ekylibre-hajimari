@@ -14,7 +14,7 @@
       else
         options[:map] = { zoom: 7 }
       end
-    = cartography(map_config(options)) do |c|
+    = hajimari_map(map_config(options)) do |c|
       - c.serie :main, land_parcels.any? ? GeoJSON.feat_collection(land_parcels) : GeoJSON.feat_collection
       - c.simple :edition, :main, index: true
 

@@ -35,10 +35,6 @@ export class RpgMode {
     }
 
     disable() {
-        if (state.map._cropZonesLoading) {
-            setTimeout(() => this.disable(), 100);
-            return;
-        }
         state.map.hideRegisteredResources();
         (this.stopListening || []).forEach((stop) => stop());
         this.stopListening = [];

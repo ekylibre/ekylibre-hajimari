@@ -4,8 +4,7 @@ import { state } from 'hajimari/state';
 
 export class DrawMode {
     enable() {
-        state.map.addControl('shape_draw');
-        state.map._cartography.controls.get('shape_draw').getControl().enable();
+        state.map.startDrawing();
 
         this.stopListening = listen(MapEvents.new.complete, (resource) => {
             state.map.edit(resource.uuid, 'edition');
@@ -15,10 +14,7 @@ export class DrawMode {
     }
 
     disable() {
-        if (state.map._cartography.controls.get('shape_draw')) {
-            state.map._cartography.controls.get('shape_draw').getControl().disable();
-            state.map.removeControl('shape_draw');
-        }
+        state.map.stopDrawing();
         if (this.stopListening) this.stopListening();
     }
 }

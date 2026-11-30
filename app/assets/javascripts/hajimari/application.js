@@ -3,7 +3,7 @@
 // before the panels and forms using them on each page load.
 import 'hajimari/events';
 import 'hajimari/state';
-import 'hajimari/cartography_map';
+import 'hajimari/map';
 import 'hajimari/map/selectable_registered_layer_map';
 import 'hajimari/map/vegetal_activities_map';
 import 'hajimari/wizard';

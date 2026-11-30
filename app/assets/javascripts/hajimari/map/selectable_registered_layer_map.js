@@ -1,7 +1,13 @@
 // Map showing the registered shapes (RPG parcels, cadastral buildings) of
-// the bounding box above a zoom level, selectable to add them to the wizard
-import { Map, registerMapType } from 'hajimari/cartography_map';
-import { selectableRegisteredFeature } from 'hajimari/map/on_each_features/selectable_registered_feature';
+// the bounding box above a zoom level (like the cadastral overlay of the
+// cvi-map controller of ekylibre-viti), selectable to add them to the
+// edition layer of the wizard: a "+" ghost marker adds a registered shape
+// (new:complete), the "-" ghost marker of an added shape removes it
+// (new:cancel). The shapes already added are not sent back by the server
+// (selected_ids parameter).
+import L from 'leaflet';
+import http from 'lib/http';
+import { WizardMap, registerMapType } from 'hajimari/map';
 
 // Ids of the registered shapes added by the user (former $('.map').data('selected-ids'))
 export function selectedIds() {
@@ -14,80 +20,103 @@ export function setSelectedIds(ids) {
     if (element) element.hajimariSelectedIds = ids;
 }
 
-export class SelectableRegisteredLayerMap extends Map {
-    constructor(el, options) {
-        super(el, options);
+export function ghostIcon(className) {
+    return L.divIcon({ className: `ghost-icon ${className}`, iconSize: [40, 40] });
+}
+
+export class SelectableRegisteredLayerMap extends WizardMap {
+    constructor(element, options) {
+        super(element, options);
         this.registeredLayer = { ...options.registeredLayer };
-        this.backupSelectedIds = [];
+        this.registeredGroup = L.geoJSON(null, {
+            style: (feature) => this.registeredStyle(feature),
+            onEachFeature: (feature, layer) => this.addInsertionMarker(feature, layer),
+        });
+        this.registeredMarkers = L.layerGroup();
+        this.onMoveEnd = () => this.displayRegisteredResources();
     }
 
+    registeredStyle(feature) {
+        const color = feature.properties && feature.properties.intersected ? '#FF9D00' : '#1195F5';
+        return { color, fillOpacity: 0, opacity: 1, dashArray: '6, 6', fill: true, weight: 2 };
+    }
+
+    // Loads the registered shapes of the bounding box (zoom level reached)
     displayRegisteredResources() {
-        let url;
-        this.backupSelectedIds = selectedIds();
-        if (this._cropZonesLoading) return false;
-
-        this._cartography.map.on('moveend', this.displayRegisteredResources, this);
-
-        if (this.getZoom() < this.registeredLayer.zoomLevel && this._cartography.getOverlay(this.registeredLayer.name)) {
-            const cropZonesLayer = this._cartography.getFeatureGroup({ name: this.registeredLayer.name });
-            cropZonesLayer.getLayers().forEach((layer) => {
-                layer.selected = false;
-            });
-            this._cartography.removeOverlay(this.registeredLayer.name);
+        if (!this.registeredVisible) {
+            this.registeredVisible = true;
+            this.map.on('moveend', this.onMoveEnd);
         }
-
-        if (this.getZoom() >= this.registeredLayer.zoomLevel) {
-            const ids = selectedIds();
-            const selectedIdsParams = ids.length > 0 ? `&selected_ids=${encodeURIComponent(ids.join(','))}` : '';
-            url = `${this.registeredLayer.url}?bounding_box=${encodeURIComponent(this.boundingBox())}${selectedIdsParams}`;
+        if (this.getZoom() < this.registeredLayer.zoomLevel) {
+            this.clearRegistered();
+            return;
         }
-
-        return this.asyncLoading(url, this._onAsyncLoadingSuccess, 'cropZones');
+        const request = (this.registeredRequest || 0) + 1;
+        this.registeredRequest = request;
+        const params = { bounding_box: this.boundingBox() };
+        const ids = selectedIds();
+        if (ids.length > 0) params.selected_ids = ids.join(',');
+        http.get(this.registeredLayer.url, { params }).then(({ data }) => {
+            if (request !== this.registeredRequest || !this.registeredVisible || this.getZoom() < this.registeredLayer.zoomLevel) return;
+            this.clearRegistered();
+            this.registeredGroup.addData(data || { type: 'FeatureCollection', features: [] });
+            if (!this.map.hasLayer(this.registeredGroup)) {
+                this.registeredGroup.addTo(this.map);
+                this.registeredGroup.bringToBack();
+                this.registeredMarkers.addTo(this.map);
+                this.layersControl.addOverlay(this.registeredGroup, this.registeredLayer.label || this.registeredLayer.name);
+            }
+        }).catch((error) => console.error('Hajimari registered shapes', error));
     }
 
     hideRegisteredResources() {
-        this._cartography.map.off('moveend', this.displayRegisteredResources, this);
-
-        if (this._cartography.getOverlay(this.registeredLayer.name)) {
-            const cropZonesLayer = this._cartography.getFeatureGroup({ name: this.registeredLayer.name });
-            cropZonesLayer.getLayers().forEach((layer) => {
-                layer.selected = false;
-            });
-            this._cartography.removeOverlay(this.registeredLayer.name);
+        this.registeredVisible = false;
+        this.registeredRequest = (this.registeredRequest || 0) + 1;
+        this.map.off('moveend', this.onMoveEnd);
+        this.clearRegistered();
+        if (this.map.hasLayer(this.registeredGroup)) {
+            this.map.removeLayer(this.registeredGroup);
+            this.map.removeLayer(this.registeredMarkers);
+            this.layersControl.removeLayer(this.registeredGroup);
         }
     }
 
-    _registeredSerie(data) {
-        const serie = { [this.registeredLayer.name]: data };
-        return [
-            serie,
-            [
-                {
-                    name: this.registeredLayer.name,
-                    label: this.registeredLayer.label,
-                    type: 'simple',
-                    index: true,
-                    serie: this.registeredLayer.name,
-                    onEachFeature: selectableRegisteredFeature,
-                    style: this._registeredStyle,
-                },
-            ],
-        ];
+    clearRegistered() {
+        this.registeredGroup.clearLayers();
+        this.registeredMarkers.clearLayers();
     }
 
-    _onAsyncLoadingSuccess(data) {
-        this._cartography.addOverlay(this._registeredSerie(data));
+    // "+" marker adding the registered shape to the edition layer
+    addInsertionMarker(feature, layer) {
+        const warning = feature.properties && feature.properties.intersected ? ' warning' : '';
+        const marker = L.marker(layer.getCenter(), { icon: ghostIcon(`insertion-ghost-icon${warning}`) });
+        marker.on('click', () => {
+            const properties = { ...feature.properties, referenceId: feature.properties.id, style: { color: '#44B51B', opacity: 0.35 } };
+            delete properties.id;
+            delete properties.uuid;
+            delete properties.intersected;
+            this.registeredMarkers.removeLayer(marker);
+            this.registeredGroup.removeLayer(layer);
+            this.addShape({ type: 'Feature', geometry: feature.geometry, properties });
+        });
+        marker.addTo(this.registeredMarkers);
     }
 
-    _registeredStyle(feature) {
-        const color = feature.properties.intersected ? '#FF9D00' : '#1195F5';
-        return {
-            color,
-            fillOpacity: 0,
-            opacity: 1,
-            dashArray: '6, 6',
-            fill: false,
-        };
+    // "-" marker removing a registered shape from the edition layer
+    onEditionLayerAdd(layer) {
+        const properties = (layer.feature && layer.feature.properties) || {};
+        if (properties.referenceId == null || !layer.getCenter) return;
+        if (!this.editionMarkers) this.editionMarkers = L.layerGroup().addTo(this.map);
+        const marker = L.marker(layer.getCenter(), { icon: ghostIcon('deletion-ghost-icon') });
+        marker.on('click', () => this.destroy(properties.uuid, 'edition'));
+        layer.hajimariMarker = marker;
+        marker.addTo(this.editionMarkers);
+    }
+
+    onEditionLayerRemove(layer) {
+        if (!layer.hajimariMarker) return;
+        if (this.editionMarkers) this.editionMarkers.removeLayer(layer.hajimariMarker);
+        delete layer.hajimariMarker;
     }
 }
 

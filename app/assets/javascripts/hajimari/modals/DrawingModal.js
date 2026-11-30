@@ -9,9 +9,7 @@ onPage(() => {
 
     element.querySelectorAll("[data-bs-dismiss='modal']").forEach((button) => button.addEventListener('click', () => {
         hideModal(element);
-        const control = state.map._cartography.controls.get('shape_draw').getControl();
-        control.disable();
-        control.enable();
+        state.map.restartDrawing();
     }));
 
     listen(MapEvents.shapeDraw.start, () => showModal(element));

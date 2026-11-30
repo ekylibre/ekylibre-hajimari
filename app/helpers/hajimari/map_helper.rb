@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 module Hajimari
-  # Markup of the Cartography maps of the wizard (former CartographyHelper of
-  # the cartography gem, removed from the core): a div whose
-  # data-cartography attribute holds the map configuration, layers and
-  # series, read by hajimari/cartography_map.
-  module CartographyHelper
+  # Markup of the maps of the wizard (former CartographyHelper of the
+  # cartography gem, removed from the core): a div whose data-hajimari-map
+  # attribute holds the map configuration, layers and series, read by the
+  # WizardMap of hajimari/map.
+  module MapHelper
     class Configuration
       def initialize(config = {})
         @config = config
@@ -34,10 +34,10 @@ module Hajimari
       end
     end
 
-    def cartography(options = {}, html_options = {})
+    def hajimari_map(options = {}, html_options = {})
       config = Configuration.new(options)
       yield config if block_given?
-      content_tag(:div, nil, html_options.deep_merge(data: { cartography: config.to_json }))
+      content_tag(:div, nil, html_options.deep_merge(data: { hajimari_map: config.to_json }))
     end
   end
 end

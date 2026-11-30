@@ -8,7 +8,7 @@ onPage(() => {
     if (!element) return;
 
     element.querySelectorAll("[data-bs-dismiss='modal']").forEach((button) => button.addEventListener('click', () => {
-        state.map.removeControl('shape_cut');
+        state.map.stopSplit();
         hideModal(element);
         element.querySelectorAll('form').forEach((form) => form.remove());
     }));
