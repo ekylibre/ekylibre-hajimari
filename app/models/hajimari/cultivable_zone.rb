@@ -1,5 +1,5 @@
 module Hajimari
-  class CultivableZone < GeoJSONModel
+  class CultivableZone < GeoJsonModel
 
     attr_accessor :internal_id, :nature, :removable, :name, :shape, :registered_crop_zone_id
     attr_writer :area
@@ -30,7 +30,7 @@ module Hajimari
       @removable = removable
       @nature = nature
       @name = name
-      @shape = Charta.from_geojson(geojson_shape)
+      @shape = Geo.from_geojson(geojson_shape)
       @area = area
       @registered_crop_zone_id = registered_crop_zone_id
     end

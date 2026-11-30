@@ -124,7 +124,7 @@ module Hajimari
 
       # @deprecated
       def load_manifest
-        ActiveSupport::Deprecation.warn('Use Manifest.load')
+        Ekylibre.deprecator.warn('Use Manifest.load')
         Hajimari.load_manifest
       end
 
@@ -135,7 +135,7 @@ module Hajimari
 
       # @deprecated
       def write_manifest(hash = {})
-        ActiveSupport::Deprecation.warn('Use Manifest::write')
+        Ekylibre.deprecator.warn('Use Manifest::write')
         Hajimari.write_manifest(hash)
       end
   end

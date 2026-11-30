@@ -1,5 +1,5 @@
 module Hajimari
-  class LandParcel < GeoJSONModel
+  class LandParcel < GeoJsonModel
     attr_accessor :internal_id, :name, :nature, :shape, :cultivable_zone_id, :activity_id
     attr_writer :area
 
@@ -26,7 +26,7 @@ module Hajimari
       @internal_id = internal_id
       @name = name
       @nature = nature
-      @shape = Charta.from_geojson(geojson_shape)
+      @shape = Geo.from_geojson(geojson_shape)
       @area = area
       @activity_id = activity_id
       @cultivable_zone_id = cultivable_zone_id

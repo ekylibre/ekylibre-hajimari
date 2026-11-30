@@ -3,7 +3,7 @@ module Hajimari
     include ActiveModel::Model
     include ActiveSupport::Callbacks
     include ActiveModel::Validations::Callbacks
-    extend Enumerize
+    include Hajimari::EnumeratedAttributes
 
     class << self
       # @return [Hajimari::Welcome]
@@ -16,17 +16,17 @@ module Hajimari
       end
     end
 
-    enumerize :country, in: Onoma::Country, i18n_scope: ['nomenclatures.countries.items']
-    enumerize :language, in: %i[eng fra], default: :fra
+    enumerated_attribute :country, in: Onoma::Country.all, i18n_scope: ['nomenclatures.countries.items']
+    enumerated_attribute :language, in: %i[eng fra], default: :fra
 
-    attr_accessor :user, :siren_number, :country, :language
+    attr_accessor :user, :siren_number
 
     validates :country, :language, presence: true
     validates :siren_number, length: { allow_nil: true, maximum: 9 }
     validates :siren_number, presence: { if: :in_france? }
 
     def in_france?
-      Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
+      country.present? && Hajimari::StepController::FRANCE_WITH_DOM.include?(country.to_sym)
     end
 
     def save

@@ -78,7 +78,7 @@ module Hajimari
             counters[islet[:commune]] ||= 0
             counters[islet[:commune]] += 1
             islet[:name] = "#{islet[:city_name]} ##{counters[islet[:commune]]}" # || islet[:numero]
-            islet[:geometrie] = Charta.from_gml(islet_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
+            islet[:geometrie] = Geo.from_gml(islet_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
             islet_tag.xpath('xmlns:parcelles/xmlns:parcelle').each do |plot_tag|
               plot = {}
               desc = plot_tag.xpath('xmlns:descriptif-parcelle')
@@ -90,7 +90,7 @@ module Hajimari
               if desc.xpath('xmlns:culture-principale/xmlns:precision').any?
                 plot[:precision] = desc.xpath('xmlns:culture-principale/xmlns:precision/text()').text
               end
-              plot[:geometrie] = Charta.from_gml(plot_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
+              plot[:geometrie] = Geo.from_gml(plot_tag.xpath('xmlns:geometrie').children.to_xml.squish, srid)
               islet[:land_parcels] << plot.to_struct
             end
             islets << islet.to_struct

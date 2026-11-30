@@ -1,14 +1,11 @@
 module Hajimari
-  class FirstRunJob < ActiveJob::Base
+  class FirstRunJob < ApplicationJob
     queue_as :critical
 
     def perform(path)
+      # ApplicationJob switches to the tenant of the enqueuing request
       generate_imports_folder
-      tenant = Ekylibre::Tenant.current
-
-      Ekylibre::Tenant.switch(tenant) do
-        import(path)
-      end
+      import(path)
     end
 
     private
@@ -22,8 +19,9 @@ module Hajimari
         rescue StandardError => e
           Rails.logger.error e
           Rails.logger.error e.backtrace.join("\n")
-          ExceptionNotifier.notify_exception(e, { data: { message: e }, email_prefix: "[First-Run Error] #{Ekylibre::Tenant.current} " })
-          ElasticAPM.report(e)
+          if defined?(ExceptionNotifier)
+            ExceptionNotifier.notify_exception(e, data: { message: e }, email_prefix: "[First-Run Error] #{Ekylibre::Tenant.current} ")
+          end
           write_error_file(e)
 
           raise e

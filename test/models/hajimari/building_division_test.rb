@@ -5,7 +5,7 @@ module Hajimari
 
     test 'from_geojson' do
       json = GeoJSON.feat({ 'name' => 'name', 'internal_id' => 42, 'level' => 13, 'removable' => false }, GeoJSON.poly([[[42, 0]]]))
-      assert ::Charta::GeoJSON.valid?(json)
+      assert ::Geo::GeoJSON.valid?(json)
       division = BuildingDivision.from_geojson json
 
       assert_equal 'name', division.name
@@ -22,7 +22,7 @@ module Hajimari
       )
 
       jstr = division.to_json
-      assert ::Charta::GeoJSON.valid?(jstr)
+      assert ::Geo::GeoJSON.valid?(jstr)
       json = JSON.parse jstr
       assert_equal 'name', json['properties']['name']
       assert_equal [[[42, 13]]], json['geometry']['coordinates']

@@ -1,5 +1,5 @@
 module Hajimari
-  class BuildingDivision < GeoJSONModel
+  class BuildingDivision < GeoJsonModel
     include ActiveModel::Validations
 
     attr_accessor :internal_id, :name, :level, :removable, :shape
@@ -29,7 +29,7 @@ module Hajimari
       @internal_id = id
       @name = name
       @level = level
-      @shape = Charta.from_geojson(geojson_shape)
+      @shape = Geo.from_geojson(geojson_shape)
       @removable = removable
     end
 

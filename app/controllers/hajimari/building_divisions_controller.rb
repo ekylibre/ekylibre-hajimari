@@ -59,7 +59,7 @@ module Hajimari
       unless params[:shape].blank? ||
              params[:attributes][:current_building].blank? ||
              !buildings_steps.find_index(params[:attributes][:current_building]) ||
-             !::Charta::GeoJSON.valid?(params[:shape]) ||
+             !::Geo::GeoJSON.valid?(params[:shape]) ||
              params[:attributes][:current_building_internal_id].blank?
 
         load_settings(params[:attributes][:current_building])
@@ -142,7 +142,7 @@ module Hajimari
           end
 
           unless building_divisions.nil?
-            if building_divisions.length.nonzero? && ::Charta::GeoJSON.valid?(building_divisions.first)
+            if building_divisions.length.nonzero? && ::Geo::GeoJSON.valid?(building_divisions.first)
               @firstrun_geojson = building_divisions.first
             else
               @firstrun_geojson = @buildings_geojson

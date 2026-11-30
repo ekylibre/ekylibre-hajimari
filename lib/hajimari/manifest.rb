@@ -1,11 +1,16 @@
 module Hajimari
   class Manifest
+    # Classes found in the manifests written by the wizard (dates of the
+    # activities periods, symbols of the activity families, parameters hashes
+    # written by former versions...)
+    PERMITTED_CLASSES = [Date, Time, Symbol, BigDecimal, ActiveSupport::HashWithIndifferentAccess].freeze
+
     class << self
       # @return [Manifest]
       def load
         manifest = {}
         if manifest_file.exist?
-          manifest = YAML.load_file(manifest_file).deep_symbolize_keys
+          manifest = (YAML.safe_load_file(manifest_file, permitted_classes: PERMITTED_CLASSES, aliases: true) || {}).deep_symbolize_keys
         else
           FileUtils.mkdir_p manifest_file.dirname
         end
@@ -88,14 +93,14 @@ module Hajimari
       @data.respond_to?(name, include_private) || super
     end
 
-    def method_missing(method, *args, &block)
-      return @data.public_send(method, *args, &block) if @data.respond_to?(method, false)
+    def method_missing(method, *args, **options, &block)
+      return @data.public_send(method, *args, **options, &block) if @data.respond_to?(method, false)
 
       super
     end
 
-    def deep_merge(**hash)
-      @data = @data.deep_merge hash
+    def deep_merge(hash = {}, **options)
+      @data = @data.deep_merge(hash.merge(options))
     end
 
     private

@@ -3,7 +3,7 @@ module Hajimari
     include ActiveModel::Model
     include ActiveSupport::Callbacks
     include ActiveModel::Validations::Callbacks
-    extend Enumerize
+    include Hajimari::EnumeratedAttributes
 
     class << self
       # @return [Hajimari::Welcome]
@@ -30,18 +30,17 @@ module Hajimari
       end
     end
 
-    enumerize :accounting_system, in: Onoma::AccountingSystem.with_fiscal_position.map { |i|
- i.name.to_s }, i18n_scope: ['nomenclatures.accounting_systems.items']
-    enumerize :fiscal_position, in: Onoma::FiscalPosition, i18n_scope: ['nomenclatures.fiscal_positions.items']
-    enumerize :country, in: Onoma::Country, i18n_scope: ['nomenclatures.countries.items']
-    enumerize :currency, in: Onoma::Currency, i18n_scope: ['nomenclatures.currencies.items']
-    enumerize :account_number_digits, in: (8..14)
-    enumerize :language, in: %i[eng fra], default: :fra
+    enumerated_attribute :accounting_system, in: Onoma::AccountingSystem.with_fiscal_position.map { |i| i.name.to_s },
+                                             i18n_scope: ['nomenclatures.accounting_systems.items']
+    enumerated_attribute :fiscal_position, in: Onoma::FiscalPosition.all, i18n_scope: ['nomenclatures.fiscal_positions.items']
+    enumerated_attribute :country, in: Onoma::Country.all, i18n_scope: ['nomenclatures.countries.items']
+    enumerated_attribute :currency, in: Onoma::Currency.all, i18n_scope: ['nomenclatures.currencies.items']
+    enumerated_attribute :account_number_digits, in: (8..14).to_a
+    enumerated_attribute :language, in: %i[eng fra], default: :fra
 
     attr_accessor :user, :company_name, :company_creation_date, :siret_number, :siren_number,
-                  :address, :city, :phone_number, :country, :language,
-                  :currency, :company_first_financial_year_ends_on,
-                  :accounting_system, :fiscal_position, :account_number_digits,
+                  :address, :city, :phone_number,
+                  :company_first_financial_year_ends_on,
                   :vat_number, :activity_code
 
     attr_writer :centroid
@@ -64,7 +63,7 @@ module Hajimari
     end
 
     def in_france?
-      Hajimari::StepController::FRANCE_WITH_DOM.include? country.to_sym
+      country.present? && Hajimari::StepController::FRANCE_WITH_DOM.include?(country.to_sym)
     end
 
     def save(validate: true)

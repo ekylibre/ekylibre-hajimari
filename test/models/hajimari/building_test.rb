@@ -10,14 +10,14 @@ module Hajimari
     end
 
     test 'from_json should initialize tree' do
-      assert ::Charta::GeoJSON.valid?(@json)
+      assert ::Geo::GeoJSON.valid?(@json)
       building = Building.from_geojson @json
       validate_building building
     end
 
     test 'from_json should handle FeatureCollection as well' do
       json = GeoJSON.feat_collection @json
-      assert ::Charta::GeoJSON.valid?(json)
+      assert ::Geo::GeoJSON.valid?(json)
       building = Building.from_geojson_collection json
       building.each(&method(:validate_building))
     end
@@ -42,7 +42,7 @@ module Hajimari
       )
       assert building.valid?
       jstr = building.to_json
-      assert ::Charta::GeoJSON.valid?(jstr)
+      assert ::Geo::GeoJSON.valid?(jstr)
       json = JSON.parse jstr
       assert_equal 'FeatureCollection', json['properties']['divisions']['type']
     end

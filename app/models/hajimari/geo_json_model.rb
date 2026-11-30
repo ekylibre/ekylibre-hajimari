@@ -1,5 +1,5 @@
 module Hajimari
-  class GeoJSONModel
+  class GeoJsonModel
     include Ekylibre::Model
 
     class << self

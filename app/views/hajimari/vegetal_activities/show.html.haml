@@ -15,7 +15,7 @@
         options[:map] = { zoom: 7 }
       end
     = cartography(map_config(options)) do |c|
-      - c.serie :main, land_parcels.any? ? GeoJSON.feat_collection(land_parcels) : Charta.empty_geometry.to_json_feature_collection
+      - c.serie :main, land_parcels.any? ? GeoJSON.feat_collection(land_parcels) : GeoJSON.feat_collection
       - c.simple :edition, :main, index: true
 
   .map-panel{data: { js: { init_map_panel: 'vegetal-activities'}}}

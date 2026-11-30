@@ -12,7 +12,6 @@ module Hajimari
 
     def initialize(relative_path, nature, options = {})
       unless ActiveExchanger::Base.find(nature)
-        puts "Unknown exchanger: #{nature.inspect}".red
         Rails.logger.warn("Unknown exchange nature: #{nature.inspect}")
       end
       @relative_path = relative_path.gsub(/\_(json|csv|xml)$/, '.\1')
@@ -40,7 +39,7 @@ module Hajimari
 
     def data=(content)
       text_warn = 'For semantic purposes: hides the fact that data= actually WRITES data to disk. Use Import::write() instead.'
-      ActiveSupport::Deprecation.warn(text_warn)
+      Ekylibre.deprecator.warn(text_warn)
       write content
     end
 
@@ -76,7 +75,7 @@ module Hajimari
     # Test is any feature present
     def read_geojson
       json = read_json
-      if json && ::Charta::GeoJSON.valid?(json) && json['features'].any?
+      if json && ::Geo::GeoJSON.valid?(json) && json['features'].any?
         return json
       end
 

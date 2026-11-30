@@ -20,7 +20,7 @@
         options[:map] = { zoom: 7 }
       end
     = cartography(map_config(options)) do |c|
-      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : GeoJSON.feat_collection
       - c.simple :buildings, :main, index: true, style: { weight: 2, color: '#33A', fillOpacity: 0.7 }
 
   .map-panel{data: { js: { init_map_panel: 'building'}}}

@@ -63,7 +63,7 @@ module Hajimari
           if buildings_geojson
             building_divisions = buildings_geojson.fetch('features', {}).collect { |k| k['properties']['divisions'] }
 
-            if !building_divisions.empty? && ::Charta::GeoJSON.valid?(building_divisions.first)
+            if !building_divisions.empty? && ::Geo::GeoJSON.valid?(building_divisions.first)
               reference_geojson << building_divisions
               reference_geojson.flatten!
             end

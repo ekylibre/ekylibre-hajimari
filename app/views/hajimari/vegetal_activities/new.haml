@@ -20,9 +20,9 @@
         options[:map] = { zoom: 7 }
       end
     = cartography(map_config(options)) do |c|
-      - c.serie :cultivable_zones, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.serie :cultivable_zones, @firstrun_geojson.any? ? @firstrun_geojson : GeoJSON.feat_collection
       - c.simple :cultivable_zones, :cultivable_zones, index: true, style: { weight: 2, color: 'white', fillOpacity: 0 }
-      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : Charta.empty_geometry.to_json_feature_collection
+      - c.serie :main, @firstrun_geojson.any? ? @firstrun_geojson : GeoJSON.feat_collection
       - c.simple :land_parcels, :main, index: true, style: { weight: 2, color: '#FAEBD7', fillOpacity: 0.7 }
 
   .map-panel{data: { js: { init_map_panel: 'vegetal-activities'}}}

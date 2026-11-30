@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
 
   spec.summary = 'Graphical first-run plugin for Ekylibre'
 
-  spec.required_ruby_version = '>= 2.6.0'
+  spec.required_ruby_version = '>= 3.2'
   spec.homepage = 'https://www.ekylibre.com'
 
   # Prevent pushing this gem to RubyGems.org. To allow pushes either set the 'allowed_push_host'
@@ -29,7 +29,8 @@ Gem::Specification.new do |spec|
   spec.files = Dir.glob(%w[{abaci,app,bin,config,lib}/**/* *.gemspec Gemfile Rakefile *.md])
 
   spec.require_paths = ['lib']
-  spec.add_development_dependency 'minitest', '~> 5.14'
+  spec.add_dependency 'rails', '>= 7.2'
+
+  spec.add_development_dependency 'minitest', '>= 5.14'
   spec.add_development_dependency 'rake', '~> 13.0'
-  spec.add_development_dependency 'rubocop', '1.11.0'
 end

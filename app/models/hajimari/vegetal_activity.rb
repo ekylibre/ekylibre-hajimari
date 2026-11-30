@@ -1,21 +1,21 @@
 module Hajimari
   class VegetalActivity
-    extend Enumerize
     include Ekylibre::Model
     include Activities::Colorable
     include ActiveModel::Validations
+    include Hajimari::EnumeratedAttributes
 
-    attr_accessor :family, :variety, :id, :label_fr, :production_reference_name, :production_system_name, :production_cycle
+    attr_accessor :variety, :id, :label_fr, :production_reference_name
     attr_writer :name, :life_duration, :start_state_of_production_year, :production_started_on_year, :production_stopped_on_year
 
-    enumerize :production_system_name, in: Onoma::ProductionSystem.all.reject { |p|
-                                             %w[extensive_farming sustainable_agriculture].include?(p)
-                                           }, i18n_scope: ['nomenclatures.production_systems.items']
-    enumerize :family, in: Onoma::ActivityFamily.all.keep_if { |p|
-                             %w[plant_farming vine_farming].include?(p)
-                           }, i18n_scope: ['nomenclatures.activity_families.items']
-    enumerize :production_cycle, in: %i[annual perennial], default: :annual, predicates: true,
-                                 i18n_scope: ['enumerize.activity.production_cycle']
+    enumerated_attribute :production_system_name, in: Onoma::ProductionSystem.all.reject { |p|
+                                                        %w[extensive_farming sustainable_agriculture].include?(p)
+                                                      }, i18n_scope: ['nomenclatures.production_systems.items']
+    enumerated_attribute :family, in: Onoma::ActivityFamily.all.select { |p|
+                                        %w[plant_farming vine_farming].include?(p)
+                                      }, i18n_scope: ['nomenclatures.activity_families.items']
+    enumerated_attribute :production_cycle, in: %i[annual perennial], default: :annual, predicates: true,
+                                            i18n_scope: ['enumerize.activity.production_cycle']
 
     validates :family, :production_reference_name,
               :production_started_on, :production_stopped_on, :production_stopped_on_year,
@@ -27,7 +27,6 @@ module Hajimari
 
     class << self
       def all
-        manifest = Manifest.load
         all_from_manifest.map{ |activity| new(activity) }
       end
 
