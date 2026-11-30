@@ -13,40 +13,23 @@ Rails.application.routes.draw do
       resources :registered_cadastral_buildings, only: [:index]
     end
 
-    resource :welcome
+    resource :welcome, only: %i[show edit update]
     # Steps
-    resource :global_settings, path: 'global-settings'
-    resource :company_informations, path: 'company-informations'
+    resource :company_informations, path: 'company-informations', only: %i[show edit update]
 
-    resource :vegetal_activities, path: 'vegetal-activities'
+    resource :vegetal_activities, path: 'vegetal-activities', only: %i[show new create]
 
-    resources :vegetal_activities, path: 'vegetal-activities'
-
-    resource :activities do
+    resource :activities, only: %i[show edit destroy] do
       collection do
         get :varieties
         post :compute
       end
     end
 
-    resource :telepac_file, path: 'telepac' do
-      collection do
-        post :upload
-        get :map
-      end
-    end
+    resource :telepac_file, path: 'telepac', only: %i[show edit update destroy]
 
-    resource :cap_land_parcel_clusters, path: 'cap-land-parcel-clusters' do
-      collection do
-        post :compute
-      end
-    end
-
-    resource :cap_land_parcels, path: 'cap-land-parcels' do
-      collection do
-        post :compute
-      end
-    end
+    # The cap_land_parcel_clusters, cap_land_parcels and storages steps are
+    # disabled (not in StepController::STEPS, and broken before 5.0): no routes
 
     resource :cultivable_zones, path: 'cultivable-zones', only: %i[show new] do
       collection do
@@ -70,46 +53,32 @@ Rails.application.routes.draw do
 
     resources :buildings, only: %i[destroy]
 
-    resource :building_divisions, path: 'building-divisions' do
+    resource :building_divisions, path: 'building-divisions', only: %i[show edit update] do
       collection do
         post :compute
         post :switch_building
       end
     end
 
-    resource :storages do
+    resource :workers, only: %i[show edit update destroy] do
       collection do
         post :compute
       end
     end
 
-    resource :workers do
+    resource :equipments, only: %i[show edit update destroy] do
       collection do
         post :compute
       end
     end
 
-    resource :equipments do
-      collection do
-        post :compute
-      end
-    end
-
-    resource :file_imports do
-      collection do
-        post :upload
-      end
-    end
-
-    resource :validation do
+    resource :validation, only: %i[show destroy] do
       collection do
         post :run
-        get :running
-        get :run_progress
       end
     end
 
-    resource :configurations do
+    resource :configurations, only: %i[show] do
       get :run_progress
     end
   end

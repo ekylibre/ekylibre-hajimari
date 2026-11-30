@@ -6,7 +6,7 @@
     .edit
     .delete
   - cultivable_zones.each do |cultivable_zone|
-    %li{ data: { list_item_id: cultivable_zone.internal_id, layer_ids: [cultivable_zone.internal_id] } }
+    %li{ data: { list_item_id: cultivable_zone.internal_id, layer_ids: [cultivable_zone.internal_id].to_json } }
       .target.action
         %i.picto{class: "picto-crosshairs"}
       .name
@@ -16,5 +16,5 @@
       .edit.action.disable
         =#%i.picto{class: "picto-edit"}
       .delete.action
-        = link_to hajimari_cultivable_zone_path(cultivable_zone.internal_id), method: :delete, remote: true do
+        %a{ href: '#', role: 'button' }
           %i.picto{class: "picto-remove"}

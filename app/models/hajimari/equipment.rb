@@ -23,7 +23,7 @@ module Hajimari
     end
 
     def type_human_name
-      @type_human_name = MasterVariant.of_families(:equipment).find(@type).translation.send(I18n.locale) if @type.present?
+      @type_human_name = (Hajimari.lexicon_label(MasterVariant.of_families(:equipment).find_by(reference_name: @type), I18n.locale) || @type.to_s.humanize) if @type.present?
     end
 
     def as_json(*_args)

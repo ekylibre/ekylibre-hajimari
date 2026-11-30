@@ -1,5 +1,5 @@
-.panel
-  .panel-body
+.card
+  .card-body
     = simple_form_for telepac_upload, url: hajimari_telepac_file_path, method: :patch, remote: true, html: {class: 'telepac_upload_form'} do |f|
       = f.input :campaign, as: :select, collection: available_telepac_exchangers
       = f.input :upload_file, as: :file, input_html: { accept: '.xml' }, required: false

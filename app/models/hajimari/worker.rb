@@ -25,11 +25,11 @@ module Hajimari
     end
 
     def type_human_name
-      @type_human_name = MasterVariant.of_families(:worker).find(@type).translation.send(I18n.locale) if @type.present?
+      @type_human_name = (Hajimari.lexicon_label(MasterVariant.of_families(:worker).find_by(reference_name: @type), I18n.locale) || @type.to_s.humanize) if @type.present?
     end
 
     def contract_human_name
-      @contract_human_name = MasterDoerContract.find_by(reference_name: @contract).translation.send(I18n.locale) if @contract.present?
+      @contract_human_name = Hajimari.lexicon_label(MasterDoerContract.find_by(reference_name: @contract), I18n.locale) if @contract.present?
     end
 
     def as_json(*_args)

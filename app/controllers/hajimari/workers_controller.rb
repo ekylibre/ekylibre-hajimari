@@ -33,7 +33,7 @@ module Hajimari
     def compute
       load_settings
       if params[:worker].present?
-        worker = ::Hajimari::Worker.new(params[:worker])
+        worker = ::Hajimari::Worker.new(params.require(:worker).permit(*%i[first_name last_name type contract]).to_h)
         if worker.valid?
           @workers.unshift(worker)
           import = find_import(:ekylibre_workers_json)
@@ -42,12 +42,12 @@ module Hajimari
       end
 
       respond_to do |format|
-        format.js
+        format.turbo_stream
       end
     end
 
     def destroy
-      manifest = load_settings
+      load_settings
       if params[:id].present?
         @workers = @workers.reject { |k| k.id == params[:id] }
         import = find_import(:ekylibre_workers_json)
@@ -58,7 +58,7 @@ module Hajimari
         end
       end
       respond_to do |format|
-        format.js { render 'compute' }
+        format.turbo_stream { render 'compute' }
       end
     end
 
@@ -77,10 +77,10 @@ module Hajimari
 
         # give worker from nomenclature of variant = Onoma::ProductNatureVariant
         worker_nomen = MasterVariant.of_families(:worker).map do |variant|
-          [variant.translation.send(I18n.locale), variant.reference_name]
+          [Hajimari.lexicon_label(variant, I18n.locale), variant.reference_name]
         end
         contracts_nomen = MasterDoerContract.all.map do |contract|
-          [contract.translation.send(I18n.locale), contract.reference_name]
+          [Hajimari.lexicon_label(contract, I18n.locale), contract.reference_name]
         end
         @contracts = contracts_nomen.sort_by { |(name, _)| name.parameterize }
         @types = worker_nomen.sort_by { |(name, _)| name.parameterize }

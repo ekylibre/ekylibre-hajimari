@@ -36,7 +36,7 @@ module Hajimari
     end
 
     def update
-      @telepac_upload.attributes = permitted_params
+      @telepac_upload.assign_attributes(permitted_params)
 
       if @telepac_upload.valid?
         Hajimari.write_telepac_import @telepac_upload.uploaded_data
@@ -60,7 +60,7 @@ module Hajimari
       end
 
       respond_to do |format|
-        format.js do
+        format.turbo_stream do
           render :update, locals: { pass: { telepac_upload: @telepac_upload, available_telepac_exchangers: available_exchangers } }
         end
       end
@@ -74,7 +74,7 @@ module Hajimari
       @manifest.write
 
       respond_to do |format|
-        format.js do
+        format.turbo_stream do
           render :update,
                  locals: { pass: { telepac_upload: init_upload(Manifest.load), available_telepac_exchangers: available_exchangers } }
         end
@@ -84,13 +84,13 @@ module Hajimari
     private
 
       def remove_cap_cultivable_zones
-        remaining_zones = read_geojson(:ekylibre_cultivable_zones_json)['features'].reject { |f|
+        remaining_zones = (read_geojson(:ekylibre_cultivable_zones_json) || {}).fetch('features', []).reject { |f|
  f['properties']['nature'] == 'cap_land_parcel_cluster' }
         write_geojson(:ekylibre_cultivable_zones_json, { type: 'FeatureCollection', features: remaining_zones }.to_json)
       end
 
       def remove_cap_land_parcel_zones
-        remaining_zones = read_geojson(:ekylibre_land_parcels_json)['features'].reject { |f|
+        remaining_zones = (read_geojson(:ekylibre_land_parcels_json) || {}).fetch('features', []).reject { |f|
  f['properties']['nature'] == 'cap_land_parcel_cluster' }
         write_geojson(:ekylibre_land_parcels_json, { type: 'FeatureCollection', features: remaining_zones }.to_json)
       end

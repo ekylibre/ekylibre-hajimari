@@ -2,11 +2,11 @@
 - panel_label = "#{productor[:identity]} (#{productor[:numero_pacage]})"
 - panel_lpc_count = file.islets.count
 
-#telepac-file.panel.panel-info.flex.flex-column{style: "height: 40vh"}
-  .panel-heading
+#telepac-file.card.border-info.flex.flex-column{style: "height: 40vh"}
+  .card-heading
     = panel_label || :uploaded_file.tl
     .land_parcel_cluster_count= "#{panel_lpc_count} #{:cap_land_parcel_clusters.tl}"
-  .panel-body.stuck.flex.flex-grow-1
+  .card-body.stuck.flex.flex-grow-1
     = visualization({ box: { height: "100%" } }, { class: 'full-map' }) do |v|
       - v.serie :main, file.as_visualization
       - v.categories :production, :main

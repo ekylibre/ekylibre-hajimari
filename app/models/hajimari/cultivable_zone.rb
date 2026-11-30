@@ -9,7 +9,7 @@ module Hajimari
     class << self
       def from_geojson(json)
         Hajimari::CultivableZone.new(
-          internal_id: property(json, 'uuid'),
+          internal_id: property(json, 'uuid') || property(json, 'internal_id'),
           name: property(json, 'name'),
           removable: property(json, 'removable'),
           nature: property(json, 'nature'),

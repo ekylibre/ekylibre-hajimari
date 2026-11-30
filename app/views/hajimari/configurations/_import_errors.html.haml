@@ -1,10 +1,8 @@
-.panel.panel-default#configuration-error
-  .panel-body.finish-setup.padded-body.text-center
+.card#configuration-error
+  .card-body.finish-setup.padded-body.text-center
     %i.picto.picto-warning
     %h2.title-finish= :configuration_error.tl
     .error-message
       %p= t('hajimari.configuration_error_text_html', default: t('labels.configuration_error_text_html'))
       %p= :configuration_error_text_2.tl
 
-%script
-  $('#conf-running').replaceWith($('#configuration-error'))

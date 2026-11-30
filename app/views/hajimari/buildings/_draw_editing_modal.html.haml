@@ -1,8 +1,8 @@
-#draw-editing-modal.modal.fade{ tabindex: '-1', role: 'dialog', 'aria-labelledby': 'newPlotModal', 'aria-hidden': 'true' }
+#draw-editing-modal.modal.fade{ tabindex: '-1', data: { bs_backdrop: 'static', bs_keyboard: 'false' }, role: 'dialog', 'aria-labelledby': 'newPlotModal', 'aria-hidden': 'true' }
   .modal-dialog{ role: 'document' }
     .modal-content
       .modal-header
-        %button.close{ data: { dismiss: 'modal' }, 'arial-label': 'close' }
+        %button.close{ data: { bs_dismiss: 'modal' }, 'arial-label': 'close' }
           %span &times
         .modal-title= :shape_creation.tl
       .modal-body
@@ -38,7 +38,7 @@
             %h3.wizard-step-title.alternative= :submit_changes.tl
 
       .modal-footer
-        =link_to :cancel.tl, '#', class: 'btn btn-default', id: 'cancel-plot-split', data: { dismiss: 'modal' }
+        =link_to :cancel.tl, '#', class: 'btn btn-default', id: 'cancel-plot-split', data: { bs_dismiss: 'modal' }
         =button_tag :validate.tl , class: 'btn btn-primary', id: 'validate'
         -# .btn.btn-default#cancel-plot= :cancel.tl
         -# .btn.btn-default#cancel-plot-edition= :cancel.tl

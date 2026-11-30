@@ -94,7 +94,7 @@ module Hajimari
     end
 
     def name
-      [production.translation.fra, I18n.t(production_system_name, scope: %w[nomenclatures production_systems items]).split.last].join(' ')
+      [Hajimari.lexicon_label(production, :fra), I18n.t(production_system_name, scope: %w[nomenclatures production_systems items]).split.last].join(' ')
     end
 
     def production

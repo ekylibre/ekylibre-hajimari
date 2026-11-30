@@ -11,9 +11,12 @@ module Hajimari
     attr_reader :name, :nature, :relative_path
 
     def initialize(relative_path, nature, options = {})
-      unless ActiveExchanger::Base.find(nature)
-        Rails.logger.warn("Unknown exchange nature: #{nature.inspect}")
-      end
+      exchanger = begin
+                    ActiveExchanger::Base.find(nature)
+                  rescue StandardError
+                    nil
+                  end
+      Rails.logger.warn("Unknown exchange nature: #{nature.inspect}") unless exchanger
       @relative_path = relative_path.gsub(/\_(json|csv|xml)$/, '.\1')
       @nature = nature
       @name = options[:name] || @relative_path.to_s.downcase.gsub(/\W+/, '_').to_sym

@@ -1,5 +1,5 @@
 #errors
-= a =  simple_form_for [activity], remote: true, method: :post, url: hajimari_vegetal_activities_path, html: { id: 'new-vegetal-acitvity-form' }, wrapper: :vertical do |f|
+= a =  simple_form_for [activity], remote: true, method: :post, url: hajimari_vegetal_activities_path, html: { id: 'new-vegetal-acitvity-form' }, wrapper: :bootstrap do |f|
   = f.input :family, input_html: { data: { display: 'onInput' } }, required: true
   = f.input :production_system_name, include_blank: true, input_html: { data: { display: 'onInput' } }, class: 'large', required: true
   = f.input :production_reference_name, input_html: { data: { display: 'onInput', selector: unroll_backend_master_productions_path } }, label: :production.tl, required: true

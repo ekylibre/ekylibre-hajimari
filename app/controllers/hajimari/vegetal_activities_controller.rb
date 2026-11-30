@@ -53,14 +53,10 @@ module Hajimari
           end
         end
 
-        respond_to do |format|
-          format.js { render js: "window.location = '#{hajimari_vegetal_activities_path}'" }
-        end
-
+        # XHR redirection followed by lib/ujs with a Turbo visit
+        redirect_to hajimari_vegetal_activities_path
       else
-        respond_to do |format|
-          format.js {  render js: "ekylibre.vegetalActivityForm.renderErrors(#{@activity.errors.full_messages})" }
-        end
+        render json: { errors: @activity.errors.full_messages }, status: :unprocessable_entity
       end
 
     end
@@ -74,7 +70,7 @@ module Hajimari
       end
 
       def land_parcels_permitted_params
-        params.require(:land_parcels).permit!
+        params.fetch(:land_parcels, {}).permit!
       end
   end
 end

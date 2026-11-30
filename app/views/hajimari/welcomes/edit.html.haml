@@ -2,9 +2,9 @@
 = backend_form_for @welcome, url: hajimari_welcome_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
-      .panel
-        .panel-body
-          .col-md-10.col-md-offset-1
+      .card
+        .card-body
+          .col-md-10.offset-md-1
             = f.input :country, input_html: { class: 'welcome-country' }
             = f.input :language, as: :select, collection: available_languages, include_blank: false
             = f.input :siren_number, required: false, wrapper_html: { style: "display: #{f.object.country == 'fr' ? 'block' : 'none'}" }

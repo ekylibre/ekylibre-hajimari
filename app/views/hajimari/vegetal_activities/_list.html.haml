@@ -14,12 +14,12 @@
 
       %ul{ style: "width:100%;float: right;", data: { js: { hajimari_list: {init: true, actions: %w[center delete], mode: 'land-parcels' } } } }
         - activity.land_parcels.each do |land_parcel|
-          %li{ data: { list_item_id: land_parcel.internal_id, layer_ids: [land_parcel.internal_id]} }
+          %li{ data: { list_item_id: land_parcel.internal_id, layer_ids: [land_parcel.internal_id].to_json} }
             .target.action
               %i.picto{class: "picto-crosshairs"}
             .name= land_parcel.name
             .surface= land_parcel.area.l(precision: 2)
             .delete.action
-              = link_to hajimari_land_parcel_path(land_parcel.internal_id), method: :delete, remote: true do
+              %a{ href: '#', role: 'button' }
                 %i.picto{class: "picto-remove"}
         %li.separator

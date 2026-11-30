@@ -7,7 +7,7 @@
       %div.activity-cards--first-run
         - @families.each_with_index do |family, index|
           %a.hajimari.activity-collapse{"data-toggle" => "#{family.last}", :href => "#", :role => "button"}
-            = lexicon_image_tag('activity_families', family.last, fallback: "activity_families/#{family.last}.jpg", height: '130', width: '130')
+            = hajimari_lexicon_image_tag('activity_families', family.last, fallback: "activity_families/#{family.last}.jpg", height: '130', width: '130')
             %span
               = family.first
           - if [2, 5].include?(index)
@@ -18,10 +18,10 @@
           .hide{:id => "#{family.last}"}
             - MasterProduction.where(activity_family: family.last).each do |production|
               - image_path = production.activity_family == 'animal_farming' ? 'varieties' : 'productions'
-              %a{ class: "#{family.last}", id: production.reference_name, "data-translation-name" => "#{production.translation.fra if production.translation.present?}"}
-                = lexicon_image_tag(image_path, production.reference_name, fallback: "#{image_path}/#{production.reference_name}.jpg", height: '100', width: '100')
+              %a{ class: "#{family.last}", id: production.reference_name, "data-translation-name" => Hajimari.lexicon_label(production, :fra)}
+                = hajimari_lexicon_image_tag(image_path, production.reference_name, fallback: "#{image_path}/#{production.reference_name}.jpg", height: '100', width: '100')
                 %span
-                  = production.translation.fra if production.translation.present?
+                  = Hajimari.lexicon_label(production, :fra)
 
       .control-group.hide
         = field :activity_family.tl, {datatype: :choice, choices: @families, name: 'activity[family]'}, class: 'hide'
@@ -37,7 +37,6 @@
       = form_actions do
         = submit_tag :add.tl, class: 'btn btn-primary', id: 'submit-other-activities'
 
-    .fieldset.form__list-container--first-run
-      %table#activities_table= render 'list'
+    = render 'hajimari/step/list_container', table_id: 'activities_table', empty: @activities.empty?
 
   = render 'link_actions'

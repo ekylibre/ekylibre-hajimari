@@ -44,20 +44,16 @@ module Hajimari
     def destroy
       if Hajimari::Building.remove(params[:id])
         buildings = Hajimari::Building.all
-
-        respond_to do |format|
-          format.json { render json: {
-              counter: hajimari_resources_counter(buildings, Hajimari::Building)
-            }
-          }
-        end
+        render json: { counter: hajimari_resources_counter(buildings, Hajimari::Building) }
+      else
+        head :not_found
       end
     end
 
     def create_many
       if permitted_params.keys.any?
         buildings = permitted_params.values.map do |param|
-          building = Hajimari::Building.new(param.to_unsafe_h.symbolize_keys)
+          building = Hajimari::Building.new(**param.to_unsafe_h.symbolize_keys)
           building.add_default_division
           building
         end
@@ -68,14 +64,11 @@ module Hajimari
         end
       end
 
-      respond_to do |format|
-        if valid
-          format.js { render js: "window.location = '#{hajimari_buildings_path}'" }
-        else
-          format.json {
-            render json: { errors: buildings.map(&:errors).map(&:full_messages).flatten.compact }, status: :unprocessable_entity
-          }
-        end
+      if valid
+        # XHR redirection followed by lib/ujs with a Turbo visit
+        redirect_to hajimari_buildings_path
+      else
+        render json: { errors: Array(buildings).map(&:errors).map(&:full_messages).flatten.compact }, status: :unprocessable_entity
       end
     end
 

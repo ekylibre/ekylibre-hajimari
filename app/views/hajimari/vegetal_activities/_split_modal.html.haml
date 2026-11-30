@@ -1,8 +1,8 @@
-#split-modal.modal.fade{ tabindex: '-1', role: 'dialog', 'aria-labelledby': 'plotSplitModal', 'aria-hidden': 'true' }
+#split-modal.modal.fade{ tabindex: '-1', data: { bs_backdrop: 'static', bs_keyboard: 'false' }, role: 'dialog', 'aria-labelledby': 'plotSplitModal', 'aria-hidden': 'true' }
   .modal-dialog{ role: 'document' }
     .modal-content
       .modal-header
-        %button.close{ data: { dismiss: 'modal' }, 'arial-label': 'close' }
+        %button.close{ data: { bs_dismiss: 'modal' }, 'arial-label': 'close' }
           %span &times
         .modal-title= :cutting_for_land_parcel.tl
       .modal-body
@@ -40,5 +40,5 @@
               .wizard-step-number 2
               %h3.wizard-step-title= :save_the_cutting.tl
       .modal-footer
-        =link_to :cancel.tl, '#', class: 'btn btn-default', id: 'cancel-plot-split', data: { dismiss: 'modal' }
+        =link_to :cancel.tl, '#', class: 'btn btn-default', id: 'cancel-plot-split', data: { bs_dismiss: 'modal' }
         =button_tag :split_the_land_parcel.tl, type: :submit, form: "split-form", class: 'btn btn-primary', id: 'validate-plot-split', disabled: true

@@ -185,7 +185,7 @@ module Hajimari
           name: land_parcel.numero_unique + ' | ' + in_ha(land_parcel.geometrie),
           shape: land_parcel.geometrie.transform(:WGS84).to_geojson,
           shapeColor: Activity.color(:plant_farming, prod.specie),
-          production: prod.translation.send(Preference[:language])
+          production: Hajimari.lexicon_label(prod, Preference[:language])
         }
       end
     end
@@ -206,11 +206,11 @@ module Hajimari
         end
 
         # add attributes for Lexicon
-        # { name: code, label_fr: prod.translation.fra, family: :plant_farming, variety: prod.specie }
+        # { name: code, label_fr: Hajimari.lexicon_label(prod, :fra), family: :plant_farming, variety: prod.specie }
         {
           id: prod.reference_name,
           family: Activity.find_best_family(prod.specie)&.name,
-          label_fr: prod.translation.fra,
+          label_fr: Hajimari.lexicon_label(prod, :fra),
           variety: prod.specie,
           production_reference_name: prod.reference_name,
           production_system_name: 'intensive_farming',

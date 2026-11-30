@@ -82,28 +82,24 @@ module Hajimari
 
       @activities = manifest[:company][:activities] || []
 
-      existing_activity = @activities.map{|v| v[:name]}.include?(params[:activity][:name])
+      activity = params.fetch(:activity, {}).permit(:family, :variety, :name, :production_reference_name).to_h.symbolize_keys
+      existing_activity = @activities.map { |v| v[:name] }.include?(activity[:name])
       if existing_activity
-        flash[:alert] = :uniq_activity_name.tl
+        flash.now[:alert] = :uniq_activity_name.tl
       end
 
-      unless params[:activity].blank? || params[:activity][:name].blank? ||
-             params[:activity][:family].blank? || existing_activity.present?
+      unless activity[:name].blank? || activity[:family].blank? || existing_activity
 
-        id = Time.now.to_i.to_s + Time.now.usec.to_s
-
-        activity = params[:activity]
-        activity[:id] = id
+        activity[:id] = Time.now.to_i.to_s + Time.now.usec.to_s
         activity[:label_fr] = activity[:name]
-        activity[:production_reference_name] = activity[:production_reference_name]
 
-        @activities.unshift(activity.permit!.to_h)
+        @activities.unshift(activity)
         manifest[:company][:activities] = @activities
         write_manifest(manifest)
       end
 
       respond_to do |format|
-        format.js
+        format.turbo_stream
       end
     end
 
@@ -117,7 +113,7 @@ module Hajimari
         write_manifest(manifest)
       end
       respond_to do |format|
-        format.js { render 'compute' }
+        format.turbo_stream { render 'compute' }
       end
     end
   end

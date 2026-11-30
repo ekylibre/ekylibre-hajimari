@@ -22,8 +22,10 @@ module Hajimari
 
     around_action :with_i18n_scope
 
-    def with_i18n_scope(&block)
-      ScopedTranslationHelper.with_i18n_scope :hajimari, controller_name, replace: true, &block
-    end
+    private
+
+      def with_i18n_scope(&block)
+        ScopedTranslationHelper.with_i18n_scope :hajimari, controller_name, replace: true, &block
+      end
   end
 end

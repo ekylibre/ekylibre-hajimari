@@ -6,7 +6,7 @@ module Hajimari
     class << self
       def from_geojson(json)
         Hajimari::LandParcel.new(
-          internal_id: property(json, 'uuid'),
+          internal_id: property(json, 'uuid') || property(json, 'internal_id'),
           name: property(json, 'name'),
           nature: property(json, 'nature'),
           cultivable_zone_id:  property(json, 'cultivable_zone_id'),

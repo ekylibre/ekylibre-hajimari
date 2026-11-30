@@ -1,14 +1,14 @@
 = form_tag({action: :run}, {method: :post}) do
   .form-fields
-    .panel.panel-default
-      .panel-body.finish-setup.padded-body
+    .card
+      .card-body.finish-setup.padded-body
         %p= :congrat_steps_finished.tl
         %br
         %p= t('labels.to_save_parameters_click_on_finish_setup_html')
         %p= t('labels.to_edit_parameters_click_previous_html')
         %p= t('labels.to_reset_parameters_click_reset_data_html')
-    .panel.panel-danger
-      .panel-body
+    .card.border-danger
+      .card-body
         = link_to(:reset_all_data.tl, { action: :destroy }, method: :delete, class: 'btn btn-block btn-danger', data: { confirm: :are_you_sure.tl })
 
   = form_actions(class: 'form-actions--first-run') do

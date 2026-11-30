@@ -5,14 +5,13 @@
     = csrf_meta_tags
     = viewport_tag
     = icon_tags
-    -#= plugins_link_tag
     = theme_link_tag
-    = javascript_pack_tag :legacy
-    = javascript_pack_tag :application
-    = javascript_include_tag :application, "data-turbolinks-track" => "reload"
-    %script{ type: "text/javascript", src: "https://maps.googleapis.com/maps/api/js?libraries=places&key=#{ENV['GOOGLE_MAPS_API_KEY']}" }
+    = javascript_tags
+    = javascript_import_module_tag 'hajimari/application'
+    - if ENV['GOOGLE_MAPS_API_KEY'].present?
+      %script{ type: "text/javascript", src: "https://maps.googleapis.com/maps/api/js?libraries=places&key=#{ENV['GOOGLE_MAPS_API_KEY']}" }
 
-  %body.hajimari.body-zen{"data-turbolinks" => "false"}
+  %body.hajimari.body-zen{ data: { controller: global_stimulus_controllers, turbo: 'false' } }
     #wrap
       #main
         %header.header

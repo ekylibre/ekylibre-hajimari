@@ -33,7 +33,7 @@ module Hajimari
     def compute
       load_settings
       if params[:equipment].present?
-        equipment = ::Hajimari::Equipment.new(params[:equipment])
+        equipment = ::Hajimari::Equipment.new(params.require(:equipment).permit(*%i[name type zone]).to_h)
         if equipment.valid?
           @equipments.unshift(equipment)
           import = find_import(:ekylibre_equipments_json)
@@ -42,12 +42,12 @@ module Hajimari
       end
 
       respond_to do |format|
-        format.js
+        format.turbo_stream
       end
     end
 
     def destroy
-      manifest = load_settings
+      load_settings
       if params[:id].present?
         @equipments = @equipments.reject { |k| k.id == params[:id] }
         import = find_import(:ekylibre_equipments_json)
@@ -58,7 +58,7 @@ module Hajimari
         end
       end
       respond_to do |format|
-        format.js { render 'compute' }
+        format.turbo_stream { render 'compute' }
       end
     end
 

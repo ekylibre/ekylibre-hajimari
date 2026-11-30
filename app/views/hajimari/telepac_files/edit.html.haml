@@ -5,8 +5,8 @@
     = render 'form', telepac_upload: @telepac_upload, available_telepac_exchangers: @available_exchangers
 
 - else
-  .panel
-    .panel-body
+  .card
+    .card-body
       = stl :import_pac_only_for_france
 
 = render 'link_actions'

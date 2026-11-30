@@ -5,8 +5,8 @@
     .form-map
       %ul.nav.nav-tabs
         - buildings_steps.each do |step|
-          %li{class: ((step == @buildings[:current_building])? 'active': '')}
-            = link_to step, {action: :switch_building, building: step}, method: :post, class: 'building'
+          %li.nav-item
+            = link_to step, {action: :switch_building, building: step}, method: :post, class: ['nav-link', 'building', ('active' if step == @buildings[:current_building])]
       .nav-panel
         :ruby
           tag = shape_field_tag(
@@ -62,8 +62,8 @@
         = tag
   - else
     .form-fields
-      .panel.panel-default
-        .panel-body.padded-body
+      .card
+        .card-body.padded-body
           %i.info
           %span#notice= :missing_buildings.tl
 

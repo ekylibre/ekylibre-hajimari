@@ -29,27 +29,24 @@ module Hajimari
       vegetal_activities = Hajimari::VegetalActivity.all
       planned_surface_area = vegetal_activities.map(&:area).sum(Measure.new(0, :ha)).l(precision: 2)
 
-      respond_to do |format|
-        format.json {
-          render json: {
-            planned_surface_area: planned_surface_area,
-            counter: hajimari_resources_counter(vegetal_activities, Hajimari::VegetalActivity, area: false),
-            activity_area: land_parcel.activity&.area&.l(precision: 2)
-          }
-        }
-      end
+      render json: {
+        planned_surface_area: planned_surface_area,
+        counter: hajimari_resources_counter(vegetal_activities, Hajimari::VegetalActivity, area: false),
+        activity_area: land_parcel&.activity&.area&.l(precision: 2)
+      }
     end
 
     def split
       @land_parcel = Hajimari::LandParcel.get(params[:id])
 
-      new_land_parcels = params.permit(plots: %i[name shape area])[:plots].to_h.values.map do |params|
-        Hajimari::LandParcel.new({
+      plots = params.permit(plots: %i[name shape area nature]).fetch(:plots, {}).to_h.values
+      new_land_parcels = plots.map do |plot|
+        Hajimari::LandParcel.new(**{
                                    internal_id: SecureRandom.uuid,
-                                   name: params['name'],
-                                   nature: params['nature'],
-                                   geojson_shape: JSON.parse(params['shape']).merge({ 'type' => 'Feature' }),
-                                   area: params['area'],
+                                   name: plot['name'],
+                                   nature: plot['nature'],
+                                   geojson_shape: JSON.parse(plot['shape']).merge({ 'type' => 'Feature' }),
+                                   area: plot['area'],
                                    activity_id: @land_parcel.activity_id,
                                    cultivable_zone_id: @land_parcel.cultivable_zone_id,
                                  })
@@ -59,9 +56,7 @@ module Hajimari
       end
       Hajimari::LandParcel.remove(params[:id])
 
-      respond_to do |format|
-        format.json { render(json: { newLandParcels: new_land_parcels.map(&:as_json), oldLandParcelId: params[:id] }, status: :created) }
-      end
+      render(json: { newLandParcels: new_land_parcels.map(&:as_json), oldLandParcelId: params[:id] }, status: :created)
     end
   end
 end

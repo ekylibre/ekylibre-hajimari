@@ -20,6 +20,24 @@ module HajimariHelper
     render 'information_panel'
   end
 
+  # Lexicon picture (activity family, production, variety) or the fallback
+  # image. The path is built by hand: the :domain segment of the core
+  # lexicon_picture route clashes with the url_for `domain` option, so the
+  # route helper (and the core lexicon_image_tag) cannot build it.
+  def hajimari_lexicon_image_tag(domain, name, fallback: nil, **options)
+    if MasterAgriculturalPicture.extension_for(domain: domain, name: name)
+      image_tag("/lexicon/pictures/#{ERB::Util.url_encode(domain)}/#{ERB::Util.url_encode(name)}", **options)
+    elsif fallback
+      begin
+        image_tag(fallback, **options)
+      rescue StandardError
+        ''.html_safe
+      end
+    else
+      ''.html_safe
+    end
+  end
+
   def hajimari_resources_counter(resources, model, area: true)
     count = resources.count
     inner_html = []

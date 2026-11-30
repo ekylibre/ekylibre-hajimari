@@ -2,9 +2,6 @@
   value = [100, value].min
   width = 5 + value * 0.95
 
-.progress#running-progress{data: {refresh_after: 6, url: run_progress_hajimari_configurations_path}}
+.progress#running-progress{data: {refresh_after: 6, url: run_progress_hajimari_configurations_path, value: value}}
   .progress-bar.progress-bar-striped.active{role: "progressbar", 'aria-valuenow': "#{value}", 'aria-valuemin': 0, 'aria-valuemax': 100, style: "width:#{width}%"}
 
-- if value == 100
-  %script
-    location.reload();

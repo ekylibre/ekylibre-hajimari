@@ -13,7 +13,7 @@ module Hajimari
     class << self
       def from_geojson(json)
         Hajimari::Building.new(
-          internal_id: property(json, 'uuid'),
+          internal_id: property(json, 'uuid') || property(json, 'internal_id'),
           name: property(json, 'name'),
           removable: property(json, 'removable'),
           registered_building_id: property(json, 'registered_building_id'),

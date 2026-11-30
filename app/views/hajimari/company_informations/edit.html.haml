@@ -2,9 +2,9 @@
 = backend_form_for @company_information, url: hajimari_company_informations_path, method: :patch do |f|
   .form-fields
     .scontent.welcome
-      .panel
-        .panel-body
-          .col-md-10.col-md-offset-1
+      .card
+        .card-body
+          .col-md-10.offset-md-1
             = f.input :company_name
             = f.input :company_creation_date, as: :date
             = f.input :company_first_financial_year_ends_on, as: :date

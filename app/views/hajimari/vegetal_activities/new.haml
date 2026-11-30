@@ -45,7 +45,7 @@
             = render 'new_production_form' 
 
     .panel-footer
-      = link_to :cancel.tl, hajimari_vegetal_activities_path, class: "btn btn-primary", data: { turbolinks: false }
+      = link_to :cancel.tl, hajimari_vegetal_activities_path, class: "btn btn-primary", data: { turbo: false }
       = button_tag :add_vegetal_activity.tl, form:"new-vegetal-acitvity-form",  type:'submit', class: "btn btn-primary", disabled: true
 
   = render partial: 'split_modal'

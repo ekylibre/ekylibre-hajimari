@@ -56,7 +56,7 @@ module Hajimari
     def compute
       file_saved = false
 
-      unless params[:shape].blank? ||
+      unless params[:shape].blank? || params[:attributes].blank? ||
              params[:attributes][:current_building].blank? ||
              !buildings_steps.find_index(params[:attributes][:current_building]) ||
              !::Geo::GeoJSON.valid?(params[:shape]) ||
@@ -78,12 +78,10 @@ module Hajimari
         end
       end
 
-      respond_to do |format|
-        if file_saved
-          format.json { render json: { status: 'OK' }, status: 201 }
-        else
-          format.json { render json: { error: 'Failed to save' }, status: 500 }
-        end
+      if file_saved
+        render json: { status: 'OK' }, status: :created
+      else
+        render json: { error: 'Failed to save' }, status: :unprocessable_entity
       end
     end
 

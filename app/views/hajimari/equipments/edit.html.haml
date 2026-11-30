@@ -17,7 +17,6 @@
       = form_actions do
         = submit_tag :add.tl, class: 'btn btn-primary'
 
-    .fieldset.form__list-container--first-run
-      %table#equipments_table= render 'list'
+    = render 'hajimari/step/list_container', table_id: 'equipments_table', empty: @equipments.empty?
 
   = render 'link_actions'

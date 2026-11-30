@@ -11,6 +11,17 @@ module Hajimari
   TELEPAC_FILE_NAME = 'telepac_cap_statement.xml'
 
   class << self
+    # Label of a lexicon record (MasterProduction, MasterVariant...) in the
+    # given language. Read with find_by: the master_translations table has no
+    # primary key, so its belongs_to association cannot be loaded.
+    def lexicon_label(record, locale = I18n.locale)
+      return nil if record.nil?
+
+      translation = MasterTranslation.find_by(id: record.translation_id) if record.respond_to?(:translation_id)
+      label = translation.try(locale.to_s) if translation && %w[fra eng].include?(locale.to_s)
+      label.presence || translation.try(:fra).presence || record.try(:reference_name).to_s.humanize
+    end
+
     def root
       if Rails.env == 'test'
         Engine.root.join('test', 'fixtures')

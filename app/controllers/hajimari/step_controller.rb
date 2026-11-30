@@ -28,7 +28,7 @@ module Hajimari
     helper_method :first_step_path, :next_step_path, :previous_step_path,
                   :steps, :current_step_index, :human_step_name
 
-    before_action :save_current_step, on: %i[edit show index]
+    before_action :save_current_step
 
     class << self
       def imports
@@ -38,6 +38,7 @@ module Hajimari
       attr_writer :imports
 
       def inherited(subclass)
+        super
         subclass.imports = imports
       end
 
