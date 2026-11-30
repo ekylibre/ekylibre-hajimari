@@ -36,6 +36,27 @@ module Hajimari
       }
     end
 
+    # Polygons of the land parcel cut by a line (GeoJSON LineString in the
+    # "line" parameter) computed by PostGIS, as a FeatureCollection with their
+    # area (m²) and perimeter (m), shown on the map before the split
+    def split_preview
+      land_parcel = Hajimari::LandParcel.get(params[:id])
+      return head :not_found unless land_parcel
+
+      line = Geo.new_geometry(params.require(:line).to_s)
+      sql = ActiveRecord::Base.send(:sanitize_sql_array, [<<~SQL, land_parcel.shape.to_ewkt, line.to_ewkt])
+        SELECT ST_AsGeoJSON(geom) AS geometry, ST_Area(geom::geography) AS area, ST_Perimeter(geom::geography) AS perimeter
+          FROM (SELECT (ST_Dump(ST_Split(ST_MakeValid(ST_GeomFromEWKT(?)), ST_GeomFromEWKT(?)))).geom AS geom) AS parts
+         WHERE GeometryType(geom) = 'POLYGON'
+      SQL
+      features = ActiveRecord::Base.connection.select_all(sql).map.with_index(1) do |row, index|
+        { type: 'Feature', properties: { num: index, area: row['area'].to_f, perimeter: row['perimeter'].to_f }, geometry: JSON.parse(row['geometry']) }
+      end
+      render json: { type: 'FeatureCollection', features: features }
+    rescue ArgumentError, ActiveRecord::StatementInvalid, JSON::ParserError
+      render json: { type: 'FeatureCollection', features: [] }, status: :unprocessable_entity
+    end
+
     def split
       @land_parcel = Hajimari::LandParcel.get(params[:id])
 

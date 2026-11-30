@@ -42,6 +42,7 @@ Rails.application.routes.draw do
     resources :land_parcels, path: 'land-parcels', only: [:destroy] do
       member do
         post :split
+        get :split_preview
       end
     end
 
