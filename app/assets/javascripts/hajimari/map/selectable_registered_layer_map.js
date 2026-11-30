@@ -86,8 +86,15 @@ export class SelectableRegisteredLayerMap extends WizardMap {
         this.registeredMarkers.clearLayers();
     }
 
-    // "+" marker adding the registered shape to the edition layer
+    // "+" marker adding the registered shape to the edition layer, put once
+    // the shape is on the map (onEachFeature is called before: the center
+    // of a polygon is computed by Leaflet with the map)
     addInsertionMarker(feature, layer) {
+        layer.once('add', () => this.putInsertionMarker(feature, layer));
+    }
+
+    putInsertionMarker(feature, layer) {
+        if (!this.registeredGroup.hasLayer(layer)) return;
         const warning = feature.properties && feature.properties.intersected ? ' warning' : '';
         const marker = L.marker(layer.getCenter(), { icon: ghostIcon(`insertion-ghost-icon${warning}`) });
         marker.on('click', () => {

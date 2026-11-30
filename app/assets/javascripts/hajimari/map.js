@@ -79,6 +79,11 @@ export class WizardMap {
 
         (options.layers || []).forEach((layer) => this.addGroup(layer, (options.series || {})[layer.serie]));
         if (!this.groups.edition) this.addGroup({ name: 'edition', serie: 'edition' }, null);
+        // The core patches Leaflet.draw with the reactive measures (lib/leaflet):
+        // drawing a polygon or a line needs this control on the map
+        if (L.ReactiveMeasureControl) {
+            this.map.addControl(new L.ReactiveMeasureControl(this.groups.edition, { position: 'bottomleft', metric: true, feet: false, tooltip: true }));
+        }
         this.mainGroup = Object.values(this.groups).find((group) => group.hajimariLayer.serie === 'main') || Object.values(this.groups)[0];
         this.groups.edition.on('layeradd', (event) => this.onEditionLayerAdd(event.layer));
         this.groups.edition.on('layerremove', (event) => this.onEditionLayerRemove(event.layer));
