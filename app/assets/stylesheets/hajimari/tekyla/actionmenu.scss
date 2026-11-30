@@ -1,12 +1,10 @@
 @import "bootstrap/list-group";
-@import "bootstrap/panels";
-@import "bootstrap/labels";
 
 .action-menu {
   float: left;
   overflow-y: auto;
   @include gradient-vertical(mix($desktop-background, $action-menu-background), $action-menu-background);
-  @include box-sizing(border-box);
+  box-sizing: border-box;
   .item {
     position: relative;
     display: block;

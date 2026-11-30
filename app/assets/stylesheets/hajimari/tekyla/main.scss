@@ -1,9 +1,9 @@
-@import "bootstrap/navs";
+@import "bootstrap/nav";
 
 .step-breadcrumbs {
   height: $step-breadcrumbs-inner-height;
   padding-bottom: $step-breadcrumbs-padding;
-  @include box-sizing(border-box);
+  box-sizing: border-box;
   overflow: hidden;
   & > .step-breadcrumbs-step {
     padding: 0;
@@ -245,12 +245,12 @@
   #core {
     clear: both;
     @include calc(height, "#{$zen-height} - #{$step-breadcrumbs-height} - #{$zen-header-line-height} - #{$zen-help-zone-height + 2 * $zen-help-zone-margin}");
-    @include box-sizing(border-box);
+    box-sizing: border-box;
     > form, > .form {
       //height: 100%;
       .form-fields, .form-map {
         @include calc(height, "100% - #{$zen-form-actions-height}");
-        @include box-sizing(border-box);
+        box-sizing: border-box;
         .nav-panel {
           @include calc(height, "100% - #{10px * 2 + $lh-normal}");
         }
@@ -281,7 +281,7 @@
         }
       }
       .form-actions {
-        @include box-sizing(border-box);
+        box-sizing: border-box;
         height: $zen-form-actions-height;
         background: none;
         border-bottom: none;
@@ -318,7 +318,7 @@
 
     .file-burger {
       @include float(left);
-      @include box-sizing(border-box);
+      box-sizing: border-box;
       height: 100%;
       width: 30%;
       overflow-y: auto;
@@ -375,12 +375,12 @@
     }
 
     .welcome {
-      .panel-heading > h2 {
+      .card-header > h2 {
         color: white;
         text-shadow: none;
       }
 
-      .panel-body {
+      .card-body {
         .start {
           margin-bottom: 20px;
         }

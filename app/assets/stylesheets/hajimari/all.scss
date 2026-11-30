@@ -9,6 +9,11 @@
 .hajimari {
   @import "modal";
 
+  // Bootstrap 3 helper still used by the markup and the scripts
+  .hide {
+    display: none !important;
+  }
+
   .measures {
     width: 100%;
     margin-top: 10px;
