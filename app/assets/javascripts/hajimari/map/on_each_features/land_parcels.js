@@ -1,5 +1,8 @@
-(function(E) {
-  E.hajimari.landParcelsOnEachFeature = function(feature, layer) {
+// Markers selecting, unselecting or cutting the land parcels of the map
+import L from 'leaflet';
+import { state } from 'hajimari/state';
+
+export function landParcelsOnEachFeature(feature, layer) {
     layer._controls = {};
     const gutter = 10;
 
@@ -77,7 +80,7 @@
     };
 
     const cutMarker = function() {
-      var cutLatLng, cutPt, offset, pt;
+      let cutLatLng, cutPt, offset, pt;
       removeCutMarker();
       if (!layer._map) {
         return;
@@ -95,7 +98,7 @@
       });
       layer._controls.cutMarker.addTo(layer._map);
       return layer._controls.cutMarker.on("click", function(e) {
-        const cartography = E.map._cartography;
+        const cartography = state.map._cartography;
         // layer.controls.enabled = false;
         cartography.addControl("shape_cut");
         cartography.controls
@@ -151,5 +154,4 @@
       insertionMarker();
       cutMarker();
     });
-  };
-})(ekylibre);
+}

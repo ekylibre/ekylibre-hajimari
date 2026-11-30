@@ -1,132 +1,136 @@
-(function(E, $) {
-  const masterProductionService = new E.MasterProductionService();
-  const DEFAULT_VITI_PRODUCTION = 'vine'
+// Form of the new vegetal activity: production period and cycle from the
+// chosen production (Lexicon)
+import { onPage } from 'hajimari/events';
+import { state } from 'hajimari/state';
+import { error as errorTemplate } from 'hajimari/templates';
+import { dispatch } from 'lib/dom';
+import { selectorDetail, selectorFor } from 'lib/selector';
+import { eventDetail } from 'lib/ujs';
+import { MasterProductionService } from 'services/masterProductionService';
 
-  class VegetalActivityForm {
-    constructor($formElement) {
-      this.$formElement = $formElement;
-      this.$familyInput = this.$formElement.find("#hajimari_vegetal_activity_family")
-      this.$productionNatureInput = this.$formElement
-        .find("#hajimari_vegetal_activity_production_reference_name")
-        .first();
-      this.$productionCycleInput = this.$formElement.find("#hajimari_vegetal_activity_production_cycle");
+const DEFAULT_VITI_PRODUCTION = 'vine';
 
-      this.fpStartedOn = this.$formElement
-        .find("input#hajimari_vegetal_activity_production_started_on")
-        .get(0)._flatpickr;
-      this.fpStoppedOn = this.$formElement
-        .find("input#hajimari_vegetal_activity_production_stopped_on")
-        .get(0)._flatpickr;
+class VegetalActivityForm {
+    constructor(formElement) {
+        this.formElement = formElement;
+        this.masterProductionService = new MasterProductionService();
+        this.familyInput = formElement.querySelector('#hajimari_vegetal_activity_family');
+        this.productionNatureInput = formElement.querySelector('#hajimari_vegetal_activity_production_reference_name');
+        this.productionCycleInput = formElement.querySelector('#hajimari_vegetal_activity_production_cycle');
+        this.startedOnInput = formElement.querySelector('input#hajimari_vegetal_activity_production_started_on');
+        this.stoppedOnInput = formElement.querySelector('input#hajimari_vegetal_activity_production_stopped_on');
     }
 
-    renderErrors(errors){
-      const errorContainerElement = document.querySelector('#errors')
-      if (errorContainerElement.childElementCount > 0) {
-        errorContainerElement.children[0].remove()
-      }
-      this.$formElement.parent().parent()[0].scrollIntoView();
-      errorContainerElement.insertAdjacentHTML('afterbegin',E.hajimari.templates.error(errors))
+    get stoppedOnYearSelect() {
+        return document.querySelector('select#hajimari_vegetal_activity_production_stopped_on_year');
+    }
+
+    renderErrors(errors) {
+        const errorContainerElement = document.querySelector('#errors');
+        if (!errorContainerElement) return;
+        errorContainerElement.replaceChildren();
+        this.formElement.parentElement.parentElement.scrollIntoView();
+        errorContainerElement.insertAdjacentHTML('afterbegin', errorTemplate(errors));
     }
 
     init() {
-      this.$familyInput.on("change", (event) => {
-        if (event.target.value == "vine_farming"){
-          this.$productionNatureInput.selector('value', DEFAULT_VITI_PRODUCTION, true)
+        if (this.familyInput) {
+            this.familyInput.addEventListener('change', (event) => {
+                const selector = this.productionNatureInput && selectorFor(this.productionNatureInput);
+                if (event.target.value === 'vine_farming' && selector) selector.value(DEFAULT_VITI_PRODUCTION, true);
+            });
         }
-      })
 
-      this.$productionCycleInput.on("change", (event) => {
-        if (event.target.value === "annual") {
-          this.resetPerenialInputs();
-        } else {
-          const $productionStoppedOnYear = $(
-            "select#hajimari_vegetal_activity_production_stopped_on_year"
-          );
-          $productionStoppedOnYear.val(0);
-          $productionStoppedOnYear.addClass("disabled");
+        if (this.productionCycleInput) {
+            this.productionCycleInput.addEventListener('change', (event) => {
+                if (event.target.value === 'annual') {
+                    this.resetPerenialInputs();
+                } else if (this.stoppedOnYearSelect) {
+                    this.stoppedOnYearSelect.value = 0;
+                    this.stoppedOnYearSelect.classList.add('disabled');
+                }
+            });
         }
-      });
 
-      this.$productionNatureInput.on(
-        "selector:change selector:cleared",
-        (_event, _selectedElement, was_initializing) => {
-          if (!was_initializing) {
-            this.onProductionNatureChange();
-          }
+        if (this.productionNatureInput) {
+            const onChange = (event) => {
+                if (!selectorDetail(event).wasInitializing) this.onProductionNatureChange();
+            };
+            this.productionNatureInput.addEventListener('selector:change', onChange);
+            this.productionNatureInput.addEventListener('selector:cleared', onChange);
         }
-      );
+
+        // Response of the remote form: errors (a success redirects)
+        this.formElement.addEventListener('ajax:error', (event) => {
+            const [xhr] = eventDetail(event);
+            try {
+                this.renderErrors(JSON.parse(xhr.responseText).errors || []);
+            } catch (_error) {
+                this.renderErrors([xhr.statusText || 'Error']);
+            }
+        });
     }
 
     onProductionNatureChange() {
-      const productionNaturesId = this.$productionNatureInput.next().val();
-      if (productionNaturesId == null) {
-        return;
-      } else {
+        const valueField = this.productionNatureInput.parentElement.querySelector('.selector-value') || this.productionNatureInput.nextElementSibling;
+        const productionNaturesId = valueField ? valueField.value : null;
+        if (!productionNaturesId) return;
+
         this.reset();
-        masterProductionService
-          .get(productionNaturesId)
-          .then((productionNature) => {
-            if (
-              productionNature.started_on_year != null &&
-              productionNature.stopped_on_year != null &&
-              productionNature.started_on &&
-              productionNature.stopped_on
-            ) {
-              this.setProductionPeriod(
-                productionNature.started_on,
-                productionNature.stopped_on,
-                productionNature.started_on_year,
-                productionNature.stopped_on_year
-              );
+        this.masterProductionService.get(productionNaturesId).then((productionNature) => {
+            if (productionNature.started_on_year != null && productionNature.stopped_on_year != null
+                && productionNature.started_on && productionNature.stopped_on) {
+                this.setProductionPeriod(
+                    productionNature.started_on,
+                    productionNature.stopped_on,
+                    productionNature.started_on_year,
+                    productionNature.stopped_on_year,
+                );
             }
 
-            if (productionNature.cycle) {
-              this.setProductionCycle(productionNature.cycle);
-            }
-          });
-      }
+            if (productionNature.cycle) this.setProductionCycle(productionNature.cycle);
+        });
     }
 
     reset() {
-      this.resetPerenialInputs();
-      this.setProductionPeriod();
+        this.resetPerenialInputs();
+        this.setProductionPeriod();
     }
 
     resetPerenialInputs() {
-      const $productionStoppedOnYear = $(
-        "select#hajimari_vegetal_activity_production_stopped_on_year"
-      );
-      if ($productionStoppedOnYear.hasClass("disabled")) {
-        $productionStoppedOnYear.removeClass("disabled");
-      }
+        if (this.stoppedOnYearSelect) this.stoppedOnYearSelect.classList.remove('disabled');
+    }
+
+    setDate(input, value) {
+        if (!input) return;
+        if (input._flatpickr) {
+            input._flatpickr.setDate(value);
+        } else {
+            input.value = value || '';
+        }
     }
 
     setProductionPeriod(startedOn, stoppedOn, startedOnYear, stoppedOnYear) {
-      this.fpStartedOn.setDate(startedOn);
-      this.fpStoppedOn.setDate(stoppedOn);
-      $("select#hajimari_vegetal_activity_production_started_on_year").val(startedOnYear);
-      $("select#hajimari_vegetal_activity_production_stopped_on_year").val(stoppedOnYear);
-      $("select#hajimari_vegetal_activity_production_stopped_on_year").trigger("change");
+        this.setDate(this.startedOnInput, startedOn);
+        this.setDate(this.stoppedOnInput, stoppedOn);
+        const startedOnYearSelect = document.querySelector('select#hajimari_vegetal_activity_production_started_on_year');
+        if (startedOnYearSelect) startedOnYearSelect.value = startedOnYear ?? '';
+        if (this.stoppedOnYearSelect) {
+            this.stoppedOnYearSelect.value = stoppedOnYear ?? '';
+            dispatch(this.stoppedOnYearSelect, 'change');
+        }
     }
 
     setProductionCycle(type) {
-      const $productionCycleInput = $("#hajimari_vegetal_activity_production_cycle");
-      $productionCycleInput.val(type)
-      $productionCycleInput.trigger("change");
+        if (!this.productionCycleInput) return;
+        this.productionCycleInput.value = type;
+        dispatch(this.productionCycleInput, 'change');
     }
+}
 
-  }
-
-  function initForm() {
-    const $formElement = $("form#new-vegetal-acitvity-form");
-    if ($formElement.length === 0) {
-      return;
-    }
-    E.vegetalActivityForm = new VegetalActivityForm($formElement)
-    E.vegetalActivityForm.init();
-  }
-
-  E.onDomReady(function() {
-    initForm();
-  });
-})(ekylibre, jQuery);
+onPage(() => {
+    const formElement = document.querySelector('form#new-vegetal-acitvity-form');
+    if (!formElement) return;
+    state.vegetalActivityForm = new VegetalActivityForm(formElement);
+    state.vegetalActivityForm.init();
+});

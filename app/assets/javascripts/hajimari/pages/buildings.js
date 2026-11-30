@@ -1,25 +1,20 @@
-(function (E, $) {
-  E.onDomReady(function () {
-    document
-      .querySelectorAll("[data-js-init-form-list='building']")
-      .forEach(function (element) {
-        new E.hajimari.FormList(
-          element,
-          E.hajimari.templates.buildingForm,
-          E.hajimari.templates.buildingsFormInputs,
-          element.dataset.jsMode,
-          E.hajimari.Building
-        ).init();
-      });
+// Buildings step (new page): drawn or cadastral buildings
+import { onPage } from 'hajimari/events';
+import { FormList } from 'hajimari/FormList';
+import { MapPanel } from 'hajimari/MapPanel';
+import { DrawMode } from 'hajimari/modes/DrawMode';
+import { RpgMode } from 'hajimari/modes/RpgMode';
+import { Building } from 'hajimari/models/Building';
+import { state } from 'hajimari/state';
+import { buildingForm, buildingsFormInputs } from 'hajimari/templates';
 
-    document
-      .querySelectorAll("[data-js-init-map-panel='building']")
-      .forEach(function (element) {
-        E.mapPanel = new E.hajimari.MapPanel(element, {
-          draw: new E.hajimari.DrawMode(),
-          rpg: new E.hajimari.RpgMode(),
-        });
-        E.mapPanel.init();
-      });
-  });
-})(ekylibre, jQuery);
+onPage(() => {
+    document.querySelectorAll("[data-js-init-form-list='building']").forEach((element) => {
+        new FormList(element, buildingForm, buildingsFormInputs, element.dataset.jsMode, Building).init();
+    });
+
+    document.querySelectorAll("[data-js-init-map-panel='building']").forEach((element) => {
+        state.mapPanel = new MapPanel(element, { draw: new DrawMode(), rpg: new RpgMode() });
+        state.mapPanel.init();
+    });
+});

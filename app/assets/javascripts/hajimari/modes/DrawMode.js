@@ -1,24 +1,24 @@
-(function (E, $) {
-    E.hajimari.DrawMode = class DrawMode {
-    _editShape(_e, resource) {
-      E.map.edit(resource.uuid, "edition");
-    }
+// Setup mode drawing the shapes by hand
+import { MapEvents, listen } from 'hajimari/events';
+import { state } from 'hajimari/state';
 
+export class DrawMode {
     enable() {
-      E.map.addControl("shape_draw");
-      E.map._cartography.controls.get("shape_draw").getControl().enable();
+        state.map.addControl('shape_draw');
+        state.map._cartography.controls.get('shape_draw').getControl().enable();
 
-      $(document).on(E.Events.Map.new.complete, this._editShape);
+        this.stopListening = listen(MapEvents.new.complete, (resource) => {
+            state.map.edit(resource.uuid, 'edition');
+        });
 
-      return this;
+        return this;
     }
 
     disable() {
-      if (!!E.map._cartography.controls.get("shape_draw")) {
-        E.map._cartography.controls.get("shape_draw").getControl().disable();
-        E.map.removeControl("shape_draw");
-      }
-      $(document).off(E.Events.Map.new.complete, this._editShape);
+        if (state.map._cartography.controls.get('shape_draw')) {
+            state.map._cartography.controls.get('shape_draw').getControl().disable();
+            state.map.removeControl('shape_draw');
+        }
+        if (this.stopListening) this.stopListening();
     }
-  }
-})(ekylibre, jQuery);
+}

@@ -1,38 +1,18 @@
-(function (E, $) {
-  class SplitModal {
-    constructor($element, options) {
-      this.$element = $element;
-      this.modalOptions = options;
-      this.$dismissButton = $element.find("[data-dismiss='modal']");
-    }
+// Cutting of a land parcel (vegetal activities step)
+import { HajimariEvents, MapEvents, listen, onPage } from 'hajimari/events';
+import { state } from 'hajimari/state';
+import { hideModal, showModal } from 'lib/ekylibre_modal';
 
-    init() {
-      this.modal = this.$element.modal(this.modalOptions);
-      this.bindEvents();
-    }
+onPage(() => {
+    const element = document.getElementById('split-modal');
+    if (!element) return;
 
-    bindEvents() {
-      this.$dismissButton.on("click", () => {
-        E.map.removeControl("shape_cut");
-        this.$element.modal("hide");
-        $("#split-modal form").remove();
-      });
+    element.querySelectorAll("[data-bs-dismiss='modal']").forEach((button) => button.addEventListener('click', () => {
+        state.map.removeControl('shape_cut');
+        hideModal(element);
+        element.querySelectorAll('form').forEach((form) => form.remove());
+    }));
 
-      $(document).on(E.Events.Hajimari.splitForm.success, () => {
-        this.$element.modal("hide");
-      });
-    }
-  }
-
-  E.onDomReady(function () {
-    $(document).on(E.Events.Map.split.select, function (_e) {
-      const options = { backdrop: "static", keyboard: false };
-      const $element = $("#split-modal");
-      if ($element.length == 0) {
-        return;
-      }
-
-      new SplitModal($element, options).init();
-    });
-  });
-})(ekylibre, jQuery);
+    listen(HajimariEvents.splitForm.success, () => hideModal(element));
+    listen(MapEvents.split.select, () => showModal(element));
+});

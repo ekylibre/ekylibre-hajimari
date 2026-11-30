@@ -1,28 +1,12 @@
-(function (E, $) {
-  "use strict";
-  $(document).ready(function () {
-    $("#company_born_at").datepicker({
-      dateformat: "yy-mm-dd",
+// Welcome step: the SIREN number is asked in France only
+import { onPage } from 'hajimari/events';
+
+onPage(() => {
+    const countrySelector = document.getElementById('hajimari_welcome_country');
+    if (!countrySelector) return;
+
+    const sirenControl = document.querySelector('.hajimari_welcome_siren_number');
+    countrySelector.addEventListener('change', (event) => {
+        if (sirenControl) sirenControl.style.display = event.target.value === 'fr' ? 'block' : 'none';
     });
-
-    handleSirenInput();
-  });
-
-  // Hide siren input if the country is not France
-  const handleSirenInput = function () {
-    const franceValue = 'fr'
-    const $countrySelector = $("#hajimari_welcome_country");
-    if ($countrySelector.length == 0) {
-      return;
-    }
-
-    const $sirenControl = $(".control-group.hajimari_welcome_siren_number");
-    $countrySelector.on("change", (e) => {
-      if (e.target.value !== franceValue) {
-        $sirenControl.hide();
-      } else {
-        $sirenControl.show();
-      }
-    });
-  };
-})(ekylibre, jQuery);
+});

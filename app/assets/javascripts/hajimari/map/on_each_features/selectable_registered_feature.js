@@ -1,5 +1,10 @@
-(function(E) {
-    E.hajimari.selectableRegisteredFeature = function(_feature, layer) {
+// Ghost markers adding (or removing) a registered shape to the edition layer
+import L from 'leaflet';
+import _ from 'lodash';
+import { MapEvents, emit } from 'hajimari/events';
+import { state } from 'hajimari/state';
+
+export function selectableRegisteredFeature(_feature, layer) {
       const deletionMarker = function() {
         var className;
         className = "ghost-icon deletion-ghost-icon";
@@ -10,7 +15,7 @@
         layer._ghostMarker = L.marker(layer.getCenter(), {
           icon: layer._ghostIcon,
         });
-        layer._childLayer = E.map._cartography
+        layer._childLayer = state.map._cartography
           .getFeatureGroup({
             name: "edition",
           })
@@ -22,7 +27,7 @@
         layer._ghostMarker.on("click", function(e) {
           layer._ghostMarker.off("click");
           layer.selected = false;
-          $(document).trigger(E.Events.Map["new"].cancel, {
+          emit(MapEvents.new.cancel, {
             uuid: layer._childLayer.feature.properties.uuid,
             referenceId: layer.feature.properties.id,
           });
@@ -76,7 +81,7 @@
       layer.on("add", function(e) {
         insertionMarker();
         if (
-          E.map.backupSelectedIds.indexOf(layer.feature.properties.id) !== -1
+          state.map.backupSelectedIds.indexOf(layer.feature.properties.id) !== -1
         ) {
           layer._ghostMarker.fire("click");
         }
@@ -91,6 +96,5 @@
           layer._map.removeLayer(layer._childLayer);
         }
       });
-    }
-  })(ekylibre);
+}
   

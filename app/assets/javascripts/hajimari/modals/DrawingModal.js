@@ -1,44 +1,19 @@
-(function (E, $) {
-  class DrawingModal {
-    constructor($element, options) {
-      this.$element = $element;
-      this.modalOptions = options;
-      this.$dismissButton = $element.find("[data-dismiss='modal']");
-    }
+// Guide shown while a shape is drawn
+import { MapEvents, listen, onPage } from 'hajimari/events';
+import { state } from 'hajimari/state';
+import { hideModal, showModal } from 'lib/ekylibre_modal';
 
-    init() {
-      this.modal = this.$element.modal(this.modalOptions);
-      this.$element.modal("hide");
-      this.bindEvents();
-    }
+onPage(() => {
+    const element = document.getElementById('drawing-modal');
+    if (!element) return;
 
-    bindEvents() {
-      this.$dismissButton.on("click", () => {
-        this.$element.modal("hide");
+    element.querySelectorAll("[data-bs-dismiss='modal']").forEach((button) => button.addEventListener('click', () => {
+        hideModal(element);
+        const control = state.map._cartography.controls.get('shape_draw').getControl();
+        control.disable();
+        control.enable();
+    }));
 
-        E.map._cartography.controls.get("shape_draw").getControl().disable();
-
-        E.map._cartography.controls.get("shape_draw").getControl().enable();
-      });
-
-      $(document).on(E.Events.Map.shapeDraw.start, () => {
-        this.$element.modal("show");
-      });
-
-      $(document).on(E.Events.Map.new.complete, () => {
-        this.$element.modal("hide");
-      });
-    }
-  }
-
-  E.onDomReady(function () {
-    const options = { backdrop: "static", keyboard: false };
-    const $element = $("#drawing-modal");
-
-    if ($element.length == 0) {
-      return;
-    }
-
-    new DrawingModal($element, options).init();
-  });
-})(ekylibre, jQuery);
+    listen(MapEvents.shapeDraw.start, () => showModal(element));
+    listen(MapEvents.new.complete, () => hideModal(element));
+});

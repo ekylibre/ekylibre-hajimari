@@ -1,59 +1,46 @@
-(function (E, $) {
-  E.hajimari.RpgMode = class RpgMode {
-    _onSelect(_e, resource) {
-      const selectedIds = $(".map").data("selected-ids") || [];
+// Setup mode selecting registered shapes (RPG parcels, cadastral buildings)
+import { MapEvents, listen } from 'hajimari/events';
+import { selectedIds, setSelectedIds } from 'hajimari/map/selectable_registered_layer_map';
+import { state } from 'hajimari/state';
 
-      const referenceId =
-        resource.referenceId || resource.shape.properties.referenceId;
+export class RpgMode {
+    _onSelect(resource) {
+        const ids = selectedIds();
+        const referenceId = resource.referenceId || resource.shape.properties.referenceId;
 
-      if (selectedIds.indexOf(referenceId) === -1) {
-        selectedIds.push(referenceId);
-        $(".map").data("selected-ids", selectedIds);
-      }
-      E.map.displayRegisteredResources();
+        if (ids.indexOf(referenceId) === -1) setSelectedIds([...ids, referenceId]);
+        state.map.displayRegisteredResources();
     }
 
-    _onUnselect(_e, resource) {
-      const selectedIds = $(".map").data("selected-ids") || [];
-
-      const referenceId = resource.referenceId;
-      if (selectedIds.indexOf(referenceId) != -1) {
-        const selectedIdsFiltered = [
-          ...selectedIds.filter((id) => id != referenceId),
-        ];
-        $(".map").data("selected-ids", selectedIdsFiltered);
-      }
-      E.map.displayRegisteredResources();
+    _onUnselect(resource) {
+        const referenceId = resource.referenceId;
+        setSelectedIds(selectedIds().filter((id) => id != referenceId));
+        state.map.displayRegisteredResources();
     }
 
     enable() {
-      const map = E.map.getMap();
-      const zoomNotice = document.querySelector(".zoom-notice");
+        const map = state.map.getMap();
+        const zoomNotice = document.querySelector('.zoom-notice');
 
-      map.on(
-        "zoomend",
-        function () {
-          const zoomLevel = map.getZoom();
-          if (zoomLevel >= E.map.registeredLayer.zoomLevel) {
-            zoomNotice.style.display = "none";
-          } else {
-            zoomNotice.style.display = "block";
-          }
-        }
-      );
-      $(document).on(E.Events.Map.new.complete, this._onSelect);
-      $(document).on(E.Events.Map.new.cancel, this._onUnselect);
-      E.map.displayRegisteredResources();
-      return this;
+        map.on('zoomend', () => {
+            if (!zoomNotice) return;
+            zoomNotice.style.display = map.getZoom() >= state.map.registeredLayer.zoomLevel ? 'none' : 'block';
+        });
+        this.stopListening = [
+            listen(MapEvents.new.complete, (resource) => this._onSelect(resource)),
+            listen(MapEvents.new.cancel, (resource) => this._onUnselect(resource)),
+        ];
+        state.map.displayRegisteredResources();
+        return this;
     }
 
     disable() {
-      if (E.map._cropZonesLoading) {
-        setTimeout(() => this.disable(), 100);
-      }
-      E.map.hideRegisteredResources();
-      $(document).off(E.Events.Map.new.complete, this._onSelect);
-      $(document).off(E.Events.Map.new.cancel, this._onUnselect);
+        if (state.map._cropZonesLoading) {
+            setTimeout(() => this.disable(), 100);
+            return;
+        }
+        state.map.hideRegisteredResources();
+        (this.stopListening || []).forEach((stop) => stop());
+        this.stopListening = [];
     }
-  }
-})(ekylibre, jQuery);
+}

@@ -1,71 +1,46 @@
-(function(E) {
-  class Wizard {
-    constructor(element, options = {}) {
-      const defaultOptions = {
-        disableStep: true,
-      };
+// Steps of a wizard (.wizard > .wizard-step), the next ones disabled until
+// activated (disableStep option)
+import { onPage } from 'hajimari/events';
+import { slideDown, slideUp } from 'lib/dom';
 
-      this.element = element;
-      this.stepSelector = ".wizard-step";
-      this.steps = {};
-      this.options = Object.assign({}, defaultOptions, options);
+export class Wizard {
+    constructor(element, options = {}) {
+        this.element = element;
+        this.stepSelector = '.wizard-step';
+        this.steps = {};
+        this.options = { disableStep: true, ...options };
     }
 
     init() {
-      this.bindToElement()
-
-      $(this.element)
-        .find(`> ${this.stepSelector}`)
-        .each((i, stepElement) => {
-          this.steps[i] = stepElement;
+        this.element.wizard = this;
+        [...this.element.children].filter((child) => child.matches(this.stepSelector)).forEach((stepElement, index) => {
+            this.steps[index] = stepElement;
         });
-      if (this.options.disableStep) {
-        Object.values(this.steps).forEach((_stepElement, i) => {
-          if (i == 0) {
-            return;
-          }
-
-          this.disableStep(i);
-        });
-      }
-    }
-
-    bindToElement(){
-      this.element.wizard = this
+        if (this.options.disableStep) {
+            Object.keys(this.steps).forEach((index) => {
+                if (index != 0) this.disableStep(index);
+            });
+        }
     }
 
     disableStep(index) {
-      $(this.steps[index])
-        .find(".wizard-step-body")
-        .slideUp();
-
-      $(this.steps[index])
-        .find(".wizard-step-header")
-        .addClass("disabled");
+        const step = this.steps[index];
+        if (!step) return;
+        step.querySelectorAll('.wizard-step-body').forEach((body) => slideUp(body));
+        step.querySelectorAll('.wizard-step-header').forEach((header) => header.classList.add('disabled'));
     }
 
     activeStep(index) {
-      $(this.steps[index])
-        .find(".wizard-step-body")
-        .slideDown();
-
-      $(this.steps[index])
-        .find(".wizard-step-header")
-        .removeClass("disabled");
+        const step = this.steps[index];
+        if (!step) return;
+        step.querySelectorAll('.wizard-step-body').forEach((body) => slideDown(body));
+        step.querySelectorAll('.wizard-step-header').forEach((header) => header.classList.remove('disabled'));
     }
-  }
+}
 
-  E.onDomReady(function() {
-    document.querySelectorAll(".wizard").forEach(function(element) {
-      const dataSet = element.dataset;
-      const dataSetOptions = (dataSet.hasOwnProperty('options') ? dataSet.options : undefined );
-      let options;
-      if (dataSetOptions != undefined) {
-        options = JSON.parse(element.dataset.options);
-      }
-      E.wizard = new Wizard(element, options);
-      E.wizard.init();
+onPage(() => {
+    document.querySelectorAll('.wizard').forEach((element) => {
+        const options = element.dataset.options ? JSON.parse(element.dataset.options) : undefined;
+        new Wizard(element, options).init();
     });
-  });
-
-})(ekylibre);
+});

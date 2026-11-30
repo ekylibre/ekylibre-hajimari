@@ -1,77 +1,49 @@
-(function (E, $) {
-  class DrawEditingModal {
-    constructor($element, options) {
-      this.$element = $element;
-      this.modalOptions = options;
-      this.$dismissButton = $element.find("[data-dismiss='modal']");
-      this.$validateButton = $element.find("#validate");
-    }
+// Validation of a shape drawn by hand
+import { MapEvents, listen, onPage } from 'hajimari/events';
+import { state } from 'hajimari/state';
+import { hideModal, showModal } from 'lib/ekylibre_modal';
 
-    init() {
-      this.modal = this.$element.modal(this.modalOptions);
-      this.$element.modal("hide");
-      this.bindEvents();
-    }
+function restartDrawing() {
+    const control = state.map._cartography.controls.get('shape_draw').getControl();
+    control.disable();
+    control.enable();
+}
 
-    bindEvents() {
-      $(document).on(E.Events.Map.new.complete, (_e, resource) => {
-        if (
-          resource.shape &&
-          resource.shape.properties &&
-          resource.shape.properties.referenceId !== undefined
-        ){
-          return;
-        }
-        this.$element.modal("show");
-        this.$element.data("uuid", resource.uuid);
-      });
+onPage(() => {
+    const element = document.getElementById('draw-editing-modal');
+    if (!element) return;
 
-      this.$dismissButton.on("click", () => {
-        const uuid = this.$element.data("uuid");
+    listen(MapEvents.new.complete, (resource) => {
+        if (resource.shape && resource.shape.properties && resource.shape.properties.referenceId !== undefined) return;
+        element.dataset.uuid = resource.uuid;
+        showModal(element);
+    });
+
+    element.querySelectorAll("[data-bs-dismiss='modal']").forEach((button) => button.addEventListener('click', () => {
+        const uuid = element.dataset.uuid;
         if (uuid) {
-          E.map.destroy(uuid, "edition");
-          $(`li[data-uuid='${uuid}'] > .delete`).click()
+            state.map.destroy(uuid, 'edition');
+            const deleteButton = document.querySelector(`li[data-uuid='${uuid}'] > .delete`);
+            if (deleteButton) deleteButton.click();
         }
-        this.$element.modal("hide");
+        hideModal(element);
+        restartDrawing();
+    }));
 
-        E.map._cartography.controls.get("shape_draw").getControl().disable();
-
-        E.map._cartography.controls.get("shape_draw").getControl().enable();
-      });
-
-      this.$validateButton.on("click", () => {
-        const uuid = this.$element.data("uuid");
-        if (!uuid) {
-          return;
-        }
-        const geojson = E.map.select(uuid, false, 'edition' , false).toGeoJSON();
-        if (geojson) {
-          E.map.destroy(uuid, "edition");
-          const editionLayerGroup = E.map._cartography.getFeatureGroup({
-            name: "edition",
-          });
-          editionLayerGroup.addData(geojson);
-        } else {
-          E.map.edit(uuid, "edition", {
-            cancel: true,
-          });
-        }
-        this.$element.modal("hide");
-        E.map._cartography.controls.get("shape_draw").getControl().disable();
-        E.map._cartography.controls.get("shape_draw").getControl().enable();
-
-      });
+    const validateButton = element.querySelector('#validate');
+    if (validateButton) {
+        validateButton.addEventListener('click', () => {
+            const uuid = element.dataset.uuid;
+            if (!uuid) return;
+            const geojson = state.map.select(uuid, false, 'edition', false).toGeoJSON();
+            if (geojson) {
+                state.map.destroy(uuid, 'edition');
+                state.map._cartography.getFeatureGroup({ name: 'edition' }).addData(geojson);
+            } else {
+                state.map.edit(uuid, 'edition', { cancel: true });
+            }
+            hideModal(element);
+            restartDrawing();
+        });
     }
-  }
-
-  E.onDomReady(function () {
-    const options = { backdrop: "static", keyboard: false };
-    const $element = $("#draw-editing-modal");
-
-    if ($element.length == 0) {
-      return;
-    }
-
-    new DrawEditingModal($element, options).init();
-  });
-})(ekylibre, jQuery);
+});

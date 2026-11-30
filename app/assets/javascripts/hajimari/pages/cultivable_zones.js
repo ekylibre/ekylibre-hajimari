@@ -1,24 +1,19 @@
-(function (E) {
-  E.onDomReady(function () {
-    document
-      .querySelectorAll("[data-js-init-form-list='cultivable-zone']")
-      .forEach(function (element) {
-        new E.hajimari.FormList(
-          element,
-          E.hajimari.templates.cultivableZoneForm,
-          E.hajimari.templates.cultivableZoneFormInputs,
-          element.dataset.jsMode,
-          E.hajimari.CultivableZone
-        ).init();
-      });
+// Cultivable zones step (new page): RPG parcels selection
+import { onPage } from 'hajimari/events';
+import { FormList } from 'hajimari/FormList';
+import { MapPanel } from 'hajimari/MapPanel';
+import { RpgMode } from 'hajimari/modes/RpgMode';
+import { CultivableZone } from 'hajimari/models/CultivableZone';
+import { state } from 'hajimari/state';
+import { cultivableZoneForm, cultivableZoneFormInputs } from 'hajimari/templates';
 
-    document
-      .querySelectorAll("[data-js-init-map-panel='cultivable-zone']")
-      .forEach(function (element) {
-        E.mapPanel = new E.hajimari.MapPanel(element, {
-          rpg: new E.hajimari.RpgMode(),
-        });
-        E.mapPanel.init();
-      });
-  });
-})(ekylibre);
+onPage(() => {
+    document.querySelectorAll("[data-js-init-form-list='cultivable-zone']").forEach((element) => {
+        new FormList(element, cultivableZoneForm, cultivableZoneFormInputs, element.dataset.jsMode, CultivableZone).init();
+    });
+
+    document.querySelectorAll("[data-js-init-map-panel='cultivable-zone']").forEach((element) => {
+        state.mapPanel = new MapPanel(element, { rpg: new RpgMode() });
+        state.mapPanel.init();
+    });
+});

@@ -1,7 +1,12 @@
-(function(E, $) {
-  E.hajimari.templates = {}
+// HTML of the items and forms built by the wizard scripts
 
-  E.hajimari.templates.cultivableZoneFormInputs = function(obj,id) {
+function escapeHTML(text) {
+  const element = document.createElement('div');
+  element.textContent = text;
+  return element.innerHTML;
+}
+
+export function cultivableZoneFormInputs(obj,id) {
     obj.name = obj.defaultName + '_' + id
 
     return `<li class='inputs' data-uuid='${id}' data-referenceid='${obj.referenceId}'>
@@ -20,14 +25,14 @@
                 <i class="picto picto-remove"></i>
               </div>
             </li>`;
-  };
+  }
 
-  E.hajimari.templates.cultivableZoneForm = function(mode) {
+export function cultivableZoneForm(mode) {
     return `<form id="cultivable-zone-form-list-${mode}" action="/first-run/cultivable-zones/create_many" method="post" data-remote>
       </form>`;
-  };
+  }
 
-  E.hajimari.templates.landParcelInput = function(obj) {
+export function landParcelInput(obj) {
     const form = 'new-vegetal-acitvity-form'
 
     return `<li class='inputs' data-uuid='${obj.uuid}'>
@@ -49,15 +54,15 @@
                 <i class="picto picto-remove"></i>
               </div>
             </li>`;
-  };
+  }
 
-  E.hajimari.templates.plotsSplitForm = function(parent) {
+export function plotsSplitForm(parent) {
     return `<form action='/first-run/land-parcels/${parent.uuid}/split' id='split-form' data-remote='true' data-old-uuid='${parent.uuid}' data-old-name='${parent.name}' method='post'></form>`;
-  };
+  }
   
-  E.hajimari.templates.plotsSplitItem = function(parent, obj) {
+export function plotsSplitItem(parent, obj) {
     obj.name = `${parent.name} ${obj.num}`;
-    const escapedName = $("<div></div>").text(obj.name).html();
+    const escapedName = escapeHTML(obj.name);
     return `<li class='content ${obj.color}' data-number='${obj.num}'> 
               <div class='number'>
                 <div class='number-content'>${obj.num}</div> 
@@ -69,9 +74,9 @@
                 <div class='surface'>${((obj.area / 10000).toFixed(2))} ha</div>
                 <div class='perimeter'>${((obj.perimeter / 1000).toFixed(2))} km</div> 
             </li>`;
-  };
+  }
 
-  E.hajimari.templates.buildingsFormInputs = function(obj,id) {
+export function buildingsFormInputs(obj,id) {
     obj.name = obj.defaultName + '_' + id
 
     return `<li class='inputs' data-uuid='${id}' data-referenceid='${obj.referenceId}'>
@@ -89,12 +94,12 @@
                 <i class="picto picto-remove"></i>
               </div>
             </li>`;
-  };
+  }
 
-  E.hajimari.templates.buildingForm = function(mode) {
+export function buildingForm(mode) {
     return `<form id="building-form-list-${mode}" action="/first-run/buildings/create_many" method="post" data-remote></form>`;
-  };
-  E.hajimari.templates.error = function(errors){
+  }
+export function error(errors) {
     return `<div class="alert alert-danger">
               <ul>
                 ${errors.map( (error) => `<li>${error}</li>`).join('')}
@@ -102,5 +107,3 @@
             </div>`
   }
 
-
-})(ekylibre, jQuery);

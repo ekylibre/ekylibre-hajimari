@@ -1,124 +1,115 @@
-(function (E) {
-  const activityFamillyToVariety = {
-    "animal_farming": "bos_taurus",
-    "tool_maintaining": "equipment",
-    "administering": "service"
-  }
+// Activities step: choice of the activity family then of the production,
+// filling the activity form
+import { onPage } from 'hajimari/events';
+import { selectorDetail, selectorFor } from 'lib/selector';
 
-  const activityFamilySelector = {
-    removeSelectedClass: function(activitySubFamily){
-      if (!$(this).hasClass("activity-selected")) {
-        this.unselectActivities(activitySubFamily);
+const activityFamilyToVariety = {
+    animal_farming: 'bos_taurus',
+    tool_maintaining: 'equipment',
+    administering: 'service',
+};
+
+function setValue(selector, value) {
+    document.querySelectorAll(selector).forEach((input) => {
+        input.value = value;
+    });
+}
+
+const activityForm = {
+    displayInputs() {
+        const varietyLabel = document.querySelector('[for=activity_variety]');
+        if (varietyLabel) varietyLabel.closest('.control-group, .field-group')?.classList.remove('hide');
+        document.querySelector('#activity_name')?.closest('.display-input')?.classList.remove('hide');
+        document.querySelector('#submit-other-activities')?.closest('.form-actions')?.classList.remove('hide');
+    },
+
+    handleVarietyInputVisibility(activityFamily) {
+        const varietyLabel = document.querySelector('[for="activity_variety"]');
+        if (!varietyLabel) return;
+        varietyLabel.parentNode.classList.toggle('hide', activityFamily !== 'animal_farming');
+    },
+
+    resetInputsValues() {
+        setValue('#activity_variety', '');
+        setValue('[name="activity[variety]"]', '');
+        setValue('#activity_name', '');
+    },
+
+    autoAffectValueToInputs(activity) {
+        setValue('#activity_name', activity.dataset.translationName);
+        setValue('#production_reference_name', activity.id);
+        activity.classList.add('activity-selected');
+        const variety = activityFamilyToVariety[activity.classList[0]];
+        const varietyInput = document.getElementById('activity_variety');
+        const selector = varietyInput && selectorFor(varietyInput);
+        if (selector && variety) selector.value(variety);
+    },
+};
+
+const activitySubFamilySelector = {
+    hideList() {
+        [...document.getElementsByClassName('show')].forEach((item) => {
+            item.classList.remove('show');
+            item.classList.add('hide');
+        });
+    },
+
+    unselectPreviousElement(activity) {
+        document.querySelectorAll(`.${activity.classList[0]}`).forEach((item) => item.classList.remove('activity-selected'));
+        activityForm.autoAffectValueToInputs(activity);
+    },
+
+    resetAndSelectActivityList(activitySubFamily, activityFamily) {
+        activitySubFamily.classList.remove('hide');
+        activitySubFamily.classList.add('show');
+        document.querySelector(`[data-toggle=${activityFamily}]`).classList.add('activity-selected');
+        setValue('#activity_family', activityFamily);
+    },
+};
+
+const activityFamilySelector = {
+    unselectActivities(activitySubFamily) {
+        [...document.getElementsByClassName('activity-selected')].forEach((item) => {
+            item.classList.remove('activity-selected');
+            if (activitySubFamily) activitySubFamily.classList.add('hide');
+        });
         activitySubFamilySelector.hideList();
-      }
     },
 
-    unselectActivities: function(activitySubFamily){
-      const selectedActivities = document.getElementsByClassName("activity-selected")
-      if (selectedActivities.length !== 0) {
-        for (let item of selectedActivities) {
-          item.classList.remove("activity-selected")
-          activitySubFamily.classList.add('hide')
+    select(activitySubFamily, activityFamily) {
+        activityForm.resetInputsValues();
+        if (activitySubFamily && activitySubFamily.classList.contains('hide')) {
+            activitySubFamilySelector.resetAndSelectActivityList(activitySubFamily, activityFamily);
         }
-      }
     },
+};
 
-    select: function(activitySubFamily, activityFamily){
-      activityForm.resetInputsValues()
-      if (activitySubFamily.className === 'hide') {
-        activitySubFamilySelector.resetAndSelectActivityList (activitySubFamily, activityFamily);
-      }
-    }
-  }
+onPage((signal) => {
+    document.querySelectorAll('.hajimari .activity-collapse').forEach((element) => {
+        element.addEventListener('click', (event) => {
+            event.preventDefault();
+            const activityFamily = element.dataset.toggle.toString();
+            const activitySubFamily = document.getElementById(activityFamily);
 
-  const activitySubFamilySelector = {
-    hideList: function(){
-      const selectedActivitiesToCollapse = document.getElementsByClassName("show")
-      if (selectedActivitiesToCollapse.length !== 0) {
-        for (let item of selectedActivitiesToCollapse) {
-          item.classList.remove('show')
-          item.classList.add('hide')
-        }
-      }
-    },
+            activityForm.displayInputs();
+            activityForm.handleVarietyInputVisibility(activityFamily);
+            activityFamilySelector.unselectActivities(activitySubFamily);
+            activityFamilySelector.select(activitySubFamily, activityFamily);
+        });
+    });
 
-    unselectPreviousElement: function(activity){
-      this.removeSelectedClass(activity);
-      activityForm.autoAffectValueToInputs(activity);
-    },
+    const productions = ['animal_farming', 'processing', 'wine_making', 'tool_maintaining', 'service_delivering', 'administering']
+        .map((className) => `.hajimari .${className}`);
+    document.querySelectorAll(productions.join(',')).forEach((element) => {
+        element.addEventListener('click', () => activitySubFamilySelector.unselectPreviousElement(element));
+    });
 
-    removeSelectedClass: function(activity){
-      if (!$(this).hasClass("activity-selected")) {
-        const activitiesWithActivitySelectedClass = document.querySelectorAll(`.${activity.className}`)
-        
-        if (activitiesWithActivitySelectedClass.length !== 0) {
-          for (let item of activitiesWithActivitySelectedClass) {
-            item.classList.remove("activity-selected")
-          }
-        }
-      }
-    },
-
-    resetAndSelectActivityList: function(activitySubFamily, activityFamily){
-      activitySubFamily.classList.remove("hide")
-      activitySubFamily.classList.add('show')
-      document.querySelector(`[data-toggle=${activityFamily}]`).classList.add("activity-selected")
-      $("#activity_family").val(activityFamily)
-    }
-  
-  }
-
-  const activityForm = {
-    displayInputs: function() {
-      document.querySelector("[for=activity_variety]").closest('.control-group').classList.remove('hide');
-      document.querySelector("#activity_name").closest('.display-input').classList.remove('hide');
-      document.querySelector("#submit-other-activities").closest('.form-actions').classList.remove('hide');
-    },
-
-    handleVarietyInputVisibility: function(activityFamily){
-      if (activityFamily === 'animal_farming') {
-        document.querySelector('[for="activity_variety"]').parentNode.classList.remove('hide')
-      } else {
-        document.querySelector('[for="activity_variety"]').parentNode.classList.add('hide')
-      }   
-    },
-  
-    resetInputsValues: function(){
-      $('#activity_variety').val('')
-      $('[name="activity[variety]"]').val('')
-      $('#activity_name').val('')
-    },
-
-    autoAffectValueToInputs: function(activity){
-      $('#activity_name').val(activity.dataset.translationName)
-      $('#production_reference_name').val(activity.id)
-      document.getElementById(activity.id).classList.add("activity-selected")
-      activityFamilly = activity.classList[0]
-      $('#activity_variety').first().selector('value', activityFamillyToVariety[activityFamilly])
-    }
-  }
-
-
-  E.onDomReady(function () {
-    document.querySelectorAll(".hajimari .activity-collapse").forEach(function (element) {
-      element.addEventListener('click', function () {
-        const activityFamily = this.dataset.toggle.toString()
-        const activitySubFamily = document.getElementById(activityFamily)
-
-        activityForm.displayInputs();
-        activityForm.handleVarietyInputVisibility(activityFamily);
-        activityFamilySelector.removeSelectedClass(activitySubFamily);
-        activityFamilySelector.unselectActivities(activitySubFamily);
-        activityFamilySelector.select(activitySubFamily, activityFamily);
-      })
-    })
-
-    let activitiesClassToSelect = ['.animal_farming', '.processing', '.wine_making', '.tool_maintaining', '.service_delivering', '.administering'].map( (className ) => ".hajimari " + className  )
-    document.querySelectorAll(activitiesClassToSelect.join(',')).forEach(function (element) {
-      element.addEventListener('click', function () {
-        activitySubFamilySelector.unselectPreviousElement(this)
-      })
-    })
-  });
-
-})(ekylibre);
+    // The variety chosen names the activity
+    document.addEventListener('selector:change', (event) => {
+        const input = event.target;
+        if (!(input instanceof Element) || !input.matches("input[name='activity[variety]']")) return;
+        const { selected } = selectorDetail(event);
+        const label = selected && selected.dataset ? selected.dataset.itemLabel : undefined;
+        if (label) setValue("[name='activity[name]']", label);
+    }, { signal });
+});

@@ -1,102 +1,77 @@
-(function(E, $) {
-  E.Events.Hajimari = {};
-  E.Events.Hajimari.splitForm = {};
-  E.Events.Hajimari.splitForm.success = "ekylibre:hajimari:splitForm:success";
-  E.Events.Hajimari.splitForm.error = "ekylibre:hajimari:splitForm:error";
+// Parts of a land parcel cut on the map, sent by the split form
+import { HajimariEvents, MapEvents, emit, listen, onPage } from 'hajimari/events';
+import { plotsSplitForm, plotsSplitItem } from 'hajimari/templates';
+import { eventDetail } from 'lib/ujs';
 
-  class SplitFormList {
-    constructor(args) {
-      this.element = args.element;
-      this.headerElement = args.element.querySelector(".header");
-      this.inputTemplate = args.inputTemplate;
-      this.formTemplate = args.formTemplate;
-      this.selected = [];
+class SplitFormList {
+    constructor({ element, inputTemplate, formTemplate }) {
+        this.element = element;
+        this.headerElement = element.querySelector('.header');
+        this.inputTemplate = inputTemplate;
+        this.formTemplate = formTemplate;
+        this.selected = [];
     }
 
     init() {
-      $(document).on(E.Events.Map.split.change, (e, obj) => {
-        this.oldObj = obj.old;
-        this.render(obj);
-      });
+        listen(MapEvents.split.change, (obj) => {
+            this.oldObj = obj.old;
+            this.render(obj);
+        });
     }
 
     insertForm() {
-      this.headerElement.insertAdjacentHTML(
-        "afterend",
-        this.formTemplate(this.oldObj)
-      );
+        this.headerElement.insertAdjacentHTML('afterend', this.formTemplate(this.oldObj));
     }
 
     get formElement() {
-      return this.element.querySelector("form");
+        return this.element.querySelector('form');
     }
 
     bindEventOnForm() {
-      $(this.formElement).on("ajax:success", (e, response) => {
-        this.resetList();
-        this.removeForm();
-        $(document).trigger(E.Events.Hajimari.splitForm.success, {
-          e,
-          response,
+        const form = this.formElement;
+        form.addEventListener('ajax:success', (event) => {
+            const [response] = eventDetail(event);
+            this.resetList();
+            this.removeForm();
+            emit(HajimariEvents.splitForm.success, { event, response });
         });
-      });
 
-      $(this.formElement).on("ajax:error", function(e, response) {
-        $(document).trigger(E.Events.Hajimari.splitForm.error, { e, response });
-      });
+        form.addEventListener('ajax:error', (event) => {
+            const [response] = eventDetail(event);
+            emit(HajimariEvents.splitForm.error, { event, response });
+        });
     }
 
     render(obj) {
-      if (this.formElement == null && typeof this.formTemplate == "function") {
-        this.insertForm();
-        this.bindEventOnForm();
-      }
+        if (this.formElement == null && typeof this.formTemplate === 'function') {
+            this.insertForm();
+            this.bindEventOnForm();
+        }
 
-      this.resetList();
-      this.renderList(obj.old, obj.new);
+        this.resetList();
+        this.renderList(obj.old, obj.new);
 
-      const submitButton = document.querySelector(
-        `button[form=${this.formElement.id}]`
-      );
-
-      if (obj.new.length >= 2) {
-        submitButton.disabled = false;
-      } else {
-        submitButton.disabled = true;
-      }
+        const submitButton = document.querySelector(`button[form=${this.formElement.id}]`);
+        if (submitButton) submitButton.disabled = obj.new.length < 2;
     }
 
     renderList(old, items) {
-      items
-        .sort((a, b) => b.num - a.num)
-        .forEach((item) => {
-          this.formElement.insertAdjacentHTML(
-            "afterbegin",
-            this.inputTemplate(old, item)
-          );
-        });
+        items
+            .sort((a, b) => b.num - a.num)
+            .forEach((item) => this.formElement.insertAdjacentHTML('afterbegin', this.inputTemplate(old, item)));
     }
 
     resetList() {
-      while (this.formElement.firstChild) {
-        this.formElement.firstChild.remove();
-      }
+        this.formElement.replaceChildren();
     }
 
     removeForm() {
-      this.formElement.remove();
+        this.formElement.remove();
     }
-  }
+}
 
-  E.onDomReady(function() {
-    document
-      .querySelectorAll("[data-js-init-split-form-list]")
-      .forEach(function(element) {
-        new SplitFormList({
-          element: element,
-          formTemplate: E.hajimari.templates.plotsSplitForm,
-          inputTemplate: E.hajimari.templates.plotsSplitItem,
-        }).init();
-      });
-  });
-})(ekylibre, jQuery);
+onPage(() => {
+    document.querySelectorAll('[data-js-init-split-form-list]').forEach((element) => {
+        new SplitFormList({ element, formTemplate: plotsSplitForm, inputTemplate: plotsSplitItem }).init();
+    });
+});
