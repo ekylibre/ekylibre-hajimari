@@ -9,7 +9,7 @@ function escapeHTML(text) {
 export function cultivableZoneFormInputs(obj,id) {
     obj.name = obj.defaultName + '_' + id
 
-    return `<li class='inputs' data-uuid='${id}' data-referenceid='${obj.referenceId}'>
+    return `<li class='inputs' data-uuid='${obj.uuid}' data-referenceid='${obj.referenceId}'>
               <div class='target action'>
                 <i class="picto picto-crosshairs"></i>
               </div>
@@ -79,7 +79,7 @@ export function plotsSplitItem(parent, obj) {
 export function buildingsFormInputs(obj,id) {
     obj.name = obj.defaultName + '_' + id
 
-    return `<li class='inputs' data-uuid='${id}' data-referenceid='${obj.referenceId}'>
+    return `<li class='inputs' data-uuid='${obj.uuid}' data-referenceid='${obj.referenceId}'>
               <div class='target action'>
                 <i class="picto picto-crosshairs"></i>
               </div>

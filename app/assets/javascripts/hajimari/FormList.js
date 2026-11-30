@@ -30,6 +30,9 @@ export class FormList {
     init() {
         listen(MapEvents.new.complete, (resource) => {
             const obj = this.resourceModel.fromCartographyObj(resource);
+            // The list of the other mode (drawn shapes without referenceId
+            // for the RPG list) does not take the shape
+            if (obj[this.referenceProp] == null) return;
             this.addToForm(obj);
         });
 
@@ -63,6 +66,7 @@ export class FormList {
     }
 
     updateItem(resource) {
+        if (!this.formElement || resource[this.referenceProp] == null) return;
         const itemElement = this.formElement.querySelector(`li[data-${this.referenceProp.toLowerCase()}='${resource[this.referenceProp]}']`);
         if (!itemElement) return;
         itemElement.querySelector("input[name$='shape]]']").value = JSON.stringify(resource.geojsonShape || resource.shape);
