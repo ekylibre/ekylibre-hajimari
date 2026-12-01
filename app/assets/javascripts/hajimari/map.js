@@ -103,7 +103,10 @@ export class WizardMap {
             const options = Object.fromEntries(Object.entries({
                 attribution: background.attribution,
                 minZoom: background.minZoom,
-                maxZoom: background.maxZoom,
+                // Beyond its last level of tiles, the background is scaled
+                // up instead of disappearing (grey map at the zoom of the map)
+                maxNativeZoom: background.maxZoom,
+                maxZoom: this.map.getMaxZoom(),
                 subdomains: background.subdomains || undefined,
                 tms: background.tms,
                 opacity: background.opacity != null ? background.opacity / 100.0 : undefined,
@@ -113,7 +116,7 @@ export class WizardMap {
             if (selected == null || background.byDefault) selected = layer;
         });
         if (selected == null) {
-            selected = L.tileLayer.provider('OpenStreetMap.HOT');
+            selected = L.tileLayer.provider('OpenStreetMap.HOT', { maxNativeZoom: 19, maxZoom: this.map.getMaxZoom() });
             layers.OpenStreetMap = selected;
         }
         selected.addTo(this.map);

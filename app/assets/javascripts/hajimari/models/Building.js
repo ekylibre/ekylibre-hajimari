@@ -12,6 +12,11 @@ export class Building {
         return new this(properties.uuid, properties.referenceId, cartographyObj.area, { type, geometry });
     }
 
+    // Area displayed in the list, in whole square meters
+    get area_in_m2() {
+        return Math.round(this.area);
+    }
+
     get defaultName() {
         return 'Bâtiment';
     }

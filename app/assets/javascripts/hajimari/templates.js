@@ -88,7 +88,7 @@ export function buildingsFormInputs(obj,id) {
               <input type='hidden' name='buildings[${id}[geojson_shape]]' value='${JSON.stringify(obj.geojsonShape)}'>
               <input type='hidden' name='buildings[${id}[registered_building_id]]' value='${obj.referenceId}'>
               <input type='hidden' name='buildings[${id}[area]]' value='${obj.area}'>
-              <div class='surface'><span id='area'>${obj.area}</span> m2</div>
+              <div class='surface'><span id='area'>${obj.area_in_m2}</span> m²</div>
               <div class='action edit'></div>
               <div class='action delete'>
                 <i class="picto picto-remove"></i>
